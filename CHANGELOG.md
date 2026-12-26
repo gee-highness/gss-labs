@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Accuracy audit of all lessons and data (`docs/DATA_MANIFEST.md`): six genes pointed to the wrong protein record, species comparisons rebuilt, trial lists now match their condition, genes in several pieces read in full, and small fact fixes. New `scripts/test_data.mjs` runs in CI.
 - Cambridge IGCSE (0610 Biology) is its own syllabus choice, separate from EGCSE; added notes on teeth, mineral ions, plant adaptations, classification groups, food supply and useful microorganisms.
 - “Report a mistake” on every learning page writes an email to the makers.
 - Quizzes keep the question and mark the right answer; experiment buttons are highlighted in every new lab.

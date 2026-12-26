@@ -378,7 +378,7 @@
   // ---------- 16. Zoom journey ----------
   const ZOOM = [
     [0.34e-9, 'A DNA letter pair', 'Each base pair adds about 0.34 nanometres to the length of the double helix.'],
-    [2e-9, 'The double helix', 'DNA is about 2 nanometres wide. Millions of times thinner than a hair.'],
+    [2e-9, 'The double helix', 'DNA is about 2 nanometres wide. About 40,000 times thinner than a hair.'],
     [5e-9, 'A protein', 'A haemoglobin molecule is about 5 nanometres across: coded by a gene, folded into a shape.'],
     [11e-9, 'DNA on histones (nucleosome)', 'DNA winds around histone proteins like thread on a bobbin, about 11 nanometres across.'],
     [5.4e-7, 'A gene stretched out', 'The HBB gene is roughly 1,600 letters, about half a micrometre if stretched straight. Many genes are far longer.'],

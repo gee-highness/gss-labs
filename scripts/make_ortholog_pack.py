@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Build apps/desktop/ui/orthologs.json from Ensembl Compara orthologue downloads (one JSON per gene).
-Usage: python3 scripts/make_ortholog_pack.py <dir-with-gene-json>
+First run scripts/fetch_orthologs.py <dir>. Usage: python3 scripts/make_ortholog_pack.py <dir-with-gene-json>
+Kept: one protein per species, the one with most positions the same as human, if it covers at least 70% of the human
+protein (many animal gene models are incomplete) and Ensembl does not call the match many-to-many (no clear counterpart).
+'pid' is the share of the human protein's positions that are the same. Great apes and macaques below 85% are dropped
+too, except for GYPA, which really changes fast: that low means a faulty gene model, not evolution. Genes left with fewer than 10 species are dropped.
 Each species protein is written as a string with the same length as the human protein ('-' = gap),
 using Ensembl's cigar lines (M = residue present, D = gap in that sequence)."""
 import json, glob, os, re, sys
@@ -12,6 +16,7 @@ SP={'homo_sapiens':('Human','Primates'),'pan_troglodytes':('Chimpanzee','Primate
 'gallus_gallus':('Chicken','Birds'),'taeniopygia_guttata':('Zebra finch','Birds'),'struthio_camelus':('Ostrich','Birds'),'anolis_carolinensis':('Green anole lizard','Reptiles'),'chrysemys_picta_bellii':('Painted turtle','Reptiles'),'crocodylus_porosus':('Saltwater crocodile','Reptiles'),
 'xenopus_tropicalis':('Western clawed frog','Amphibians'),'danio_rerio':('Zebrafish','Fish'),'takifugu_rubripes':('Fugu (pufferfish)','Fish'),'oryzias_latipes':('Japanese medaka','Fish'),'latimeria_chalumnae':('Coelacanth','Fish'),'petromyzon_marinus':('Sea lamprey','Jawless fish'),
 'ciona_intestinalis':('Sea squirt','Invertebrates'),'drosophila_melanogaster':('Fruit fly','Invertebrates'),'caenorhabditis_elegans':('Roundworm (C. elegans)','Invertebrates'),'saccharomyces_cerevisiae':("Baker's yeast",'Fungi')}
+APES={'pan_troglodytes','gorilla_gorilla','pongo_abelii','macaca_mulatta'}
 def expand(cig):
     out=[]
     for n,c in re.findall(r'(\d*)([MDI])',cig): out+= [c]*(int(n) if n else 1)
@@ -33,12 +38,16 @@ for f in sorted(glob.glob(os.path.join(sys.argv[1],'*.json'))):
         if r['species'] not in SP or r['species']=='homo_sapiens': continue
         al=align(hs,r['src_cigar'],r['seq'],r['cigar'])
         if len(al)!=len(hs): continue
-        orth.append({'sp':r['species'],'id':r['id'],'pid':r['perc_id'],'type':r['type'].replace('ortholog_',''),'al':al}); used.add(r['species'])
+        typ=r['type'].replace('ortholog_',''); same=sum(a==b for a,b in zip(al,hs))
+        if typ=='many2many' or sum(a!='-' for a in al)<0.7*len(hs): continue
+        if r['species'] in APES and same<0.85*len(hs) and d['symbol']!='GYPA': continue
+        orth.append({'sp':r['species'],'id':r['id'],'pid':round(100*same/len(hs),1),'type':typ,'al':al})
     # one best (highest identity) per species
     best={}
     for r in orth:
         if r['sp'] not in best or r['pid']>best[r['sp']]['pid']: best[r['sp']]=r
-    if best: genes[d['symbol']]={'human':hs,'human_id':d['human']['protein_id'],'orth':list(best.values())}
-pack={'format':1,'source':'Ensembl Compara orthologues (rest.ensembl.org), protein alignments to the human sequence','licence':'Ensembl: open, free to use with attribution','species':{k:{'common':SP[k][0],'group':SP[k][1]} for k in sorted(used)},'genes':genes}
+    if len(best)<10: print('dropped',d['symbol'],len(best),'species'); continue
+    used.update(best); genes[d['symbol']]={'human':hs,'human_id':d['human']['protein_id'],'orth':list(best.values())}
+pack={'format':1,'source':'Ensembl Compara orthologues (rest.ensembl.org), protein alignments to the human sequence; haemoglobin beta (HBB) from reviewed UniProt records','licence':'Ensembl: open, free to use with attribution; UniProt: CC BY 4.0','species':{k:{'common':SP[k][0],'group':SP[k][1]} for k in sorted(used)},'genes':genes}
 out=os.path.join(os.path.dirname(__file__),'..','apps/desktop/ui/orthologs.json'); json.dump(pack,open(out,'w'),separators=(',',':'))
 print(len(genes),'genes',len(used),'species',os.path.getsize(out),'bytes')

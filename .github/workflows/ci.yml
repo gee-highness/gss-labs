@@ -43,6 +43,7 @@ jobs:
       - run: node scripts/test_cell_model.mjs
       - run: node scripts/test_family.mjs
       - run: node scripts/test_protein.mjs
+      - run: node scripts/test_data.mjs
   web:
     runs-on: ubuntu-latest
     steps:

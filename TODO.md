@@ -25,6 +25,7 @@ Plan and topic-by-topic list: `docs/COVERAGE_PLAN.md`. Update this section whene
 - [x] Biology: CAPS Grades 4 to 9 topic headings (69 labs; six simple activities for Grades 4 to 6)
 - [x] Biology: history of life, gas exchange, Grade 5 and 6 activities (76 labs); 6 more Grade 12 exam questions for the timed paper
 - [x] Biology: Grade 10 and 11 exam questions (one per topic)
+- [x] Biology: accuracy audit of all lessons and bundled data against the live sources (2026-12-26); errors fixed, data test added to CI
 - [ ] Biology: a teacher check of all new content [owner]
 - [ ] Biology: a teacher check of every Grade 10 to 12 topic
 - [ ] Practice papers in the current exam format

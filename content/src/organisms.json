@@ -166,10 +166,10 @@
    "name": "SARS-CoV-2",
    "chromosomes": "1 RNA molecule",
    "genome_mb": 0.03,
-   "genes": 29,
+   "genes": 11,
    "taxid": 2697049,
    "link": "https://www.ncbi.nlm.nih.gov/datasets/taxonomy/2697049/",
-   "note": "About 29,900 letters; in the Small genomes lab."
+   "note": "About 29,900 letters; its 11 genes make about 29 proteins. In the Small genomes lab."
   },
   {
    "group": "Viruses",
@@ -179,7 +179,7 @@
    "genes": 9,
    "taxid": 11676,
    "link": "https://www.ncbi.nlm.nih.gov/datasets/taxonomy/11676/",
-   "note": "About 9,700 letters; in the Small genomes lab."
+   "note": "About 9,700 letters in the whole virus; the Small genomes lab uses the shorter reference record (9,181 letters)."
   },
   {
    "group": "Viruses",
@@ -244,12 +244,12 @@
   {
    "group": "Parasites",
    "name": "Toxoplasma (Toxoplasma gondii)",
-   "chromosomes": "n = 14",
+   "chromosomes": "n = 13",
    "genome_mb": 65,
    "genes": 8300,
    "taxid": 5811,
    "link": "https://www.ncbi.nlm.nih.gov/datasets/taxonomy/5811/",
-   "note": "Infects many warm-blooded animals."
+   "note": "Infects many warm-blooded animals. Older books say 14 chromosomes; newer maps show two of them are one."
   },
   {
    "group": "Parasites",
@@ -259,7 +259,7 @@
    "genes": 13000,
    "taxid": 7165,
    "link": "https://www.ncbi.nlm.nih.gov/datasets/taxonomy/7165/",
-   "note": "Insecticide resistance genes are tracked in its genome."
+   "note": "The insect that carries the malaria parasite. Insecticide resistance genes are tracked in its genome."
   }
  ]
 }

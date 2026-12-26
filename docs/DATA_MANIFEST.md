@@ -13,11 +13,11 @@ Every dataset used or planned, with version, licence and the credit to show. Upd
 | cBioPortal (TCGA PanCancer Atlas studies) | Tumour mutation counts per position | bundled snapshot 2026-12 and live | ODbL-style open terms; see cBioPortal terms (public studies only) | "cBioPortal for Cancer Genomics" | `crates/genome-data/src/cbioportal.rs` |
 | ChEMBL | Known drugs and mechanisms per target (information only) | v34 via snapshot 2026-12 | CC BY-SA 3.0 | "ChEMBL, EMBL-EBI" | `crates/genome-data/src/chembl.rs` |
 | ClinVar (NCBI) | Clinical significance label for a variant | snapshot 2026-12 and live | Public domain (NCBI) | "ClinVar, NCBI" | `crates/genome-data/src/clinvar.rs` |
-| ClinicalTrials.gov (NIH/NLM) | Trials explorer: recruiting totals, South Africa/Eswatini counts, 12 recent studies per condition | Evidence pack 2026.12.4, fetched 2026-12 | Public domain (US government) | "ClinicalTrials.gov, U.S. National Library of Medicine" | `crates/genome-data/data/evidence/src/trials.json` |
-| PubMed (NCBI) | 49 lesson references (titles, authors, DOIs only, no abstracts) | Evidence pack 2026.12.4, fetched 2026-12 | Citation data public; each article keeps its own licence | "Based on articles retrieved from PubMed" | `crates/genome-data/data/evidence/src/refs.json` |
+| ClinicalTrials.gov (NIH/NLM) | Trials explorer: recruiting totals, South Africa/Eswatini counts, 12 recent studies per condition | Evidence pack 2026.12.5, fetched 2026-12 | Public domain (US government) | "ClinicalTrials.gov, U.S. National Library of Medicine" | `crates/genome-data/data/evidence/src/trials.json` |
+| PubMed (NCBI) | 49 lesson references (titles, authors, DOIs only, no abstracts) | Evidence pack 2026.12.5, fetched 2026-12 | Citation data public; each article keeps its own licence | "Based on articles retrieved from PubMed" | `crates/genome-data/data/evidence/src/refs.json` |
 | Ensembl REST (GRCh38.p14) loci | Chromosome lengths and the 13 bundled genes' positions for the Genome map lab | fetched 2026-12-09 (`scripts/fetch_loci.py`) | Ensembl terms | "Ensembl" | `apps/desktop/ui/loci.js` |
 | Species trees (Ensembl orthologues) | CYCS, TP53, INS, MB, HBB across species | snapshot 2026-12 | Ensembl terms | "Ensembl" | `examples/bundle.rs` |
-| Organism reference sizes (Organism packs lab) | Genome size, chromosome number and approximate gene count for 26 crops, livestock, microbes, viruses and parasites | pack `organisms` 2026.12.1; rounded values compiled from NCBI Genome and Ensembl records, to be re-checked against each linked record | Facts are not copyrightable; links go to NCBI (public domain) | "NCBI, Ensembl" | `content/src/organisms.json`, `apps/desktop/ui/pack-organisms.json` |
+| Organism reference sizes (Organism packs lab) | Genome size, chromosome number and approximate gene count for 26 crops, livestock, microbes, viruses and parasites | pack `organisms` 2026.12.2; rounded values compiled from NCBI Genome and Ensembl records, to be re-checked against each linked record | Facts are not copyrightable; links go to NCBI (public domain) | "NCBI, Ensembl" | `content/src/organisms.json`, `apps/desktop/ui/pack-organisms.json` |
 
 ## Evidence pack
 One JSON file (`format 1`) of named sections with SHA-256 checks. The app uses an installed pack only if it is newer than the bundled one. Build: `node scripts/make_evidence_pack.mjs <version>`. Never put abstracts or full texts in it.
@@ -50,4 +50,12 @@ One JSON file (`format 1`) of named sections with SHA-256 checks. The app uses a
 |---|---|---|---|---|
 | Human gene library (376 genes, 18 groups) | Gene picker, notes, positions, exons | Ensembl REST GRCh38; UniProt (CC BY 4.0) | "Ensembl", "UniProt" | `crates/genome-data/data/genes.json`, built by `scripts/merge_gene_library.py` |
 | Small complete genomes (7) | Small genomes lab | NCBI RefSeq (public domain): NC_000913.3, NC_001133.9, NC_045512.2, NC_001416.1, NC_012920.1, NC_001802.1, NC_000932.1 | "NCBI RefSeq" | `apps/desktop/ui/small_genomes.json` (2 bits per base) |
-| Orthologue alignments (77 genes, up to 39 species) | Conservation lab | Ensembl Compara via REST (open, attribution) | "Ensembl Compara" | `apps/desktop/ui/orthologs.json`, built by `scripts/make_ortholog_pack.py` |
+| Orthologue alignments (75 genes, 10 to 36 species each) | Conservation lab | Ensembl Compara via REST (open, attribution), looked up by gene id; haemoglobin beta from reviewed UniProt records (CC BY 4.0) | "Ensembl Compara", "UniProt" | `apps/desktop/ui/orthologs.json`, built by `scripts/fetch_orthologs.py` then `scripts/make_ortholog_pack.py` |
+
+## Accuracy audit, 2026-12-26
+
+Checked against the live source: all 376 genes (DNA, protein, position: Ensembl; record link: UniProt), 7 small genomes and every gene position in them (NCBI), 49 references (PubMed), 153 trials (ClinicalTrials.gov), and in the offline snapshot 6 ClinVar records, 17 ChEMBL drugs and a sample of 12 of 32 cBioPortal sample counts. The BLOSUM62 and Kyte-Doolittle tables match Biopython.
+
+Wrong and now fixed: six genes linked to another gene's UniProt record (ARSA, FLG, GCK, HTT, LIG1, PMP22); four comparisons built on the wrong human gene (ASIP, HBG1, HTT, RHO); haemoglobin beta compared with other globins; "Same as human" measured against the animal's protein; 87 empty disease entries; trial lists that included other conditions; genes in several pieces cut to their first piece (52); four organism facts.
+
+Not checked: AlphaFold files and the cancer mutation lists line by line, and nothing here replaces a teacher's review. Run `node scripts/test_data.mjs` after any data change. Repair tools: `scripts/fix_uniprot_links.py`, `scripts/add_gene_pieces.py`.
