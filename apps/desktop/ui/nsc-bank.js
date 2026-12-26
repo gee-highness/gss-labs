@@ -241,9 +241,6 @@
       W('Give TWO variables that must be kept constant.', ['Mass or volume of liver', 'Concentration and volume of hydrogen peroxide', 'pH', 'Time allowed'], 2),
       W('Suggest how the learner can make the results more reliable.', ['Repeat each temperature several times and calculate the mean', 'Use more temperatures'], 1)] },
   ];
-  // number the parts
-  for (const q of window.GL_NSC) { q.grade = q.grade || '12'; }
   // move the right answer off position A in a repeatable way, so it cannot be guessed (screen, print and marking agree)
   let mc = 0; for (const q of window.GL_NSC) for (const p of q.parts) if (p.t === 'mc') { const right = p.o[p.a], rest = p.o.filter(x => x !== right); p.a = (mc++ * 3 + 1) % p.o.length; rest.splice(p.a, 0, right); p.o = rest; }
-  for (const q of window.GL_NSC) q.parts.forEach((p, i) => { p.n = (window.GL_NSC.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; });
 })();

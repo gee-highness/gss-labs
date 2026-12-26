@@ -13,7 +13,7 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [x] Work every example in the plan by script (`scripts/plan_cases.mjs`)
 
 ### Wave 1: the human body (the largest gap in every exam)
-- [ ] `digestion` The journey of a meal (new, with `diet`)
+- [x] `digestion` The journey of a meal (new, with `diet`)
 - [ ] `nutritionhealth` Diet and health (with `diet`, `healthyfood`)
 - [ ] `heartdeep` Heart, blood and lymph (with `heart`)
 - [ ] `immunitydeep` Defence against disease (with `immunity`)

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New lab: the journey of a meal (gut, enzymes, tooth, villus, liver), with a lesson and exam questions.
 - Topic ratings now follow the official learning points, one by one (`scripts/check_syllabus.mjs`), instead of topic headings. Many topics drop from “In this app” to “Partly”. Every missing point is planned (`docs/BUILD_PLAN.md`).
 - Website: a release with no files no longer stops the site from being published.
 - Easier reading: long sentences are split and hard words replaced or explained, matched to the youngest grade that uses each lab. A check now guards this.

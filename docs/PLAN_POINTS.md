@@ -5,26 +5,23 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `digestion` The journey of a meal (new, with `diet`)
 
-- IG 7 Human nutrition: scurvy; rickets; oesophagus; duodenum; ileum; colon; rectum; salivary glands; gall bladder; ingestion; assimilation; egestion; enamel; dentine; bile emulsifies fat; maltase; pepsin; trypsin; hydrochloric acid
-- EG Nutrition, plants and humans: ingestion; egestion; oesophagus; duodenum; colon; gall bladder; enamel; dentine; pepsin; trypsin; hepatic portal vein; deamination
-- C9 Digestion: oesophagus; mechanical and chemical digestion
-- C11 Animal nutrition: ingestion; egestion; assimilation; hepatic portal vein; liver and deamination
+- Nothing left: every point is in the app.
 
 ## `nutritionhealth` Diet and health (with `diet`, `healthyfood`)
 
-- EG Nutrition, plants and humans: scurvy; rickets; goitre; malnutrition; constipation; obesity; diet for diabetes and high blood pressure; diarrhoea and rehydration; dental decay; fluoride
+- EG Nutrition, plants and humans: goitre; malnutrition; constipation; obesity; diet for diabetes and high blood pressure; diarrhoea and rehydration; dental decay; fluoride
 - C6 Nutrients and nutrition: processed food additives; tooth decay; obesity
 - C11 Animal nutrition: vegan and vegetarian diets; halaal and kosher; supplements; kwashiorkor; marasmus; anorexia; bulimia; obesity; tooth decay and fluoride
 
 ## `heartdeep` Heart, blood and lymph (with `heart`)
 
-- IG 9 Transport in animals: single circulation of a fish; septum; atrioventricular valves; semilunar valves; ECG; pulse rate; heart disease risk factors; renal artery; hepatic portal vein; lymphocytes; phagocytes; fibrinogen to fibrin
+- IG 9 Transport in animals: single circulation of a fish; septum; atrioventricular valves; semilunar valves; ECG; pulse rate; heart disease risk factors; renal artery; lymphocytes; phagocytes; fibrinogen to fibrin
 - EG Transport, plants and humans: tricuspid and bicuspid valves; septum; semilunar valves; high blood pressure; phagocytes; lymphocytes; fibrinogen to fibrin; tissue fluid; lymph nodes; lymphatic system
-- C10 Transport in mammals: pulmonary and systemic; cardiac cycle; pacemaker; pulse and exercise; hepatic portal vein; tissue fluid; lymph; lymph nodes; blood pressure; heart attack; stents; valve replacement; bypass surgery
+- C10 Transport in mammals: pulmonary and systemic; cardiac cycle; pacemaker; pulse and exercise; tissue fluid; lymph; lymph nodes; blood pressure; heart attack; stents; valve replacement; bypass surgery
 
 ## `immunitydeep` Defence against disease (with `immunity`)
 
-- IG 10 Diseases and immunity: transmissible disease; direct and indirect contact; body defences: skin, mucus, acid; food hygiene; antigens; active immunity; passive immunity; toxin and dehydration
+- IG 10 Diseases and immunity: transmissible disease; direct and indirect contact; food hygiene; antigens; active immunity; passive immunity; toxin and dehydration
 - EG Transport, plants and humans: active and passive immunity
 - C8 Micro-organisms: washing hands
 - C11 Micro-organisms: E. coli in the gut; rabies; blight; anthrax; rusts; athlete's foot; beer, wine, cheese
@@ -39,8 +36,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `kidneydeep` Kidney and nephron (with `kidney`)
 
-- IG 13 Excretion in humans: deamination
-- EG Excretion: deamination; renal capsule; loop of Henle
+- EG Excretion: renal capsule; loop of Henle
 - C11 Excretion: kidney capsule, cortex, medulla, pelvis, hilum; Bowman's capsule; loop of Henle; tubular excretion; kidney stones; painkillers and kidney failure; bilharzia
 
 ## `nerves` Nerves, synapses and the brain (new, with `control`)
@@ -77,11 +73,11 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 ## `skeletondeep` Skeleton, joints and movement (with `skeleton`, `bones`)
 
 - C5 Skeletons: shoulder blades and hips
-- C10 Support in animals: hydrostatic skeleton; exoskeleton; endoskeleton; mineral storage; ball and socket; hinge; pivot; gliding; myofibrils; rickets; osteoporosis; arthritis
+- C10 Support in animals: hydrostatic skeleton; exoskeleton; endoskeleton; mineral storage; ball and socket; hinge; pivot; gliding; myofibrils; osteoporosis; arthritis
 
 ## `bodysystems` Body systems at a glance (new, Grade 9)
 
-- C9 Body systems: digestive system; respiratory system; reproductive system; ulcers; anorexia; high blood pressure; asthma; lung cancer; bronchitis; rickets; arthritis; osteoporosis; kidney stones; infertility; foetal alcohol syndrome
+- C9 Body systems: digestive system; respiratory system; reproductive system; ulcers; anorexia; high blood pressure; asthma; lung cancer; bronchitis; arthritis; osteoporosis; kidney stones; infertility; foetal alcohol syndrome
 
 ## `enzymedeep` Enzymes and useful microbes (with `enzyme`, `biotech`)
 
@@ -138,7 +134,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 ## `foodwebdeep` Food webs, pyramids and cycles (with `foodweb`, `foodchain`, `ecosystem`)
 
 - IG 19 Organisms and their environment: herbivore; carnivore; trophic level; pyramid of numbers; pyramid of biomass; pyramid of energy; overharvesting and foreign species; fossil fuels
-- EG Energy flow, food webs, nutrient cycles: food web; herbivore; carnivore; trophic level; short food chains; pyramids of numbers, biomass, energy
+- EG Energy flow, food webs, nutrient cycles: food web; herbivore; carnivore; trophic level; pyramids of numbers, biomass, energy
 - C5 Food chains: herbivore; carnivore; omnivore
 - C6 Ecosystems and food webs: nutrients return to soil; threats to an ecosystem
 - C8 Ecosystems: scavenger; insectivore; omnivore; trophic level; food web; floods, drought, poaching; mimicry

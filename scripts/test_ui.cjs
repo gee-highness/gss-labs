@@ -57,6 +57,24 @@ test('keyboard: tabs move with arrows, Escape closes menus, focus is visible', a
 test('small phone: no sideways scroll, targets at least 44px, every tab', async p => {
   for (const t of await p.$$eval('[role=tab]', b => b.map(x => x.dataset.tab))) { await tab(p, t); const r = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('main button,main select,nav button')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 43).map(b => b.textContent.slice(0, 30)) })); assert.ok(r.over <= 0, t + ' scrolls sideways by ' + r.over); assert.deepEqual(r.small, [], t + ': small targets'); }
 }, { width: 320, height: 640 });
+if (!GEO) test('deeper labs: every part, button, choice and number works on a small phone', async p => {
+  const errs = []; p.on('pageerror', e => errs.push(e.message));
+  const ids = await p.evaluate(() => [...new Set([...Object.keys(window.GL_DEEP || {}), 'digestion'])]);
+  for (const id of ids) {
+    await p.evaluate(id => openLab(id), id); await p.waitForTimeout(150);
+    const pick = p.locator('#lab-body select[id$="-part"]'); assert.equal(await pick.count(), 1, id + ' has a part picker');
+    for (const part of await pick.locator('option').evaluateAll(o => o.map(x => x.value))) {
+      await pick.selectOption(part); const box = p.locator('#lab-body .labsec:not([hidden])').last();
+      for (const sel of await box.locator('select').all()) for (const v of await sel.locator('option').evaluateAll(o => o.map(x => x.value))) await sel.selectOption(v);
+      for (const b of await box.locator('button:not(.opt):not(.savepng)').all()) if (await b.isVisible() && await b.isEnabled()) await b.click();
+      for (const inp of await box.locator('input[type=number]').all()) for (const v of ['', '-99999', '99999999', await inp.getAttribute('min') || '0', await inp.getAttribute('max') || '1']) { await inp.fill(v); await inp.dispatchEvent('change'); const run = box.locator('button.primary'); if (await run.count()) await run.first().click(); }
+      for (let i = 0; i < 12; i++) { const next = box.locator('button', { hasText: 'Next step' }); if (await next.count()) await next.first().click(); }
+      assert.doesNotMatch(await box.innerText(), /NaN|Infinity|undefined|\[object/, id + ' part ' + part);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, id + ' part ' + part + ' scrolls sideways');
+    }
+  }
+  assert.deepEqual(errs, []);
+}, { width: 320, height: 640 });
 if (GEO) {
   test('curriculum: switching changes the syllabus links', async p => { await p.evaluate(() => openLab('rivers')); const a = await p.innerText('#lab-syl'); await tab(p, 'settings'); await p.selectOption('#curr', 'caps'); await p.evaluate(() => openLab('rivers')); await p.waitForTimeout(150); assert.notEqual(await p.innerText('#lab-syl'), a); });
   test('teacher: set, open and complete an assignment; collect results', async p => {

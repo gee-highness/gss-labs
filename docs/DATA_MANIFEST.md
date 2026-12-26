@@ -59,3 +59,10 @@ Checked against the live source: all 376 genes (DNA, protein, position: Ensembl;
 Wrong and now fixed: six genes linked to another gene's UniProt record (ARSA, FLG, GCK, HTT, LIG1, PMP22); four comparisons built on the wrong human gene (ASIP, HBG1, HTT, RHO); haemoglobin beta compared with other globins; "Same as human" measured against the animal's protein; 87 empty disease entries; trial lists that included other conditions; genes in several pieces cut to their first piece (52); four organism facts.
 
 Not checked: AlphaFold files and the cancer mutation lists line by line, and nothing here replaces a teacher's review. Run `node scripts/test_data.mjs` after any data change. Repair tools: `scripts/fix_uniprot_links.py`, `scripts/add_gene_pieces.py`.
+
+## Sources for the deeper biology labs
+Textbook-level facts, rounded. A subject teacher has not checked them.
+
+| Lab | Figures | Source |
+|---|---|---|
+| The journey of a meal | Best pH: pepsin about 2, amylase and maltase about 7, trypsin and lipase about 8 | Worthington Biochemical, "Effects of pH"; NCBI Bookshelf NBK544242; values differ a little between sources |

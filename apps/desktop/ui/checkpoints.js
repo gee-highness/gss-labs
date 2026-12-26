@@ -78,5 +78,8 @@
     healthyfood: [['Which is a protein food?', ['eggs', 'sugar', 'oil', 'juice']], ['Which do we need every day?', ['clean water', 'sweets', 'salt snacks', 'fizzy drinks']]],
     ecosystem: [['Which is non-living?', ['sunlight', 'a fish', 'a reed', 'a fungus']], ['Pollution in a pond mostly…', ['harms living things', 'helps fish', 'adds sunlight', 'does nothing']]]
   };
+  Object.assign(Q, {
+    digestion: [['Which of these does the food not pass through?', ['the pancreas', 'the oesophagus', 'the duodenum', 'the colon']], ['Bile helps digestion by…', ['breaking fat into small drops', 'digesting protein', 'making amylase', 'absorbing glucose']]],
+  });
   root.GL_CHECKPOINTS = Q; if (typeof module !== 'undefined') module.exports = Q;
 })(typeof window !== 'undefined' ? window : globalThis);
