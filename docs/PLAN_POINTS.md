@@ -9,15 +9,13 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `nutritionhealth` Diet and health (with `diet`, `healthyfood`)
 
-- EG Nutrition, plants and humans: goitre; malnutrition; constipation; obesity; diet for diabetes and high blood pressure; diarrhoea and rehydration; dental decay; fluoride
-- C6 Nutrients and nutrition: processed food additives; tooth decay; obesity
-- C11 Animal nutrition: vegan and vegetarian diets; halaal and kosher; supplements; kwashiorkor; marasmus; anorexia; bulimia; obesity; tooth decay and fluoride
+- Nothing left: every point is in the app.
 
 ## `heartdeep` Heart, blood and lymph (with `heart`)
 
 - IG 9 Transport in animals: single circulation of a fish; septum; atrioventricular valves; semilunar valves; ECG; pulse rate; heart disease risk factors; renal artery; lymphocytes; phagocytes; fibrinogen to fibrin
-- EG Transport, plants and humans: tricuspid and bicuspid valves; septum; semilunar valves; high blood pressure; phagocytes; lymphocytes; fibrinogen to fibrin; tissue fluid; lymph nodes; lymphatic system
-- C10 Transport in mammals: pulmonary and systemic; cardiac cycle; pacemaker; pulse and exercise; tissue fluid; lymph; lymph nodes; blood pressure; heart attack; stents; valve replacement; bypass surgery
+- EG Transport, plants and humans: tricuspid and bicuspid valves; septum; semilunar valves; phagocytes; lymphocytes; fibrinogen to fibrin; tissue fluid; lymph nodes; lymphatic system
+- C10 Transport in mammals: pulmonary and systemic; cardiac cycle; pacemaker; pulse and exercise; tissue fluid; lymph; lymph nodes; heart attack; stents; valve replacement; bypass surgery
 
 ## `immunitydeep` Defence against disease (with `immunity`)
 
@@ -57,7 +55,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 - IG 14 Coordination and response: set point; Type 1 diabetes; hair erector muscles; vasodilation and vasoconstriction; arterioles
 - IG 15 Drugs: drug definition; MRSA
 - EG Hormones, tropisms, nerves, homeostasis, drugs: target organ; vasoconstriction; Type 1 and Type 2 diabetes; drug definition; paracetamol; cannabis (dagga); solvents and glue; heroin; performance-enhancing drugs
-- C12 Endocrine system: prolactin; gigantism and dwarfism; hypothyroidism; hyperthyroidism
+- C12 Endocrine system: prolactin; gigantism and dwarfism; hyperthyroidism
 - C12 Homeostasis: internal environment; thermoregulation; vasoconstriction
 
 ## `humanrepro` Human reproduction in full (with `reproduction`, `vertrepro`)
@@ -77,7 +75,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `bodysystems` Body systems at a glance (new, Grade 9)
 
-- C9 Body systems: digestive system; respiratory system; reproductive system; ulcers; anorexia; high blood pressure; asthma; lung cancer; bronchitis; arthritis; osteoporosis; kidney stones; infertility; foetal alcohol syndrome
+- C9 Body systems: digestive system; respiratory system; reproductive system; ulcers; asthma; lung cancer; bronchitis; arthritis; osteoporosis; kidney stones; infertility; foetal alcohol syndrome
 
 ## `enzymedeep` Enzymes and useful microbes (with `enzyme`, `biotech`)
 
@@ -190,4 +188,4 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `foodkeeping` Keeping food (with `foodprocess`)
 
-- C6 Food processing: make food last; freezing; pickling; indigenous ways
+- C6 Food processing: freezing; pickling; indigenous ways

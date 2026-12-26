@@ -14,7 +14,7 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 
 ### Wave 1: the human body (the largest gap in every exam)
 - [x] `digestion` The journey of a meal (new, with `diet`)
-- [ ] `nutritionhealth` Diet and health (with `diet`, `healthyfood`)
+- [x] `nutritionhealth` Diet and health (with `diet`, `healthyfood`)
 - [ ] `heartdeep` Heart, blood and lymph (with `heart`)
 - [ ] `immunitydeep` Defence against disease (with `immunity`)
 - [ ] `breathing` Breathing and gas exchange (with `gasexchange`, `respiration`)

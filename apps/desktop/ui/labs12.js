@@ -89,4 +89,43 @@
         ca: 'Weak bones and teeth. Milk, small fish eaten with bones and green leaves give calcium.', fe: 'Anaemia: too little haemoglobin, so you feel tired. Meat, beans and dark green leaves give iron.' }[k]))],
     ]);
   });
+
+  // nutritionhealth
+  const bmi = (kg, m) => kg / (m * m), acidHours = n => n * 20 / 60;
+  window.GL_MODELS.diet = { bmi, acidHours };
+  G.deepen('diet', body => G.parts(body, 'nh-part', [
+    ['Food shortages and illness', box => G.choose(box, 'nh-m', 'Illness', [['sc', 'Scurvy'], ['ri', 'Rickets'], ['go', 'Goitre'], ['an', 'Anaemia'], ['kw', 'Kwashiorkor'], ['ma', 'Marasmus'], ['co', 'Constipation'], ['ob', 'Obesity']], k => {
+      const d = { sc: ['Too little vitamin C', 'Bleeding gums and slow healing.', 'Fruit and vegetables'], ri: ['Too little vitamin D or calcium', 'Soft bones that bend in children.', 'Sunlight on skin, fish, eggs, milk'], go: ['Too little iodine', 'A swelling in the neck: the thyroid gland grows.', 'Iodised salt and sea fish'],
+        an: ['Too little iron', 'Tiredness, because the blood carries less oxygen.', 'Meat, beans, dark green leaves'], kw: ['Mainly too little protein', 'Swollen belly and legs, changes to hair and skin.', 'Protein foods, under the care of health workers'], ma: ['Too little food of every kind, especially energy and protein', 'Very thin, weak body with wasted muscles.', 'Feeding under the care of health workers'],
+        co: ['Too little fibre or water', 'Hard faeces that are difficult to pass.', 'Whole grains, vegetables, fruit and water'], ob: ['More energy taken in than used, over a long time', 'A large store of body fat, with a higher risk of diabetes and heart disease. Genes, money, sleep and what food is nearby all play a part.', 'A balanced diet and being active'] }[k];
+      return [table(['Cause', 'Signs', 'What helps prevent it'], [d]), note(k === 'kw' || k === 'ma' ? 'Both are forms of malnutrition. Malnutrition means a diet with too little, too much or the wrong balance of nutrients.' : 'Malnutrition means a diet with too little, too much or the wrong balance of nutrients.')];
+    })],
+    ['Energy in and out', box => {
+      box.append(p('Energy balance is energy taken in minus energy used. Body mass index (BMI) is mass in kilograms divided by height in metres squared. Try it for a made-up adult.'),
+        h('div', { class: 'row' }, field('nh-in', 'Energy eaten in a day (kJ)', 'number', 9000, { min: 0, max: 30000, step: 100 }), field('nh-out', 'Energy used in a day (kJ)', 'number', 9000, { min: 0, max: 30000, step: 100 })),
+        h('div', { class: 'row' }, field('nh-kg', 'Mass of the adult (kg)', 'number', 70, { min: 20, max: 250, step: 1 }), field('nh-ht', 'Height (m)', 'number', 1.75, { min: 1, max: 2.3, step: 0.01 })));
+      const o = out(), run = () => { const d = num('nh-in') - num('nh-out'), b = bmi(num('nh-kg'), num('nh-ht'));
+        o.replaceChildren(p(Math.abs(d) < 200 ? 'Energy in and out are about equal, so body mass stays about the same.' : d > 0 ? f(d, 0) + ' kJ more eaten than used. If this goes on for months, fat is stored.' : f(-d, 0) + ' kJ more used than eaten. If this goes on, body stores are used up.'),
+          p('BMI ' + f(b, 1) + ': ' + (b < 18.5 ? 'below the usual adult range.' : b < 25 ? 'in the usual adult range, 18.5 to 24.9.' : b < 30 ? 'above the usual adult range (overweight).' : 'in the range called obesity (30 or more).'))); };
+      box.append(GLH.button('Work it out', run), o, note('BMI is a rough screen for adults. It cannot tell muscle from fat and does not suit growing children. This is not advice.')); run();
+    }],
+    ['Teeth and fluoride', box => {
+      box.append(p('Bacteria in plaque turn sugar into acid. The acid dissolves enamel: this is tooth decay, also called dental decay. Fluoride makes enamel harder to dissolve.'),
+        h('div', { class: 'row' }, field('nh-s', 'Sweet snacks or drinks a day', 'number', 4, { min: 0, max: 20, step: 1 }), field('nh-fl', 'Fluoride toothpaste', 'check', true)));
+      const o = out(), run = () => { const n = num('nh-s'); o.replaceChildren(p('Acid attacks the teeth for about ' + f(acidHours(n), 1) + ' hours a day. ' + (n === 0 ? 'With no sugar between meals there is little acid.' : GLH.val('nh-fl') ? 'Fluoride helps enamel repair itself, but it cannot stop all decay.' : 'Without fluoride the enamel is dissolved more easily.'))); };
+      box.append(GLH.button('Check the teeth', run), o, list(['How often you have sugar matters, not only how much.', 'Brushing removes plaque.', 'Too much fluoride while teeth are forming can leave white or brown marks (mottling).']), note('A rough model: about 20 minutes of acid after each sugary snack.')); run();
+    }],
+    ['Diets and choices', box => {
+      box.append(table(['Diet', 'What it means'], [['Vegetarian', 'no meat or fish; often eats eggs and milk'], ['Vegan', 'no food from animals at all, so vitamin B12 must come from fortified food or supplements'], ['Halaal', 'food allowed by Islamic law, with meat slaughtered in a set way and no pork or alcohol'], ['Kosher', 'food allowed by Jewish law, with no pork or shellfish and meat kept apart from milk']]),
+        p('Supplements are vitamins, minerals or protein taken as tablets or powder. A balanced diet usually gives enough, and too much of some vitamins can harm.'),
+        h('h4', { text: 'Food for some conditions' }), table(['Condition', 'Usual food advice from health workers'], [['Diabetes', 'less sugar, regular meals, high-fibre starches'], ['High blood pressure', 'less salt, more fruit and vegetables'], ['Diarrhoea', 'replace lost water and salts with oral rehydration solution, which is clean water with sugar and salts in set amounts'], ['Food allergy', 'keep that food out; read labels']]),
+        note('For learning only. Diarrhoea can be dangerous, above all in small children: go to a clinic.'));
+    }],
+    ['Eating disorders', box => box.append(p('An eating disorder is an illness of the mind and body, not a choice.'), list(['Anorexia: a person eats far too little and fears gaining weight.', 'Bulimia: a person eats a lot at once, then tries to get rid of it, for example by being sick.']),
+      p('Both can badly harm the heart, bones and teeth. People do get better with help. If this is you or a friend, tell a trusted adult, a school counsellor or a clinic.'))],
+  ], 'Diet and health'));
+  G.deepen('healthyfood', body => G.parts(body, 'hf-part', [
+    ['Added things in food', box => box.append(p('Food made in a factory is called processed food. Things may be added to it.'), table(['Additive', 'Why it is added'], [['Preservative', 'stops food going bad'], ['Colouring', 'changes the colour'], ['Flavouring', 'changes the taste'], ['Sweetener', 'makes it sweet']]), p('Read the label to see what is in your food.'))],
+    ['Sugar, teeth and body fat', box => box.append(p('Germs in the mouth turn sugar into acid. The acid makes holes. This is tooth decay. Brush your teeth and have fewer sweet things.'), p('Obesity means having so much body fat that health can suffer. Eating well and playing actively help the body.'))],
+  ], 'Food and health'));
 })();

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Diet and health: shortage illnesses, energy and BMI, teeth and fluoride, diets and eating disorders.
 - New lab: the journey of a meal (gut, enzymes, tooth, villus, liver), with a lesson and exam questions.
 - Topic ratings now follow the official learning points, one by one (`scripts/check_syllabus.mjs`), instead of topic headings. Many topics drop from “In this app” to “Partly”. Every missing point is planned (`docs/BUILD_PLAN.md`).
 - Website: a release with no files no longer stops the site from being published.

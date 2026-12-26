@@ -33,6 +33,24 @@
     W('Describe TWO ways a villus is suited to absorption.', ['large surface area / microvilli', 'wall one cell thick', 'many capillaries', 'lacteal for fats'], 2),
     MC('In which organ is most water absorbed?', ['small intestine', 'stomach', 'colon', 'oesophagus'], 'The small intestine takes back most of the water.')]);
 
+  lesson('nutritionhealth', 'diet', 'Diet and health', { EGCSE: '6.3', CAPS: 'Gr 11 animal nutrition' },
+    ['Malnutrition means too little, too much or the wrong balance of food.', 'Shortages cause illnesses: scurvy, rickets, goitre, anaemia, kwashiorkor and marasmus.', 'Bacteria turn sugar into acid that causes tooth decay. Fluoride helps protect enamel.'],
+    [['A shortage of iodine can cause…', 'goitre', 'scurvy', 'rickets', 'anaemia', 'The thyroid gland swells.'], ['Which diet uses no food from animals?', 'vegan', 'vegetarian', 'kosher', 'halaal', 'Vegans avoid all animal food.']],
+    ['Explain why eating sweets often harms teeth.', 'Bacteria in plaque turn sugar into acid. The acid dissolves enamel. Frequent sweets give many acid attacks.', ['bacteria make acid', 'acid dissolves enamel', 'often means more attacks']]);
+  ex('nh-11', '11', 'Animal nutrition', 'Two children', 'Child A is very thin with wasted muscles. Child B has a swollen belly and thin arms.', [
+    W('Name the condition of each child.', ['A: marasmus', 'B: kwashiorkor']),
+    W('State the main shortage in each case.', ['A: too little food of all kinds / energy and protein', 'B: mainly protein']),
+    W('Calculate the BMI of an adult of 80 kg and 1.60 m. Show your working.', ['80 ÷ (1.60 × 1.60)', '= 31.25'])]);
+  ex('nh-eg', '45', 'Nutrition, plants and humans', 'A balanced diet', 'A clinic poster is about food and health.', [
+    MC('Which shortage causes rickets?', ['vitamin D or calcium', 'vitamin C', 'iodine', 'iron'], 'Bones stay soft.'),
+    W('Give ONE cause of constipation and ONE way to prevent it.', ['too little fibre or water', 'eat more fibre / drink water']),
+    W('Suggest TWO changes to food for a person with high blood pressure.', ['less salt', 'more fruit and vegetables', 'less fatty food'], 2)]);
+  ex('nh-11b', '11', 'Animal nutrition', 'Choosing food', 'Learners compare diets in their class.', [
+    W('Distinguish between a vegetarian and a vegan diet.', ['vegetarian: no meat or fish but may eat eggs and milk', 'vegan: no animal food at all']),
+    W('Explain how fluoride protects teeth and give ONE risk of too much.', ['makes enamel harder to dissolve / helps repair', 'mottled teeth'])]);
+  ex('nh-6', '6', 'Nutrients and nutrition', 'A lunch box', 'Lindiwe packs a sweet drink, chips and an apple.', [
+    MC('Why is a preservative added to food?', ['to stop it going bad', 'to add colour', 'to make it hot', 'to add water'], 'It keeps food longer.'),
+    W('Name TWO ways to prevent tooth decay.', ['brush teeth', 'eat fewer sweet things'])]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

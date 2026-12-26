@@ -59,7 +59,7 @@ test('small phone: no sideways scroll, targets at least 44px, every tab', async 
 }, { width: 320, height: 640 });
 if (!GEO) test('deeper labs: every part, button, choice and number works on a small phone', async p => {
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  const ids = await p.evaluate(() => [...new Set([...Object.keys(window.GL_DEEP || {}), 'digestion'])]);
+  const ids = await p.evaluate(() => [...new Set([...Object.keys(window.GL_DEEP || {}), 'digestion', 'nerves', 'eyeear', 'bodysystems', 'biomes'])].filter(i => [...document.querySelectorAll('#lab-pick option')].some(o => o.value === i)));
   for (const id of ids) {
     await p.evaluate(id => openLab(id), id); await p.waitForTimeout(150);
     const pick = p.locator('#lab-body select[id$="-part"]'); assert.equal(await pick.count(), 1, id + ' has a part picker');
