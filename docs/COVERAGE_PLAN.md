@@ -215,3 +215,8 @@ In all: about 46 new labs in Stages 1 and 2, and roughly 60 lessons and 200 exam
 - [EGCSE Geography 6890, 2024 to 2026](https://www.khanyisa.online/educare/syllabus/form5/EGCSE%206890%20Syllabus%20Geography%202024-2026-1657607489.pdf) and [EGCSE Biology 6884, 2024 to 2026](https://www.khanyisa.online/educare/syllabus/form5/EGCSE%206884%20Syllabus%20-%20Biology%20%202024-2026-1657607367.pdf), copies on a schools site
 - [Cambridge IGCSE Biology 0610, 2026 to 2028](https://www.cambridgeinternational.org/Images/697203-2026-2028-syllabus.pdf)
 - [Cambridge IGCSE Geography 0460, 2027 to 2029](https://www.cambridgeinternational.org/Images/718150-2027-2029-syllabus.pdf)
+
+## Update: IGCSE and IEB
+
+- Cambridge IGCSE is now its own choice, rated by the subtopic headings of Biology 0610 (2026 to 2028, version 3) and Geography 0460 (2027 to 2029). Not checked line by line against learning objectives.
+- IEB Life Sciences: the IEB says its exams are based on CAPS. Its subject guidelines sit behind a sign-in (docs.ieb.co.za), so differences are not yet checked.

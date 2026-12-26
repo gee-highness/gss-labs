@@ -110,6 +110,10 @@ test('report a mistake: on lab and learn pages, needs words, builds the email', 
   const m = decodeURIComponent(await p.evaluate(() => window.__mail[0])); assert.match(m, /^mailto:g\.solutions\.squared@gmail\.com\?subject=/); assert.match(m, /A number is wrong/); assert.match(m, /Page: .+: .+/);
   await tab(p, 'learn'); assert.equal(await p.locator('[data-pane=learn] .report:visible').count(), 1);
 });
+test('course: Cambridge IGCSE is its own choice with its own topics', async p => {
+  await p.evaluate(() => GSS_COURSE.set({ s: 'igcse', g: 'ig' })); const r = await p.evaluate(() => { const l = GSS_COURSE.topics(GSS_COURSE.get()), e = GSS_COURSE.topics({ s: 'egcse', g: '45' }); return { n: l.length, first: l[0][0], same: l[0][0] === e[0][0] }; });
+  assert.ok(r.n === 21 || r.n === 10); assert.match(r.first, /^1 /); assert.equal(r.same, false);
+});
 if (axe) for (const scheme of ['light', 'dark']) test('axe (WCAG 2.1 A and AA): every tab and lab, ' + scheme, async p => {
   if (!GEO) await setSel(p, '#mode', 'lab'); await p.evaluate(axe); const bad = {}; const run = async w => { for (const v of await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'], resultTypes: ['violations'] }).then(r => r.violations.map(v => [v.id, v.nodes.length, v.nodes[0].html.slice(0, 160)])))) (bad[v[0]] = bad[v[0]] || { ex: v[2], where: [] }).where.push(w); };
   await run('home'); await p.evaluate(() => { GSS_COURSE.set({ s: 'caps', g: '12' }); KIT.home(); document.querySelector('.course').open = true; }); await run('home with topics'); for (const t of await p.$$eval('[role=tab]', b => b.map(x => x.dataset.tab))) { await tab(p, t); await p.waitForTimeout(200); await run(t); } for (const id of await p.$$eval('#lab-pick option', o => o.map(x => x.value))) { await p.evaluate(id => openLab(id), id); await p.waitForTimeout(120); await run('lab ' + id); } assert.deepEqual(bad, {});

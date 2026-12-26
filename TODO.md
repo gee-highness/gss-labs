@@ -13,7 +13,8 @@ Plan and topic-by-topic list: `docs/COVERAGE_PLAN.md`. Update this section whene
 - [x] Age levels replaced by grade; "5 to 7" removed
 - [x] Biology lessons and exam questions show grade and topic
 - [ ] Geography: tag lessons and exam questions with grade and topic
-- [ ] Separate Cambridge IGCSE 2027 topics from EGCSE
+- [x] Cambridge IGCSE (Biology 0610; Geography 0460 from 2027) separate from EGCSE
+- [ ] IGCSE Geography gaps: rivers, coasts, Antarctic, towns, development, changing economies
 
 ### Stage 1: finish EGCSE
 - [x] Biology: every EGCSE topic has a lab (52 labs); new ones have a lesson and 3 questions
@@ -27,7 +28,7 @@ Plan and topic-by-topic list: `docs/COVERAGE_PLAN.md`. Update this section whene
 - [ ] Biology: a teacher check of all new content [owner]
 - [ ] Biology: a teacher check of every Grade 10 to 12 topic
 - [ ] Practice papers in the current exam format
-- [ ] Check the IEB assessment guidelines for anything beyond CAPS
+- [ ] Check IEB assessment guidelines beyond CAPS: needs the owner or a teacher to download the Life Sciences SAGs (IEB sign-in) [owner]
 
 ### Stage 3: Grades 4 to 9
 - [ ] Simpler versions of labs, new activities and lessons

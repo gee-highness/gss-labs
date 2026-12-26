@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Cambridge IGCSE (0610 Biology) is its own syllabus choice, separate from EGCSE; added notes on teeth, mineral ions, plant adaptations, classification groups, food supply and useful microorganisms.
 - “Report a mistake” on every learning page writes an email to the makers.
 - Quizzes keep the question and mark the right answer; experiment buttons are highlighted in every new lab.
 - New EGCSE labs: magnification, diffusion and osmosis, photosynthesis, each with a lesson and questions (40 labs).

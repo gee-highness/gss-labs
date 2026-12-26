@@ -106,13 +106,13 @@
   window.setupLearn = function () {
     const pane = $('learn-body'); if (!pane) return;
     const sel = h('select', { id: 'learn-syl', 'aria-label': 'Syllabus' }); for (const [v, t] of SYL) sel.append(new Option(t, v));
-    const fromCourse = c => !c ? '' : c.s === 'egcse' ? 'EGCSE' : c.s === 'ieb' ? 'IEB' : +c.g >= 10 ? 'CAPS' : +c.g >= 7 ? 'CAPS-SP' : 'CAPS-IP';
+    const fromCourse = c => !c ? '' : c.s === 'egcse' ? 'EGCSE' : c.s === 'igcse' ? 'IGCSE' : c.s === 'ieb' ? 'IEB' : +c.g >= 10 ? 'CAPS' : +c.g >= 7 ? 'CAPS-SP' : 'CAPS-IP';
     try { sel.value = localStorage.getItem('gl-syl') || fromCourse(window.GSS_COURSE && GSS_COURSE.get()); } catch (e) { }
     if (window.GSS_COURSE) GSS_COURSE.on(c => { if (c) { sel.value = fromCourse(c); mine.checked = true; home(); } });
     const list = h('div'), exam = h('div'), prog = h('div'), mine = h('input', { type: 'checkbox', id: 'learn-mine' }); mine.checked = true;
     const course = () => window.GSS_COURSE && GSS_COURSE.get(), topicNames = l => window.GSS_COURSE ? GSS_COURSE.topicsOf(l.topicLab || l.lab) : [];
     const mineLabel = h('label', { class: 'chk' }, mine, ' Only my grade');
-    const examPool = () => { const c = course(); return (window.GL_NSC || []).filter(q => !(mine.checked && c && c.s !== 'egcse' && +c.g >= 10) || q.grade === c.g); };
+    const examPool = () => { const c = course(); return (window.GL_NSC || []).filter(q => !(mine.checked && c && c.s !== 'egcse' && c.s !== 'igcse' && +c.g >= 10) || q.grade === c.g); };
     const examList = () => { const p = load(); exam.replaceChildren(h('h3', { text: 'Exam practice (NSC style, Grades 10 to 12 Life Sciences)' }), h('p', { class: 'hint', text: 'Questions with marks and a marking guideline, written fresh for Genome Lab (not past papers). Answer, then compare with the guideline and tick the points you earned.' })); exam.append(paperCard(exam, examList, examPool)); for (const q of examPool()) { const m = q.parts.reduce((a, x) => a + x.m, 0); exam.append(h('div', { class: 'card' }, h('b', { text: q.title }), ' ', h('span', { class: 'hint', text: 'Grade ' + q.grade + ' \u00b7 ' + q.topic + ' \u00b7 ' + m + ' marks' + (p['nsc:' + q.id] ? ' \u00b7 last ' + p['nsc:' + q.id].right + '/' + p['nsc:' + q.id].of : '') }), h('br'), h('button', { text: 'Practise', onclick: () => { list.hidden = true; prog.hidden = true; const box = h('div'); exam.replaceChildren(box); examView(box, q, () => { list.hidden = false; prog.hidden = false; home(); }); } }))); } };
     const home = () => {
       const p = load(); list.replaceChildren(); try { localStorage.setItem('gl-syl', sel.value); } catch (e) { }

@@ -46,7 +46,7 @@
       o.replaceChildren(h('p', { text: 'Rate: ' + f(r, 0) + ' (relative units). ' + (up[1] - r > 2 ? 'The limiting factor to raise here is ' + up[0] + '.' : 'Raising any one factor a little changes almost nothing: the plant is close to its best here.') }));
       const xs = Array.from({ length: 101 }, (_, i) => i);
       lineChart(cv, [{ name: 'your carbon dioxide', color: C.green, xs, ys: xs.map(x => rate(x, c, t)), width: 2 }, { name: 'greenhouse, 0.1 % CO₂', color: C.orange, xs, ys: xs.map(x => rate(x, 0.1, t)), dash: [6, 4] }], { ymin: 0, ymax: 105, xmax: 100, xlabel: 'light (% of full sunlight)' }); };
-    body.append(button('Run the plant', run), o, cv, note('A teaching model: real plants also depend on water, leaf age and species.')); run();
+    body.append(button('Run the plant', run), o, cv, note('A teaching model: real plants also depend on water, leaf age and species.'), h('h4', { text: 'Mineral ions' }), h('ul', {}, ['Nitrate ions are needed to make amino acids, and so proteins.', 'Magnesium ions are needed to make chlorophyll.'].map(x => h('li', { text: x })))); run();
   });
 
   // Teaching model of a potometer: each condition multiplies the rate of water uptake.
@@ -60,7 +60,7 @@
       const xs = Array.from({ length: 101 }, (_, i) => i);
       lineChart(cv, [{ name: 'your conditions', color: C.blue, xs, ys: xs.map(x => water(t, x, w, l)), width: 2 }, { name: 'no wind', color: C.orange, xs, ys: xs.map(x => water(t, x, 0, l)), dash: [6, 4] }], { ymin: 0, xmax: 100, xlabel: 'humidity (%)' }); };
     body.append(button('Run the potometer', run), o, cv, note('A teaching model. Change one condition at a time to make a fair test.'),
-      h('h4', { text: 'Two tubes, two jobs' }), h('ul', {}, ['Xylem carries water and mineral ions up from the roots.', 'Phloem carries sucrose and amino acids to wherever they are used or stored (translocation).'].map(x => h('li', { text: x })))); run();
+      h('h4', { text: "Plants suited to where they live" }), h('ul', {}, ["Xerophytes (dry places): thick waxy cuticle, few or sunken stomata, spines or rolled leaves.", "Hydrophytes (in water): air spaces to float, stomata on the upper surface, little support tissue."].map(x => h('li', { text: x }))), h('h4', { text: 'Two tubes, two jobs' }), h('ul', {}, ['Xylem carries water and mineral ions up from the roots.', 'Phloem carries sucrose and amino acids to wherever they are used or stored (translocation).'].map(x => h('li', { text: x })))); run();
   });
 
   // Energy and nutrients per 100 g, rounded typical values
@@ -72,7 +72,7 @@
       o.replaceChildren(h('p', { text: 'Energy ' + f(sum[0] * 4.184, 0) + ' kJ (' + f(sum[0], 0) + ' kcal). Protein ' + f(sum[1], 0) + ' g, fat ' + f(sum[2], 0) + ' g, carbohydrate ' + f(sum[3], 0) + ' g.' }), h('p', { text: num('di-orange') < 50 && num('di-spinach') < 50 ? 'Very little fruit or greens: watch vitamin C, iron and fibre.' : 'Fruit or greens are there for vitamins, minerals and fibre.' })); };
     body.append(button('Check this day', run), o, note('Rounded typical values, for learning only. It is not advice about your own diet.'),
       h('h4', { text: 'Where food is broken down' }), h('ol', {}, ['Mouth: teeth break food up; amylase starts on starch.', 'Stomach: acid kills germs; protease starts on protein.', 'Small intestine: bile spreads fat into droplets; amylase, protease and lipase finish the job; villi absorb the products.', 'Large intestine: water is absorbed. What is left leaves the body.'].map(x => h('li', { text: x }))),
-      h('h4', { text: 'Food tests' }), h('ul', {}, ['Starch: iodine solution turns blue-black.', 'Reducing sugar: heat with Benedict’s solution; blue turns green, orange or brick red.', 'Protein: biuret test turns purple.', 'Fat: ethanol then water gives a cloudy white layer.'].map(x => h('li', { text: x })))); run();
+      h('h4', { text: "Teeth and moving food" }), h('ul', {}, ["Incisors cut, canines tear, premolars and molars crush and grind.", "Peristalsis: muscles in the gut wall squeeze food along."].map(x => h('li', { text: x }))), h('h4', { text: 'Food tests' }), h('ul', {}, ['Starch: iodine solution turns blue-black.', 'Reducing sugar: heat with Benedict’s solution; blue turns green, orange or brick red.', 'Protein: biuret test turns purple.', 'Fat: ethanol then water gives a cloudy white layer.'].map(x => h('li', { text: x })))); run();
   });
 
   lab('respiration', 'Respiration and breathing: the oxygen debt', 'EGCSE 9.0; IGCSE 11 and 12; CAPS Gr 9', body => {
