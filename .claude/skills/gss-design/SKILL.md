@@ -13,7 +13,7 @@ Read this before touching anything a person sees. Then read only the parts of th
 |---|---|
 | Either lab app | `docs/DESIGN.md` (rules and tokens) and `docs/PRODUCT.md` (who it is for). In `gss-lms` both are under `geography-lab/docs/` |
 | What was already found and what is still open | `docs/CRITIQUE.md`, same folder |
-| Adding or planning content | `docs/COVERAGE_PLAN.md`, same folder: what each syllabus needs, what is missing, and the order of work |
+| Adding, changing or planning content | `docs/BUILD_PLAN.md`, same folder: the ten gates, past mistakes, and the entry for the lab. Then `node scripts/check_plan.mjs --lab <id>` for the points it must teach. `docs/COVERAGE_PLAN.md` has the overall state |
 | GSS LMS screens | The "GSS LMS" part of `CLAUDE.md` in the `gss-lms` repository. It has no design document yet: write one before redesigning it |
 | Which outside reference helps | `references/repos.md` beside this file |
 
@@ -48,7 +48,7 @@ A good-looking wrong lab is worse than none. For every model, write down the sou
 ## 5. Before calling it done
 
 1. Build, then run `node scripts/test_ui.cjs` in each app you touched. It needs `playwright`; with `axe-core` installed it also scans every tab and lab for accessibility.
-2. Run the other `scripts/test_*.mjs` files. For Geography also `node scripts/make_outcomes.mjs --check`.
+2. Run the other `scripts/test_*.mjs` files, then `node scripts/check_syllabus.mjs --write` and `node scripts/check_plan.mjs --write` (they set the topic ratings and the list of missing points). For Geography also `node scripts/make_outcomes.mjs --check`.
 3. Look at real screenshots: 320 or 390px and 1280px wide, light and dark. Tests do not see ugly.
 4. Try blank, lowest, highest and nonsense values in every field you added.
 5. New behaviour gets a check in `test_ui.cjs`. Copy that file to the other app too.

@@ -3,46 +3,77 @@
 Last audit: 2026-12-09 (branch `build/full`). This file is the single tracker. Rules: offline first on every device; online only for updates and optional downloads; safety rules in `docs/UPDATED_PLAN.md` section 5; merge to `main` only when section Z is all ticked (owner items aside).
 Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs the owner's accounts, devices or people · [blocked] needs an input I do not have.
 
-## Now: syllabus coverage (CAPS, IEB, EGCSE)
-Plan and topic-by-topic list: `docs/COVERAGE_PLAN.md`. Update this section whenever an item starts, finishes or appears.
+## Now: teach every official learning point (CAPS, IEB, EGCSE, IGCSE)
+How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. What each lab still owes: `docs/PLAN_POINTS.md`. Update this section whenever an item starts, finishes or appears.
 
-### Stage 0: easy to find and honest
+### Plan
+- [x] List the official learning points of every topic (`docs/SYLLABUS_POINTS.txt`) and rate topics by them, not by headings
+- [x] Correct the ratings learners see: 23 good and 74 partly
+- [x] Plan every missing point: each belongs to exactly one lab, checked by `scripts/check_plan.mjs` on every push
+- [x] Work every example in the plan by script (`scripts/plan_cases.mjs`)
+
+### Wave 1: the human body (the largest gap in every exam)
+- [ ] `digestion` The journey of a meal (new, with `diet`)
+- [ ] `nutritionhealth` Diet and health (with `diet`, `healthyfood`)
+- [ ] `heartdeep` Heart, blood and lymph (with `heart`)
+- [ ] `immunitydeep` Defence against disease (with `immunity`)
+- [ ] `breathing` Breathing and gas exchange (with `gasexchange`, `respiration`)
+- [ ] `kidneydeep` Kidney and nephron (with `kidney`)
+- [ ] `nerves` Nerves, synapses and the brain (new, with `control`)
+- [ ] `eyeear` The eye and the ear (new, with `senses`)
+- [ ] `hormonesdeep` Hormones, balance and drugs (with `control`)
+- [ ] `humanrepro` Human reproduction in full (with `reproduction`, `vertrepro`)
+- [ ] `skeletondeep` Skeleton, joints and movement (with `skeleton`, `bones`)
+- [ ] `bodysystems` Body systems at a glance (new, Grade 9)
+
+### Wave 2: cells, chemistry and plants
+- [ ] `enzymedeep` Enzymes and useful microbes (with `enzyme`, `biotech`)
+- [ ] `chemdeep` Food chemistry and tests (with `chemlife`)
+- [ ] `celldeep` Inside the cell (with `cellbasics`, `mitosis`)
+- [ ] `movementdeep` Into and out of cells (with `osmosis`)
+- [ ] `photodeep` Photosynthesis experiments (with `photosynthesis`)
+- [ ] `plantdeep` Plant transport, support and tissues (with `transpiration`, `tissues`)
+- [ ] `flowers` Flowers, seeds and plant groups (with `plantrepro`)
+- [ ] `tropismdeep` Plant responses (with `tropism`)
+
+### Wave 3: ecology and human impact
+- [ ] `foodwebdeep` Food webs, pyramids and cycles (with `foodweb`, `foodchain`, `ecosystem`)
+- [ ] `populationdeep` Populations and living together (with `population`)
+- [ ] `biomes` Biomes and conditions for life (new)
+- [ ] `impact` Human impact and conservation (with `pollution`)
+
+### Wave 4: diversity, genes and evolution
+- [ ] `classifydeep` Sorting living things (with `classify`, `animals`, `parts`, `habitats`)
+- [ ] `lifehistorydeep` History of life (with `lifehistory`, `timeline`)
+- [ ] `humanevodeep` Human evolution and the Cradle (with `humanevo`)
+- [ ] `selectiondeep` Species and evidence for evolution (with `selection`)
+- [ ] `dnadeep` DNA: its story and parts (with `dna`)
+- [ ] `foodkeeping` Keeping food (with `foodprocess`)
+
+### Exam practice
+- [ ] Three exam-style questions for every topic, tagged with grade and topic
+- [ ] Practice papers in the current exam format
+
+
+### Already done
 - [x] Ask for syllabus and grade; show the topics covered, partly covered and missing
 - [x] Progress by topic in the Family tab and printed report
 - [x] Wording: only claim what the content covers
-- [x] Age levels replaced by grade; "5 to 7" removed
-- [x] Biology lessons and exam questions show grade and topic
-- [ ] Geography: tag lessons and exam questions with grade and topic
 - [x] Cambridge IGCSE (Biology 0610; Geography 0460 from 2027) separate from EGCSE
-- [ ] IGCSE Geography gaps: rivers, coasts, Antarctic, towns, development, changing economies
+- [x] A lab for every topic heading (76 labs), with a lesson and three questions for each new EGCSE lab
+- [x] Lessons and exam questions show grade and topic
+- [x] Accuracy audit of all lessons and bundled data against the live sources (2026-12-26); data test in CI
+- [x] Self-review of biology questions, lessons and lab text (not a teacher review)
+- [x] Design check of the 39 new biology labs: 320px dark, 1280px light, blank and extreme values
 
-### Stage 1: finish EGCSE
-- [x] Biology: every EGCSE topic has a lab (52 labs); new ones have a lesson and 3 questions
-- [ ] A lesson and 3 exam-style questions for every topic
-
-### Stage 2: finish CAPS and IEB Grades 10 to 12
-- [x] Biology: tissues, skeleton, immunity, plant and animal diversity, population ecology, vertebrate reproduction, human evolution, chemistry of life, mitosis, senses (63 labs)
-- [x] Biology: CAPS Grades 4 to 9 topic headings (69 labs; six simple activities for Grades 4 to 6)
-- [x] Biology: history of life, gas exchange, Grade 5 and 6 activities (76 labs); 6 more Grade 12 exam questions for the timed paper
-- [x] Biology: Grade 10 and 11 exam questions (one per topic)
-- [x] Biology: accuracy audit of all lessons and bundled data against the live sources (2026-12-26); errors fixed, data test added to CI
-- [ ] Biology: a teacher check of all new content [owner]
-- [ ] Biology: a teacher check of every Grade 10 to 12 topic
-- [ ] Practice papers in the current exam format
-- [ ] Check IEB assessment guidelines beyond CAPS: needs the owner or a teacher to download the Life Sciences SAGs (IEB sign-in) [owner]
-
-### Stage 3: Grades 4 to 9
-- [ ] Simpler versions of labs, new activities and lessons
-
-### Stage 4: every user
+### Every user
 - [ ] Real learners, parents and teachers; a screen reader; slow phones [owner]
-- [ ] A biology and a geography teacher check the topic ratings [owner]
+- [ ] A biology and a geography teacher check the content and ratings [owner]
+- [ ] Check IEB assessment guidelines beyond CAPS: needs the owner or a teacher to download the SAGs (IEB sign-in) [owner]
 
 ### Waiting on the owner
-- [x] Self-review of biology and geography questions, lessons and biology lab text (not a teacher review)
-- [x] Design check of the 39 new biology labs: 320px dark, 1280px light, blank and extreme values
 - [x] Report address confirmed: `g.solutions.squared@gmail.com`
-- [ ] Say yes to merging the working branch into main
+- [x] Say yes to merging the working branch into main (26 December 2026)
 - [ ] Sync the `gsolutionssquared/gss-lms` fork so the live site updates
 - [ ] Publish Geography Lab installers (tag `geo-v0.0.2`), then re-tag `v0.0.2`
 

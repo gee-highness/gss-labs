@@ -13,7 +13,7 @@
   const WORD = { G: 'In this app', P: 'Partly in this app', N: 'Not in this app yet' };
   const counts = list => ['G', 'P', 'N'].map(r => list.filter(t => t[1] === r).length);
   const summary = list => { const [g, p, n] = counts(list); return g + ' of ' + list.length + ' topics here, ' + p + ' partly, ' + n + ' not yet'; };
-  const honest = c => 'Topic headings only, judged by the makers and not yet checked by a teacher.' + (c.s === 'ieb' ? ' IEB uses the CAPS topics: check your own IEB assessment guidelines.' : '');
+  const honest = c => '“In this app” means at least nine in ten of the official learning points are here. No teacher has checked this yet, so use your textbook too.' + (c.s === 'ieb' ? ' IEB uses the CAPS topics: check your own IEB assessment guidelines.' : '');
 
   function picker(done) {
     const c = get(), s = el('select', { id: 'course-syl' }, el('option', { value: '', text: 'Choose one' }), Object.keys(SYL).map(k => el('option', { value: k, text: SYL[k][0] }))), g = el('select', { id: 'course-grade' }), msg = el('p', { class: 'hint', role: 'status' });

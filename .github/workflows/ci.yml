@@ -44,6 +44,8 @@ jobs:
       - run: node scripts/test_family.mjs
       - run: node scripts/test_protein.mjs
       - run: node scripts/test_data.mjs
+      - run: node scripts/check_syllabus.mjs
+      - run: node scripts/check_plan.mjs
   web:
     runs-on: ubuntu-latest
     steps:

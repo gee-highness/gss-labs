@@ -112,7 +112,7 @@ test('report a mistake: on lab and learn pages, needs words, builds the email', 
 });
 test('course: Cambridge IGCSE is its own choice with its own topics', async p => {
   await p.evaluate(() => GSS_COURSE.set({ s: 'igcse', g: 'ig' })); const r = await p.evaluate(() => { const l = GSS_COURSE.topics(GSS_COURSE.get()), e = GSS_COURSE.topics({ s: 'egcse', g: '45' }); return { n: l.length, first: l[0][0], same: l[0][0] === e[0][0] }; });
-  assert.ok(r.n === 21 || r.n === 10); assert.match(r.first, /^1 /); assert.equal(r.same, false);
+  assert.equal(r.n, GEO ? 11 : 21); assert.match(r.first, /^1 /); assert.equal(r.same, false);
 });
 if (axe) for (const scheme of ['light', 'dark']) test('axe (WCAG 2.1 A and AA): every tab and lab, ' + scheme, async p => {
   if (!GEO) await setSel(p, '#mode', 'lab'); await p.evaluate(axe); const bad = {}; const run = async w => { for (const v of await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'], resultTypes: ['violations'] }).then(r => r.violations.map(v => [v.id, v.nodes.length, v.nodes[0].html.slice(0, 160)])))) (bad[v[0]] = bad[v[0]] || { ex: v[2], where: [] }).where.push(w); };
