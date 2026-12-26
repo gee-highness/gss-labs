@@ -30,6 +30,8 @@ jobs:
           fetch() { # prefix, folder
             TAG=$(gh release list -R "$GITHUB_REPOSITORY" --limit 50 --json tagName,isDraft -q "[.[]|select(.isDraft|not)|select(.tagName|startswith(\"$1\"))][0].tagName" || true)
             [ -z "$TAG" ] && return 0
+            # a release made before its installers are ready has no files: publish the site without them
+            [ "$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets -q '.assets|length')" = 0 ] && { echo "::warning::$TAG has no files yet"; return 0; }
             mkdir -p "$2"; gh release download "$TAG" -D "$2" -R "$GITHUB_REPOSITORY"
             find "$2" -type f -size +95M -delete # keep the site under GitHub Pages size limits; those files stay on the release
             python3 - "$TAG" "$2" <<'P'

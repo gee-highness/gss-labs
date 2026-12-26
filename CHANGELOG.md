@@ -2,6 +2,8 @@
 
 ## Unreleased
 - Topic ratings now follow the official learning points, one by one (`scripts/check_syllabus.mjs`), instead of topic headings. Many topics drop from “In this app” to “Partly”. Every missing point is planned (`docs/BUILD_PLAN.md`).
+- Website: a release with no files no longer stops the site from being published.
+- Easier reading: long sentences are split and hard words replaced or explained, matched to the youngest grade that uses each lab. A check now guards this.
 - Accuracy audit of all lessons and data (`docs/DATA_MANIFEST.md`): six genes pointed to the wrong protein record, species comparisons rebuilt, trial lists now match their condition, genes in several pieces read in full, and small fact fixes. New `scripts/test_data.mjs` runs in CI.
 - Cambridge IGCSE (0610 Biology) is its own syllabus choice, separate from EGCSE; added notes on teeth, mineral ions, plant adaptations, classification groups, food supply and useful microorganisms.
 - “Report a mistake” on every learning page writes an email to the makers.

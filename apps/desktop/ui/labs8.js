@@ -24,12 +24,12 @@
   const KINDS = { 'Lion': 'Mammal', 'Frog': 'Amphibian', 'Crocodile': 'Reptile', 'Ostrich': 'Bird', 'Tilapia': 'Fish', 'Grasshopper': 'Insect', 'Spider': 'Arachnid', 'Crab': 'Crustacean', 'Millipede': 'Myriapod' };
   const KEY = [['Does it have a backbone?', 1, 2], ['Does it have hair and feed its young on milk?', 'Mammal', 3], ['Does it have three pairs of legs?', 'Insect', 6], ['Does it have feathers?', 'Bird', 4], ['Does it have dry scales?', 'Reptile', 5], ['Does it have fins and gills all its life?', 'Fish', 'Amphibian'], ['Does it have four pairs of legs?', 'Arachnid', 7], ['Does it have two pairs of antennae?', 'Crustacean', 'Myriapod']];
   lab('classify', 'Classification: use a key', 'EGCSE 1.2; IGCSE 1; CAPS Gr 11', body => {
-    body.append(h('p', {}, 'A dichotomous key asks yes or no questions until only one group is left. Pick an animal and answer about it.'), pick('cl-a', 'Animal', Object.keys(KINDS).map(k => [k, k])));
+    body.append(h('p', {}, 'A key asks yes or no questions until only one group is left. Its full name is a dichotomous key. Pick an animal and answer about it.'), pick('cl-a', 'Animal', Object.keys(KINDS).map(k => [k, k])));
     const o = out(); let at;
     const step = () => { const q = KEY[at]; const go = n => { if (typeof n === 'number') { at = n; step(); } else o.replaceChildren(h('p', { text: n === KINDS[val('cl-a')] ? 'Right: a ' + val('cl-a').toLowerCase() + ' belongs to the group ' + n + '.' : 'That path ends at ' + n + ', which is not right for a ' + val('cl-a').toLowerCase() + '. Start again and look at each question.' }), button('Start the key again', start)); };
       o.replaceChildren(h('p', { text: q[0] }), h('div', { class: 'row' }, button('Yes', () => go(q[1])), button('No', () => go(q[2])))); };
     const start = () => { at = 0; step(); };
-    body.append(o, h('h4', { text: "Groups to know" }), h('ul', {}, ["Arthropods: insects (6 legs), arachnids (8 legs), crustaceans (two pairs of antennae), myriapods (many segments and legs).", "Flowering plants: monocots have one seed leaf and parallel veins; dicots have two and branching veins.", "Viruses are not cells: genetic material inside a protein coat."].map(x => h('li', { text: x }))), h('h4', { text: 'Five kingdoms' }), list(['Animals', 'Plants', 'Fungi', 'Protoctists', 'Prokaryotes (bacteria)']), h('p', { text: 'Each species has a two-part Latin name: genus, then species. A lion is Panthera leo.' }));
+    body.append(o, h('h4', { text: "Groups to know" }), h('ul', {}, ["Arthropods: insects (6 legs), arachnids (8 legs), crustaceans (two pairs of antennae), myriapods (many segments and legs).", "Flowering plants: monocots have one seed leaf and parallel veins. Dicots have two seed leaves and branching veins.", "Viruses are not cells: genetic material inside a protein coat."].map(x => h('li', { text: x }))), h('h4', { text: 'Five kingdoms' }), list(['Animals', 'Plants', 'Fungi', 'Protoctists', 'Prokaryotes (bacteria)']), h('p', { text: 'Each species has a two-part Latin name: genus, then species. A lion is Panthera leo.' }));
     body.querySelector('#cl-a').onchange = start; start();
   });
 
@@ -45,7 +45,7 @@
   });
 
   lab('kidney', 'Excretion: what the kidneys do', 'EGCSE 10; IGCSE 13; CAPS Gr 11', body => {
-    body.append(h('p', {}, 'Kidneys filter the blood, take back what the body needs and send the rest away as urine: urea, extra water and extra salts.'),
+    body.append(h('p', {}, 'Kidneys filter the blood, and take back what the body needs. The rest leaves as urine: urea, extra water and extra salts.'),
       h('div', { class: 'row' }, field('ki-w', 'Water taken in today (litres)', 'number', 2.5, { min: 0, max: 8, step: 0.1 }), field('ki-s', 'Water lost as sweat (litres)', 'number', 0.5, { min: 0, max: 6, step: 0.1 })));
     const o = out(), run = () => { const w = num('ki-w'), s = num('ki-s'), u = w - s - 0.7, urine = Math.max(0.5, u);
       o.replaceChildren(h('p', { text: 'About ' + f(urine, 1) + ' litres of urine. ' + (u < 0.5 ? 'Water is short: the kidneys save all they can, urine is small in amount and dark, and you should feel thirsty.' : urine > 2 ? 'Plenty of water: urine is pale and dilute.' : 'Water is roughly in balance.') })); };

@@ -39,7 +39,7 @@
   const temp = t => t <= 0 || t >= 45 ? 0 : t <= 30 ? Math.pow(2, (t - 30) / 10) : (45 - t) / 15;
   const rate = (l, c, t) => 100 * temp(t) * Math.min(l / (l + 25) * 1.25, c / (c + 0.04) * 1.375);
   lab('photosynthesis', 'Photosynthesis: find the limiting factor', 'EGCSE 6.2; IGCSE 6; CAPS Gr 10', body => {
-    body.append(h('p', {}, 'Plants make glucose from carbon dioxide and water using light energy caught by chlorophyll: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. Whatever is in shortest supply limits the rate.'),
+    body.append(h('p', {}, 'Plants make glucose from carbon dioxide and water. Chlorophyll catches the light energy they need. 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. Whatever is in shortest supply limits the rate.'),
       h('div', { class: 'row' }, field('ph-l', 'Light (% of full sunlight)', 'number', 30, { min: 0, max: 100, step: 5 }), field('ph-c', 'Carbon dioxide (%)', 'number', 0.04, { min: 0, max: 0.2, step: 0.01 }), field('ph-t', 'Temperature (°C)', 'number', 25, { min: 0, max: 50, step: 1 })));
     const o = out(), cv = canvas('ph-cv', 700, 240, 'Rate of photosynthesis against light');
     const run = () => { const l = num('ph-l'), c = num('ph-c'), t = num('ph-t'), r = rate(l, c, t), up = [['light', rate(Math.min(100, l + 20), c, t)], ['carbon dioxide', rate(l, c + 0.04, t)], ['temperature', rate(l, c, t + 5)]].sort((a, b) => b[1] - a[1])[0];

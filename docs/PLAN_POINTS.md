@@ -194,4 +194,4 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `foodkeeping` Keeping food (with `foodprocess`)
 
-- C6 Food processing: make food last; freezing; pickling
+- C6 Food processing: make food last; freezing; pickling; indigenous ways

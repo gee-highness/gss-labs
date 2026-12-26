@@ -32,7 +32,7 @@ A lab is not done until every gate is ticked in its commit message.
 5. **Both ways round.** Check both hemispheres, both seasons, both sides of the body, both signs. Southern Africa is the default view.
 6. **Build** with the kit and the `gss-design` skill. One main button. The drawing must agree with the numbers. A new lab goes in only when an existing one cannot hold the idea.
 7. **Teach.** Two checkpoint questions, one lesson, three or more exam-style questions with marking guides, tagged with grade and topic. Right answers spread over A to D. No answer given away by the text beside it.
-8. **Cold read.** Reread every sentence as a strict examiner: is it always true? Is a cause mixed up with a link? Would a marking guide accept it? Remove "always", "never" and "only" unless they are exact. A point is taught when a learner could answer a question on it, not when the word appears.
+8. **Cold read.** Reread every sentence as a strict examiner: is it always true? Is a cause mixed up with a link? Would a marking guide accept it? Remove "always", "never" and "only" unless they are exact. A point is taught when a learner could answer a question on it, not when the word appears. Then run `node scripts/check_reading.cjs --all`: it fails any text too hard for the youngest grade that uses it.
 9. **Test.** Every test script, real screenshots on phone and desktop, light and dark, and the accessibility scan.
 10. **Record.** Run `check_syllabus.mjs --write` (it sets the ratings) and `check_plan.mjs --write`. Update `CHANGELOG.md`, `DATA_MANIFEST.md` and `TODO.md` in the same commit.
 

@@ -81,3 +81,16 @@ Flat. Only menus have a shadow. Space and thin rules separate sections.
 - Don't add a small label above a heading, a grid of matching cards, a big number with a caption, a progress ring or a coloured side stripe.
 - Don't use symbols such as ▲ or ✓ as icons.
 - Don't claim more than the lab does. Say when something is a model.
+
+## Reading level
+
+Write for the youngest grade that uses the lab. `node scripts/check_reading.cjs --all` checks the built app.
+
+| Grade | Longest sentence | Reading grade |
+|---|---|---|
+| 4 to 6 | 15 words | 6 |
+| 7 to 9, and pages everyone reads | 20 words | 8 |
+| 10 to 12, Form 4 and 5, exam questions | 24 words | 10 |
+| Beyond school | 28 words | 12 |
+
+One idea in a sentence. Full stops, not semicolons. Use the syllabus term, and explain it in easy words the first time. A formula says what each sign means. The score cannot tell whether an idea is clear: read it aloud too.

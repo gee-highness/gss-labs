@@ -40,7 +40,7 @@
   lab('habitats', 'Habitats: who lives where?', 'CAPS Gr 4 and 5', body => {
     body.append(p('A habitat gives a living thing food, water, shelter and space. Put each one in its home.'));
     sorter(body, ['Pond', 'Grassland', 'Forest', 'Desert'], [['Frog', 'Pond', 'Its eggs and tadpoles need water.'], ['Zebra', 'Grassland', 'It eats grass and runs in open land.'], ['Monkey', 'Forest', 'It climbs trees for food and safety.'], ['Welwitschia plant', 'Desert', 'It can live with very little rain.'], ['Water lily', 'Pond', 'Its leaves float.'], ['Gemsbok', 'Desert', 'It saves water and stands heat.']]);
-    body.append(head('Look after them'), p('Plants and animals are found all over Earth: on land, in fresh water and in the sea. When a habitat is damaged, the living things in it are in danger.'));
+    body.append(head('Look after them'), p('Plants and animals live all over Earth. Some live on land, in fresh water and in the sea. When a habitat is damaged, the living things in it are in danger.'));
   });
 
   lab('lifecycle', 'Life cycles', 'CAPS Gr 5', body => {

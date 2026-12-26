@@ -25,7 +25,7 @@
       res.append(h('div', { class: 'strand mono' }, ...cells));
       say(res, `${ok} of ${t.length} correct. Hydrogen bonds holding the pairs together: ${bonds}.`);
     }
-    body.append(section('From DNA to protein', note('The top strand is the coding strand. The template strand is its complement; mRNA matches the coding strand with U instead of T; each codon of three letters is one amino acid.'), button('Transcribe and translate the top strand', async () => {
+    body.append(section('From DNA to protein', note('The top strand is the coding strand. The template strand is its complement. mRNA matches the coding strand, with U instead of T. Each codon of three letters is one amino acid.'), button('Transcribe and translate the top strand', async () => {
       const o = $('d-out'); o.replaceChildren();
       try {
         const r = await api('central_dogma', { dna: val('d-top') });
@@ -54,7 +54,7 @@
 
   // ---------- 2. Meiosis ----------
   lab('meiosis', 'Cell division: meiosis, crossing over and Down’s syndrome', 'EGCSE 2.2-2.3, 2.5c; IGCSE 17; IB D3.1; AP 5; CAPS Gr 12', body => {
-    body.append(h('p', {}, 'Meiosis makes gametes with half the chromosomes. Independent assortment and crossing over shuffle the genes; if a pair fails to separate (non-disjunction) a gamete gets an extra or a missing chromosome.'),
+    body.append(h('p', {}, 'Meiosis makes gametes (eggs and sperm) with half the chromosomes. The genes are shuffled in two ways: independent assortment and crossing over. Sometimes a pair does not part. This is called non-disjunction. The gamete then has one chromosome too many or too few.'),
       h('div', { class: 'row' }, field('m-pairs', 'Chromosome pairs', 'number', 23, { min: 1, max: 23 }), field('m-x', 'Crossovers per pair (mean)', 'number', 1.5, { min: 0, max: 3, step: 0.1 }), field('m-nd', 'Chance a pair fails to separate', 'number', 0, { min: 0, max: 1, step: 0.01 }), field('m-cells', 'Cells entering meiosis', 'number', 100, { min: 1, max: 500 }), field('m-seed', 'Seed', 'number', 1, { class: 'lab-only' }),
         button('Run meiosis', run), button('Try Down’s syndrome', () => { setv('m-pairs', 23); setv('m-nd', 0.1); run(); })));
     const o = out(); const cv = canvas('m-chart', 700, 220, 'Number of gametes with each chromosome count'); body.append(cv, o);
@@ -311,7 +311,7 @@
         say(o, `Total length ${r.total} letters. ${r.cuts.length} cut(s) at ${r.cuts.join(', ') || 'none'}. Pieces: ${r.fragments.join(', ')} letters.`);
       } catch (e) { fail(o, e); }
     }
-    body.append(section('2. Copy a region with PCR', note('PCR copies the region between two primers. A forward primer matches the top strand; the reverse primer matches the bottom strand (so it is the reverse complement of the top strand at the far end). Exact matches only.'),
+    body.append(section('2. Copy a region with PCR', note('PCR copies the region between two primers. A forward primer matches the top strand. The reverse primer matches the bottom strand, so it is the reverse complement of the far end of the top strand. Exact matches only.'),
       h('div', { class: 'row' }, button('Fill in primers for the first 400 letters', () => { setv('g-f', dna.slice(20, 40)); const t = dna.slice(380, 400); setv('g-rv', [...t].reverse().map(c => ({ A: 'T', T: 'A', C: 'G', G: 'C' }[c])).join('')); }), button('Run PCR', pcr)),
       field('g-f', 'Forward primer', 'text', '', { size: 28 }), field('g-rv', 'Reverse primer', 'text', '', { size: 28 }), h('div', { id: 'g-o2', class: 'out', 'aria-live': 'polite' })));
     async function pcr() {

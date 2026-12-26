@@ -28,7 +28,7 @@
 
   // ---------- G5: organism packs ----------
   lab('organisms', 'Organism packs: crops, livestock, microbes, viruses and parasites', 'EGCSE 2.2; IGCSE 6 and 14; IB D1.1 and B3.1; AP 6; CAPS Gr 12; agriculture and public health', body => {
-    body.append(h('p', {}, 'How big is a genome, and how many genes does it have? Compare crops, farm animals, microbes, viruses and parasites. Size does not predict complexity: wheat has about five times more DNA than a human and a virus can fit in a few thousand letters.'));
+    body.append(h('p', {}, 'How big is a genome, and how many genes does it have? Compare crops, farm animals, microbes, viruses and parasites. Size does not predict complexity. Wheat has about five times more DNA than a human, and a virus can fit in a few thousand letters.'));
     const o = out(), cv = canvas('og-cv', 700, 360, 'Genome size against number of genes, one dot per organism'), sel = h('select', { 'aria-label': 'Group' }), tbl = h('div');
     body.append(h('label', {}, 'Group ', sel), cv, o, tbl);
     bundled('organisms').then(P => {

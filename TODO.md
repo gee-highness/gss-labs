@@ -54,7 +54,6 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [ ] Three exam-style questions for every topic, tagged with grade and topic
 - [ ] Practice papers in the current exam format
 
-
 ### Already done
 - [x] Ask for syllabus and grade; show the topics covered, partly covered and missing
 - [x] Progress by topic in the Family tab and printed report
@@ -65,6 +64,7 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [x] Accuracy audit of all lessons and bundled data against the live sources (2026-12-26); data test in CI
 - [x] Self-review of biology questions, lessons and lab text (not a teacher review)
 - [x] Design check of the 39 new biology labs: 320px dark, 1280px light, blank and extreme values
+- [x] Reading level: every lab, lesson and page checked against its youngest grade, hard sentences rewritten, check runs on every push (`scripts/check_reading.cjs`)
 
 ### Every user
 - [ ] Real learners, parents and teachers; a screen reader; slow phones [owner]

@@ -33,7 +33,7 @@ Run `node scripts/check_syllabus.mjs` for today's figures. On 26 December 2026:
 |---|---|---|
 | Labs | 76 | 36 |
 | Labs in the build plan | 30, mostly deepening | 40, new and deepening |
-| Missing points to add (counted once for each syllabus) | 540 | 716 |
+| Missing points to add (counted once for each syllabus) | 541 | 716 |
 
 What is missing, topic by topic: `node scripts/check_syllabus.mjs --missing`. Which lab will teach it: `docs/PLAN_POINTS.md`. How to build it: `docs/BUILD_PLAN.md`.
 

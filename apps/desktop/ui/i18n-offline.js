@@ -6,7 +6,7 @@
     'warn2': (n, m) => ` Note: this protein is identical to the AlphaFold entry up to residue ${n} of ${m}; after that it is a different isoform (a different version of the same gene). Changes before residue ${n} are shown correctly.`,
     'tab-labs': 'Labs', 'tab-learn': 'Learn', 'h-learn': 'Learn: lessons, quizzes and your progress', 'h-labs': 'Labs: DNA, cells, families, populations and more', 'lab-choose': 'Choose a lab',
     'h-offline': 'Offline mode',
-    'offline-intro': 'Genome Lab keeps what it fetches on this device, and ships structures and cancer data for its 10 built-in genes, so these work with no internet. New genes and new shape predictions need a connection once.',
+    'offline-intro': 'Genome Lab keeps what it downloads on this device. It comes with protein shapes and cancer data for 10 genes, so these work with no internet. New genes and new shape predictions need a connection once.',
     'o-on': 'Never use the internet (offline mode)',
     'o-clear': 'Clear saved downloads',
     'o-status': i => `${i.offline ? 'Offline mode is on.' : 'Online when needed.'} Built in: ${i.bundled} data files. Saved on this device: ${i.files} files, ${(i.bytes / 1048576).toFixed(1)} MB.`

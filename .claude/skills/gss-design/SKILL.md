@@ -56,4 +56,4 @@ A good-looking wrong lab is worse than none. For every model, write down the sou
 
 ## 6. Words
 
-Plain English a 14-year-old can read. Name the thing the learner controls, and match the control: do not say "slider" for a number box. Errors say what is wrong and what to do. No invented schools, numbers, quotes or awards. Never call a teaching model a prediction or advice.
+Write for the youngest grade that uses the lab (limits in `docs/DESIGN.md`, "Reading level"), and run `node scripts/check_reading.cjs --all` after building. One idea in a sentence. Name the thing the learner controls, and match the control: do not say "slider" for a number box. Errors say what is wrong and what to do. No invented schools, numbers, quotes or awards. Never call a teaching model a prediction or advice.

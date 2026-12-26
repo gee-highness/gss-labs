@@ -6,7 +6,7 @@
   add('en', {
     'tab-inh': 'Inheritance',
     'h-inh': 'Inheritance: cross two parents',
-    'inh-intro': 'Pick a trait and the two parents. The Punnett square shows every way the parents\' alleles can combine; then many virtual children are counted to see how close real results come to the expected ratio.',
+    'inh-intro': 'Pick a trait and the two parents. The Punnett square shows every way the parents\' alleles can combine. Then the computer makes many pretend children and counts them. See how close they come to the expected ratio.',
     'i-trait': 'Trait', 'i-mother': 'Mother (female parent)', 'i-father': 'Father (male parent)', 'i-n': 'Number of children to count', 'i-seed': 'Seed', 'i-run': 'Cross',
     'i-gam': 'Gametes', 'i-geno': 'Genotype ratio', 'i-exp': 'expected', 'i-obs': 'counted',
     'i-chart': 'Expected and counted children for each phenotype',

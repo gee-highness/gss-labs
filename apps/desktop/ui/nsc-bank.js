@@ -236,7 +236,7 @@
       W('What is the genotype of the woman’s mother? Explain.', ['XHXh (a carrier)', 'She has an affected son and is herself unaffected, so she carries the recessive allele'], 2),
       W('What is the chance that the woman is a carrier, as far as the family history shows?', ['1/2 (50%)'], 1),
       MC('Which of these should a genetic counsellor do?', ['Give information and support and let the family decide', 'Tell the couple what to do', 'Share the results with the employer', 'Keep the results secret from the couple'], 0, 'Counselling is non-directive and confidential.')] },
-    { id: 'n-skills2', topic: 'Investigations (skills)', title: 'Planning a fair test', intro: 'A learner wants to find out how temperature affects the activity of catalase in liver (measured by the height of foam in a test tube).', parts: [
+    { id: 'n-skills2', topic: 'Investigations (skills)', title: 'Planning a fair test', intro: 'A learner wants to find out how temperature affects the activity of catalase in liver. The height of the foam in a test tube is measured.', parts: [
       W('Identify the independent and dependent variables.', ['Independent: temperature', 'Dependent: height of foam (activity of catalase)'], 2),
       W('Give TWO variables that must be kept constant.', ['Mass or volume of liver', 'Concentration and volume of hydrogen peroxide', 'pH', 'Time allowed'], 2),
       W('Suggest how the learner can make the results more reliable.', ['Repeat each temperature several times and calculate the mean', 'Use more temperatures'], 1)] },
