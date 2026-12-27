@@ -10,14 +10,18 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const dir = resolve(process.argv[2] || ''), file = join(dir, 'docs/CHECKS.tsv');
-const { CL, ML, PL } = await import(pathToFileURL(join(dir, 'scripts/load.mjs')));
 const hash = s => createHash('sha256').update(s).digest('hex').slice(0, 10);
-const items = new Set();
-for (const l of (CL || ML || PL).labs) {
-  items.add('lesson:' + l.id);
-  if (l.safety) items.add(`safety:${l.id}:${hash(l.safety)}`);
-  for (const q of l.q) items.add(`q:${l.id}:${hash(q.q + '|' + q.a)}`);
-  for (const c of l.cp) items.add(`cp:${l.id}:${hash(JSON.stringify(c))}`);
+let items;
+if (existsSync(join(dir, 'scripts/items.mjs'))) items = (await import(pathToFileURL(join(dir, 'scripts/items.mjs')))).items(hash);
+else {
+  const { CL, ML, PL } = await import(pathToFileURL(join(dir, 'scripts/load.mjs')));
+  items = new Set();
+  for (const l of (CL || ML || PL).labs) {
+    items.add('lesson:' + l.id);
+    if (l.safety) items.add(`safety:${l.id}:${hash(l.safety)}`);
+    for (const q of l.q) items.add(`q:${l.id}:${hash(q.q + '|' + q.a)}`);
+    for (const c of l.cp) items.add(`cp:${l.id}:${hash(JSON.stringify(c))}`);
+  }
 }
 const head = '# id\tstatus\turl\tquote\turl\tquote\n';
 const rows = existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('\t')) : [];

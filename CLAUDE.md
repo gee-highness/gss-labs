@@ -12,3 +12,5 @@
 - Every lab has content for all ages, Grade R to adult. A parent reads to young children; no voices.
 - Works offline. English only for now. No accounts, no tracking, no medical advice.
 - Math Lab is in `math-lab/` (see `math-lab/CLAUDE.md`). Physics Lab is in `physics-lab/`; Chemistry Lab is in `chemistry-lab/` (see `chemistry-lab/CLAUDE.md`).
+
+- Sources: `docs/CHECKS.tsv` records every item; `node scripts/check_sources.mjs . [--add|--online]`. Mark `confirmed` only for pages you opened.

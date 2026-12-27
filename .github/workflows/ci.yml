@@ -46,6 +46,7 @@ jobs:
       - run: node scripts/test_data.mjs
       - run: node scripts/check_syllabus.mjs
       - run: node scripts/check_plan.mjs
+      - run: node scripts/check_sources.mjs .
       - name: Math Lab checks
         run: |
           scripts/check_kit.sh math-lab/ui
