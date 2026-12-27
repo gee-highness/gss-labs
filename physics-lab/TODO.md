@@ -57,3 +57,4 @@ No teacher has checked anything here.
 - [x] sound: Sound (11 exam questions)
 - [x] diffraction: Diffraction (4 exam questions)
 - [x] charge: Static charge (7 exam questions)
+- [x] coulomb: Coulomb’s law and electric fields (6 exam questions)
