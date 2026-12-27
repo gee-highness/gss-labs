@@ -64,5 +64,6 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [ ] IEB Subject Assessment Guidelines (IEB sign-in)
 
 ## Open
+- [x] Record file and CI check; hazard signs and 13 safety lines checked
 - [ ] Two sources for every fact in lessons and questions (see `docs/SOURCES.md`)
 - [ ] Try on real phones, with a screen reader, and each installer on a device

@@ -25,6 +25,13 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Chemistry Lab: 51 labs, lessons, questions and papers in `chemistry-lab/`; open items in `chemistry-lab/TODO.md` (teacher check, merge, installers)
 - [x] Physics Lab: 55 labs, papers, website and CI built (not released, no teacher check); open items in `physics-lab/TODO.md`
 
+## Source checks, all labs (stage 1)
+- [x] Record file and CI check for Math, Physics and Chemistry (`scripts/check_sources.mjs`)
+- [~] Chemistry: 13 safety lines and all hazard signs checked; lessons and questions unconfirmed
+- [ ] Physics, Math: safety lines, lessons and questions
+- [ ] Geography, then Genome: record file, CI check, checks; orthologue predictions (crocodile CYCS)
+- [ ] Stage 2: missing content (Math courses, long exam questions, drawings, all age levels)
+
 ## Now: teach every official learning point (CAPS, IEB, EGCSE, IGCSE)
 How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. What each lab still owes: `docs/PLAN_POINTS.md`. Update this section whenever an item starts, finishes or appears.
 

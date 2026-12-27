@@ -96,7 +96,7 @@
         if (r.table) box.append(h('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Table of values' }, table(r.table.head, r.table.rows)));
       } catch (e) { box.append(h('div', { class: 'err', text: e.message })); }
     };
-    body.append(h('p', { text: d.about }), h('form', { class: 'row', novalidate: true, onsubmit: e => { e.preventDefault(); go(); } }, ...fields, h('button', { type: 'submit', class: 'primary', text: 'Run' })), box);
+    body.append(h('p', { text: d.about }), h('p', {}, h('small', { text: 'The facts here are not yet checked against two sources.' })), h('form', { class: 'row', novalidate: true, onsubmit: e => { e.preventDefault(); go(); } }, ...fields, h('button', { type: 'submit', class: 'primary', text: 'Run' })), box);
     go();
     if (d.extra) d.extra(body);
   }
