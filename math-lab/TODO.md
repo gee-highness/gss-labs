@@ -27,3 +27,4 @@ No teacher has checked anything here.
 - [x] expressions: Algebra: letters and brackets (8 exam questions)
 - [x] factorising: Factorising and algebraic fractions (11 exam questions)
 - [x] equations: Solving equations (14 exam questions)
+- [x] quadratics: Quadratic equations and inequalities (10 exam questions)
