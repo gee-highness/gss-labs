@@ -8,3 +8,10 @@ Other pages were found by web search and checked from the search summary only, u
 - Keep loud sound down: P https://www.who.int/activities/making-listening-safe ; https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss
 - Nothing inside the ear: not confirmed by the WHO pages found. To check: WHO ear and hearing care resource.
 - Private parts are what underwear covers; say no; tell a trusted adult: P https://www.nspcc.org.uk/keeping-children-safe/support-for-parents/pants-underwear-rule/ ; CAPS (keeping my body safe)
+
+## growfood
+- Food groups, hygiene, what plants and people need, clean and safe water: P CAPS (healthy eating, healthy living, what we need to live).
+- A seed needs water and air to start; the young plant needs light: P CAPS (plants and seeds); second source still to find.
+- Nosebleed: lean forward, pinch the soft part 10 to 15 minutes: P https://www.nhs.uk/conditions/Nosebleed/ ; https://www.sja.org.uk/get-advice/first-aid-advice/unresponsive-casualty/nosebleeds/
+- Burn: cool water for 20 minutes, no butter or cream: P https://www.nhs.uk/conditions/burns-and-scalds/treatment/ ; https://www.nbt.nhs.uk/our-services/a-z-services/burns/first-aid-burns (the 20 minutes was not in the search summaries: to check)
+- Bite: wash with soap and water at least 15 minutes, get medical care (rabies): P https://www.who.int/news-room/fact-sheets/detail/rabies ; https://www.who.int/docs/default-source/ntds/rabies/rabies-clinicians-faqs-20sep2018.pdf
