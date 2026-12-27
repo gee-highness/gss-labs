@@ -41,3 +41,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] metallic: Metallic bonding and alloys (5 exam questions)
 - [x] structures: Giant and simple structures (5 exam questions)
 - [x] groups: Groups 1, 7, noble gases and transition metals (6 exam questions)
+- [x] oxides: Oxides (6 exam questions)
