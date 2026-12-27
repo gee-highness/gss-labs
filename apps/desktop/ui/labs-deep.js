@@ -5,12 +5,20 @@
   // add a "Look closer" part to a lab that already exists
   const deepen = (id, fn) => ((window.GL_DEEP = window.GL_DEEP || {})[id] ||= []).push(fn);
   // one part on screen at a time, so phones stay short
+  // youngest CAPS grade each part is meant for, part by part, in labs that Grades 4 to 9 are offered. Unlisted: every grade.
+  const LEVEL = { 'dg-part': [9, 9, 9, 10, 9], 'nh-part': [9, 10, 9, 10, 9], 'hd-part': [9, 9, 10, 9, 10, 10], 'im-part': [8, 10, 8, 8, 10], 'br-part': [9, 9, 8, 10, 10, 9], 'kd-part': [10, 10, 9, 9],
+    'ey-part': [9, 10, 9, 9, 9], 'hm-part': [9, 10, 10, 9, 9], 'rp-part': [7, 7, 10, 9, 7, 7, 10, 9], 'sk-part': [10, 9, 10, 10, 9], 'ce-part': [9, 9, 10, 9], 'ti-part': [9, 10], 'ph-part': [8, 10, 8],
+    'fw-part': [8, 10, 8, 8], 'po-part': [10, 10, 10, 10, 7], 'cy-part': [7, 10, 5] };
+  // one part on screen at a time, so phones stay short; younger learners start with their own parts and can ask for the rest
   function parts(body, id, list, title) {
-    const pick = field(id, 'Part to study', 'select', '0', { options: list.map((p, i) => [String(i), p[0]]) });
-    const boxes = list.map(([t, fn], i) => { const d = h('div', { class: 'labsec', hidden: i > 0 }, h('h3', { text: t })); return d; });
-    body.append(title ? h('h3', { text: title }) : '', pick, ...boxes);
+    const c = window.GSS_COURSE && GSS_COURSE.get(), grade = c && /^(caps|ieb)$/.test(c.s) && +c.g < 10 ? +c.g : 99;
+    let shown = list.map((p, i) => i).filter(i => ((LEVEL[id] || [])[i] || 0) <= grade); if (!shown.length) shown = list.map((p, i) => i);
+    const opt = i => new Option(list[i][0], String(i)), pick = field(id, 'Part to study', 'select', String(shown[0]), { options: shown.map(i => [String(i), list[i][0]]) });
+    const boxes = list.map(([t], i) => h('div', { class: 'labsec', hidden: i !== shown[0] }, h('h3', { text: t }))), sel = pick.querySelector('select');
+    const more = shown.length < list.length ? button('Show parts for higher grades', () => { const now = sel.value; sel.replaceChildren(...list.map((p, i) => opt(i))); sel.value = now; more.remove(); }) : '';
+    body.append(title ? h('h3', { text: title }) : '', pick, more, ...boxes);
     list.forEach(([, fn], i) => fn(boxes[i]));
-    pick.querySelector('select').onchange = e => boxes.forEach((d, i) => { d.hidden = String(i) !== e.target.value; if (!d.hidden && d._show) d._show(); }); // charts redraw at the width they now have
+    sel.onchange = () => boxes.forEach((d, i) => { d.hidden = String(i) !== sel.value; if (!d.hidden && d._show) d._show(); }); // charts redraw at the width they now have
   }
   function steps(box, list, onStep) {
     let at = 0; const o = h('div', { class: 'out', 'aria-live': 'polite' });

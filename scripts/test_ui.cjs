@@ -85,6 +85,12 @@ if (!GEO) test('practice papers: every paper has its exact marks and opens with 
   const t = await p.innerText('#pane-learn'); assert.match(t, /150 marks/); assert.match(t, /Time left: 15?0?:?\d*/); assert.doesNotMatch(t, /undefined|NaN/);
   assert.ok(await p.locator('#pane-learn .card').count() > 10, 'questions shown');
 });
+if (!GEO) test('younger grades: a lab starts with their own parts and offers the rest', async p => {
+  const open = async g => { await p.evaluate(g => { GSS_COURSE.set({ s: 'caps', g }); openLab('lifecycle'); openLab('classify'); }, g); await p.waitForTimeout(150); return p.locator('#lab-body select[id$="-part"] option').allInnerTexts(); };
+  assert.deepEqual(await open('5'), ['Words for where and what']);
+  await p.locator('#lab-body button', { hasText: 'higher grades' }).click(); assert.equal(await p.locator('#lab-body select[id$="-part"] option').count(), 3);
+  assert.equal((await open('11')).length, 3); assert.equal(await p.locator('#lab-body button', { hasText: 'higher grades' }).count(), 0);
+});
 if (GEO) {
   test('curriculum: switching changes the syllabus links', async p => { await p.evaluate(() => openLab('rivers')); const a = await p.innerText('#lab-syl'); await tab(p, 'settings'); await p.selectOption('#curr', 'caps'); await p.evaluate(() => openLab('rivers')); await p.waitForTimeout(150); assert.notEqual(await p.innerText('#lab-syl'), a); });
   test('teacher: set, open and complete an assignment; collect results', async p => {
