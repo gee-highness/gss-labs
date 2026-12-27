@@ -45,3 +45,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] carbonates: Limestone and carbonates (6 exam questions)
 - [x] solutions: Dissolving and concentration (6 exam questions)
 - [x] purity: Chromatography and purity (6 exam questions)
+- [x] diffusion: Diffusion (5 exam questions)
