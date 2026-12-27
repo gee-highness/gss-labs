@@ -28,3 +28,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] organicreact: Reactions of carbon compounds (7 exam questions)
 - [x] alcohols: Alcohols, acids and esters (6 exam questions)
 - [x] polymers: Plastics (7 exam questions)
+- [x] fertiliser: Fertilisers and the big processes (6 exam questions)
