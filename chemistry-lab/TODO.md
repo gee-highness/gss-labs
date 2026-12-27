@@ -38,3 +38,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] shapes: Shapes and polar molecules (6 exam questions)
 - [x] imf: Forces between molecules (6 exam questions)
 - [x] idealgas: Gases that behave (6 exam questions)
+- [x] metallic: Metallic bonding and alloys (5 exam questions)
