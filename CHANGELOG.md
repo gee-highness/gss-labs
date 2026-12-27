@@ -1,5 +1,8 @@
 # Changelog
 
+## Little Explorers (unreleased)
+- New tab in Genome Lab for ages 5 to 9 (Grades R to 3): 13 picture labs covering the 306 CAPS Life Skills points of the beginning knowledge and well-being topics. A grown-up reads; the child touches pictures. No sound, scores or timers; only "seen" is saved. Not tried with children, not checked by a teacher.
+
 ## Chemistry Lab (unreleased)
 - New app in `chemistry-lab/`: 51 labs for CAPS (Grades 4 to 12, with Technical Sciences), EGCSE 6888 chemistry and IGCSE 0620, with lessons, exam questions, practice papers, the Family tab and offline use. A formula, balancing, pH, naming and shape engine with tests. Not checked by a teacher.
 

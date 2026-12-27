@@ -224,9 +224,17 @@ if (!GEO) test('explorers: touching the pictures answers, and Next moves on', as
   await E.locator('.xrow button', { hasText: 'Ear' }).click(); assert.match(await E.locator('.xreply').innerText(), /Try another/); await E.locator('.xrow button', { hasText: 'Nose' }).click(); assert.match(await E.locator('.xreply').innerText(), /^Yes: Nose/);
   await E.locator('button', { hasText: 'Next' }).click(); assert.match(await E.innerText(), /What do we walk with/);
 });
+if (!GEO) test('explorers: 13 labs, and every CAPS Life Skills point has a screen', async p => {
+  const want = fs.readFileSync(here + '/docs/explorers/CAPS_POINTS.txt', 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')[0]); assert.equal(want.length, 306);
+  const r = await p.evaluate(() => ({ labs: XEXPLORE.labs.length, got: XEXPLORE.labs.flatMap(l => l.sets.flatMap(([k, , , sc]) => sc.flatMap(s => s[0].split(' ').map(n => k + '.' + n)))) }));
+  assert.equal(r.labs, 13); assert.deepEqual(want.filter(w => !r.got.includes(w)), [], 'points without a screen'); assert.deepEqual(r.got.filter(g => !want.includes(g)), [], 'screens naming a point that does not exist');
+});
+if (!GEO) test('explorers: the small models give the plan’s answers', async p => {
+  assert.deepEqual(await p.evaluate(() => [XM.waterings(14, 2), XM.total([3, 2, 2]), XM.total([12, 12]), XM.total([6, 8]), XM.steps(4, 0.5), XM.drops(60, 1), XM.total([3, 4]), XM.years(2026, 1976)]), [7, 7, 24, 14, 8, 60, 7, 50]);
+});
 if (axe) for (const scheme of ['light', 'dark']) test('axe (WCAG 2.1 A and AA): every tab and lab, ' + scheme, async p => {
   if (!GEO) await setSel(p, '#mode', 'lab'); await p.evaluate(axe); const bad = {}; const run = async w => { for (const v of await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'], resultTypes: ['violations'] }).then(r => r.violations.map(v => [v.id, v.nodes.length, v.nodes[0].html.slice(0, 160)])))) (bad[v[0]] = bad[v[0]] || { ex: v[2], where: [] }).where.push(w); };
-  await run('home'); await p.evaluate(() => { GSS_COURSE.set({ s: 'caps', g: '12' }); KIT.home(); document.querySelector('.course').open = true; }); await run('home with topics'); for (const t of await p.$$eval('[role=tab]', b => b.map(x => x.dataset.tab))) { await tab(p, t); await p.waitForTimeout(200); await run(t); } for (const id of await p.$$eval('#lab-pick option', o => o.map(x => x.value))) { await p.evaluate(id => openLab(id), id); await p.waitForTimeout(120); await run('lab ' + id); } assert.deepEqual(bad, {});
+  await run('home'); await p.evaluate(() => { document.querySelector('[role=tab][data-tab=explore]').click(); XEXPLORE.open('mysenses', 0, 0); }); await run('explorer screen'); await p.evaluate(() => { GSS_COURSE.set({ s: 'caps', g: '12' }); KIT.home(); document.querySelector('.course').open = true; }); await run('home with topics'); for (const t of await p.$$eval('[role=tab]', b => b.map(x => x.dataset.tab))) { await tab(p, t); await p.waitForTimeout(200); await run(t); } for (const id of await p.$$eval('#lab-pick option', o => o.map(x => x.value))) { await p.evaluate(id => openLab(id), id); await p.waitForTimeout(120); await run('lab ' + id); } assert.deepEqual(bad, {});
 }, { scheme, still: true });
 
 srv.listen(0, async () => {
