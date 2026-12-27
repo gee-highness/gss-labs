@@ -36,3 +36,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] limiting: Limiting reagents, yield and empirical formula (6 exam questions)
 - [x] energychange: Heat in, heat out (6 exam questions)
 - [x] shapes: Shapes and polar molecules (6 exam questions)
+- [x] imf: Forces between molecules (6 exam questions)
