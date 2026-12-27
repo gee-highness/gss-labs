@@ -18,3 +18,4 @@ No teacher has checked anything here.
 - [x] forces: Forces: balanced and unbalanced (9 exam questions)
 - [x] field: Mass, weight and field strength (5 exam questions)
 - [x] newton: Newton’s three laws (10 exam questions)
+- [x] energycons: Potential and kinetic energy (9 exam questions)

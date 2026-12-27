@@ -1,0 +1,2 @@
+export default { cases: [[{}, '9.9 m/s'], [{ lost: 100 }, '0 m/s'], [{ h: 6 }, 'must not be above'], [{ h: 5 }, 'Ek = 0 J']],
+  a: [{ s: 'kinetic energy' }, { s: 'elastic potential energy' }, 2 * 9.8 * 5, 0.5 * 4 * 25, { s: 'the sum of kinetic and potential energy' }, { s: 'energy cannot be made or destroyed, only changed from one form to another' }, Math.sqrt(2 * 9.8 * 5), 100 - 10, { s: 'it becomes heat in the brakes' }], cp: [null, null] };
