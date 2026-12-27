@@ -1,5 +1,7 @@
 // Drawings of our own, used where the emoji picture is hard to name. Loaded after pics.js.
 Object.assign(window.XPICS, {
+  // \uE004 a face with a nose and ears a child can point to.
+  '\uE004': '<svg viewBox="0 0 36 36"><g fill="#ffcc4d" stroke="#8a5a00" stroke-width=".8"><ellipse cx="5" cy="19" rx="3.5" ry="5"/><ellipse cx="31" cy="19" rx="3.5" ry="5"/><circle cx="18" cy="18" r="13.5"/></g><ellipse cx="13" cy="14" rx="1.7" ry="2.3" fill="#3b2505"/><ellipse cx="23" cy="14" rx="1.7" ry="2.3" fill="#3b2505"/><path d="M17.5 14.5 14.8 21c-.6 1.6.6 2.6 3.2 2.6s3.8-1 3.2-2.6L18.5 14.500" fill="#f4a73b" stroke="#8a5a00" stroke-width=".9" stroke-linejoin="round"/><path d="M12 26c3.500 3 8.500 3 12 0" fill="none" stroke="#3b2505" stroke-width="1.600" stroke-linecap="round"/></svg>',
   // \uE001 chrysalis, \uE002 tadpole, \uE003 scales: no emoji exists for these.
   '\uE001': '<svg viewBox="0 0 36 36"><path fill="#7a4a2b" d="M4 3h28v3H4z"/><path fill="none" stroke="#7a4a2b" d="M18 6v5"/><path fill="#7ab55c" d="M18 10c7 0 9 7 7 13-1 5-4 10-7 11-3-1-6-6-7-11-2-6 0-13 7-13z"/><path fill="none" stroke="#3f7a2e" stroke-width="1.5" d="M12 18c4 2 8 2 12 0M13 24c3 2 7 2 10 0M15 29c2 1 4 1 6 0"/></svg>',
   '\uE002': '<svg viewBox="0 0 36 36"><path fill="#4a5d3a" d="M20 16c6-1 9 3 15-3-2 9-8 9-15 10z"/><ellipse cx="13" cy="19" rx="11" ry="9" fill="#4a5d3a"/><circle cx="9" cy="16" r="2.5" fill="#fff"/><circle cx="8.5" cy="16" r="1.3" fill="#111"/></svg>',

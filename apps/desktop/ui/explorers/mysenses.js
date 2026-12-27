@@ -1,6 +1,6 @@
 XLAB('mysenses', 'Me and my senses', '👀', [
 ['R.my-body', 'My body', '🧒', [
-  ['1', 'Where is your nose?', 'Ask the child to touch their own nose. Then count noses, ears and hands.', '🙂', ['👃 Nose*', '👂 Ear', '👄 Mouth'], 'You have one nose, two ears and two eyes.'],
+  ['1', 'Where is your nose?', 'Ask the child to touch their own nose. Then count noses, ears and hands.', '\uE004', ['👃 Nose*', '👂 Ear', '👄 Mouth'], 'You have one nose, two ears and two eyes.'],
   ['2', 'What do we walk with?', 'Ask what hands and feet help us do. Some people use wheels, and that is moving too.', '🚶', ['🦶 Feet*', '👂 Ears', '👃 Nose'], 'Feet help us stand and walk.'],
   ['3', 'Your body is yours', 'Say: you may always say no. Private parts are what underwear covers. A doctor helps only with a grown-up you trust there.', '🧒', ['🗣️ Say no*', '🤐 Keep quiet', '✅ Let it happen'], 'Say no, move away, and tell a grown-up you trust.'],
   ['4', 'What helps your body grow?', 'Talk about food, water, sleep and play in your home.', '🧒', ['🍎 Fruit*', '💧 Water*', '😴 Sleep*', '🗑️ Rubbish'], 'Your body needs food, water, sleep and play.'],
