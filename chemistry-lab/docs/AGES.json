@@ -1,0 +1,166 @@
+{
+ "atom": [
+  "high"
+ ],
+ "electrons": [
+  "high"
+ ],
+ "periodic": [
+  "primary",
+  "high"
+ ],
+ "classify": [
+  "high"
+ ],
+ "diffusion": [
+  "high"
+ ],
+ "materials": [
+  "primary",
+  "high"
+ ],
+ "states": [
+  "primary",
+  "high"
+ ],
+ "groups": [
+  "high"
+ ],
+ "separate": [
+  "primary",
+  "high"
+ ],
+ "purity": [
+  "high"
+ ],
+ "solutions": [
+  "primary",
+  "high"
+ ],
+ "water": [
+  "primary",
+  "high"
+ ],
+ "ionic": [
+  "high"
+ ],
+ "covalent": [
+  "high"
+ ],
+ "metallic": [
+  "high"
+ ],
+ "structures": [
+  "high"
+ ],
+ "shapes": [
+  "high"
+ ],
+ "imf": [
+  "high"
+ ],
+ "idealgas": [
+  "high"
+ ],
+ "formulas": [
+  "high"
+ ],
+ "balance": [
+  "high"
+ ],
+ "mole": [
+  "high"
+ ],
+ "reactions": [
+  "high"
+ ],
+ "limiting": [
+  "high"
+ ],
+ "energychange": [
+  "high"
+ ],
+ "acids": [
+  "primary",
+  "high"
+ ],
+ "rate": [
+  "high"
+ ],
+ "equilibrium": [
+  "high"
+ ],
+ "kc": [
+  "high"
+ ],
+ "ph": [
+  "high"
+ ],
+ "titration": [
+  "high"
+ ],
+ "redox": [
+  "high"
+ ],
+ "oxides": [
+  "high"
+ ],
+ "salts": [
+  "high"
+ ],
+ "iontests": [
+  "high"
+ ],
+ "carbonates": [
+  "high"
+ ],
+ "electrolysis": [
+  "high"
+ ],
+ "galvanic": [
+  "high"
+ ],
+ "fuelcell": [
+  "high"
+ ],
+ "organicnames": [
+  "high"
+ ],
+ "organicprops": [
+  "high"
+ ],
+ "organicreact": [
+  "high"
+ ],
+ "alcohols": [
+  "high"
+ ],
+ "polymers": [
+  "high"
+ ],
+ "fuels": [
+  "high"
+ ],
+ "air": [
+  "high"
+ ],
+ "fertiliser": [
+  "high"
+ ],
+ "metalsort": [
+  "primary",
+  "high"
+ ],
+ "reactivity": [
+  "high"
+ ],
+ "corrosion": [
+  "high"
+ ],
+ "extraction": [
+  "high"
+ ],
+ "explorers/kitchen": [
+  "little"
+ ]
+}

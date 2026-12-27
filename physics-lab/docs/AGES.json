@@ -1,0 +1,181 @@
+{
+ "measure": [
+  "high"
+ ],
+ "vectors": [
+  "high"
+ ],
+ "motion": [
+  "high"
+ ],
+ "forces": [
+  "high"
+ ],
+ "field": [
+  "high"
+ ],
+ "newton": [
+  "high"
+ ],
+ "energycons": [
+  "primary",
+  "high"
+ ],
+ "workpower": [
+  "high"
+ ],
+ "ohm": [
+  "high"
+ ],
+ "circuits": [
+  "primary",
+  "high"
+ ],
+ "homepower": [
+  "primary",
+  "high"
+ ],
+ "waves": [
+  "high"
+ ],
+ "momentum": [
+  "high"
+ ],
+ "projectile": [
+  "high"
+ ],
+ "doppler": [
+  "high"
+ ],
+ "internalr": [
+  "high"
+ ],
+ "induction": [
+  "high"
+ ],
+ "motorgen": [
+  "high"
+ ],
+ "photo": [
+  "high"
+ ],
+ "spectra": [
+  "high"
+ ],
+ "refract": [
+  "high"
+ ],
+ "lens": [
+  "high"
+ ],
+ "reflect": [
+  "high"
+ ],
+ "spectrum": [
+  "high"
+ ],
+ "transformer": [
+  "high"
+ ],
+ "magnets": [
+  "high"
+ ],
+ "emfield": [
+  "high"
+ ],
+ "nucleus": [
+  "high"
+ ],
+ "halflife": [
+  "high"
+ ],
+ "density": [
+  "high"
+ ],
+ "incline": [
+  "high"
+ ],
+ "gravity": [
+  "high"
+ ],
+ "moments": [
+  "high"
+ ],
+ "springs": [
+  "primary",
+  "high"
+ ],
+ "circular": [
+  "high"
+ ],
+ "hydraulics": [
+  "high"
+ ],
+ "temperature": [
+  "high"
+ ],
+ "heatcap": [
+  "high"
+ ],
+ "statechange": [
+  "high"
+ ],
+ "heatflow": [
+  "primary",
+  "high"
+ ],
+ "gaslaws": [
+  "high"
+ ],
+ "pulses": [
+  "high"
+ ],
+ "sound": [
+  "primary",
+  "high"
+ ],
+ "diffraction": [
+  "high"
+ ],
+ "charge": [
+  "high"
+ ],
+ "coulomb": [
+  "high"
+ ],
+ "energyforms": [
+  "primary"
+ ],
+ "fuelpower": [
+  "primary",
+  "high"
+ ],
+ "conductors": [
+  "primary"
+ ],
+ "cells": [
+  "high"
+ ],
+ "machines": [
+  "primary",
+  "high"
+ ],
+ "engines": [
+  "high"
+ ],
+ "capacitor": [
+  "high"
+ ],
+ "semicon": [
+  "high"
+ ],
+ "logic": [
+  "high"
+ ],
+ "explorers/move": [
+  "little"
+ ],
+ "explorers/lightsound": [
+  "little"
+ ]
+}

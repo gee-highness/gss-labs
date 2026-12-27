@@ -54,6 +54,7 @@ jobs:
           node math-lab/scripts/check_plan.mjs --done
           node math-lab/scripts/test_answers.mjs
           node scripts/check_sources.mjs math-lab
+          node scripts/lab_ages.mjs math-lab
       - name: Physics Lab checks
         run: |
           scripts/check_kit.sh physics-lab/ui
@@ -62,6 +63,7 @@ jobs:
           node physics-lab/scripts/check_plan.mjs --done
           node physics-lab/scripts/test_answers.mjs
           node scripts/check_sources.mjs physics-lab
+          node scripts/lab_ages.mjs physics-lab
       - name: Chemistry Lab checks
         run: |
           scripts/check_kit.sh chemistry-lab/ui
@@ -70,6 +72,7 @@ jobs:
           node chemistry-lab/scripts/check_plan.mjs --done
           node chemistry-lab/scripts/test_answers.mjs
           node scripts/check_sources.mjs chemistry-lab
+          node scripts/lab_ages.mjs chemistry-lab
   web:
     runs-on: ubuntu-latest
     steps:
