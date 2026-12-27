@@ -72,7 +72,8 @@
         const g = D.genes[sel.value], c = cons(g), n = g.human.length; g._c = c; o.replaceChildren();
         const meanId = g.orth.reduce((a, r) => a + r.pid, 0) / Math.max(1, g.orth.length), hi = c.filter(v => v >= 0.9).length;
         say(o, sel.value + ': human protein of ' + n + ' amino acids compared with ' + g.orth.length + ' species. Average identity with human: ' + meanId.toFixed(0) + '%. ' + Math.round(hi / n * 100) + '% of positions are the same in at least 90% of the species.');
-        const rows = [...g.orth].sort((a, b) => b.pid - a.pid).map(r => [D.species[r.sp] ? D.species[r.sp].common : r.sp, D.species[r.sp] ? D.species[r.sp].group : '', r.pid.toFixed(0) + '%']);
+        const rows = [...g.orth].sort((a, b) => b.pid - a.pid).map(r => [D.species[r.sp] ? D.species[r.sp].common : r.sp, D.species[r.sp] ? D.species[r.sp].group : '', r.pid.toFixed(0) + '%' + (r.u ? ' (unconfirmed)' : '')]);
+        if (g.orth.some(r => r.u)) o.append(note('Unconfirmed: far below related species, so that sequence may be a faulty prediction.'));
         o.append(table(['Species', 'Group', 'Same as human'], rows), note('Distant animals share fewer positions than close relatives: the percentages roughly follow the tree of life. The figure is the share of all positions in the human protein that match. Species whose record is incomplete are left out. Source: Ensembl Compara orthologues; haemoglobin beta (HBB) from reviewed UniProt records.'));
         const x = GLH.prep(cv), W = cv.width, Hh = cv.height, bw = W / n; x.fillStyle = '#e8eefc'; x.fillRect(0, 0, W, Hh);
         for (let i = 0; i < n; i++) { const v = c[i]; x.fillStyle = v >= 0.9 ? '#0053d6' : v >= 0.6 ? '#7aa0e8' : '#d4493f'; x.fillRect(i * bw, Hh - v * (Hh - 6), Math.max(1, bw), v * (Hh - 6)); }
