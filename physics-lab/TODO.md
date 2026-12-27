@@ -16,3 +16,4 @@ No teacher has checked anything here.
 - [x] vectors: Vectors: adding and splitting (8 exam questions)
 - [x] motion: Speed, velocity and acceleration (13 exam questions)
 - [x] forces: Forces: balanced and unbalanced (9 exam questions)
+- [x] field: Mass, weight and field strength (5 exam questions)
