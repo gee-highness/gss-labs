@@ -43,3 +43,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] groups: Groups 1, 7, noble gases and transition metals (6 exam questions)
 - [x] oxides: Oxides (6 exam questions)
 - [x] carbonates: Limestone and carbonates (6 exam questions)
+- [x] solutions: Dissolving and concentration (6 exam questions)
