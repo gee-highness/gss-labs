@@ -1,0 +1,2 @@
+const R = Math.PI / 180;
+export default { cases: [[{}, 'Opposite = 5.'], [{ A: 45, h: 1 }, 'tan 45° = 1'], [{ A: 89 }, 'Exact values']], a: [12 * Math.sin(35 * R), Math.atan(7 / 9) / R, 8 / Math.cos(52 * R), Math.sin(60 * R) * Math.tan(30 * R), 1 / 0.6, 50 * Math.tan(28 * R), 40 / Math.tan(15 * R), { s: 'perpendicular' }, 60 * Math.sin(40 * R), Math.atan(1.2 / 9) / R, Math.hypot(3, 4, 12), Math.atan(10 / Math.hypot(6, 8)) / R], cp: [Math.sin(30 * R), null] };
