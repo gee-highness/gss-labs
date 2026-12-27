@@ -1,0 +1,1 @@
+export default { cases: [[{}, '19'], [{ w: 500 }, 'no dark band']], a: [Math.round(Math.asin(650 / 2000) * 180 / Math.PI), { s: 'it spreads more' }, { s: 'sound has a much longer wavelength than light' }, { s: 'the spreading of waves through a gap or round an edge' }], cp: [null, null] };

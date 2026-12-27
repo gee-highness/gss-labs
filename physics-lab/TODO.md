@@ -55,3 +55,4 @@ No teacher has checked anything here.
 - [x] gaslaws: Particles and gas laws (6 exam questions)
 - [x] pulses: Pulses that meet (4 exam questions)
 - [x] sound: Sound (11 exam questions)
+- [x] diffraction: Diffraction (4 exam questions)
