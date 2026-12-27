@@ -14,3 +14,4 @@ No teacher has checked anything here.
 ## Built labs
 - [x] measure: Measuring and uncertainty (18 exam questions)
 - [x] vectors: Vectors: adding and splitting (8 exam questions)
+- [x] motion: Speed, velocity and acceleration (13 exam questions)

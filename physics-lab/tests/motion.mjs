@@ -1,0 +1,2 @@
+export default { cases: [[{}, '36 m'], [{ u: -5, a: 2 }, 'goes back'], [{ u: 0, a: 0 }, 'stays the same'], [{ what: 'falling ball', t: 60, vt: 30 }, '30 m/s']],
+  a: [{ s: 'change in position' }, 0, { s: 'scalar' }, 5 * 4 + 0.5 * 2 * 16, 150 / 2, (16 - 4) / 6, -20 / 5, 8 * 12 / 2, { s: 'constant speed' }, (34 - 10) / (8 - 2), { s: 'it gets smaller' }, { s: 'weight and air resistance' }, 10 * 3], cp: [null, null] };
