@@ -33,14 +33,14 @@
     const [x0, y0, x1, y1] = s.box, W = 520, k = W / (x1 - x0), ky = s.tall ? s.tall / (y1 - y0) : k, H = Math.max(40, (y1 - y0) * ky), X = x => +((x - x0) * k).toFixed(1), Y = y => +((y1 - y) * ky).toFixed(1), svg = root.GLH.svg;
     const e = svg('svg', { viewBox: '0 0 ' + W + ' ' + H.toFixed(0), class: 'fig', role: 'img', 'aria-label': label || s.alt || 'Diagram' });
     const line = (a, b, c, d, cls) => e.append(svg('line', { x1: X(a), y1: Y(b), x2: X(c), y2: Y(d), class: cls }));
-    const text = (x, y, t, a) => e.append(svg('text', { x: Math.max(3, Math.min(W - 3, X(x))), y: Math.max(16, Math.min(H - 4, Y(y))), 'font-size': 20, 'text-anchor': a || 'middle' }, String(t)));
+    const text = (x, y, t, a) => { const wide = String(t).length * 9.5, at = a === 'start' ? [3, W - 3 - wide] : a === 'end' ? [3 + wide, W - 3] : [3 + wide / 2, W - 3 - wide / 2]; e.append(svg('text', { x: Math.max(at[0], Math.min(at[1], X(x))), y: Math.max(16, Math.min(H - 4, Y(y))), 'font-size': 20, 'text-anchor': a || 'middle' }, String(t))); };
     if (s.grid) {
       const step = v => { const p = 10 ** Math.floor(Math.log10(v / 8)); return [1, 2, 5, 10].map(m => m * p).find(m => v / m <= 10); }, sx = step(x1 - x0), sy = step(y1 - y0);
       for (let x = Math.ceil(x0 / sx) * sx; x <= x1; x += sx) line(x, y0, x, y1, 'g');
       for (let y = Math.ceil(y0 / sy) * sy; y <= y1; y += sy) line(x0, y, x1, y, 'g');
       line(x0, 0, x1, 0, 'x'); line(0, y0, 0, y1, 'x');
-      for (let x = Math.ceil(x0 / sx) * sx; x <= x1; x += sx) if (Math.abs(x) > 1e-9) text(x, 0 - 18 / ky, f(x), 'middle');
-      for (let y = Math.ceil(y0 / sy) * sy; y <= y1; y += sy) if (Math.abs(y) > 1e-9) text(0 - 5 / k, y - 5 / ky, f(y), 'end');
+      for (let x = Math.ceil(x0 / sx) * sx; x <= x1; x += sx) if (Math.abs(x) > 1e-9) text(x, Math.max(y0, Math.min(y1, 0)) - 18 / ky, f(x), 'middle');
+      for (let y = Math.ceil(y0 / sy) * sy; y <= y1; y += sy) if (Math.abs(y) > 1e-9) text(Math.max(x0, Math.min(x1, 0)) - 5 / k, y - 5 / ky, f(y), 'end');
     }
     for (const [t, ...a] of s.items) {
       if (t === 'line') line(a[0], a[1], a[2], a[3], a[4] || 'l');

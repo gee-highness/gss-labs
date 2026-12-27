@@ -4,7 +4,7 @@ ML.lab({ id: 'expressions', area: 'alg', title: 'Algebra: letters and brackets',
   run: v => { const { f, poly, term } = ML.u, { a, b, c, d, x } = v, br = (p, q) => '(' + (term(p, 'x', true) || '') + (p ? term(q, '') : f(q)) + ')';
     const P = [a * c, a * d + b * c, b * d];
     return { say: [br(a, b) + br(c, d) + ' = ' + poly(P) + '.', 'At x = ' + f(x) + ': brackets give ' + f((a * x + b) * (c * x + d)) + ' and the expansion gives ' + f(P[0] * x * x + P[1] * x + P[2]) + '.'],
-      table: { head: ['×', term(c, 'x', true) || '0', f(d)], rows: [[term(a, 'x', true) || '0', f(a * c) + ' x²', f(a * d) + ' x'], [f(b), f(b * c) + ' x', f(b * d)]] } };
+      table: { head: ['×', term(c, 'x', true) || '0', f(d)], rows: [[term(a, 'x', true) || '0', term(a * c, 'x²', true) || '0', term(a * d, 'x', true) || '0'], [f(b), term(b * c, 'x', true) || '0', f(b * d)]] } };
   },
   steps: ['A letter stands for a number. It is called a variable.', 'Like terms have the same letters and powers. Only they can be added.', 'To expand, multiply everything in the bracket.', 'Two brackets give four products.', 'Substitute means put a number in place of a letter.'],
   cp: [['Expand (x + 3)(x − 5).', ['x² − 2x − 15', 'x² + 2x − 15', 'x² − 15', 'x² − 2x + 15']], ['Simplify 3a + 2b − a + 5b.', ['2a + 7b', '4a + 7b', '9ab', '2a + 3b']]],

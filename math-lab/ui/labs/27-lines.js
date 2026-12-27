@@ -5,7 +5,7 @@ ML.lab({ id: 'lines', area: 'alg', title: 'Straight-line graphs',
     const say = ['Length AB = ' + f(Math.hypot(dx, dy), 3) + '. Mid-point = (' + f((x1 + x2) / 2) + ' ; ' + f((y1 + y2) / 2) + ').'];
     if (!dx) say.push('The line is vertical: x = ' + f(x1) + '. It has no gradient. It makes 90° with the x-axis.');
     else { const m = dy / dx, c = y1 - m * x1, angle = (Math.atan(m) * 180 / Math.PI + 180) % 180;
-      say.push('Gradient m = ' + frac(dy, dx) + '. Equation: y = ' + (dy ? (m === 1 ? 'x' : m === -1 ? '−x' : frac(dy, dx) + 'x') + (c ? (c > 0 ? ' + ' : ' − ') + f(Math.abs(c), 3) : '') : f(c)) + '.', 'Inclination: ' + f(angle, 1) + '°.', dy ? 'A perpendicular line has gradient ' + frac(-dx, dy) + '.' : 'A perpendicular line is vertical.'); }
+      say.push('Gradient m = ' + frac(dy, dx) + '. Equation: y = ' + (dy ? (m === 1 ? 'x' : m === -1 ? '−x' : Number.isInteger(m) ? f(m) + 'x' : '(' + frac(dy, dx) + ')x') + (c ? (c > 0 ? ' + ' : ' − ') + frac(Math.abs(y1 * dx - dy * x1), Math.abs(dx)) : '') : frac(y1, 1)) + '.', 'Inclination: ' + f(angle, 1) + '°.', dy ? 'A perpendicular line has gradient ' + frac(-dx, dy) + '.' : 'A perpendicular line is vertical.'); }
     const lo = Math.min(x1, x2, y1, y2, 0) - 2, hi = Math.max(x1, x2, y1, y2, 0) + 2;
     return { say, svg: { box: [lo, lo, hi, hi], grid: true, alt: 'Line through A and B', items: [dx ? ['line', lo, y1 + dy / dx * (lo - x1), hi, y1 + dy / dx * (hi - x1), 'd'] : ['line', x1, lo, x1, hi, 'd'], ['line', x1, y1, x2, y2, 'a'], ['dot', x1, y1], ['dot', x2, y2], ['text', x1, y1, 'A'], ['text', x2, y2, 'B']] } };
   },

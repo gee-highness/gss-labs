@@ -2,7 +2,7 @@ ML.lab({ id: 'angles', area: 'geo', title: 'Angles',
   about: 'Choose an angle and a number of sides. See the angle facts.',
   in: [['a', 'Angle in degrees', 50, 0, 360], ['n', 'Sides of a regular polygon', 6, 3, 100]],
   run: v => { const { f } = ML.u, { a, n } = v, type = a === 0 ? 'zero' : a < 90 ? 'acute' : a === 90 ? 'right' : a < 180 ? 'obtuse' : a === 180 ? 'straight' : a < 360 ? 'reflex' : 'a full turn';
-    const say = [f(a) + '° is ' + (type === 'a full turn' ? type : 'a ' + type + ' angle') + '.'];
+    const say = [f(a) + '° is ' + (type === 'a full turn' ? type : (/^[ao]/.test(type) ? 'an ' : 'a ') + type + ' angle') + '.'];
     if (a <= 180) say.push('On a straight line the angle beside it is ' + f(180 - a) + '°.', 'On parallel lines, a Z angle or F angle is ' + f(a) + '°. The C angle is ' + f(180 - a) + '°.');
     say.push('A regular polygon with ' + n + ' sides: angle sum ' + f((n - 2) * 180) + '°, each interior angle ' + f((n - 2) * 180 / n, 2) + '°, each exterior angle ' + f(360 / n, 2) + '°.');
     const t = a * Math.PI / 180;

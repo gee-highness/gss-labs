@@ -65,10 +65,12 @@
   for (const g in W) for (const n of [1, 2]) GL_PAPERS.push({ id: 'g' + g + 'p' + n, grade: g, name: 'Grade ' + g + ' Paper ' + n + ' (CAPS and IEB content)', marks: W[g][2], minutes: W[g][3], split: W[g][n - 1] });
   for (const [g, code, list] of [['E', 'EGCSE 6880', [['1', 'Core', 60, 60], ['2', 'Core', 90, 120], ['3', 'Extended', 80, 90], ['4', 'Extended', 120, 150]]], ['I', 'IGCSE 0580', [['1', 'Core', 80, 90], ['3', 'Core', 80, 90], ['2', 'Extended', 100, 120], ['4', 'Extended', 100, 120]]]])
     for (const [n, tier, marks, minutes] of list) GL_PAPERS.push({ id: g + n, grade: g, tier, n, name: code + ' Paper ' + n + ' (' + tier + ')', marks, minutes });
-  // skills that only the Extended tier examines
-  const EXT = new Set(('reverse surds indexfrac fraceq quadineq simulquad square algfrac inverse deriv optimise linprog region sinecos trig3d trigraph trigeq trigquad trigspecial conditional vectorgeo ogive histogram combined venn3 avggrad speedtime hyperbola cubic mattransform inverse2 decay recurring perp distance lineeq2 scalefx expeq nthquad solidsym').split(' '));
-  // the split is by skill, so it is close but not exact for every question
-  for (const s of ['circle', 'tangent', 'quadratic']) EXT.add(s);
+  // Questions that only the Extended tier examines, judged one by one against the Core columns of each syllabus. A teacher should confirm.
+  const EXT = {
+    I: 'decimals:9,10 percent:7,8 ratio:7,8 money:7 growth:3,5,6 powers:9,10 surds:1,2,3,4,5 bounds:2,3,4 sets:4,5,6 sequences:5,7 expressions:8 factorising:2,3,4,7,8,9,10 equations:8,9,10,11 quadratics:2,3,4 simultaneous:4,5 inequalities:1,2,3,4,5 lines:6,8,9 travel:8,9 functions:1,2,3,4 curves:5,6,9,10 cubics:4,5 calculus:3,5,7,8 solids:9,10 similarity:12 circles:1,2,4,6,7 transforms:5,7,8 vectors:1,2,3,4,5,6 trigright:4,5,6,7,8,11,12 trigfunctions:4,5,6,7,8,9 trigrules:1,2,3,4 datacharts:13,14 averages:7,8,13,14,15,16 combined:8,9',
+    E: 'percent:7,8 ratio:5,7,8,9 money:7 growth:3 bounds:1,2,3,4 sets:4,5,6 sequences:4,5,6,7 expressions:8 factorising:4,9 equations:8,9,10,11,12,13,14 quadratics:3,4,5 simultaneous:4,5 inequalities:3,4,7 lines:6,7,8,9 travel:8,9 functions:4 curves:5,6,9,10 calculus:3,5,7,8 matrices:4,5,6,7,8,9 solids:9,10 similarity:11,12 circles:1,2,3,4,5,6,7 transforms:5,12 vectors:5,6 trigright:11,12 trigfunctions:1,2,4,5,7,8,9 trigrules:1,2,3,4 datacharts:13,14 averages:13,14,15,16 combined:2,5,7' };
+  const extended = {}; for (const g in EXT) extended[g] = new Set(EXT[g].split(' ').flatMap(s => { const [lab, n] = s.split(':'); return n.split(',').map(i => lab + '-' + i); }));
+  ML.extended = extended;
   const skillOf = src => { const [lab, i] = src.split(/-(?=\d+$)/); const l = ML.labs.find(x => x.id === lab); return l && l.q[i - 1].skill; };
   // pick parts that add up to the target exactly (or as near below as they can)
   function pick(pool, target) {
@@ -89,7 +91,7 @@
       }));
     }
     // EGCSE and IGCSE: two papers of a tier share one pool, so no question repeats between them
-    const pool = mix(all.filter(x => x.skill && x.p.src && ML.labs.some(l => l.q.some(z => z.id === x.p.src && z.grades.includes(p.grade))) && (p.tier !== 'Core' || !EXT.has(x.skill))), p.tier === 'Core' ? 3 : 4);
+    const pool = mix(all.filter(x => x.skill && x.p.src && ML.labs.some(l => l.q.some(z => z.id === x.p.src && z.grades.includes(p.grade))) && (p.tier !== 'Core' || !extended[p.grade].has(x.p.src))), p.tier === 'Core' ? 3 : 4);
     const first = GL_PAPERS.find(o => o.grade === p.grade && o.tier === p.tier), a = pick(pool, first.marks);
     return group(p === first ? a : pick(pool.filter(x => !a.includes(x)), p.marks));
   };
