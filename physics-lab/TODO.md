@@ -56,3 +56,4 @@ No teacher has checked anything here.
 - [x] pulses: Pulses that meet (4 exam questions)
 - [x] sound: Sound (11 exam questions)
 - [x] diffraction: Diffraction (4 exam questions)
+- [x] charge: Static charge (7 exam questions)
