@@ -17,3 +17,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] acids: Acids and bases (9 exam questions)
 - [x] rate: Speed of reactions (7 exam questions)
 - [x] equilibrium: Reversible reactions (7 exam questions)
+- [x] kc: The equilibrium constant (6 exam questions)
