@@ -1,9 +1,11 @@
 {
  "atom": [
-  "high"
+  "high",
+  "adult"
  ],
  "electrons": [
-  "high"
+  "high",
+  "adult"
  ],
  "periodic": [
   "primary",
@@ -39,10 +41,12 @@
  ],
  "water": [
   "primary",
-  "high"
+  "high",
+  "adult"
  ],
  "ionic": [
-  "high"
+  "high",
+  "adult"
  ],
  "covalent": [
   "high"
@@ -54,13 +58,16 @@
   "high"
  ],
  "shapes": [
-  "high"
+  "high",
+  "adult"
  ],
  "imf": [
-  "high"
+  "high",
+  "adult"
  ],
  "idealgas": [
-  "high"
+  "high",
+  "adult"
  ],
  "formulas": [
   "high"
@@ -69,38 +76,48 @@
   "high"
  ],
  "mole": [
-  "high"
+  "high",
+  "adult"
  ],
  "reactions": [
   "high"
  ],
  "limiting": [
-  "high"
+  "high",
+  "adult"
  ],
  "energychange": [
-  "high"
+  "high",
+  "adult"
  ],
  "acids": [
   "primary",
-  "high"
+  "high",
+  "adult"
  ],
  "rate": [
-  "high"
+  "high",
+  "adult"
  ],
  "equilibrium": [
-  "high"
+  "high",
+  "adult"
  ],
  "kc": [
-  "high"
+  "high",
+  "adult"
  ],
  "ph": [
-  "high"
+  "high",
+  "adult"
  ],
  "titration": [
-  "high"
+  "high",
+  "adult"
  ],
  "redox": [
-  "high"
+  "high",
+  "adult"
  ],
  "oxides": [
   "high"
@@ -115,28 +132,34 @@
   "high"
  ],
  "electrolysis": [
-  "high"
+  "high",
+  "adult"
  ],
  "galvanic": [
-  "high"
+  "high",
+  "adult"
  ],
  "fuelcell": [
   "high"
  ],
  "organicnames": [
-  "high"
+  "high",
+  "adult"
  ],
  "organicprops": [
   "high"
  ],
  "organicreact": [
-  "high"
+  "high",
+  "adult"
  ],
  "alcohols": [
-  "high"
+  "high",
+  "adult"
  ],
  "polymers": [
-  "high"
+  "high",
+  "adult"
  ],
  "fuels": [
   "high"
@@ -155,10 +178,14 @@
   "high"
  ],
  "corrosion": [
-  "high"
+  "high",
+  "adult"
  ],
  "extraction": [
   "high"
+ ],
+ "homesafety": [
+  "adult"
  ],
  "explorers/kitchen": [
   "little"

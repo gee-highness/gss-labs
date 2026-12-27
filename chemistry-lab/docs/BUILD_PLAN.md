@@ -394,6 +394,13 @@ The CAPS Grade 11 lithosphere and Grade 10 hydrosphere topics and the fertiliser
 - Check: `28/80*100` = 35 and `0.22*3/9*50` = 3.667
 - Traps: 450 °C is a compromise between speed and yield; run-off feeds algae; ammonium nitrate is taught as a fertiliser only.
 
+**`homesafety` Chemicals at home: staying safe**
+- Teaches: chemsafe.mix chemsafe.co chemsafe.store chemsafe.poison
+- Model: a safe action for each home situation
+- Check: none, words only
+- Confirm: CDC and poison centre advice
+- Traps: no doses and no first-aid treatment; send people to help
+
 ## Order of work
 
 - **Wave 1, the base of everything**: `atom` `electrons` `periodic` `formulas` `balance` `mole` `states` `classify` `ionic` `covalent` `reactions` `acids`

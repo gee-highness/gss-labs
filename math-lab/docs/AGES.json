@@ -108,10 +108,12 @@
   "high"
  ],
  "calculus": [
-  "high"
+  "high",
+  "adult"
  ],
  "matrices": [
-  "high"
+  "high",
+  "adult"
  ],
  "shapes": [
   "primary",
@@ -147,7 +149,8 @@
   "primary"
  ],
  "vectors": [
-  "high"
+  "high",
+  "adult"
  ],
  "units": [
   "primary",
@@ -186,50 +189,62 @@
  ],
  "averages": [
   "primary",
-  "high"
+  "high",
+  "adult"
  ],
  "scatter": [
-  "high"
+  "high",
+  "adult"
  ],
  "probability": [
   "primary",
   "high"
  ],
  "combined": [
-  "high"
+  "high",
+  "adult"
  ],
  "counting": [
   "high"
  ],
  "litdocs": [
-  "high"
+  "high",
+  "adult"
  ],
  "litbank": [
-  "high"
+  "high",
+  "adult"
  ],
  "littax": [
-  "high"
+  "high",
+  "adult"
  ],
  "litnumbers": [
-  "high"
+  "high",
+  "adult"
  ],
  "litgraphs": [
   "high"
  ],
  "litmeasure": [
-  "high"
+  "high",
+  "adult"
  ],
  "litshape": [
-  "high"
+  "high",
+  "adult"
  ],
  "litmaps": [
-  "high"
+  "high",
+  "adult"
  ],
  "litdata": [
-  "high"
+  "high",
+  "adult"
  ],
  "litchance": [
-  "high"
+  "high",
+  "adult"
  ],
  "tmnumbers": [
   "high"
@@ -247,7 +262,8 @@
   "high"
  ],
  "adcalculus": [
-  "high"
+  "high",
+  "adult"
  ],
  "adtrig": [
   "high"

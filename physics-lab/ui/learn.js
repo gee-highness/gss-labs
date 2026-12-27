@@ -109,7 +109,7 @@
       h('p', { class: 'hint', text: 'Results stay on this device. Teachers can collect the exported files from students and join them in a spreadsheet.' }));
   }
 
-  const code = c => c.s === 'egcse' ? 'E' : c.s === 'igcse' ? 'I' : c.g;
+  const code = c => c.s === 'adult' ? 'U' : c.s === 'egcse' ? 'E' : c.s === 'igcse' ? 'I' : c.g;
   window.setupLearn = function () {
     const pane = $('learn-body'); if (!pane) return;
     const sel = h('select', { id: 'learn-syl', 'aria-label': 'Syllabus' }); for (const [v, t] of SYL) sel.append(new Option(t, v));

@@ -69,4 +69,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [ ] Try on real phones, with a screen reader, and each installer on a device
 - [x] 8 more structured exam questions (27 December 2026)
 - [x] Ages 5 to 9 level (27 December 2026); items still unconfirmed
-- [ ] Adults level
+- [x] Adults level (27 December 2026): everyday use and a start on first-year topics; most items unconfirmed

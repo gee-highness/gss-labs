@@ -2,7 +2,7 @@
 (function () {
   const el = (t, a, ...kids) => { const e = document.createElement(t); for (const k in a || {}) if (a[k] != null) k === 'text' ? e.textContent = a[k] : k === 'onclick' || k === 'onchange' ? e[k] = a[k] : e.setAttribute(k, a[k]); e.append(...kids.flat().filter(x => x != null && x !== '')); return e; };
   const KEY = 'gss-course', SYL = { egcse: ['Eswatini EGCSE', ['45']], caps: ['South Africa CAPS', ['4', '5', '6', '7', '8', '9', '10', '11', '12']], ieb: ['South Africa IEB', ['10', '11', '12']], igcse: ['Cambridge IGCSE', ['ig']] };
-  const gradeName = g => g === '45' ? 'Form 4 and 5' : g === 'ig' ? 'Years 10 and 11' : 'Grade ' + g;
+  const gradeName = g => g === 'adult' ? 'after school' : g === '45' ? 'Form 4 and 5' : g === 'ig' ? 'Years 10 and 11' : 'Grade ' + g;
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
   const get = () => { const c = read(); return c && SYL[c.s] && SYL[c.s][1].includes(c.g) ? c : null; };
   const listeners = [], on = f => listeners.push(f);

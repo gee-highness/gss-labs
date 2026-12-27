@@ -207,3 +207,10 @@ add|ig|Permutations and combinations|fundamental counting principle >counting
 add|ig|Series|binomial theorem >adbinomial;arithmetic sequences and series >arith;geometric sequences and infinite series, sigma notation >geom
 add|ig|Vectors in two dimensions|column vectors, add, subtract, scalar multiple >vector
 add|ig|Calculus|rules of differentiation >deriv;chain, product and quotient rules >adrules;optimisation and rates of change, motion >optimise;integration and areas >adintegrate;motion in a straight line >adkinematics;connected rates of change >adrates
+# Adults: everyday use and a start on first-year topics. See docs/ADULT.md.
+adult|adult|Money and the home|financial documents, income, expenditure and budgets >litdocs;cost price and selling price >litcost;tariff systems >littariff;taxation: VAT >litvat;taxation: income tax and deductions >litinctax;interest >litinterest;banking, loans and investments >litloan;inflation >litinflation
+adult|adult|Work and measuring|measuring length, weight, volume and temperature >litmeasuring;area >litarea;volume >litvolume;scale >litscale;ratio and proportion >litratio;percentages >litpercent
+adult|adult|Reading data and risk|summarising data >litsummary;representing data >litrepresent;interpreting and analysing data >litanalyse;expressions of probability >litexpress;prediction >litpredict
+adult|adult|First year: calculus|limits and first principles >limits;rules of differentiation >deriv;chain, product and quotient rules >adrules;integration and areas >adintegrate;optimisation and rates of change, motion >optimise
+adult|adult|First year: linear algebra|order of a matrix, add and multiply >matrix;matrices and transformations >mattransform;column vectors, add, subtract, scalar multiple >vector
+adult|adult|First year: statistics|variance and standard deviation >stddev;least squares regression line >regression;dependent and independent events >independent

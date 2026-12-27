@@ -1,6 +1,7 @@
 # Changelog
 
 ## Physics and Chemistry Labs (unreleased)
+- An Adults course in Math, Physics and Chemistry, and a home chemical safety lab.
 - An ages 5 to 9 level in each, read aloud by a grown-up.
 - 24 more structured exam questions.
 
@@ -34,6 +35,7 @@
 - Fixed the chicken cytochrome c sequence, which placed chicken further from humans than a fruit fly.
 
 ## Physics and Chemistry Labs (unreleased)
+- An Adults course in Math, Physics and Chemistry, and a home chemical safety lab.
 - An ages 5 to 9 level in each, read aloud by a grown-up.
 - 24 more structured exam questions.
 

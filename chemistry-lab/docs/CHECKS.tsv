@@ -41,6 +41,8 @@ cp:galvanic:08ca23f9fa	unconfirmed
 cp:galvanic:5a34b237b8	unconfirmed
 cp:groups:ab81334cce	unconfirmed
 cp:groups:c8c69cb780	unconfirmed
+cp:homesafety:437cfd759d	confirmed	https://www.hse.gov.uk/gas/domestic/co.htm	colourless, odourless, tasteless, poisonous gas	https://en.wikipedia.org/wiki/Carbon_monoxide	odorless
+cp:homesafety:d6f5327137	unconfirmed
 cp:idealgas:486b588e05	unconfirmed
 cp:idealgas:507fee894c	unconfirmed
 cp:imf:1ceec4ad19	unconfirmed
@@ -122,6 +124,7 @@ lesson:fuelcell	unconfirmed
 lesson:fuels	unconfirmed
 lesson:galvanic	unconfirmed
 lesson:groups	unconfirmed
+lesson:homesafety	unconfirmed
 lesson:idealgas	unconfirmed
 lesson:imf	unconfirmed
 lesson:ionic	unconfirmed
@@ -365,6 +368,10 @@ q:groups:7ad4dd4be3	unconfirmed
 q:groups:7b575a28d3	unconfirmed
 q:groups:a11f43bd5e	unconfirmed
 q:groups:b1d20efd15	unconfirmed
+q:homesafety:3801f6f592	confirmed	https://www.hse.gov.uk/gas/domestic/co.htm	colourless, odourless, tasteless, poisonous gas	https://en.wikipedia.org/wiki/Carbon_monoxide	odorless
+q:homesafety:5b5eb83668	confirmed	https://www.nhs.uk/conditions/poisoning/	store medicines and chemicals out of reach of children	https://en.wikipedia.org/wiki/Poison_control_center	poisoning
+q:homesafety:8023ae5462	unconfirmed
+q:homesafety:e3e2b928ff	unconfirmed
 q:idealgas:4623f4aa75	unconfirmed
 q:idealgas:74076accfd	unconfirmed
 q:idealgas:7aba7ac806	unconfirmed
@@ -573,6 +580,7 @@ safety:fuelcell:a545f71a8e	confirmed	https://www.energy.gov/eere/fuelcells/safe-
 safety:fuels:4e983366a7	confirmed	https://www.hse.gov.uk/gas/domestic/co.htm	colourless, odourless, tasteless, poisonous gas	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/281/JSON?heading=GHS+Classification	H331	https://en.wikipedia.org/wiki/Carbon_monoxide	odorless
 safety:galvanic:5cd121b733	unconfirmed
 safety:groups:077cbcbfd7	confirmed	https://periodic-table.rsc.org/element/11/sodium	reacts vigorously with water	https://en.wikipedia.org/wiki/Alkali_metal	Potassium reacts violently with water	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24526/JSON?heading=GHS+Classification	H331	https://en.wikipedia.org/wiki/Halogen	can be toxic
+safety:homesafety:90d1b439a5	unconfirmed
 safety:idealgas:50f499a4ff	unconfirmed
 safety:imf:6fbfc36ebf	unconfirmed
 safety:iontests:1962ee5977	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/14798/JSON?heading=GHS+Classification	H314	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/944/JSON?heading=GHS+Classification	H314	https://en.wikipedia.org/wiki/Sodium_hydroxide	H314

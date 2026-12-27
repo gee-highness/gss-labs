@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 const dir = resolve(process.argv[2] || ''), file = join(dir, 'docs/AGES.json');
 const m = await import(pathToFileURL(join(dir, 'scripts/load.mjs')));
-const band = g => /^\d+$/.test(g) && +g <= 7 ? 'primary' : 'high';
+const band = g => g === 'U' ? 'adult' : /^\d+$/.test(g) && +g <= 7 ? 'primary' : 'high';
 const out = {};
 for (const l of (m.CL || m.ML || m.PL).labs) out[l.id] = [...new Set(l.q.flatMap(q => q.grades.map(band)))].sort().reverse();
 const sets = join(dir, 'ui/explorers/sets.js');

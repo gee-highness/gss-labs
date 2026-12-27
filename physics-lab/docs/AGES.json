@@ -6,7 +6,8 @@
   "high"
  ],
  "motion": [
-  "high"
+  "high",
+  "adult"
  ],
  "forces": [
   "high"
@@ -15,55 +16,69 @@
   "high"
  ],
  "newton": [
-  "high"
+  "high",
+  "adult"
  ],
  "energycons": [
   "primary",
   "high"
  ],
  "workpower": [
-  "high"
+  "high",
+  "adult"
  ],
  "ohm": [
-  "high"
+  "high",
+  "adult"
  ],
  "circuits": [
   "primary",
-  "high"
+  "high",
+  "adult"
  ],
  "homepower": [
   "primary",
-  "high"
+  "high",
+  "adult"
  ],
  "waves": [
-  "high"
+  "high",
+  "adult"
  ],
  "momentum": [
-  "high"
+  "high",
+  "adult"
  ],
  "projectile": [
-  "high"
+  "high",
+  "adult"
  ],
  "doppler": [
-  "high"
+  "high",
+  "adult"
  ],
  "internalr": [
-  "high"
+  "high",
+  "adult"
  ],
  "induction": [
-  "high"
+  "high",
+  "adult"
  ],
  "motorgen": [
   "high"
  ],
  "photo": [
-  "high"
+  "high",
+  "adult"
  ],
  "spectra": [
-  "high"
+  "high",
+  "adult"
  ],
  "refract": [
-  "high"
+  "high",
+  "adult"
  ],
  "lens": [
   "high"
@@ -87,10 +102,12 @@
   "high"
  ],
  "halflife": [
-  "high"
+  "high",
+  "adult"
  ],
  "density": [
-  "high"
+  "high",
+  "adult"
  ],
  "incline": [
   "high"
@@ -106,7 +123,8 @@
   "high"
  ],
  "circular": [
-  "high"
+  "high",
+  "adult"
  ],
  "hydraulics": [
   "high"
@@ -115,17 +133,20 @@
   "high"
  ],
  "heatcap": [
-  "high"
+  "high",
+  "adult"
  ],
  "statechange": [
   "high"
  ],
  "heatflow": [
   "primary",
-  "high"
+  "high",
+  "adult"
  ],
  "gaslaws": [
-  "high"
+  "high",
+  "adult"
  ],
  "pulses": [
   "high"
@@ -135,20 +156,23 @@
   "high"
  ],
  "diffraction": [
-  "high"
+  "high",
+  "adult"
  ],
  "charge": [
   "high"
  ],
  "coulomb": [
-  "high"
+  "high",
+  "adult"
  ],
  "energyforms": [
   "primary"
  ],
  "fuelpower": [
   "primary",
-  "high"
+  "high",
+  "adult"
  ],
  "conductors": [
   "primary"
@@ -161,7 +185,8 @@
   "high"
  ],
  "engines": [
-  "high"
+  "high",
+  "adult"
  ],
  "capacitor": [
   "high"

@@ -80,4 +80,4 @@ No teacher has checked anything here.
 - [x] semicon: Semiconductors, diodes and LEDs (7 exam questions)
 - [x] logic: Logic gates (5 exam questions)
 - [x] Ages 5 to 9 level (27 December 2026); items still unconfirmed
-- [ ] Adults level
+- [x] Adults level (27 December 2026): everyday use and a start on first-year topics; most items unconfirmed

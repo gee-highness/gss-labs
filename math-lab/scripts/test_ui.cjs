@@ -66,7 +66,7 @@ test('practice papers: every paper opens with its marks and time', async p => {
 }, { long: true });
 test('course: every syllabus and grade shows rated topics; progress by topic in Family', async p => {
   await p.click('.course-pick button:has-text("Show my topics")'); assert.match(await p.innerText('.course-pick'), /Choose a syllabus first/);
-  for (const [s, g] of [['caps', '4'], ['caps', '5'], ['caps', '6'], ['caps', '7'], ['caps', '8'], ['caps', '9'], ['caps', '10'], ['caps', '11'], ['caps', '12'], ['lit', '10'], ['lit', '11'], ['lit', '12'], ['tm', '10'], ['tm', '11'], ['tm', '12'], ['add', 'ig'], ['ieb', '10'], ['ieb', '11'], ['ieb', '12'], ['egcse', '45'], ['igcse', 'ig']]) {
+  for (const [s, g] of [['caps', '4'], ['caps', '5'], ['caps', '6'], ['caps', '7'], ['caps', '8'], ['caps', '9'], ['caps', '10'], ['caps', '11'], ['caps', '12'], ['lit', '10'], ['lit', '11'], ['lit', '12'], ['tm', '10'], ['tm', '11'], ['tm', '12'], ['add', 'ig'], ['ieb', '10'], ['ieb', '11'], ['ieb', '12'], ['egcse', '45'], ['igcse', 'ig'], ['adult', 'adult']]) {
     const r = await p.evaluate(([s, g]) => { GSS_COURSE.set({ s, g }); KIT.home(); const l = GSS_COURSE.topics({ s, g }); return { n: l.length, good: l.filter(t => t[1] === 'G').length, labs: l.every(t => t[2].every(i => document.querySelector(`#lab-pick option[value="${i}"]`))) }; }, [s, g]);
     assert.ok(r.n > 3 && r.good === r.n && r.labs, s + g + JSON.stringify(r)); assert.match(await p.innerText('.course summary'), new RegExp(r.n + ' of ' + r.n + ' topics here')); }
   await open(p, 'counting'); await tab(p, 'family'); assert.match(await p.innerText('.bytopic'), /Labs tried/i);
