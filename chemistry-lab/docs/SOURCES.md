@@ -24,13 +24,17 @@ The 2023/24 teaching plans do not list the hydrosphere (Grade 10), lithosphere (
 | Avogadro, Faraday and gas constants | NIST CODATA, https://physics.nist.gov/cuu/Constants | exact SI definitions (BIPM) |
 | Ionisation energy, atomic radius, state, melting and boiling points of elements | PubChem element pages (`scripts/fetch_elements.py`) | not compared with a second source |
 | Boiling and melting points of compounds | NIST Chemistry WebBook, https://webbook.nist.gov (`scripts/fetch_nist.py`) | not compared with a second source |
-| Hazard pictograms | PubChem GHS classification (`scripts/fetch_ghs.py`), the first report on each page | UN GHS, https://unece.org/ghs, for what each pictogram means. "Hydrochloric acid" (GHS05, GHS07) is the EU harmonised class written from memory, not fetched |
+| Hazard pictograms | PubChem GHS classification (`scripts/fetch_ghs.py`), the first report on each page | UN GHS, https://unece.org/ghs, for what each pictogram means. all compared with the Regulation 1272/2008, ECHA and Wikipedia entries (27 December 2026); copper sulfate gained GHS05, from Regulation (EU) 2021/849, https://publications.europa.eu/resource/celex/32021R0849 |
 | Ion, gas and flame tests | Cambridge 0620 syllabus 2026-2028, "Notes for use in qualitative analysis" | EGCSE 6888 C9.4 and C9.5 names the tests; results were not all printed there |
 | Standard electrode potentials (rounded to 2 decimals) | https://en.wikipedia.org/wiki/Standard_electrode_potential_(data_page) | school data-sheet values from memory; the DBE data sheet was not fetched |
 | Carbon dioxide, 425.6 ppm global mean for 2025 | NOAA GML, https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_gl.csv | not compared |
 | Less than 1% of hydrogen in 2024 was low-emissions | IEA Global Hydrogen Review 2025, https://www.iea.org/reports/global-hydrogen-review-2025/executive-summary (seen as a search summary) | 2024 edition, same direction for 2023 |
 | Household water treatment (settle, filter, boil, chlorinate) | WHO household water treatment pages | CDC, https://www.cdc.gov/global-water-sanitation-hygiene/about/about-household-water-treatment.html (both seen as search summaries) |
 | Practice paper marks, times and topic weights | CAPS Physical Sciences section 4 (Paper 2), EGCSE 6888 and IGCSE 0620 assessment sections | not compared |
+
+## Record per item
+
+`CHECKS.tsv` lists every lesson, safety line and question as `confirmed` (two pages with quoted words, one primary) or `unconfirmed`. So far only some safety lines are confirmed. A confirmed safety line means the hazard in it is backed; advice such as "only a teacher does this" is a house rule, not a sourced fact.
 
 ## Not checked one by one
 

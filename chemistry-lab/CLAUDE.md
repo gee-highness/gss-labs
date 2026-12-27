@@ -8,3 +8,4 @@
 - `kit.js`, `kit.css`, `fonts/`, `course.js`, `report.js` are copies: `scripts/check_kit.sh chemistry-lab/ui`.
 - No lab gives a way to make anything dangerous. Every chemical shown has a hazard line.
 - Gates and past mistakes: `docs/BUILD_PLAN.md`.
+- Sources: `docs/CHECKS.tsv` has a record for every lesson, safety line and question. `node scripts/check_sources.mjs chemistry-lab [--add|--online]`. Mark `confirmed` only for pages you opened.
