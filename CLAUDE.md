@@ -10,4 +10,4 @@
 - Rust core in `crates/`, app in `apps/desktop/`, website in `site/`. `main` publishes to GitHub Pages.
 - This repository is public. No private GSS LMS details here.
 - Works offline. English only for now. No accounts, no tracking, no medical advice.
-- Math Lab is in `math-lab/` (see `math-lab/CLAUDE.md`).
+- Math Lab is in `math-lab/` (see `math-lab/CLAUDE.md`). Physics Lab is being built in `physics-lab/`.

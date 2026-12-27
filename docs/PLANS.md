@@ -32,7 +32,7 @@ Checked 27 December 2026 against `TODO.md` and the app.
 2. **People.** A biology teacher from each country reads the labs, lessons and drawings. Learners try it on slow phones. One person uses it with a screen reader. Nothing else raises quality as much.
 3. **Release.** The owner tags it; then Android is built and run on a real phone, and installers are signed.
 4. **Small open jobs:** broken predictions in bundled orthologues; a reference for the chi-square lesson; papers on each gene page; a one-page research report for teachers; first-use guide; "reset this lab"; one way of updating.
-5. **Small children** (Grades R to 3): a spoken tab that needs no reading. Planned; needs recorded voices and a trial with five children first.
+5. **Small children** (Grades R to 3): a spoken tab that needs no reading. Planned; needs voices (text-to-speech, checked by a person) and a trial with five children first.
 6. **Math Lab's gaps:** Mathematical Literacy, then Grades R to 3, then Additional and Technical Mathematics. Planned.
 
 ## Decided
