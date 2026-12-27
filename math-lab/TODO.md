@@ -41,3 +41,4 @@ No teacher has checked anything here.
 - [x] solids: Solids, nets and views (13 exam questions)
 - [x] angles: Angles (11 exam questions)
 - [x] construct: Constructions, scale and bearings (8 exam questions)
+- [x] similarity: Similarity, congruence and proportion (12 exam questions)
