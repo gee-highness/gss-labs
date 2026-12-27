@@ -99,7 +99,7 @@
   lab('pedigree', 'Family trees (pedigrees) and carrier chances', 'EGCSE 2.4; IGCSE 17; CAPS Gr 12; nursing and genetics courses', body => {
     body.append(h('p', {}, 'Squares are males, circles are females, filled shapes are affected. These are made-up families for practice. The app finds which inheritance patterns fit and the chance each person carries the changed allele. This is teaching only, never advice about a real family.'),
       h('div', { class: 'row' }, field('p-pre', 'Example family', 'select', 'recessive', { options: Object.entries(PEDS).map(([k, v]) => [k, v.name]) }), field('p-q', 'How common the changed allele is in the population', 'number', 0.01, { min: 0.0001, max: 0.5, step: 0.001 }), button('Load example', () => load(val('p-pre'))), button('Add person', () => addRow(['', 'M', 0])), button('Analyse', analyse)));
-    const rows = h('table', { class: 't' }); const cv = canvas('p-chart', 700, 260, 'Family tree drawing'); const o = out(); body.append(rows, cv, o);
+    const rows = h('table', { class: 't' }); const cv = canvas('lp-chart', 700, 260, 'Family tree drawing'); const o = out(); body.append(rows, cv, o);
     function addRow(p) {
       const r = rows.insertRow(); const sx = h('select', { 'aria-label': 'Sex of ' + p[0] }, new Option('Male', 'M'), new Option('Female', 'F')); sx.value = p[1];
       const ck = h('input', { type: 'checkbox', 'aria-label': 'Affected: ' + p[0] }); ck.checked = !!p[2];
@@ -155,7 +155,7 @@
         field('x-r', 'Genes are…', 'select', '0.5', { options: [['0.5', 'on different chromosomes (independent)'], ['0.4', '40 map units apart'], ['0.2', '20 map units apart'], ['0.1', '10 map units apart'], ['0', 'completely linked']] }),
         field('x-mrep', 'Mother: A with b (repulsion)', 'check', false), field('x-e', 'Interaction', 'select', 'none', { options: [['none', 'none (independent effects)'], ['recessive_epistasis', 'recessive epistasis (9:3:4)'], ['dominant_epistasis', 'dominant epistasis (12:3:1)'], ['duplicate_recessive', 'duplicate recessive (9:7)'], ['duplicate_dominant', 'duplicate dominant (15:1)']] }),
         field('x-n', 'Offspring to count', 'number', 1600, { min: 1, max: 100000 }), field('x-seed', 'Seed', 'number', 1, { class: 'lab-only' }), button('Cross', run)));
-    const cv = canvas('x-chart', 700, 230, 'Expected and counted offspring for each phenotype'); const o = out(); body.append(cv, o);
+    const cv = canvas('lx-chart', 700, 230, 'Expected and counted offspring for each phenotype'); const o = out(); body.append(cv, o);
     async function run() {
       o.replaceChildren(); try {
         const r = await api('dihybrid', { mother: val('x-m'), father: val('x-f'), mother_repulsion: val('x-mrep'), father_repulsion: false, recombination: +val('x-r'), epistasis: val('x-e'), offspring: num('x-n'), seed: num('x-seed') | 0 });
@@ -222,7 +222,7 @@
     body.append(h('p', {}, 'A model microbe population under a drug (TB, other bacteria, or a virus such as HIV with daily medicine). Numbers are illustrative; this is a concept model with no real pathogen data. The chart is on a log scale (each step up is ten times more).'),
       h('div', { class: 'row' }, field('c-pre', 'Scenario', 'select', 'full', { options: Object.entries(CRS).map(([k, v]) => [k, v[0]]) }), field('c-ad', 'Chance a dose is taken', 'number', 1, { min: 0, max: 1, step: 0.05 }), field('c-stop', 'Last day of treatment', 'number', 30, { min: 0, max: 730 }), field('c-res', 'Resistant fraction at the start', 'number', 1e-12, { min: 0, max: 1, step: 'any' }), field('c-days', 'Days to show', 'number', 120, { min: 10, max: 730 }), field('c-seed', 'Seed', 'number', 1, { class: 'lab-only' }), button('Run', run)));
     $('c-pre').onchange = () => { const s = CRS[val('c-pre')][1]; setv('c-ad', s.adherence); setv('c-stop', s.stop_day); setv('c-res', s.resistant_fraction); run(); };
-    const cv = canvas('c-chart', 700, 250, 'Sensitive and resistant microbes over days, log scale'); const o = out(); body.append(cv, o);
+    const cv = canvas('lc-chart', 700, 250, 'Sensitive and resistant microbes over days, log scale'); const o = out(); body.append(cv, o);
     async function run() {
       o.replaceChildren(); try {
         const d = num('c-days'); const r = await api('course', { start: 1e9, resistant_fraction: num('c-res'), growth: 1.8, resistance_cost: 0.05, kill_sensitive: 0.97, kill_resistant: 0.1, adherence: num('c-ad'), stop_day: num('c-stop'), days: d, capacity: 1e12, seed: num('c-seed') | 0 });
@@ -431,7 +431,7 @@
     const pick = $('lab-pick'), body = $('lab-body'), syl = $('lab-syl');
     LABS.push(...(window.GL_EXTRA_LABS || []).filter(x => !LABS.some(y => y.id === x.id)));
     pick.replaceChildren(...LABS.map(l => new Option(l.title, l.id)));
-    const open = id => { const l = LABS.find(x => x.id === id) || LABS[0]; body.replaceChildren(); syl.textContent = 'Syllabus links: ' + l.syl + ' (topic level; check your own syllabus).'; try { l.build(body); for (const f of (window.GL_DEEP || {})[l.id] || []) f(body); const kw = (window.GL_KEYWORDS || {})[l.id]; if (kw) body.append(h('h3', { text: 'Key words' }), ...(window.GL_KEYDRAW && window.GL_KEYDRAW[l.id] ? [window.GL_KEYDRAW[l.id]()] : []), h('ul', { class: 'keywords' }, kw.map(t => h('li', { text: t })))); } catch (e) { body.append(h('div', { class: 'err', text: String(e) })); } try { localStorage.setItem('gl-lab', l.id); } catch (e) { } };
+    const open = id => { const l = LABS.find(x => x.id === id) || LABS[0]; body.replaceChildren(); syl.textContent = 'Syllabus links: ' + l.syl + ' (topic level; check your own syllabus).'; try { l.build(body); for (const f of (window.GL_DEEP || {})[l.id] || []) f(body); if (window.GL_DRAW) window.GL_DRAW(l.id, body); const tr = (window.GL_TRY || {})[l.id]; if (tr) body.append(h('h3', { text: 'Try it' }), h('ol', {}, tr.map(t => h('li', { text: t })))); const nt = (window.GL_NOTES || {})[l.id]; if (nt) body.append(h('p', { class: 'note hint', text: nt })); const kw = (window.GL_KEYWORDS || {})[l.id]; if (kw) body.append(h('h3', { text: 'Key words' }), ...(window.GL_KEYDRAW && window.GL_KEYDRAW[l.id] ? [window.GL_KEYDRAW[l.id]()] : []), h('ul', { class: 'keywords' }, kw.map(t => h('li', { text: t })))); } catch (e) { body.append(h('div', { class: 'err', text: String(e) })); } try { localStorage.setItem('gl-lab', l.id); } catch (e) { } };
     pick.onchange = () => open(pick.value);
     let first = LABS[0].id; try { first = localStorage.getItem('gl-lab') || first; } catch (e) { }
     pick.value = LABS.some(l => l.id === first) ? first : LABS[0].id; // the catalogue comes first, so nothing is opened yet

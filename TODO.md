@@ -4,6 +4,8 @@ Last audit: 2026-12-09 (branch `build/full`). This file is the single tracker. R
 Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs the owner's accounts, devices or people · [blocked] needs an input I do not have.
 
 ## Lab patches (27 December 2026 assessment)
+- [x] Task 8: completeness gate (scripts/check_labs.cjs) in CI; 16 new lessons; source notes; Beyond the syllabus labels. Lessons and notes are not teacher-checked.
+- [~] Task 9: junior labs now open with a labelled chain that lights up as the learner acts. These are simple box chains, not illustrations (no goat or frog drawings).
 - [x] Task 7: every syllabus point is now taught in a linked place (1527 of 1527; the gate blocks in CI). Key words are in ui/points.js. Not done: drawing parts for structures other than lumen and anticodon; no teacher has checked the sentences.
 - [x] Task 6: questions no longer count. First honest totals (27 December 2026): 1258 of 1527 topic points taught in a linked place, 210 taught only elsewhere, 59 untaught (46 different). Math Lab needs no change: it already asks for three lab steps.
 - [x] Task 5: wording corrections.

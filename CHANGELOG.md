@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Every lab now has a picture or chain, a source note and, for study labs, a lesson. 16 new lessons.
 - Labs now teach the syllabus words that were only tested before, under Key words and in their lessons.
 - Topic ratings no longer count words that only appear in questions. Some topics now show Partly.
 - Corrected wording about antibiotic courses and about which cells carry the same DNA.

@@ -13,7 +13,7 @@
   lab('cellmodel', 'Cell model: a gene change alters a pathway', 'IB D1.2/D2.5; AP 4 and 6; CAPS Gr 12 gene expression and enzymes; A-level biology; university biochemistry', body => {
     body.append(h('p', {}, 'Follow one gene change up from DNA to protein to pathway to body. Choose a gene, choose which version of it a person has, then change the environment and watch the amount of the chemical that matters. The models are small and honest: they show the direction and shape of the effect, not exact patient numbers.'));
     const ids = ['pah', 'lct', 'hbb', 'cftr'], sel = h('select', { id: 'cm-gene', 'aria-label': 'Gene' }); ids.forEach(i => sel.append(new Option(GL_CELL[i].gene + ': ' + GL_CELL[i].title, i)));
-    const gsel = h('select', { id: 'cm-geno', 'aria-label': 'Genotype' }), env = h('input', { id: 'cm-env', type: 'range' }), envl = h('label', { for: 'cm-env' }), envv = h('output', { for: 'cm-env' });
+    const gsel = h('select', { id: 'cm-geno', 'aria-label': 'Genotype' }), env = h('input', { id: 'cm-env', type: 'range', 'aria-label': 'Environment level' }), envl = h('label', { for: 'cm-env' }), envv = h('output', { for: 'cm-env' });
     const mal = h('input', { id: 'cm-mal', type: 'checkbox' }), malw = h('label', { class: 'hide' }, mal, ' Malaria is common where these people live (environment factor)');
     const cv = canvas('cm-cv', 700, 240, 'Chart of the chemical level over time'), o = out(), story = h('div'), mc = canvas('cm-mal-cv', 700, 200, 'Fitness of each genotype');
     body.append(h('label', {}, 'Gene ', sel), ' ', h('label', {}, 'Genotype ', gsel), h('div', {}, envl, ' ', env, ' ', envv), malw, cv, o, mc, story);
