@@ -5,27 +5,29 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `digestion` The journey of a meal (new, with `diet`)
 
-- Nothing left: every point is in the app.
+- EG Nutrition, plants and humans: fertilisers and kraal manure
 
 ## `nutritionhealth` Diet and health (with `diet`, `healthyfood`)
 
-- Nothing left: every point is in the app.
+- C6 Nutrients and nutrition: deficiency diseases
 
 ## `heartdeep` Heart, blood and lymph (with `heart`)
 
-- Nothing left: every point is in the app.
+- IG 9 Transport in animals: heart disease risk factors; lumen
 
 ## `immunitydeep` Defence against disease (with `immunity`)
 
-- Nothing left: every point is in the app.
+- IG 10 Diseases and immunity: waste disposal and sewage; passive immunity
+- EG Transport, plants and humans: active and passive immunity
 
 ## `breathing` Breathing and gas exchange (with `gasexchange`, `respiration`)
 
-- Nothing left: every point is in the app.
+- EG Respiration and gas exchange: ventilation
 
 ## `kidneydeep` Kidney and nephron (with `kidney`)
 
-- Nothing left: every point is in the app.
+- IG 13 Excretion in humans: reabsorption
+- C11 Excretion: ultrafiltration; reabsorption; pH control
 
 ## `nerves` Nerves, synapses and the brain (new, with `control`)
 
@@ -41,7 +43,9 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `humanrepro` Human reproduction in full (with `reproduction`, `vertrepro`)
 
-- Nothing left: every point is in the app.
+- EG Reproduction, birth control, HIV and STIs: asexual reproduction; seed dispersal
+- C12 Meiosis: reduction division; homologous chromosomes
+- C12 Reproduction in vertebrates: external fertilisation
 
 ## `skeletondeep` Skeleton, joints and movement (with `skeleton`, `bones`)
 
@@ -53,19 +57,19 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `enzymedeep` Enzymes and useful microbes (with `enzyme`, `biotech`)
 
-- Nothing left: every point is in the app.
+- EG Biotechnology and genetic engineering: cloning
 
 ## `chemdeep` Food chemistry and tests (with `chemlife`)
 
-- Nothing left: every point is in the app.
+- C10 Chemistry of life: deficiency diseases
 
 ## `celldeep` Inside the cell (with `cellbasics`, `mitosis`)
 
-- Nothing left: every point is in the app.
+- C10 Mitosis: reproduction in simple organisms
 
 ## `movementdeep` Into and out of cells (with `osmosis`)
 
-- Nothing left: every point is in the app.
+- IG 3 Movement into and out of cells: turgor pressure
 
 ## `photodeep` Photosynthesis experiments (with `photosynthesis`)
 
@@ -73,51 +77,61 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `plantdeep` Plant transport, support and tissues (with `transpiration`, `tissues`)
 
-- Nothing left: every point is in the app.
+- C10 Plant and animal tissues: cloning
 
 ## `flowers` Flowers, seeds and plant groups (with `plantrepro`)
 
-- Nothing left: every point is in the app.
+- IG 16 Reproduction: asexual reproduction
+- C7 Sexual reproduction: seed dispersal
+- C11 Plant diversity and reproduction: asexual and sexual compared; seeds as food
 
 ## `tropismdeep` Plant responses (with `tropism`)
 
-- Nothing left: every point is in the app.
+- C12 Plant responses: gibberellins; abscisic acid
 
 ## `foodwebdeep` Food webs, pyramids and cycles (with `foodweb`, `foodchain`, `ecosystem`)
 
-- Nothing left: every point is in the app.
+- C6 Ecosystems and food webs: pond, wetland, desert and other ecosystems
+- C8 Ecosystems: biotic and abiotic; camouflage; alien plants and wetlands
+- C10 Biosphere to ecosystems: water cycle
 
 ## `populationdeep` Populations and living together (with `population`)
 
-- Nothing left: every point is in the app.
+- C11 Population ecology: ecological niche
 
 ## `biomes` Biomes and conditions for life (new)
 
-- Nothing left: every point is in the app.
+- C10 Biosphere to ecosystems: abiotic and biotic
 
 ## `impact` Human impact and conservation (with `pollution`)
 
-- Nothing left: every point is in the app.
+- IG 20 Human influences on ecosystems: genetic variation in small populations
+- EG Pollution: sewage
+- C11 Human impact: wetlands; water pollution
 
 ## `classifydeep` Sorting living things (with `classify`, `animals`, `parts`, `habitats`)
 
-- Nothing left: every point is in the app.
+- C10 Biodiversity and classification: eukaryotes
 
 ## `lifehistorydeep` History of life (with `lifehistory`, `timeline`)
 
-- Nothing left: every point is in the app.
+- C10 History of life: meteorite and volcano ideas
 
 ## `humanevodeep` Human evolution and the Cradle (with `humanevo`)
 
-- Nothing left: every point is in the app.
+- C12 Human evolution: bipedalism
 
 ## `selectiondeep` Species and evidence for evolution (with `selection`)
 
-- Nothing left: every point is in the app.
+- IG 18 Variation and selection: random fertilisation and mating
+- C12 Natural selection: speciation
 
 ## `dnadeep` DNA: its story and parts (with `dna`)
 
-- Nothing left: every point is in the app.
+- IG 17 Inheritance: test cross
+- EG Inheritance, variation and selection: cervical cancer
+- C12 DNA: code of life: anticodon
+- C12 Genetics and inheritance: incomplete dominance; cloning
 
 ## `foodkeeping` Keeping food (with `foodprocess`)
 

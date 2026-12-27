@@ -9,7 +9,9 @@ const main = process.argv[1] === fileURLToPath(import.meta.url), found = [];
 export const missingPoints = () => found;
 const GOOD = 0.9, show = process.argv.includes('--missing');
 const strip = s => s.replace(/^\s*\/\/.*$/gm, '').replace(/\\u([0-9a-f]{4})/gi, (_, c) => String.fromCharCode(parseInt(c, 16)));
-const text = readdirSync(ui).filter(f => /^(labs.*|learn|lessons-data|nsc-bank|checkpoints|activity-.*|inherit|teacher|exam-.*)\.js$/.test(f)).map(f => strip(readFileSync(join(ui, f), 'utf8'))).join('\n').toLowerCase().replace(/\s+/g, ' ');
+// Questions do not teach: drop quiz, check and exam lists from a file before looking for words.
+const noQuestions = s => { const re = /\b(?:qs|quiz|check|exams)\s*:\s*\[/g; let out = '', at = 0, m; while ((m = re.exec(s))) { let i = re.lastIndex, depth = 1, q = ''; for (; i < s.length && depth; i++) { const c = s[i]; if (q) { if (c === '\\') i++; else if (c === q) q = ''; } else if (c === "'" || c === '"' || c === '`') q = c; else if (c === '[') depth++; else if (c === ']') depth--; } out += s.slice(at, m.index); at = re.lastIndex = i; } return out + s.slice(at); };
+const text = readdirSync(ui).filter(f => /^(labs.*|learn|lessons-data|activity-.*|inherit|teacher)\.js$/.test(f)).map(f => noQuestions(strip(readFileSync(join(ui, f), 'utf8')))).join('\n').toLowerCase().replace(/\s+/g, ' ');
 const window = {}; new Function('window', readFileSync(join(ui, 'topics.js'), 'utf8'))(window);
 const T = window.GSS_TOPICS; let bad = 0, changed = 0; const fail = m => { bad++; console.log('FAIL', m); };
 const need = new Map();

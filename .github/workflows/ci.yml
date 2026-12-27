@@ -68,6 +68,7 @@ jobs:
       - run: npm i --no-save playwright axe-core && npx playwright install --with-deps chromium
       - run: node scripts/test_ui.cjs
       - run: node scripts/check_reading.cjs
+      - run: node scripts/check_taught.cjs --report --missing
       - name: Math Lab web app, browser tests and reading level
         run: |
           bash math-lab/scripts/build_web.sh
