@@ -90,8 +90,9 @@
   // full papers in the current exam formats, built from original questions
   function practiceCard(box, back) {
     const c = window.GSS_COURSE && GSS_COURSE.get(), mine = (window.GL_PAPERS || []).filter(p => !c || p.grade === (c.s === 'egcse' ? 'E' : c.s === 'igcse' ? 'I' : c.g)), list = mine.length ? mine : window.GL_PAPERS || [];
-    const pick = h('select', { id: 'practice-paper', 'aria-label': 'Practice paper' }); for (const p of list) pick.append(new Option(p.name + ': ' + p.marks + ' marks, ' + p.minutes + ' minutes', p.id));
-    return h('div', { class: 'card' }, h('b', { text: 'Practice papers' }), h('br'), pick, ' ', h('button', { text: 'Start the paper', onclick: () => { const p = list.find(x => x.id === pick.value); paperView(box, window.GL_COMPOSE(p), back, p.minutes); } }), h('p', { class: 'hint', text: 'Original questions in the marks and time of each paper. Not past papers. Check your own exam timetable and rules.' }));
+    const pick = h('select', { id: 'practice-paper', 'aria-label': 'Practice paper' });
+    const ver = h('select', { id: 'practice-version', 'aria-label': 'Version of the paper' }, ['1', '2', '3'].map(v => h('option', { value: v, text: 'Version ' + v }))); for (const p of list) pick.append(new Option(p.name + ': ' + p.marks + ' marks, ' + p.minutes + ' minutes', p.id));
+    return h('div', { class: 'card' }, h('b', { text: 'Practice papers' }), h('br'), pick, ' ', ver, ' ', h('button', { text: 'Start the paper', onclick: () => { const p = list.find(x => x.id === pick.value); paperView(box, window.GL_COMPOSE(p, +ver.value), back, p.minutes); } }), h('p', { class: 'hint', text: 'Versions share some questions. Original questions in the marks and time of each paper. Not past papers. Check your own exam timetable and rules.' }));
   }
 
   function summary(box) {

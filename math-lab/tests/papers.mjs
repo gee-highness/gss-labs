@@ -1,6 +1,7 @@
 // Independent working for every part of the longer questions in ui/papers.js, in the same order.
 const R = Math.PI / 180, q = (a, b, c) => [-1, 1].map(s => (-b + s * Math.sqrt(b * b - 4 * a * c)) / (2 * a)).sort((x, y) => x - y);
 const first = (f, want) => [...Array(2000).keys()].find(n => n > 0 && f(n) === want), ang = f => [...Array(181).keys()].filter(x => Math.abs(f(x * R)) < 1e-9);
+const sum = (n, t) => Array.from({ length: n }, (_, i) => t(i + 1)).reduce((x, y) => x + y, 0), med = a => [...a].sort((x, y) => x - y)[(a.length - 1) / 2], va = a => sum(a.length, i => (a[i - 1] - sum(a.length, j => a[j - 1]) / a.length) ** 2) / a.length;
 const mean = a => a.reduce((x, y) => x + y) / a.length;
 const xs = [1, 2, 3, 4, 5], ys = [40, 48, 55, 66, 71], mx = mean(xs), my = mean(ys), sxy = xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0), sxx = xs.reduce((a, x) => a + (x - mx) ** 2, 0), syy = ys.reduce((a, y) => a + (y - my) ** 2, 0), b = sxy / sxx;
 export default [
@@ -51,5 +52,35 @@ export default [
   [3 * 0 - 0 + 9, q(3, -12, 9), 6 * 2 - 12],
   [{ s: 'strong negative' }, 90 - 4 * 10, 3 * -4],
   [9 * 8 / 6, 12 * 8 / 6, (8 / 6) ** 2, 26.14 * 16 / 9],
-  [4 * 9 / 6, 25 * 6 / 10]
+  [4 * 9 / 6, 25 * 6 / 10],
+  ...[[2, 3, 5, 4], [3, 5, 7, 6]].flatMap(([a, b, c, d]) => [
+    [c, q(1, -(a + b), a * b), { e: `(x+${a})*(x*x-x+${b})` }, { e: `x*x-${c * c}` }, 3],
+    [{ s: `${a}n + ${b}` }, a * 10 * c + b, first(n => a * n + b, a * 5 * d + b)],
+    [[-c, c], [0, -(c ** 2)], d ** 2 - c ** 2, -(c ** 2)],
+    [a * 1000 * (1 + 3 * (b + c) / 100), a * 1000 * Math.pow(1 + d / 100, 3)],
+    [a / (a + b + c), 1 - c / (a + b + c)],
+    [mean([a, a + b, a + 2 * b, a + 3 * b, a + 9 * b]), med([a, a + b, a + 2 * b, a + 3 * b, a + 9 * b]), (a + 9 * b) - a],
+    [Math.hypot(3 * a, 4 * a), ((2 + 4 * a) - 2) / (3 * a), [(2 + 3 * a) / 2, (4 + 4 * a) / 2]],
+    [2 * c * Math.sin(5 * d * R), 2 * c * Math.sin((90 - 5 * d) * R), Math.atan2(a, c) / R, Math.sqrt(a * a + c * c)],
+    [Math.PI * a ** 2 * c, Math.PI * c * a ** 2 / 3, Math.PI * 2 * c * a, b + b],
+    [{ s: `${a + b}√2` }, q(1, -2 * c, c * c - d * d), [-d, d]],
+    [{ s: `n² + ${a}n + ${b}` }, (2 * d) ** 2 + a * 2 * d + b, first(n => n * n + a * n + b, c * c + a * c + b)],
+    [[a, b], a * c / (a + c - a) + b, a * c / -a + b],
+    [a * 20000 * Math.pow(1 - (b + c) / 100, 4), a * 20000 * (1 - 4 * (b + c) / 100)],
+    [(a / 10) * (b / 10), 1 - (1 - a / 10) * (1 - b / 10)],
+    [va([c - 2 * a, c - a, c, c + a, c + 2 * a]), Math.sqrt(va([c - 2 * a, c - a, c, c + a, c + 2 * a]))],
+    [{ s: `y = ${a}x + ${b}` }, Math.atan(a) / R, -1 / a, -b / a],
+    [0.5 * c * d * Math.sin(30 * a * R), Math.hypot(c - d * Math.cos(30 * a * R), d * Math.sin(30 * a * R))],
+    [40 * a / 2, 180 - 25 * b, Math.hypot(3 * a, 4 * a)],
+    [1 - (a + 1) + a, { e: `x**3-${a + 1}*x*x+${a}*x` }, Math.log2(2 ** c)],
+    [a + (5 * c - 1) * b, sum(5 * c, k => a + (k - 1) * b), sum(60, k => b * 8 / 2 ** (k - 1))],
+    [{ e: `(x+${b})/${a}` }, c, { s: `log base ${a} of x` }],
+    [sum(12 * c, k => a * 100 * Math.pow(1 + b / 400, k - 1))],
+    [{ e: `3*x*x-${3 * a * a}` }, [-a, a], a ** 3 - 3 * a * a * a, Math.round(((c + 1e-4) ** 3 - (c - 1e-4) ** 3) / 2e-4 - 3 * a * a)],
+    [sum(1, () => [...Array(a)].reduce((x, _, i) => x * (c - i), 1)), Math.pow(c, a)],
+    [b === 3 ? Math.cos(Math.asin(3 / 5)) : Math.cos(Math.asin(5 / 13)), b === 3 ? Math.sin(2 * Math.asin(3 / 5)) : Math.sin(2 * Math.asin(5 / 13)), Math.hypot(a, 2 * a, 2 * a)],
+    [b * 2 * a / (a * 2), c * 3 * 2 / 3, (2 / 3) ** 2],
+    [[a, b], c, Math.hypot(3 * d, 4 * d), -1 / a],
+    [b * 10 + a * c, (b * 10 + a * (c + d)) - (b * 10 + a * c)]
+  ])
 ];

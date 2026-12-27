@@ -49,9 +49,10 @@ if (PT.length !== ML.extra.length) fail(`papers: ${ML.extra.length} long questio
 ML.extra.forEach((q, i) => { if (PT[i]?.length !== q.parts.length) fail(`${q.id} ${q.title}: ${q.parts.length} parts but ${PT[i]?.length} checks`); q.parts.forEach((p, j) => check(q.id + '.' + (j + 1), p.g.at(-1).slice(8), PT[i]?.[j])); });
 // practice papers: exact marks, topic weights within 3, no question twice, and no repeat between two papers of one tier
 (await import('node:vm')).default.runInThisContext((await import('node:fs')).readFileSync(join(root, 'ui/topics.js'), 'utf8'));
-const used = {};
-for (const p of window.GL_PAPERS) { const qs = window.GL_COMPOSE(p), parts = qs.flatMap(q => q.parts), m = parts.reduce((a, x) => a + x.m, 0); if (m !== p.marks) fail(`${p.id}: ${m} marks, should be ${p.marks}`); if (new Set(parts.map(x => x.src)).size !== parts.length) fail(p.id + ': a part appears twice');
-  if (p.tier) { const k = p.grade + p.tier; if (used[k]?.some(x => parts.some(y => y.src === x))) fail(p.id + ': repeats the other paper'); used[k] = parts.map(x => x.src); }
+let used = {}, seen = 0;
+
+for (const V of [1, 2, 3]) for (const p of window.GL_PAPERS) { const qs = window.GL_COMPOSE(p, V), parts = qs.flatMap(q => q.parts), m = parts.reduce((a, x) => a + x.m, 0); if (m !== p.marks) fail(`${p.id}: ${m} marks, should be ${p.marks}`); if (new Set(parts.map(x => x.src)).size !== parts.length) fail(p.id + ': a part appears twice');
+  if (p.tier) { const k = V + p.grade + p.tier; if (used[k]?.some(x => parts.some(y => y.src === x))) fail(p.id + ': repeats the other paper'); used[k] = parts.map(x => x.src); }
 }
 // typed answers: each model answer must be accepted as typed, and a wrong one must not be
 const all = [...ML.labs.flatMap(l => l.q.map(q => [q.id, q.a])), ...ML.extra.flatMap(q => q.parts.map(p => [q.id, p.g.at(-1).slice(8)]))];
