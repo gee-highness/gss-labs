@@ -1,6 +1,7 @@
 # Changelog
 
 ## Math Lab (unreleased)
+- Little Explorers (ages 5 to 9) is offered on the opening screen.
 - CAPS Mathematical Literacy, Grades 10 to 12: 10 new labs and its own syllabus choice. Not checked by a teacher.
 
 ## Little Explorers (unreleased)

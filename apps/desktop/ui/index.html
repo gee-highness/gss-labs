@@ -455,6 +455,11 @@ async function init() {
     needs: Object.assign({ genetree: 'Needs internet', proteinchange: 'Needs internet' }, {}),
     topics: [['dna', 'DNA, genes and proteins', ['dna', 'zoom', 'magnify', 'lac', 'browser', 'region', 'smallgenomes', 'whereexpressed', 'proteinchange', 'align']], ['family', 'Families and inheritance', ['dihybrid', 'pedigree', 'cases', 'karyotype', 'variation']], ['cells', 'Cells, enzymes and lab methods', ['cellbasics', 'chemlife', 'mitosis', 'tissues', 'osmosis', 'meiosis', 'cellmodel', 'enzyme', 'gel', 'biotech', 'planner']], ['body', 'Body and plants', ['digestion', 'biomes', 'bodysystems', 'eyeear', 'nerves', 'photosynthesis', 'transpiration', 'tropism', 'diet', 'respiration', 'heart', 'kidney', 'skeleton', 'control', 'senses', 'immunity', 'reproduction']], ['eco', 'Living things and ecology', ['living', 'parts', 'bones', 'foodchain', 'plantfood', 'healthyfood', 'ecosystem', 'gasexchange',  'plantneeds', 'habitats', 'lifecycle', 'foodprocess', 'classify', 'animals', 'plantrepro', 'vertrepro', 'population', 'foodweb', 'pollution']], ['evo', 'Evolution and populations', ['lifehistory', 'humanevo', 'selection', 'drift', 'popscenarios', 'hw', 'breeding', 'timeline', 'conservation', 'tree', 'genetree', 'organisms']], ['health', 'Health and medicine', ['fix', 'course', 'pgx', 'medconcepts']], ['tools', 'Challenges and your own data', ['challenges', 'yourdna', 'packs']]] };
   KIT.nav(); KIT.catalogue();
+  { // Little Explorers on the opening screen, so a parent sees it without opening "More".
+    const h = document.querySelector('#lab-home > h2'), b = document.createElement('button'); b.type = 'button'; b.id = 'go-explorers';
+    b.textContent = 'Open Little Explorers, for ages 5 to 9'; b.onclick = () => { document.querySelector('[role=tab][data-tab=explore]').click(); scrollTo(0, 0); };
+    if (h) h.after(b);
+  }
   if (window.setupTrials) setupTrials();
   $('go').onclick = mutate; $('runf').onclick = runFactor;
   $('evo-run').onclick = () => evolve(0); $('evo-many').onclick = () => evolve(200);
