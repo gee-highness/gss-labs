@@ -37,3 +37,4 @@ No teacher has checked anything here.
 - [x] cubics: Cubic polynomials (6 exam questions)
 - [x] calculus: Differential calculus (10 exam questions)
 - [x] matrices: Matrices (9 exam questions)
+- [x] shapes: Flat shapes (13 exam questions)
