@@ -39,3 +39,4 @@ No teacher has checked anything here.
 - [x] matrices: Matrices (9 exam questions)
 - [x] shapes: Flat shapes (13 exam questions)
 - [x] solids: Solids, nets and views (13 exam questions)
+- [x] angles: Angles (11 exam questions)
