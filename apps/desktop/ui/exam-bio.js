@@ -292,6 +292,22 @@
     W('Explain why the leaf is boiled and then warmed in ethanol.', ['boiling stops reactions / breaks membranes', 'ethanol removes chlorophyll']),
     T('Which gas is taken in by photosynthesis?', 'Carbon dioxide'),
     MC('Which is made to attract insects?', ['nectar', 'cellulose', 'starch', 'nitrate'], 'Nectar is a sugar solution.')]);
+  lesson('plantdeep', 'transpiration', 'Water and sugar in plants', { EGCSE: '7.1', IGCSE: '8', CAPS: 'Gr 10 support and transport' },
+    ['Transpiration pull lifts most of the water.', 'Phloem carries sugar from source to sink.', 'Annual rings show how a stem grew each year.'],
+    [['Water molecules stick together. This is…', 'cohesion', 'osmosis', 'diffusion', 'guttation', 'It keeps the column whole.'], ['Xylem walls are made strong by…', 'lignin', 'starch', 'protein', 'fat', 'Lignin.']],
+    ['Explain how water reaches the top of a tree.', 'Water evaporates from the leaves. This pulls water up the xylem. Cohesion keeps the column unbroken.', ['evaporation', 'pull', 'cohesion']]);
+  ex('pl-10', '10', 'Support and transport in plants', 'A tree stump', 'A stump shows many rings.', [
+    T('What is growth in the width of a stem called?', 'Secondary thickening'),
+    W('Explain why some rings are narrower than others.', ['less water or colder that year', 'less growth']),
+    W('Distinguish between guttation and transpiration.', ['guttation: liquid drops', 'transpiration: water vapour'])]);
+  ex('pl-ig', 'ig', '8 Transport in plants', 'A potometer', 'The bubble moves 50 mm in a tube 1 mm wide.', [
+    W('Calculate the volume of water taken up.', ['π × 0.5² × 50', '39.3 mm³']),
+    W('State and explain the effect of wind.', ['faster uptake', 'water vapour blown away so steeper gradient']),
+    T('Name the tissue that carries sucrose.', 'Phloem')]);
+  ex('pl-10t', '10', 'Plant and animal tissues', 'Tissues', 'A table lists tissues and their uses.', [
+    T('Which plant tissue stores food in thin-walled cells?', 'Parenchyma'),
+    W('Give ONE use of stem cells and ONE ethical concern.', ['repair tissue', 'use of embryos']),
+    W('State ONE safety check for donated blood.', ['tested for HIV or hepatitis', 'matched blood group'], 1)]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

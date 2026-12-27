@@ -73,10 +73,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `plantdeep` Plant transport, support and tissues (with `transpiration`, `tissues`)
 
-- IG 8 Transport in plants: lignin; root cortex; transpiration pull
-- EG Transport, plants and humans: cohesion and transpiration pull
-- C10 Plant and animal tissues: parenchyma; traditional healers; blood transfusion
-- C10 Support and transport in plants: secondary thickening; annual rings; guttation; capillarity; root pressure; transpiration pull
+- Nothing left: every point is in the app.
 
 ## `flowers` Flowers, seeds and plant groups (with `plantrepro`)
 
@@ -149,4 +146,4 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `foodkeeping` Keeping food (with `foodprocess`)
 
-- C6 Food processing: freezing; pickling; indigenous ways
+- C6 Food processing: freezing; pickling
