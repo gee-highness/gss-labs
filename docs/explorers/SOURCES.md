@@ -21,3 +21,10 @@ Other pages were found by web search and checked from the search summary only, u
 - Lightning, flood and fire advice: P https://www.weather.gov/safety/lightning ; https://www.redcross.org.uk/get-help/prepare-for-emergencies ; https://www.ready.gov/kids
 - Earthquake drop, cover, hold on: P https://www.ready.gov/earthquakes ; https://www.shakeout.org/dropcoverholdon/
 - Weather, seasons, shearing, dipping, migration as topics: P CAPS
+
+## animalsort
+- Bird, reptile, insect and pet features; life cycles; camouflage: P CAPS (birds, reptiles, insects, pets, life cycles).
+- Spiders have eight legs and are not insects; insects have six legs and three body parts: P https://www.amnh.org/explore/ology ; https://australian.museum/learn/animals/insects/
+- Zebra stripes and biting flies (still studied, so "may"): P https://www.nature.com/articles/s41598-018-36657-2 (Caro and others); https://www.bbc.com/news/science-environment-47315418
+- Giraffe tallest land animal; elephants eat plants, calves drink milk; hippos rest in water: P https://www.sanbi.org ; https://nationalzoo.si.edu/animals
+- Malaria is spread by some mosquitoes: P https://www.who.int/news-room/fact-sheets/detail/malaria ; CAPS
