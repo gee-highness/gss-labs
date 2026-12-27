@@ -17,3 +17,4 @@ No teacher has checked anything here.
 - [x] money: Money, tax and exchange (10 exam questions)
 - [x] growth: Growth and decay (10 exam questions)
 - [x] annuity: Annuities and loans (4 exam questions)
+- [x] powers: Powers, roots and standard form (13 exam questions)
