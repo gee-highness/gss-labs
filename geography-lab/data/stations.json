@@ -1,0 +1,7 @@
+{"note":"Weather station normals used instead of the NASA grid. Source: WMO World Weather Information Service (worldweather.wmo.int, cities 912 and 913), supplied by the Eswatini Meteorological Service. Read 2026-12-27. temp = (mean daily maximum + mean daily minimum) / 2. yearRain is the total of the published monthly rainfall.",
+"places":{
+"Mbabane":{"src":"Mbabane weather station, 1961-1990 (World Meteorological Organization). Temperature is halfway between the average day high and night low.","yearRain":1441.7,
+"max":[24.9,24.5,24.1,22.6,21.4,19.3,19.8,21.3,23.2,22.8,22.5,23.7],"min":[14.9,14.5,13.4,11.0,7.9,4.7,4.6,6.6,9.5,11.3,12.9,14.2],"rain":[253.2,224.6,151.6,87.9,33.8,19.4,20.1,35.1,69.4,141.9,197.8,206.9]},
+"Manzini":{"src":"Manzini weather station, 1961-1990 (World Meteorological Organization). Temperature is halfway between the average day high and night low.","yearRain":922.5,
+"max":[28.5,28.1,27.3,25.8,24.4,22.4,22.6,23.9,25.6,25.7,26.5,28.2],"min":[18.6,18.6,17.7,15.1,12.0,8.9,9.1,10.7,13.3,14.9,16.3,17.9],"rain":[138.6,141.6,103.2,64.5,17.9,8.3,12.1,23.6,55.9,108.3,131.7,117.4]}
+}}

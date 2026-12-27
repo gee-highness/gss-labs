@@ -14,6 +14,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 
 ## Plans
 - [x] Every plan checked against the app (27 December 2026); `docs/PLANS.md` says which are current and what is next
+- [x] Geography Lab moved into this repository, `geography-lab/` (owner, 27 December 2026)
 - [x] Little Explorers is offered on the opening screen (27 December 2026)
 - [ ] After all labs are built: also package one app for each age band (Little Explorers, primary, high school, adult), beside the subject apps (owner, 27 December 2026)
 - [ ] LAST, only after every lab and every age app is built: redo the website download page as well as it can be done, using the design references the owner forked on GitHub (`.claude/skills/gss-design/references/repos.md`) (owner, 27 December 2026)

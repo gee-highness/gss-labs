@@ -1,0 +1,5 @@
+dist/
+.scorm-stage/
+*.zip
+/src-tauri/target
+/src-tauri/gen
