@@ -10,8 +10,9 @@ No teacher has checked anything here.
 
 - [ ] A subject teacher checks each grade, including the marking guides.
 - [ ] IEB: compare with the IEB's own assessment guideline (not obtained).
-- [ ] Not included yet: Grades R to 3, Additional Mathematics 0606, Technical Mathematics.
+- [ ] Not included yet: Grades R to 3, Additional Mathematics 0606.
 - [x] CAPS Mathematical Literacy Grades 10-12: 10 labs, every section of the seven topics has a question
+- [x] CAPS Technical Mathematics Grades 10-12: reused questions plus 3 labs
 - [ ] Mathematical Literacy practice papers; sources for its items; a teacher check
 - [ ] Release: merge to main publishes the website; a tag `math-v*` publishes the offline copy.
 

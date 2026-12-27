@@ -162,3 +162,33 @@ lit|12|Data handling|collecting, classifying and organising data >litcollect;sum
 lit|10|Probability|expressions of probability >litexpress;prediction >litpredict;representations for possible outcomes >litoutcomes
 lit|11|Probability|expressions of probability >litexpress;prediction >litpredict;representations for possible outcomes >litoutcomes
 lit|12|Probability|expressions of probability >litexpress;prediction >litpredict;representations for possible outcomes >litoutcomes;evaluating expressions involving probability >litevaluate
+# South Africa CAPS Technical Mathematics, Grades 10-12: topics from sections 2.5 and 3.2.2.
+tm|10|Number systems|the real number system: natural to irrational >realnums;round to 10, 100, 1 000 >round;binary numbers >tmbinary
+tm|10|Exponents and algebraic expressions|laws of exponents with rational exponents >indexfrac;multiply and divide by monomials >expand;factorise trinomials, grouping, sum and difference of cubes >factorcubes;simplify algebraic fractions >algfrac
+tm|10|Equations and inequalities|equations by factorisation: product of factors is 0 >quadratic;linear inequalities >inequality;simultaneous equations >simul;linear and literal equations >subject
+tm|10|Trigonometry|ratios in right triangles >trigratio;special angles and reciprocals >trigspecial;ratios from 0 to 360 degrees >trigquad;problems in two dimensions >trigsolve
+tm|10|Functions and graphs|linear and quadratic functions, shifts and stretches >parabola;hyperbola and exponential graphs >hyperbola;sine, cosine, tangent graphs >trigraph
+tm|10|Euclidean geometry|angles with parallel and intersecting lines >parallel;mid-point theorem >midpointthm;quadrilaterals >quads
+tm|10|Analytical geometry|distance, gradient and mid-point >distance;parallel and perpendicular lines >perp
+tm|10|Circles, angles and angular movement|radians and degrees >tmradian
+tm|10|Finance and growth|simple and compound growth, hire purchase, inflation >growth
+tm|10|Mensuration|volume and surface area with spheres, pyramids, cones >solidsvol
+tm|11|Exponents, surds and logarithms|laws of exponents with rational exponents >indexfrac;simple surds >surds;logarithms >logs
+tm|11|Equations and inequalities|quadratic inequalities >quadineq;one linear and one quadratic equation >simulquad;quadratic equations and nature of roots >nature;the real number system: natural to irrational >realnums
+tm|11|Analytical geometry|line through two points, parallel or perpendicular >lineeq2;inclination of a line >incline
+tm|11|Functions and graphs|linear and quadratic functions, shifts and stretches >parabola;sine, cosine, tangent graphs >trigraph;average gradient between two points >avggrad
+tm|11|Euclidean geometry|circle theorems and riders >circle;tangent theorems >tangent
+tm|11|Trigonometry|identities >trigid;reduction formulae >reduction;sine, cosine and area rules >sinecos;problems in two dimensions >trigsolve
+tm|11|Circles, angles and angular movement|arcs, sectors and segments >tmarc;angular and circumferential velocity >tmangvel
+tm|11|Finance, growth and decay|straight line and reducing balance depreciation >decay;effective and nominal rates, compounding periods >effective
+tm|11|Mensuration|volume and surface area with spheres, pyramids, cones >solidsvol;mid-ordinate rule >tmmidord
+tm|12|Complex numbers|complex numbers >tmcomplex
+tm|12|Functions and polynomials|definition of a function and inverses >inverse;logarithms >logs;cubic polynomials >cubic;remainder and factor theorems >factorthm
+tm|12|Differential calculus|limits and first principles >limits;rules of differentiation >deriv;tangent equations >tangentline;optimisation and rates of change, motion >optimise
+tm|12|Integration|integrals and areas >tmintegral
+tm|12|Analytical geometry|equation of a circle >circleeq;the ellipse >tmellipse
+tm|12|Euclidean geometry|proportionality theorem >proportional;conditions for congruent and similar triangles >congruent
+tm|12|Trigonometry|identities >trigid;general solutions of equations >trigeq;problems in two and three dimensions >trig3d
+tm|12|Circles, angles and angular movement|arcs, sectors and segments >tmarc;angular and circumferential velocity >tmangvel
+tm|12|Finance, growth and decay|solve for n >findn;effective and nominal rates, compounding periods >effective;annuities, sinking funds and bond repayments >annuity
+tm|12|Mensuration|mid-ordinate rule >tmmidord;volume and surface area with spheres, pyramids, cones >solidsvol
