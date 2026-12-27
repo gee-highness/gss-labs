@@ -12,3 +12,4 @@ No teacher has checked anything here.
 - [x] fractions: Understanding fractions (9 exam questions)
 - [x] fracops: Calculating with fractions (9 exam questions)
 - [x] decimals: Decimals (10 exam questions)
+- [x] percent: Percentages (8 exam questions)
