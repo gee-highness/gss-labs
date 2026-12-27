@@ -63,6 +63,7 @@ if (!GEO) test('deeper labs: every part, button, choice and number works on a sm
   for (const id of ids) {
     await p.evaluate(id => openLab(id), id); await p.waitForTimeout(150);
     const pick = p.locator('#lab-body select[id$="-part"]'); assert.equal(await pick.count(), 1, id + ' has a part picker');
+    assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('[id]')].map(e => e.id).filter((x, i, a) => a.indexOf(x) !== i)), [], id + ' has no two controls with one id');
     for (const part of await pick.locator('option').evaluateAll(o => o.map(x => x.value))) {
       await pick.selectOption(part); const box = p.locator('#lab-body .labsec:not([hidden])').last();
       for (const sel of await box.locator('select').all()) for (const v of await sel.locator('option').evaluateAll(o => o.map(x => x.value))) await sel.selectOption(v);

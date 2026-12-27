@@ -20,10 +20,10 @@
       box.append(table(['Word', 'Meaning'], [['Herbivore', 'eats plants'], ['Carnivore', 'eats animals'], ['Omnivore', 'eats plants and animals'], ['Insectivore', 'eats insects'], ['Scavenger', 'eats animals already dead, such as vultures'], ['Trophic level', 'a feeding step: producers are level 1'], ['Food web', 'many food chains joined']]));
     }],
     ['Pyramids and energy', box => {
-      box.append(field('fw-e', 'Energy in the plants (kJ)', 'number', 10000, { min: 0, max: 1000000, step: 1000 }));
-      const o = out(), run = () => { const e = num('fw-e'); o.replaceChildren(table(['Level', 'Energy (kJ)'], ['producers', 'herbivores', 'first carnivores', 'second carnivores'].map((n, i) => [n, f(energyAt(e, i), 1)])), p('Much energy is lost as heat from respiration, in waste and in parts not eaten. So food chains are short.')); };
+      box.append(field('fw-pe', 'Energy in the plants (kJ)', 'number', 10000, { min: 0, max: 1000000, step: 1000 }));
+      const o = out(), run = () => { const e = num('fw-pe'); o.replaceChildren(table(['Level', 'Energy (kJ)'], ['producers', 'herbivores', 'first carnivores', 'second carnivores'].map((n, i) => [n, f(energyAt(e, i), 1)])), p('Much energy is lost as heat from respiration, in waste and in parts not eaten. So food chains are short.')); };
       box.append(GLH.button('Work it out', run), o, note('A tenth is an average, not a law.')); run();
-      G.choose(box, 'fw-p', 'Pyramid', [['n', 'Pyramid of numbers'], ['b', 'Pyramid of biomass'], ['e', 'Pyramid of energy']], k => { const w = { n: [30, 220, 90], b: [240, 110, 45], e: [260, 90, 30] }[k];
+      G.choose(box, 'fw-pp', 'Pyramid', [['n', 'Pyramid of numbers'], ['b', 'Pyramid of biomass'], ['e', 'Pyramid of energy']], k => { const w = { n: [30, 220, 90], b: [240, 110, 45], e: [260, 90, 30] }[k];
         return [art('Three bars, one for each trophic level', 390, 130, ...w.map((v, i) => shape('rect', { x: 140 - v / 2, y: 90 - i * 40, width: v, height: 36 })), ...['producers', 'herbivores', 'carnivores'].map((t, i) => txt(284, 113 - i * 40, t))), p({ n: 'Counts the organisms. It can be narrow at the bottom: one big tree feeds many insects.', b: 'The dry mass at each level. It usually narrows upwards.', e: 'The energy passed through each level in a year. It can never be upside down.' }[k])]; });
       box.append(p('These are also called food pyramids in ecology.'));
     }],

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Fixed controls that read the wrong box (food web, reproduction, skeleton, photosynthesis, immunity and history of life labs).
 - Strict reread of the new text: unclear and faulty sentences fixed.
 - Diagram questions in the practice papers.
 - Exam questions with labelled diagrams; every practice paper carries some.

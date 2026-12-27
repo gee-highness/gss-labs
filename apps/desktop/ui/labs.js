@@ -26,13 +26,13 @@
       say(res, `${ok} of ${t.length} correct. Hydrogen bonds holding the pairs together: ${bonds}.`);
     }
     body.append(section('From DNA to protein', note('The top strand is the coding strand. The template strand is its complement. mRNA matches the coding strand, with U instead of T. Each codon of three letters is one amino acid.'), button('Transcribe and translate the top strand', async () => {
-      const o = $('d-out'); o.replaceChildren();
+      const o = $('dna-out'); o.replaceChildren();
       try {
         const r = await api('central_dogma', { dna: val('d-top') });
         o.append(h('div', { class: 'mono' }, 'Coding   5’ ' + val('d-top').toUpperCase() + ' 3’'), h('div', { class: 'mono' }, 'Template 3’ ' + r.template + ' 5’'), h('div', { class: 'mono' }, 'mRNA     5’ ' + r.mrna + ' 3’'),
           table(['Codon (mRNA)', 'Amino acid', 'Letter'], r.codons.map(c => [c.mrna, `${c.short} (${c.name})`, c.letter])), say(o, 'Protein: ' + r.protein));
       } catch (e) { fail(o, e); }
-    }), h('div', { id: 'd-out', class: 'out', 'aria-live': 'polite' })));
+    }), h('div', { id: 'dna-out', class: 'out', 'aria-live': 'polite' })));
     // replication
     const rep = h('div', {}); const mst = h('div', {});
     body.append(section('DNA replication is semi-conservative', note('Each new DNA molecule keeps one old strand (dark) and gets one new strand (light). Press the button to copy again.'), button('Replicate', () => { gen = Math.min(gen + 1, 4); drawRep(); }), button('Start again', () => { gen = 0; drawRep(); }), rep, mst));

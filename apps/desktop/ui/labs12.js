@@ -203,7 +203,7 @@
     }],
     ['Antibodies and memory', box => {
       box.append(p('An antigen is a marker on the surface of a germ. Lymphocytes make antibodies. Each antibody has a shape that fits one antigen.'));
-      const o = out(), cv = canvas('im-cv', 700, 220, 'Antibody level after a first and a second infection');
+      const o = out(), cv = canvas('imm-cv', 700, 220, 'Antibody level after a first and a second infection');
       box.append(field('im-mem', 'Source of protection', 'select', 'active', { options: [['active', 'Active: your own body makes antibodies'], ['passive', 'Passive: ready-made antibodies are given']] }), o, cv);
       const run = () => { const active = GLH.val('im-mem') === 'active', xs = Array.from({ length: 101 }, (_, i) => i);
         const up = (d, at, peak, rise, fall) => d < at ? 0 : peak * (1 - Math.exp(-(d - at) / rise)) * Math.exp(-Math.max(0, d - at - 3 * rise) / fall);
@@ -438,9 +438,9 @@
         p('Humans use internal fertilisation: sperm meet the egg inside the body, which protects them from drying out.'));
     }],
     ['The 28-day cycle', box => {
-      box.append(p('Hormones run the menstrual cycle. 28 days is an average; many healthy cycles are longer or shorter.'), h('div', { class: 'row' }, field('rp-d', 'Day of the cycle (1 to 28)', 'number', 14, { min: 1, max: 28, step: 1 }), field('rp-p', 'An embryo implants', 'check', false)));
-      const o = out(), cv = canvas('rp-cv', 700, 240, 'Model hormone levels over one cycle');
-      const run = () => { const d = num('rp-d'), preg = GLH.val('rp-p'), xs = Array.from({ length: 281 }, (_, i) => i / 10), s = (name, k, color) => ({ name, color, xs, ys: xs.map(x => cycle(x, preg)[k]), width: 2 });
+      box.append(p('Hormones run the menstrual cycle. 28 days is an average; many healthy cycles are longer or shorter.'), h('div', { class: 'row' }, field('rpd-d', 'Day of the cycle (1 to 28)', 'number', 14, { min: 1, max: 28, step: 1 }), field('rpd-p', 'An embryo implants', 'check', false)));
+      const o = out(), cv = canvas('rpd-cv', 700, 240, 'Model hormone levels over one cycle');
+      const run = () => { const d = num('rpd-d'), preg = GLH.val('rpd-p'), xs = Array.from({ length: 281 }, (_, i) => i / 10), s = (name, k, color) => ({ name, color, xs, ys: xs.map(x => cycle(x, preg)[k]), width: 2 });
         lineChart(cv, [s('FSH', 'fsh', C.blue), s('LH', 'lh', C.red), s('oestrogen', 'oes', C.green), s('progesterone', 'pro', C.orange)], { ymin: 0, ymax: 110, xmax: 28, xlabel: 'day' });
         o.replaceChildren(p(d <= 5 ? 'Menstruation: the lining of the uterus is shed. FSH starts a follicle growing.' : d < 13 ? 'The follicle makes oestrogen, which rebuilds the lining.' : d <= 14 ? 'A surge of LH releases the egg: ovulation.' : preg ? 'The corpus luteum keeps making progesterone, so the lining stays. No period.' : d < 25 ? 'The corpus luteum makes progesterone, which keeps the lining thick.' : 'With no embryo, progesterone falls and the lining will be shed.')); };
       box.append(GLH.button('Show the day', run), o, cv, note('Shapes only, to compare the timing. These are not measured amounts.')); box._show = run; run();
@@ -478,8 +478,8 @@
       box.append(p('Muscles can only pull, never push. So they work in pairs. To bend the elbow the biceps contracts and the triceps relaxes. To straighten it, they swap.'));
     }],
     ['Lift with the arm', box => {
-      box.append(h('div', { class: 'row' }, field('sk-l', 'Weight held in the hand (N)', 'number', 20, { min: 0, max: 200, step: 5 }), field('sk-ld', 'Hand to elbow (cm)', 'number', 32, { min: 20, max: 50, step: 1 }), field('sk-ed', 'Biceps to elbow (cm)', 'number', 4, { min: 2, max: 8, step: 0.5 })));
-      const o = out(), run = () => { const e = effort(num('sk-l'), num('sk-ld'), num('sk-ed')); o.replaceChildren(p('The biceps must pull with about ' + f(e, 0) + ' N. Effort × its distance = load × its distance.')); };
+      box.append(h('div', { class: 'row' }, field('skd-l', 'Weight held in the hand (N)', 'number', 20, { min: 0, max: 200, step: 5 }), field('skd-ld', 'Hand to elbow (cm)', 'number', 32, { min: 20, max: 50, step: 1 }), field('sk-ed', 'Biceps to elbow (cm)', 'number', 4, { min: 2, max: 8, step: 0.5 })));
+      const o = out(), run = () => { const e = effort(num('skd-l'), num('skd-ld'), num('sk-ed')); o.replaceChildren(p('The biceps must pull with about ' + f(e, 0) + ' N. Effort × its distance = load × its distance.')); };
       box.append(GLH.button('Work it out', run), o, note('The weight of the arm itself is left out.')); run();
     }],
     ['Bone and joint illness', box => box.append(table(['Illness', 'What happens', 'What helps'], [['Rickets', 'soft, bending bones in children', 'vitamin D and calcium'], ['Osteoporosis', 'thin, weak bones that break easily, mostly in older people', 'calcium, vitamin D and weight-bearing exercise'], ['Arthritis', 'painful, swollen or worn joints', 'care from a health worker; gentle movement']]))],

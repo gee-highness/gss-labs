@@ -110,8 +110,8 @@
   G.deepen('photosynthesis', body => G.parts(body, 'ph-part', [
     ['Pondweed in an indicator', box => {
       const tube = shape('path', { d: 'M40 10 V120 a25 25 0 0 0 50 0 V10 Z' });
-      box.append(art('A tube of hydrogencarbonate indicator with pondweed', 130, 160, tube, svg('path', { d: 'M65 140 q-12 -25 0 -45 q12 -20 0 -45 M65 120 l-14 -8 M65 95 l15 -8 M65 70 l-13 -8', stroke: '#1a7f37', 'stroke-width': 4, fill: 'none' })), field('ph-l', 'Light (0 dark to 10 bright)', 'number', 10, { min: 0, max: 10, step: 1 }));
-      const o = out(), run = () => { const l = num('ph-l'), g = gas(l); tube.setAttribute('fill', g > 0.3 ? '#d7bde2' : g < -0.3 ? '#f9e79f' : '#f5b7b1');
+      box.append(art('A tube of hydrogencarbonate indicator with pondweed', 130, 160, tube, svg('path', { d: 'M65 140 q-12 -25 0 -45 q12 -20 0 -45 M65 120 l-14 -8 M65 95 l15 -8 M65 70 l-13 -8', stroke: '#1a7f37', 'stroke-width': 4, fill: 'none' })), field('phd-l', 'Light (0 dark to 10 bright)', 'number', 10, { min: 0, max: 10, step: 1 }));
+      const o = out(), run = () => { const l = num('phd-l'), g = gas(l); tube.setAttribute('fill', g > 0.3 ? '#d7bde2' : g < -0.3 ? '#f9e79f' : '#f5b7b1');
         o.replaceChildren(p(g > 0.3 ? 'Purple: photosynthesis takes in more carbon dioxide than respiration gives out.' : g < -0.3 ? 'Yellow: respiration gives out more carbon dioxide than photosynthesis takes in.' : 'Red: the two are in balance.'), p('The plant respires all the time, in light and in dark.')); };
       box.append(GLH.button('Check the tube', run), o, note('Start with red indicator. A model: real tubes take time to change.')); run();
     }],
