@@ -41,22 +41,15 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `humanrepro` Human reproduction in full (with `reproduction`, `vertrepro`)
 
-- IG 16 Reproduction: scrotum; sperm duct; prostate gland; cervix; acrosome; umbilical cord
-- EG Reproduction, birth control, HIV and STIs: sperm and ovum adaptations; ante-natal care; stages of birth; rhythm and withdrawal; spermicide; pill, injection, implant; vasectomy; artificial insemination; surrogacy; fertility drugs; gonorrhoea; male circumcision; mother to child transmission
-- C7 Sexual reproduction: contraception
-- C9 Human reproduction: secondary sexual characteristics; scrotum; sperm duct; 40 weeks; contraceptives
-- C12 Meiosis: gametogenesis
-- C12 Reproduction in vertebrates: internal fertilisation
-- C12 Human reproduction: prostate gland; epididymis; spermatogenesis; oogenesis; Graafian follicle; corpus luteum; zygote to blastocyst; gestation; umbilical cord; amnion and chorion; contraception
+- EG Reproduction, birth control, HIV and STIs: stages of birth
 
 ## `skeletondeep` Skeleton, joints and movement (with `skeleton`, `bones`)
 
-- C5 Skeletons: shoulder blades and hips
 - C10 Support in animals: hydrostatic skeleton; exoskeleton; endoskeleton; mineral storage; ball and socket; hinge; pivot; gliding; myofibrils; osteoporosis; arthritis
 
 ## `bodysystems` Body systems at a glance (new, Grade 9)
 
-- C9 Body systems: digestive system; respiratory system; reproductive system; ulcers; arthritis; osteoporosis; infertility; foetal alcohol syndrome
+- C9 Body systems: digestive system; respiratory system; reproductive system; ulcers; arthritis; osteoporosis; foetal alcohol syndrome
 
 ## `enzymedeep` Enzymes and useful microbes (with `enzyme`, `biotech`)
 
@@ -89,9 +82,9 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `plantdeep` Plant transport, support and tissues (with `transpiration`, `tissues`)
 
-- IG 8 Transport in plants: lignin; root cortex; transpiration pull; source and sink
+- IG 8 Transport in plants: lignin; root cortex; transpiration pull
 - EG Transport, plants and humans: cohesion and transpiration pull
-- C10 Plant and animal tissues: parenchyma; IVF; traditional healers; blood transfusion
+- C10 Plant and animal tissues: parenchyma; traditional healers; blood transfusion
 - C10 Support and transport in plants: secondary thickening; annual rings; guttation; capillarity; root pressure; transpiration pull
 
 ## `flowers` Flowers, seeds and plant groups (with `plantrepro`)
@@ -127,7 +120,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `impact` Human impact and conservation (with `pollution`)
 
-- IG 20 Human influences on ecosystems: monoculture; intensive livestock; habitat destruction; non-biodegradable plastic; fish stocks: quotas, mesh, closed seasons; captive breeding; AI and IVF
+- IG 20 Human influences on ecosystems: monoculture; intensive livestock; habitat destruction; non-biodegradable plastic; fish stocks: quotas, mesh, closed seasons; captive breeding
 - EG Biodiversity: habitat change; alien invasive species; wild fires; soil erosion
 - EG Pollution: oxides of nitrogen
 - EG Conservation: non-renewable resources; captive breeding; education

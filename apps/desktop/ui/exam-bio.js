@@ -172,6 +172,30 @@
     W('Distinguish between Type 1 and Type 2 diabetes.', ['Type 1: little or no insulin made', 'Type 2: cells respond poorly to insulin']),
     T('What is the organ a hormone acts on called?', 'Target organ'),
     W('Give ONE harmful effect of sniffing glue and ONE of heroin.', ['glue: brain or organ damage', 'heroin: addiction or stops breathing'])]);
+  lesson('humanrepro', 'reproduction', 'From gametes to birth', { EGCSE: '13', IGCSE: '16', CAPS: 'Gr 12 human reproduction' },
+    ['Sperm are made in the testes and eggs in the ovaries, by meiosis.', 'FSH, LH, oestrogen and progesterone run the menstrual cycle.', 'The placenta passes materials between mother and baby without mixing their blood.'],
+    [['Which hormone surge releases the egg?', 'LH', 'progesterone', 'testosterone', 'adrenaline', 'LH causes ovulation.'], ['Which method also lowers the risk of HIV?', 'condom', 'pill', 'implant', 'rhythm', 'It is a barrier.']],
+    ['Explain why progesterone stays high if a woman becomes pregnant.', 'The corpus luteum stays and keeps making progesterone. This keeps the lining of the uterus thick so the embryo can stay.', ['corpus luteum stays', 'lining kept thick']]);
+  ex('rp-12', '12', 'Human reproduction', 'The cycle', 'A graph shows four hormones over 28 days.', [
+    W('State the job of FSH and of LH.', ['FSH: follicle grows', 'LH: ovulation and corpus luteum forms']),
+    W('Name the structure that releases the egg and what it becomes.', ['Graafian follicle', 'corpus luteum']),
+    W('Describe TWO ways a sperm is suited to its job.', ['tail', 'mitochondria', 'acrosome enzymes'], 2)]);
+  ex('rp-ig', 'ig', '16 Reproduction', 'Pregnancy', 'A baby grows in the uterus.', [
+    W('Name TWO substances that pass from mother to fetus across the placenta.', ['oxygen', 'glucose or amino acids', 'antibodies', 'water'], 2),
+    T('What protects the fetus from bumps?', 'Amniotic fluid'),
+    W('Explain why a pregnant woman should not drink alcohol.', ['alcohol crosses the placenta', 'harms the growth of the baby'])]);
+  ex('rp-eg', '45', 'Reproduction, birth control, HIV and STIs', 'Planning a family', 'A couple visit a clinic.', [
+    W('Explain how the contraceptive pill works.', ['hormones', 'stop ovulation']),
+    W('Give ONE method of surgery for a man and state how it works.', ['vasectomy', 'sperm ducts cut and tied']),
+    W('State TWO ways HIV can pass from mother to child.', ['pregnancy', 'birth', 'breast milk'], 2)]);
+  ex('rp-9', '9', 'Human reproduction', 'Growing up', 'A class learns about puberty.', [
+    T('What is the name for the time when the body becomes able to reproduce?', 'Puberty'),
+    W('Name ONE change in boys and ONE in girls.', ['boys: voice deepens or facial hair', 'girls: breasts or periods']),
+    MC('About how long does a pregnancy last?', ['40 weeks', '4 weeks', '20 weeks', '80 weeks'], 'About nine months.')]);
+  ex('rp-12v', '12', 'Reproduction in vertebrates', 'Where fertilisation happens', 'Frogs release eggs into water. Humans do not.', [
+    T('Name the type of fertilisation in humans.', 'Internal'),
+    W('Give ONE advantage of internal fertilisation.', ['gametes do not dry out', 'higher chance of meeting'], 1),
+    W('Name the two kinds of gametogenesis.', ['spermatogenesis', 'oogenesis'])]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();
