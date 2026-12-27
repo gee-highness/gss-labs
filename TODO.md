@@ -47,8 +47,8 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [x] `lifehistorydeep` History of life (with `lifehistory`, `timeline`)
 - [x] `humanevodeep` Human evolution and the Cradle (with `humanevo`)
 - [x] `selectiondeep` Species and evidence for evolution (with `selection`)
-- [ ] `dnadeep` DNA: its story and parts (with `dna`)
-- [ ] `foodkeeping` Keeping food (with `foodprocess`)
+- [x] `dnadeep` DNA: its story and parts (with `dna`)
+- [x] `foodkeeping` Keeping food (with `foodprocess`)
 
 ### Exam practice
 - [ ] Three exam-style questions for every topic, tagged with grade and topic

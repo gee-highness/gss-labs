@@ -117,7 +117,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `dnadeep` DNA: its story and parts (with `dna`)
 
-- C12 Genetics and inheritance: paternity testing
+- Nothing left: every point is in the app.
 
 ## `foodkeeping` Keeping food (with `foodprocess`)
 

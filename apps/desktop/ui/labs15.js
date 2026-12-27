@@ -62,4 +62,35 @@
     ['Ideas about change', box => box.append(table(['Idea', 'Says'], [['Lamarck', 'features gained in life are passed on. Evidence does not support this for changes made by use.'], ['Darwin: gradual change', 'small changes add up slowly by natural selection'], ['Punctuated equilibrium', 'long times of little change, broken by short times of fast change']]), p('A theory in science is a well tested explanation. It is not a guess.'))],
     ['Evidence', box => box.append(table(['Evidence', 'What it shows'], [['Fossils', 'forms change over time'], ['Modification by descent', 'a whale flipper and a human arm have the same bones, changed'], ['Biogeography', 'island species are like those on the nearest mainland'], ['DNA', 'close relatives have more alike sequences']]), p('An adaptive feature is an inherited feature that helps a living thing survive and breed where it lives.'))],
   ], 'Species and evidence'));
+
+  // dnadeep: ways to share out chromosome pairs, before crossing over
+  const mixes = pairs => 2 ** pairs;
+  M.dna = { mixes };
+  G.deepen('dna', body => G.parts(body, 'dn-part', [
+    ['Build a nucleotide', box => {
+      const label = txt(200, 70, '');
+      box.append(art('A nucleotide: a phosphate joined to a sugar, joined to a base', 300, 115, shape('circle', { cx: 35, cy: 40, r: 22 }), txt(8, 90, 'phosphate'), line(56, 45, 100, 60), shape('path', { d: 'M100 60 L130 30 L165 55 L150 92 L112 92 Z' }), txt(112, 108, 'sugar'), line(165, 58, 185, 62), shape('rect', { x: 185, y: 45, width: 90, height: 40, rx: 6 }), label));
+      G.choose(box, 'dn-b', 'Base', [['A', 'Adenine'], ['T', 'Thymine'], ['G', 'Guanine'], ['C', 'Cytosine']], k => { label.textContent = 'base ' + k; return p('In double-stranded DNA, ' + k + ' pairs with ' + { A: 'T', T: 'A', G: 'C', C: 'G' }[k] + '.'); });
+      box.append(p('Much of our DNA does not code for proteins. This non-coding DNA includes switches that control genes, so it is not useless.'));
+    }],
+    ['Who found the shape', box => G.steps(box, [['Franklin', 'Rosalind Franklin took sharp X-ray pictures of DNA in London. They showed a helix.'], ['Wilkins', 'Maurice Wilkins worked in the same laboratory. He showed one of her pictures to Watson without her knowing.'], ['Watson and Crick', 'James Watson and Francis Crick built the double helix model in 1953, using this and other data.'], ['The prize', 'Watson, Crick and Wilkins shared a Nobel Prize in 1962. Franklin had died in 1958, and the prize is not given after death. Her part is now widely credited.']])],
+    ['Paternity testing', box => {
+      const g = svg('g', {}); box.append(art('DNA bands of a mother, a child and two men', 320, 170, ...['mother', 'child', 'man 1', 'man 2'].map((t, i) => txt(20 + i * 80, 18, t)), g));
+      [[35, 80, 110], [35, 65, 125], [65, 95, 125], [50, 100, 145]].forEach((ys, i) => ys.forEach(y => g.append(shape('rect', { x: 20 + i * 80, y: y + 10, width: 44, height: 7, fill: i === 1 ? '#e08a00' : '#3a5a8c' }))));
+      box.append(p('Every band of a child comes from the mother or the father. This family is invented.'));
+      G.choose(box, 'dn-f', 'Check', [['1', 'Man 1'], ['2', 'Man 2']], k => p(k === '1' ? 'Two bands of the child do not come from the mother. Man 1 has both, so he could be the father.' : 'Man 2 has neither of those bands, so he is not the father.'));
+    }],
+    ['Mixing and inheritance', box => {
+      box.append(field('dn-n', 'Pairs of chromosomes', 'number', 23, { min: 1, max: 40, step: 1 }));
+      const o = out(), run = () => o.replaceChildren(p('Ways to share them into one egg or sperm: ' + f(mixes(num('dn-n')), 0) + '. Crossing over adds more.')); box.append(GLH.button('Count the mixes', run), o); run();
+      box.append(p('A pure-breeding organism has two identical alleles, so its offspring keep the feature.'), p('Some genes raise the risk of cancers such as prostate cancer. Age and family history matter too. A health worker can advise on testing.'));
+    }],
+  ], 'DNA story and parts'));
+
+  // foodkeeping
+  G.deepen('foodprocess', body => G.parts(body, 'fk-part', [['Make food last', box => {
+    box.append(p('Germs make food go bad. They like warmth and water.'));
+    G.choose(box, 'fk-m', 'How to keep it', [['none', 'Leave it out, warm'], ['fridge', 'Fridge'], ['fr', 'Freezing'], ['dry', 'Drying'], ['salt', 'Salting'], ['pick', 'Pickling'], ['fer', 'Fermenting']], k => table(['Lasts about', 'Why'], [{ none: ['less than a day', 'Germs grow fast.'], fridge: ['a few days', 'Cold slows germs.'], fr: ['months', 'Freezing stops most germs growing. It does not kill them all.'], dry: ['months', 'Germs need water. Mealies and biltong are dried.'], salt: ['weeks or months', 'Salt draws water out of germs.'], pick: ['months', 'Vinegar is acid. Atchar is one example.'], fer: ['some days', 'Good germs make acid. Emasi is made this way.'] }[k]]));
+    box.append(p('Biltong, dried beans and emasi are local ways to keep food.'), note('Times are rough. Throw away food that smells or looks bad.'));
+  }]], 'Keeping food'));
 })();
