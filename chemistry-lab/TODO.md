@@ -15,3 +15,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] covalent: Covalent bonds (6 exam questions)
 - [x] reactions: Physical or chemical change? (6 exam questions)
 - [x] acids: Acids and bases (9 exam questions)
+- [x] rate: Speed of reactions (7 exam questions)
