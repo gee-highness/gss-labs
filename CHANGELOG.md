@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Sorting living things and the history of life in more detail.
 - New lab on biomes; human impact and conservation in depth.
 - Populations: growth curves, mark-recapture, relationships, succession.
 - Food webs, pyramids, cycles and threats.

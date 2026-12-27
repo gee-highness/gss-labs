@@ -418,6 +418,78 @@
   ex('hi-egc', '45', 'Conservation', 'Rhino', 'A reserve protects rhino.', [
     W('Give TWO ways to conserve rare animals.', ['protected areas', 'anti-poaching', 'captive breeding', 'education'], 2),
     W('Explain why captive breeding helps.', ['increases numbers', 'can return to wild'])]);
+  lesson('classifydeep', 'classify', 'Sorting living things', { EGCSE: '2', CAPS: 'Gr 10 and 11 diversity' },
+    ['We sort living things into seven levels.', 'Animals differ in shape, gut and blood.', 'Some live in only one place.'],
+    [['Which comes just after class?', 'order', 'family', 'genus', 'phylum', 'Order comes before family.'], ['Which has no backbone?', 'snail', 'frog', 'snake', 'bird', 'A snail is a mollusc.']],
+    ['How do indigenous and endemic differ?', 'Indigenous means it belongs in a place by nature. Endemic means it lives there and nowhere else.', ['belongs naturally', 'found nowhere else']]);
+  ex('cy-eg', '45', 'Classification', 'Sorting', 'A table lists a lion, a roundworm and a snail.', [
+    W('Write the levels from class to genus in order.', ['class', 'order', 'family', 'genus']),
+    T('To which group does the roundworm belong?', 'Nematodes'),
+    T('To which group does the snail belong?', 'Molluscs')]);
+  ex('cy-11', '11', 'Animal diversity', 'Body plans', 'A flatworm and an insect are compared.', [
+    W('Define cephalisation.', ['sense organs and nerves in a head']),
+    W('Distinguish between an open and a closed blood system.', ['open: blood bathes organs', 'closed: blood stays in vessels']),
+    MC('A jellyfish has…', ['radial symmetry', 'bilateral symmetry', 'a backbone', 'jointed legs'], 'Radial.')]);
+  ex('cy-7', '7', 'Biodiversity', 'Garden animals', 'A learner finds a beetle, a snail and a pine cone.', [
+    T('What is the hard outer skeleton of a beetle called?', 'Exoskeleton'),
+    W('Name the group of the snail and of the pine tree.', ['mollusc', 'gymnosperm']),
+    MC('Who began the two-part naming system?', ['Linnaeus', 'Darwin', 'Hooke', 'Mendel'], 'Carl Linnaeus.')]);
+  ex('cy-5', '5', 'Plants and animals on Earth', 'In the veld', 'A class sees an aloe, a tortoise and a worm.', [
+    T('What do we call an animal with no backbone?', 'Invertebrate'),
+    W('What does indigenous mean?', ['belongs in this place by nature']),
+    MC('Which has a backbone?', ['tortoise', 'worm', 'snail', 'spider'], 'A tortoise is a vertebrate.')]);
+  ex('cy-4', '4', 'Structures of plants and animals', 'Coats', 'Animals have different coats.', [
+    W('Name the covering of a bird and a fish.', ['bird: feathers', 'fish: scales']),
+    T('What covers a dog?', 'Fur or hair'),
+    W('Give ONE job of a body covering.', ['protects', 'keeps warm', 'keeps water in'], 1)]);
+  lesson('lifehistorydeep', 'lifehistory', 'Deep time', { CAPS: 'Gr 10 history of life' },
+    ['The eras are Palaeozoic, Mesozoic and Cenozoic.', 'Radiometric dating uses half-lives.', 'Continental drift explains matching fossils far apart.'],
+    [['Dinosaurs lived in the…', 'Mesozoic', 'Cenozoic', 'Palaeozoic', 'present day', 'The Mesozoic era.'], ['Carbon-14 can date…', 'a bone 10,000 years old', 'a dinosaur bone', 'volcanic rock', 'a meteorite', 'Its limit is about 50,000 years.']],
+    ['Explain how Lystrosaurus fossils support continental drift.', 'It could not cross wide oceans, yet its fossils are in Africa, India and Antarctica. So these lands were once joined.', ['could not cross ocean', 'land once joined']]);
+  ex('lh-10', '10', 'History of life', 'Karoo rocks', 'Fossils of Lystrosaurus and Glossopteris are found in the Karoo.', [
+    W('A sample has a quarter of its carbon-14 left. How old is it?', ['two half-lives', '11,460 years']),
+    W('Name the THREE eras, oldest first.', ['Palaeozoic', 'Mesozoic', 'Cenozoic'], 3),
+    W('Explain what a transitional fossil shows.', ['features of two groups', 'link in evolution'])]);
+  lesson('humanevodeep', 'humanevo', 'Fossils of southern Africa', { CAPS: 'Gr 12 human evolution' },
+    ['Humans and chimpanzees share an ancestor.', 'South African sites hold many early fossils.', 'Skulls show brain size growing and faces getting flatter.'],
+    [['Who described the Taung child?', 'Raymond Dart', 'Robert Broom', 'Lee Berger', 'Phillip Tobias', 'Dart, in 1924.'], ['Where was Australopithecus sediba found?', 'Malapa', 'Olduvai', 'Laetoli', 'Hadar', 'At Malapa.']],
+    ['Describe two ways an Australopithecus skull differs from a human skull.', 'It has a much smaller brain case and jaws that stick out. The brow is heavier.', ['smaller brain', 'prognathous', 'brow or chin']]);
+  ex('he-12', '12', 'Human evolution', 'The Cradle', 'A table gives fossil sites and dates.', [
+    T('What does prognathism mean?', 'Jaws that stick out'),
+    W('Name TWO South African sites and a fossil from each.', ['Sterkfontein: Mrs Ples or Little Foot', 'Taung: Taung child', 'Malapa: sediba', 'Rising Star: naledi'], 2),
+    W('Explain what the forward position of the hole for the spinal cord shows.', ['head balanced on top', 'walked upright'])]);
+  lesson('selectiondeep', 'selection', 'How species form', { CAPS: 'Gr 12 natural selection', IGCSE: '18' },
+    ['Isolated populations can become different species.', 'Courtship, season and infertile hybrids keep species apart.', 'Populations evolve. Single organisms do not.'],
+    [['A mule is…', 'an infertile hybrid', 'a new species', 'a mutation', 'a clone', 'It cannot breed.'], ['Galápagos finches differ mainly in…', 'beak shape', 'number of legs', 'blood type', 'number of eyes', 'Beaks suit different food.']],
+    ['Explain how a barrier can lead to two species.', 'The groups cannot breed with each other. Selection and mutation change each differently, until they cannot give fertile offspring.', ['no gene flow', 'different selection', 'no fertile offspring']]);
+  ex('sl-12', '12', 'Evolution', 'Island birds', 'Birds on two islands differ in beak and song.', [
+    W('Explain how the song can keep the two apart.', ['courtship differs', 'they do not mate']),
+    W('Distinguish between gradual change and punctuated equilibrium.', ['gradual: slow steady change', 'punctuated: long stable times then rapid change']),
+    T('What is the study of where living things are found?', 'Biogeography')]);
+  ex('sl-ig', 'ig', '18 Variation and selection', 'A desert plant', 'A plant has thick waxy leaves.', [
+    W('Define adaptive feature.', ['inherited feature', 'helps survival and reproduction']),
+    W('Explain how it could become common.', ['variation', 'those with it survive and pass on alleles']),
+    MC('What changes through natural selection?', ['a population', 'one organism in its life', 'a rock', 'the weather'], 'Populations evolve.')]);
+  lesson('dnadeep', 'dna', 'The story of DNA', { CAPS: 'Gr 12 DNA: code of life', IGCSE: '17' },
+    ['A nucleotide has a phosphate, a sugar and a base.', 'Franklin, Wilkins, Watson and Crick all played a part.', 'A child’s DNA bands come from the two parents.'],
+    [['A nucleotide is made of phosphate, sugar and…', 'a base', 'a fat', 'an amino acid', 'a vitamin', 'A base.'], ['Whose X-ray pictures showed a helix?', 'Rosalind Franklin', 'Charles Darwin', 'Gregor Mendel', 'Robert Hooke', 'Franklin.']],
+    ['Explain how DNA bands can show that a man is not the father.', 'A child gets each band from the mother or the father. A band in the child that neither the mother nor the man has means he is not the father.', ['band from mother or father', 'unmatched band']]);
+  ex('dn-12', '12', 'DNA: the code of life', 'The model', 'DNA was described in 1953.', [
+    T('Name the THREE parts of a nucleotide in one line.', 'Phosphate, sugar, base'),
+    W('State the contribution of Franklin and of Watson and Crick.', ['Franklin: X-ray pictures', 'Watson and Crick: double helix model']),
+    W('Give ONE use of non-coding DNA.', ['controls genes', 'makes RNA'], 1)]);
+  ex('dn-eg', '45', 'Inheritance, variation and selection', 'Family traits', 'A farmer keeps pure-breeding white maize.', [
+    W('What does pure-breeding mean?', ['two identical alleles / offspring the same']),
+    T('Name one cancer for which family history raises risk in men.', 'Prostate cancer'),
+    W('Calculate the number of chromosome mixes for 2 pairs.', ['2²', '4'])]);
+  lesson('foodkeeping', 'foodprocess', 'Keeping food', { CAPS: 'Gr 6 food processing' },
+    ['Germs make food go bad.', 'They need warmth and water.', 'Freezing, drying and pickling make food last.'],
+    [['Which takes water out?', 'drying', 'boiling', 'washing', 'cutting', 'Germs need water.'], ['Pickling uses…', 'vinegar', 'air', 'light', 'sand', 'Vinegar is acid.']],
+    ['Why does food last in a freezer?', 'It is very cold, so germs cannot grow.', ['very cold', 'germs stop growing']]);
+  ex('fk-6', '6', 'Food processing', 'Saving food', 'Gogo has many mangoes and much milk.', [
+    W('Name TWO ways to keep the mangoes.', ['dry', 'freeze', 'pickle'], 2),
+    T('What local food is made by fermenting milk?', 'Emasi'),
+    W('Which spoils first: warm wet food or cold dry food?', ['warm wet food'])]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

@@ -101,33 +101,24 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `classifydeep` Sorting living things (with `classify`, `animals`, `parts`, `habitats`)
 
-- EG Classification: order and family; nematodes; molluscs
-- C4 Structures of plants and animals: body covering
-- C5 Plants and animals on Earth: indigenous plants and animals; invertebrates
-- C7 Biodiversity: molluscs
-- C10 Biodiversity and classification: indigenous; Linnaeus
-- C11 Animal diversity: cephalisation; blood system
+- Nothing left: every point is in the app.
 
 ## `lifehistorydeep` History of life (with `lifehistory`, `timeline`)
 
-- C10 History of life: eras: Palaeozoic, Mesozoic, Cenozoic; continental drift; biogeography; 250 million years ago; 65 million years ago; sixth extinction; radiometric dating; relative dating; transitional fossils; Glossopteris; Lystrosaurus; Thrinaxodon; fossil tourism
+- C10 History of life: sixth extinction
 
 ## `humanevodeep` Human evolution and the Cradle (with `humanevo`)
 
-- C12 Human evolution: prognathism; Ardipithecus; Sterkfontein; Kromdraai; Swartkrans; Malapa and sediba; Border Cave and Blombos; Dart, Broom, Tobias, Berger; Rift Valley sites; different views on origins
+- C12 Human evolution: Ardipithecus; Kromdraai; Swartkrans; Border Cave and Blombos; different views on origins
 
 ## `selectiondeep` Species and evidence for evolution (with `selection`)
 
-- IG 18 Variation and selection: adaptive feature
-- C12 Natural selection: fossils, modification by descent, biogeography; punctuated equilibrium; Galapagos finches; breeding at different times; courtship behaviour
+- C12 Natural selection: breeding at different times
 
 ## `dnadeep` DNA: its story and parts (with `dna`)
 
-- IG 17 Inheritance: pure-breeding
-- EG Inheritance, variation and selection: prostate cancer
-- C12 DNA: code of life: Watson and Crick; Franklin and Wilkins; non-coding DNA
 - C12 Genetics and inheritance: paternity testing
 
 ## `foodkeeping` Keeping food (with `foodprocess`)
 
-- C6 Food processing: freezing; pickling
+- Nothing left: every point is in the app.
