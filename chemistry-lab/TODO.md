@@ -5,3 +5,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 ## Labs built
 - [x] atom: Build an atom (9 exam questions)
 - [x] electrons: Electron arrangement (6 exam questions)
+- [x] periodic: The Periodic Table (6 exam questions)
