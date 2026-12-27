@@ -1,0 +1,2 @@
+export default { cases: [[{}, '2 Li + 2 H₂O → 2 LiOH + H₂'], [{ do: 'halogen with a halide', x: 'chlorine', y: 'bromide' }, 'pushes out bromine'], [{ do: 'halogen with a halide', x: 'bromine', y: 'chloride' }, 'no reaction'], [{ do: 'noble gas' }, 'full outer shells']],
+  a: [{ s: 'hydrogen' }, { s: 'it increases' }, { s: 'no' }, { s: 'it decreases' }, { s: 'they have full outer shells' }, { s: 'they are coloured' }], cp: [null, null] };
