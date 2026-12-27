@@ -25,7 +25,9 @@ The method is Genome Lab's (`../../docs/BUILD_PLAN.md`). A lab is done when it p
 
 | CAPS Mathematical Literacy, Grades 10-12 | CAPS | 2011, current | https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf |
 
-Open: Additional Mathematics and Technical Mathematics are not covered. Mathematical Literacy is built (labs `lit...`), without its own practice papers yet.
+| CAPS Technical Mathematics, Grades 10-12 | CAPS | current | https://www.education.gov.za/LinkClick.aspx?fileticket=baoY_t3ZgsA%3D&tabid=570&portalid=0&mid=1558 |
+
+Technical Mathematics reuses CAPS questions through `ui/tech.js`, with three labs of its own (`tm...`). Open: Additional Mathematics is not covered. Mathematical Literacy is built (labs `lit...`), without its own practice papers yet.
 
 ## The labs
 
@@ -436,6 +438,24 @@ Open: Additional Mathematics and Technical Mathematics are not covered. Mathemat
 - Model: wanted ÷ all; expected = tries × chance
 - Case: 1 of 6 is about 0.167
 - Traps: past tosses do not change the next one; no gambling advice
+
+**`tmnumbers` Binary and complex numbers**
+- Teaches: tmbinary tmcomplex
+- Model: base 2; (a+bi)(c+di)
+- Case: 13 is 1101 in binary
+- Traps: i squared is −1
+
+**`tmcircles` Radians, turning speed and mid-ordinates**
+- Teaches: tmradian tmarc tmangvel tmmidord
+- Model: s = rθ, A = r²θ/2, ω = 2πn, v = ωr, mid-ordinate area
+- Case: radius 0.5 and 90 degrees gives an arc of 0.785
+- Traps: θ must be in radians
+
+**`tmcalculus` Integrals and ellipses**
+- Teaches: tmintegral tmellipse
+- Model: F(hi) − F(lo); x²/a² + y²/b² = 1
+- Case: x² from 0 to 3 gives 9
+- Traps: area below the axis is negative
 
 ## Mistakes made while building, and what stops each
 
