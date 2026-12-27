@@ -10,3 +10,4 @@ No teacher has checked anything here.
 - [x] realnums: Kinds of numbers (6 exam questions)
 - [x] integers: Negative numbers (6 exam questions)
 - [x] fractions: Understanding fractions (9 exam questions)
+- [x] fracops: Calculating with fractions (9 exam questions)
