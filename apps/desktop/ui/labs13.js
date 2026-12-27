@@ -139,4 +139,30 @@
     ['Plant and animal tissues', box => box.append(table(['Plant tissue', 'Job'], [['Parenchyma', 'thin-walled cells for storage and filling'], ['Collenchyma', 'living support with thicker corners'], ['Sclerenchyma', 'dead, thick walls for strength'], ['Meristem', 'cells that divide, at tips and in the cambium']]), table(['Animal tissue', 'Job'], [['Epithelium', 'covers and lines'], ['Connective', 'joins and supports; blood, bone, cartilage'], ['Muscle', 'contracts'], ['Nerve', 'carries impulses']]))],
     ['Tissues in use', box => box.append(table(['Use', 'What happens', 'Points to discuss'], [['Stem cell research', 'cells that can become many tissues are studied to repair damage', 'use of embryos; most treatments are still research'], ['IVF', 'egg and sperm join in a laboratory', 'cost, extra embryos'], ['Blood transfusion', 'blood or blood parts from a donor are given', 'blood must match and be tested for infections'], ['Traditional healers', 'many people use plant and animal materials with their knowledge', 'respect this knowledge; safety and doses need testing, and some species are over-collected']]), note('For learning only. No claim is made that any remedy cures.'))],
   ], 'More on tissues'));
+
+  // flowers
+  const selfPollination = (samePlant) => samePlant;
+  M.flowers = { selfPollination };
+  G.deepen('plantrepro', body => G.parts(body, 'fl-part', [
+    ['Take a flower apart', box => {
+      const o = {}, put = (k, el) => (o[k] = el);
+      box.append(art('A flower: petals, sepals, stamens with anther and filament, and a carpel with stigma, style, ovary and ovule', 320, 250,
+        put('pet', shape('path', { d: 'M160 190 Q30 160 45 60 Q120 75 160 190 Q200 75 275 60 Q290 160 160 190 Z', fill: '#f5b7b1' })), put('sep', shape('path', { d: 'M160 205 Q105 215 90 175 Q135 172 160 195 Q185 172 230 175 Q215 215 160 205 Z', fill: '#8cc56b' })),
+        put('sta', svg('path', { d: 'M145 185 L105 75 M175 185 L215 75', stroke: G.INK, 'stroke-width': 4, fill: 'none' })), shape('ellipse', { cx: 103, cy: 68, rx: 11, ry: 15, fill: '#f4d03f' }), shape('ellipse', { cx: 217, cy: 68, rx: 11, ry: 15, fill: '#f4d03f' }),
+        put('car', shape('path', { d: 'M150 60 h20 l-6 8 v80 q22 14 20 36 q-24 16 -48 0 q-2 -22 20 -36 v-80 Z', fill: '#a9d18e' })), put('ovu', shape('circle', { cx: 160, cy: 172, r: 8, fill: '#fff' })),
+        txt(8, 40, 'petal'), line(36, 44, 62, 70), txt(10, 215, 'sepal'), line(46, 210, 100, 190), txt(58, 30, 'anther'), line(82, 34, 100, 56), txt(60, 130, 'filament'), line(108, 126, 124, 128), txt(182, 46, 'stigma'), line(182, 48, 168, 62), txt(188, 120, 'style'), line(186, 116, 165, 112), txt(230, 190, 'ovary'), line(228, 186, 184, 178), txt(222, 235, 'ovule'), line(222, 228, 165, 175)));
+      G.choose(box, 'fl-p', 'Part', [['pet', 'Petals'], ['sep', 'Sepals'], ['sta', 'Stamens'], ['car', 'Carpel'], ['ovu', 'Ovule']], k => p({ pet: 'Petals attract pollinators with colour, scent and nectar.', sep: 'Sepals protect the flower bud.', sta: 'Stamens are the male parts. The anther makes pollen; the filament holds it up.', car: 'The carpel is the female part: stigma catches pollen, the style joins it to the ovary.', ovu: 'The ovule holds the female gamete. After fertilisation it becomes a seed, and the ovary becomes the fruit.' }[k]));
+    }],
+    ['Pollination', box => {
+      box.append(table(['', 'Wind-pollinated', 'Insect-pollinated', 'Bird-pollinated'], [['Petals', 'small, dull or none', 'large, coloured, scented', 'strong tubes, often red or orange'], ['Pollen', 'much, light, smooth', 'less, sticky or spiky', 'sticky'], ['Stigma', 'feathery, hangs out', 'inside, sticky', 'inside, firm'], ['Nectar', 'none', 'yes', 'a lot'], ['Example', 'maize, grasses', 'sunflower', 'aloe, protea (sunbirds)']]),
+        p('A grass flower hangs its anthers outside and has no bright petals, so the wind can carry its pollen.'));
+      G.choose(box, 'fl-s', 'Pollen moves', [['same', 'on the same flower'], ['plant', 'to another flower on the same plant'], ['other', 'to a flower on another plant of the species']], k => p(k === 'other' ? 'Cross-pollination. It mixes genes, giving more variation.' : 'Self-pollination. It works with one plant, but gives less variation.'));
+    }],
+    ['From pollen to seed', box => {
+      G.steps(box, [['Pollination', 'Pollen lands on the stigma.'], ['Pollen tube', 'A tube grows down the style to the ovule.'], ['Fertilisation', 'The male nucleus travels down the tube and joins the female nucleus.'], ['Seed and fruit', 'The ovule becomes the seed and the ovary becomes the fruit.']]);
+      box.append(table(['Seed part', 'Job'], [['Testa (seed coat)', 'protects'], ['Radicle', 'becomes the root'], ['Plumule', 'becomes the shoot'], ['Cotyledons', 'food store'], ['Endosperm', 'a food store in seeds such as maize']]));
+    }],
+    ['Plant groups', box => box.append(table(['Group', 'Leaves and roots', 'Makes', 'Examples'], [['Bryophytes (mosses)', 'no true leaves or roots', 'spores', 'moss'], ['Pteridophytes (ferns)', 'true leaves and roots', 'spores', 'ferns'], ['Gymnosperms', 'true leaves and roots', 'seeds in cones, not in fruit', 'pine, cycad, yellowwood'], ['Angiosperms (flowering plants)', 'true leaves and roots', 'flowers, and seeds inside fruit', 'maize, protea']]),
+      p('An endemic species lives in only one area and nowhere else. Many fynbos plants are endemic to South Africa.'))],
+  ], 'Flowers, seeds and groups'));
 })();

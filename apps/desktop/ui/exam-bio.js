@@ -308,6 +308,26 @@
     T('Which plant tissue stores food in thin-walled cells?', 'Parenchyma'),
     W('Give ONE use of stem cells and ONE ethical concern.', ['repair tissue', 'use of embryos']),
     W('State ONE safety check for donated blood.', ['tested for HIV or hepatitis', 'matched blood group'], 1)]);
+  lesson('flowers', 'plantrepro', 'Flowers and seeds', { EGCSE: '13', IGCSE: '16', CAPS: 'Gr 7 and 11' },
+    ['Stamens are male parts and the carpel is female.', 'Pollination moves pollen. Fertilisation joins the nuclei.', 'Ferns use spores. Gymnosperms and angiosperms make seeds.'],
+    [['The ovary becomes the…', 'fruit', 'seed', 'petal', 'pollen', 'The ovule becomes the seed.'], ['Which plants have no seeds?', 'ferns', 'pines', 'maize', 'proteas', 'Ferns make spores.']],
+    ['Give two ways a wind-pollinated flower is suited to its job.', 'It has anthers that hang outside and makes much light pollen. Its stigma is feathery to catch pollen.', ['anthers outside', 'light pollen', 'feathery stigma']]);
+  ex('fl-ig', 'ig', '16 Reproduction', 'A flower', 'A drawing shows a flower cut in half.', [
+    W('Name the male and female parts.', ['stamen: anther and filament', 'carpel: stigma, style, ovary']),
+    W('Distinguish between pollination and fertilisation.', ['pollination: pollen to stigma', 'fertilisation: nuclei join']),
+    T('What does an ovule become?', 'Seed')]);
+  ex('fl-eg', '45', 'Reproduction, birth control, HIV and STIs', 'Maize', 'Maize is pollinated by the wind.', [
+    W('Describe TWO features of its flowers.', ['no bright petals', 'anthers hang outside', 'feathery stigma', 'much pollen'], 2),
+    W('Explain why cross-pollination gives more variation.', ['genes from two parents']),
+    W('Name TWO parts of a seed and their jobs.', ['radicle: root', 'plumule: shoot', 'cotyledon: food store'], 2)]);
+  ex('fl-7', '7', 'Sexual reproduction', 'Seeds', 'A bean is opened.', [
+    T('Which part grows into the root?', 'Radicle'),
+    W('Give ONE job of petals and ONE of sepals.', ['petals attract insects', 'sepals protect the bud']),
+    MC('Where is pollen made?', ['anther', 'stigma', 'ovary', 'sepal'], 'In the anther.')]);
+  ex('fl-11', '11', 'Plant diversity and reproduction', 'Plant groups', 'A class sorts a moss, a fern, a pine and a protea.', [
+    W('Which have true leaves and roots?', ['fern, pine, protea']),
+    W('Distinguish between gymnosperms and angiosperms.', ['gymnosperms: seeds in cones', 'angiosperms: flowers and fruit']),
+    T('What is a species found in only one area called?', 'Endemic')]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

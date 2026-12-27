@@ -33,7 +33,7 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [x] `movementdeep` Into and out of cells (with `osmosis`)
 - [x] `photodeep` Photosynthesis experiments (with `photosynthesis`)
 - [x] `plantdeep` Plant transport, support and tissues (with `transpiration`, `tissues`)
-- [ ] `flowers` Flowers, seeds and plant groups (with `plantrepro`)
+- [x] `flowers` Flowers, seeds and plant groups (with `plantrepro`)
 - [ ] `tropismdeep` Plant responses (with `tropism`)
 
 ### Wave 3: ecology and human impact

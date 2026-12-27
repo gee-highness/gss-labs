@@ -77,10 +77,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `flowers` Flowers, seeds and plant groups (with `plantrepro`)
 
-- IG 16 Reproduction: sepals; stamen; carpel; self- and cross-pollination; wind- and insect-pollinated
-- EG Reproduction, birth control, HIV and STIs: parts of a flower; grass flower; self- and cross-pollination; seed structure
-- C7 Sexual reproduction: stamen; sepals; endosperm
-- C11 Plant diversity and reproduction: pteridophytes; gymnosperms; angiosperms; true leaves and roots; wind, insect and bird pollination; endemic species
+- Nothing left: every point is in the app.
 
 ## `tropismdeep` Plant responses (with `tropism`)
 
@@ -120,8 +117,8 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 - EG Classification: order and family; nematodes; molluscs
 - C4 Structures of plants and animals: body covering
 - C5 Plants and animals on Earth: indigenous plants and animals; invertebrates
-- C7 Biodiversity: molluscs; gymnosperms
-- C10 Biodiversity and classification: indigenous; endemic; Linnaeus
+- C7 Biodiversity: molluscs
+- C10 Biodiversity and classification: indigenous; Linnaeus
 - C11 Animal diversity: cephalisation; blood system
 
 ## `lifehistorydeep` History of life (with `lifehistory`, `timeline`)
