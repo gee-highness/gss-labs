@@ -60,3 +60,4 @@ No teacher has checked anything here.
 - [x] averages: Averages and spread (16 exam questions)
 - [x] scatter: Scatter plots and regression (6 exam questions)
 - [x] probability: Probability (10 exam questions)
+- [x] combined: Combined events (9 exam questions)
