@@ -53,3 +53,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] materials: Materials and what they are for (6 exam questions)
 - [x] separate: Separating mixtures (6 exam questions)
 - [x] water: Clean water (8 exam questions)
+- [x] metalsort: Metals and non-metals (6 exam questions)
