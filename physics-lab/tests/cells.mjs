@@ -1,0 +1,1 @@
+export default { cases: [[{ what: 'a row of 1.5 V cells' }, '4.5 V'], [{}, '0.9 V'], [{ what: 'a row of 1.5 V cells', n: 2, turned: 1 }, '0 V'], [{ what: 'a row of 1.5 V cells', n: 1, turned: 3 }, 'cannot turn']], a: [3 * 1.5, 0, { s: 'chemical' }, { s: 'two different metals' }], cp: [null, null] };
