@@ -1,6 +1,6 @@
 # Genome Lab
 
-Part of **GSS Labs**, the free practice labs from G Solutions Squared (Genome Lab and Geography Lab). Downloads for both: https://gee-highness.github.io/gss-labs/#download
+Part of **GSS Labs**, the free practice labs from G Solutions Squared (Genome Lab, Geography Lab, Math Lab and `physics-lab/`). Downloads: https://gee-highness.github.io/gss-labs/#download
 
 An open-source sandbox for genomes. Load real genomes, change a letter, a gene or the environment, and follow the effect from DNA to protein to cell to body to population. Built to be playable by a child and useful to a lab.
 

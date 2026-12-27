@@ -83,6 +83,8 @@
     return h('div', { class: 'card' }, h('b', { text: 'Build a timed paper' }), h('br'), h('label', {}, 'Marks: ', n), ' ', h('button', { text: 'Start', onclick: () => {
       const want = Math.max(5, +n.value || 30), pool = from().slice().sort(() => Math.random() - 0.5), pick = []; let sum = 0;
       for (const q of pool) { const m = q.parts.reduce((a, x) => a + x.m, 0); if (sum + m <= want) { pick.push(q); sum += m; } }
+      // every question is bigger than that: take the first parts of one
+      if (!pick.length && pool.length) { const q = pool[0], parts = []; for (const x of q.parts) if (sum + x.m <= want) { parts.push(x); sum += x.m; } if (parts.length) pick.push(Object.assign({}, q, { parts })); }
       if (!pick.length) return; paperView(box, pick, back);
     } }), h('p', { class: 'hint', text: 'Random questions up to that many marks. About one minute per mark.' }));
   }

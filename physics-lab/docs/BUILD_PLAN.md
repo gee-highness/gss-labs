@@ -1,7 +1,7 @@
 # Build plan: Physics Lab
 
 **Goal:** a learner can do every physics experiment and calculation in their syllabus on a phone, with no network and no equipment.
-**State:** started 27 December 2026. Built the way `math-lab/` is; the ten gates are in the main `docs/BUILD_PLAN.md`.
+**State:** all 55 labs built on 27 December 2026; no teacher has checked them. Built the way `math-lab/` is; the ten gates are in the main `docs/BUILD_PLAN.md`.
 **Who:** Grades 4 to 12 and Forms 1 to 5 first. University topics are in "Later".
 
 ## Official documents

@@ -52,6 +52,13 @@ jobs:
           node math-lab/scripts/check_syllabus.mjs --done
           node math-lab/scripts/check_plan.mjs --done
           node math-lab/scripts/test_answers.mjs
+      - name: Physics Lab checks
+        run: |
+          scripts/check_kit.sh physics-lab/ui
+          node physics-lab/scripts/test_sim.mjs
+          node physics-lab/scripts/check_syllabus.mjs --done
+          node physics-lab/scripts/check_plan.mjs --done
+          node physics-lab/scripts/test_answers.mjs
   web:
     runs-on: ubuntu-latest
     steps:
@@ -76,3 +83,9 @@ jobs:
           for f in index.html sw.js manifest.webmanifest engine.js icon-192.png; do test -s site/math/app/$f || { echo "missing $f"; exit 1; }; done
           node math-lab/scripts/test_ui.cjs
           node math-lab/scripts/check_reading.cjs
+      - name: Physics Lab web app, browser tests and reading level
+        run: |
+          bash physics-lab/scripts/build_web.sh
+          for f in index.html sw.js manifest.webmanifest engine.js sim.js papers.js icon-192.png; do test -s site/physics/app/$f || { echo "missing $f"; exit 1; }; done
+          node physics-lab/scripts/test_ui.cjs
+          node physics-lab/scripts/check_reading.cjs

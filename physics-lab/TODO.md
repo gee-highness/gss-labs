@@ -2,14 +2,24 @@
 
 No teacher has checked anything here.
 
-## Foundations
-- [x] Official learning points from the six documents (docs/SYLLABUS_POINTS.txt)
-- [x] App shell; movement, circuit and ray engine with tests
-- [ ] Practice papers, CI, website place, installers
+## Done (27 December 2026)
+- [x] Official learning points from the six syllabus documents (docs/SYLLABUS_POINTS.txt); every point has a question
+- [x] 55 labs with lessons, checkpoint and exam questions; movement, circuit and ray engine with tests
+- [x] Practice papers (Grades 10, 11, 12, EGCSE physics half, IGCSE theory), offline web app, website page, CI and release workflow
 
-## Not obtained
-- IEB's own assessment guideline (needs an IEB sign-in).
-- Any 2026 teaching directive for CAPS Natural Sciences Grades 4-9 (Circular S19 of 2025 says one is coming); CAPS 2011 is used.
+## Open: needs the owner or a teacher
+- [ ] A physics teacher checks every grade, the marking guides and the models. A second person has not reviewed any fact or answer.
+- [ ] IEB: compare with the IEB's own assessment guideline (needs an IEB sign-in).
+- [ ] CAPS Natural Sciences Grades 4-9: Circular S19 of 2025 says a new teaching directive is coming; CAPS 2011 is used until then.
+- [ ] Try real circuits for the `conductors` results, and check this year's electricity tariffs (learners type their own).
+- [ ] Release: merge to main publishes the website; a tag `physics-v*` publishes installers. Neither was done.
+
+## Open: could be built
+- [ ] Lab drawings are simple; no dragging on drawings. Tech Sciences is not in the course picker (the shared picker has no Technical Sciences choice).
+- [ ] IGCSE papers do not split Core from Extended. Papers repeat some questions between versions.
+- [ ] Typed answers are marked only for numbers, simple algebra and short words.
+- [ ] Questions are short and more recall than the real exams; long structured questions are few.
+- [ ] The installers were not built or run.
 
 ## Built labs
 - [x] measure: Measuring and uncertainty (18 exam questions)

@@ -1,5 +1,8 @@
 # Changelog
 
+## Physics Lab (unreleased)
+- New app in `physics-lab/`: 55 labs for CAPS (Grades 4 to 12, with Technical Sciences), EGCSE 6888 physics and IGCSE 0625 topics 1 to 5, with lessons, exam questions, practice papers, the Family tab and offline use. A movement, circuit and ray engine with tests. Not checked by a teacher.
+
 ## Math Lab proofs (unreleased)
 - 12 geometry proofs and riders and 12 identities for Grades 11 and 12: put the steps in order and pick the reasons. Shown in three labs and under Grade 11 and 12 Paper 2.
 

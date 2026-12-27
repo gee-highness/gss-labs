@@ -6,9 +6,9 @@ Checked 27 December 2026 against `TODO.md` and the app.
 
 | Question | Read |
 |---|---|
-| What is done and what is left? | `TODO.md` (and `math-lab/TODO.md`) |
+| What is done and what is left? | `TODO.md` (and `math-lab/TODO.md`, `physics-lab/TODO.md`) |
 | Which syllabus points are taught? | `COVERAGE_PLAN.md`, `PLAN_POINTS.md` |
-| How do I build or change a lab? | `BUILD_PLAN.md` (Math Lab: `math-lab/docs/BUILD_PLAN.md`) |
+| How do I build or change a lab? | `BUILD_PLAN.md` (Math Lab: `math-lab/docs/BUILD_PLAN.md`, Physics Lab: `physics-lab/docs/BUILD_PLAN.md`) |
 | How should it look and read? | `DESIGN.md`, `PRODUCT.md` |
 | How is it released? | `RELEASING.md`, `SIGNING.md` |
 

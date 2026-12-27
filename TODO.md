@@ -15,7 +15,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 ## Plans
 - [x] Every plan checked against the app (27 December 2026); `docs/PLANS.md` says which are current and what is next
 - [ ] Small children (Grades R to 3): planned, not started; no voices, a parent reads to the child
-- [~] Physics Lab: all 55 labs built; practice papers, CI, website and installers in progress; see `physics-lab/TODO.md`
+- [x] Physics Lab: 55 labs, papers, website and CI built (not released, no teacher check); open items in `physics-lab/TODO.md`
 
 ## Now: teach every official learning point (CAPS, IEB, EGCSE, IGCSE)
 How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. What each lab still owes: `docs/PLAN_POINTS.md`. Update this section whenever an item starts, finishes or appears.
