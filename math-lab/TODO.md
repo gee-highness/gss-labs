@@ -33,3 +33,4 @@ No teacher has checked anything here.
 - [x] lines: Straight-line graphs (10 exam questions)
 - [x] travel: Travel and speed graphs (9 exam questions)
 - [x] functions: Functions, inverses and logarithms (9 exam questions)
+- [x] curves: Graphs of curves (10 exam questions)
