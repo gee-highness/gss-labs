@@ -41,15 +41,15 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `humanrepro` Human reproduction in full (with `reproduction`, `vertrepro`)
 
-- EG Reproduction, birth control, HIV and STIs: stages of birth
+- Nothing left: every point is in the app.
 
 ## `skeletondeep` Skeleton, joints and movement (with `skeleton`, `bones`)
 
-- C10 Support in animals: hydrostatic skeleton; exoskeleton; endoskeleton; mineral storage; ball and socket; hinge; pivot; gliding; myofibrils; osteoporosis; arthritis
+- Nothing left: every point is in the app.
 
 ## `bodysystems` Body systems at a glance (new, Grade 9)
 
-- C9 Body systems: digestive system; respiratory system; reproductive system; ulcers; arthritis; osteoporosis; foetal alcohol syndrome
+- Nothing left: every point is in the app.
 
 ## `enzymedeep` Enzymes and useful microbes (with `enzyme`, `biotech`)
 
@@ -132,7 +132,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 - EG Classification: order and family; nematodes; molluscs
 - C4 Structures of plants and animals: body covering
 - C5 Plants and animals on Earth: indigenous plants and animals; invertebrates
-- C7 Biodiversity: exoskeleton; molluscs; gymnosperms
+- C7 Biodiversity: molluscs; gymnosperms
 - C10 Biodiversity and classification: indigenous; endemic; Linnaeus
 - C11 Animal diversity: cephalisation; blood system
 
@@ -153,7 +153,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 - IG 17 Inheritance: pure-breeding
 - EG Inheritance, variation and selection: prostate cancer
-- C12 DNA: code of life: Watson and Crick; Franklin and Wilkins; phosphate, sugar, base; non-coding DNA
+- C12 DNA: code of life: Watson and Crick; Franklin and Wilkins; non-coding DNA
 - C12 Genetics and inheritance: paternity testing
 
 ## `foodkeeping` Keeping food (with `foodprocess`)

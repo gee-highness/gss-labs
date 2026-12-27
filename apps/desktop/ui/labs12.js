@@ -445,7 +445,7 @@
       box.append(GLH.button('Show the day', run), o, cv, note('Shapes only, to compare the timing. These are not measured amounts.')); box._show = run; run();
     }],
     ['From egg to birth', box => {
-      G.steps(box, [['Fertilisation', 'A sperm joins the egg in the oviduct. The zygote has 46 chromosomes.'], ['First days', 'The zygote divides by mitosis into a ball of cells, then a hollow ball called a blastocyst.'], ['Implantation', 'The blastocyst sinks into the lining of the uterus.'], ['Placenta', 'The placenta and umbilical cord pass oxygen and food to the baby and take away carbon dioxide and urea. The two bloods do not mix.'], ['Membranes', 'The amnion holds amniotic fluid that cushions the baby. The chorion is the outer membrane and helps form the placenta.'], ['Gestation', 'Pregnancy, or gestation, lasts about 40 weeks from the last period. The embryo is called a fetus after about 8 weeks.'], ['Birth', 'The cervix widens while the uterus contracts. The waters break, the baby is pushed out, and then the placenta comes out.']]);
+      G.steps(box, [['Fertilisation', 'A sperm joins the egg in the oviduct. The zygote has 46 chromosomes.'], ['First days', 'The zygote divides by mitosis into a ball of cells, then a hollow ball called a blastocyst.'], ['Implantation', 'The blastocyst sinks into the lining of the uterus.'], ['Placenta', 'The placenta and umbilical cord pass oxygen and food to the baby and take away carbon dioxide and urea. The two bloods do not mix.'], ['Membranes', 'The amnion holds amniotic fluid that cushions the baby. The chorion is the outer membrane and helps form the placenta.'], ['Gestation', 'Pregnancy, or gestation, lasts about 40 weeks from the last period. The embryo is called a fetus after about 8 weeks.'], ['Birth', 'Birth has stages, called labour. The cervix widens while the uterus contracts. The waters break, the baby is pushed out, and then the placenta comes out.']]);
       box.append(h('h4', { text: 'Ante-natal care (before birth)' }), list(['Check-ups at a clinic for mother and baby.', 'Balanced food with iron, folic acid and calcium.', 'No alcohol, tobacco or other drugs.', 'Testing and treatment for HIV and other infections.']));
     }],
     ['Birth control', box => G.choose(box, 'rp-c', 'Method', [['con', 'Condom'], ['cap', 'Diaphragm and spermicide'], ['rhy', 'Rhythm'], ['wit', 'Withdrawal'], ['pill', 'Pill'], ['inj', 'Injection'], ['imp', 'Implant'], ['iud', 'Loop (IUD)'], ['vas', 'Vasectomy'], ['lig', 'Tying the oviducts'], ['abs', 'Not having sex']], k => {
@@ -456,4 +456,46 @@
     ['Infections', box => box.append(table(['Infection', 'Cause', 'Signs and treatment'], [['HIV', 'virus', 'attacks white blood cells; antiretroviral medicine controls it'], ['Gonorrhoea', 'bacterium', 'pain on passing urine, discharge, or no signs; antibiotics'], ['Syphilis', 'bacterium', 'a painless sore, later a rash; antibiotics']]),
       list(['HIV can pass from mother to child in pregnancy, birth or breast milk. Antiretroviral medicine lowers this risk a great deal.', 'Male circumcision lowers a man’s risk of getting HIV from a woman by about 60% (World Health Organization). It does not replace condoms.'])) ],
   ], 'Human reproduction in full'));
+
+  // skeletondeep: a lever balances when effort x its distance = load x its distance
+  const effort = (load, loadCm, effortCm) => load * loadCm / effortCm;
+  window.GL_MODELS.skeleton = { effort };
+  G.deepen('skeleton', body => G.parts(body, 'sk-part', [
+    ['Three kinds of skeleton', box => box.append(table(['Skeleton', 'How it works', 'Examples', 'Note'], [['Hydrostatic', 'fluid under pressure inside the body', 'earthworm, jellyfish', 'soft and flexible'], ['Exoskeleton', 'hard case outside', 'insects, crabs', 'must be shed to grow'], ['Endoskeleton', 'bones or cartilage inside', 'fish, frogs, people', 'grows with the body']]),
+      h('h4', { text: 'Jobs of the human skeleton' }), list(['Support.', 'Protection: the skull, ribs and backbone.', 'Movement, with muscles.', 'Making blood cells in red bone marrow.', 'It stores minerals such as calcium and phosphate.'])) ],
+    ['Joints', box => {
+      const bone = shape('rect', { x: 150, y: 90, width: 120, height: 22, rx: 11, fill: '#f3e2a9' });
+      box.append(art('A joint: one bone held still and one moving in the way the joint allows', 320, 200, shape('rect', { x: 40, y: 90, width: 110, height: 22, rx: 11, fill: '#f3e2a9' }), bone, shape('circle', { cx: 150, cy: 101, r: 14, fill: G.ON })));
+      G.choose(box, 'sk-j', 'Joint', [['ball', 'Ball and socket'], ['hinge', 'Hinge'], ['pivot', 'Pivot'], ['glide', 'Gliding']], k => {
+        const d = { ball: ['moves in all directions', 'shoulder, hip', 40], hinge: ['bends one way, like a door', 'elbow, knee', 80], pivot: ['turns round', 'top of the neck', 15], glide: ['flat surfaces slide a little', 'wrist, ankle', 0] }[k];
+        return [table(['Movement', 'Where'], [[d[0], d[1]]]), GLH.button('Move the joint', () => { const t = bone._on ? '' : k === 'glide' ? 'translate(0 14)' : 'rotate(' + d[2] + ' 150 101)'; bone._on = !bone._on; bone.setAttribute('transform', t); })];
+      });
+      box.append(list(['Cartilage covers the ends of bones and cuts friction.', 'Synovial fluid oils the joint.', 'Ligaments join bone to bone. Tendons join muscle to bone.', 'The shoulder blades and collar bones hold the arms. The hip bones (pelvis) hold the legs and carry the body’s weight.']));
+    }],
+    ['Muscle', box => {
+      G.steps(box, [['Muscle', 'A muscle is made of bundles of muscle fibres.'], ['Fibre', 'Each fibre is one long cell with many nuclei and many mitochondria.'], ['Myofibril', 'Inside a fibre are many thin rods called myofibrils.'], ['Filaments', 'Each myofibril has thin filaments of actin and thick ones of myosin. To contract, they slide past each other, using energy from ATP.']]);
+      box.append(p('Muscles can only pull, never push. So they work in pairs. To bend the elbow the biceps contracts and the triceps relaxes. To straighten it, they swap.'));
+    }],
+    ['Lift with the arm', box => {
+      box.append(h('div', { class: 'row' }, field('sk-l', 'Weight held in the hand (N)', 'number', 20, { min: 0, max: 200, step: 5 }), field('sk-ld', 'Hand to elbow (cm)', 'number', 32, { min: 20, max: 50, step: 1 }), field('sk-ed', 'Biceps to elbow (cm)', 'number', 4, { min: 2, max: 8, step: 0.5 })));
+      const o = out(), run = () => { const e = effort(num('sk-l'), num('sk-ld'), num('sk-ed')); o.replaceChildren(p('The biceps must pull with about ' + f(e, 0) + ' N. Effort × its distance = load × its distance.')); };
+      box.append(GLH.button('Work it out', run), o, note('The weight of the arm itself is left out.')); run();
+    }],
+    ['Bone and joint illness', box => box.append(table(['Illness', 'What happens', 'What helps'], [['Rickets', 'soft, bending bones in children', 'vitamin D and calcium'], ['Osteoporosis', 'thin, weak bones that break easily, mostly in older people', 'calcium, vitamin D and weight-bearing exercise'], ['Arthritis', 'painful, swollen or worn joints', 'care from a health worker; gentle movement']]))],
+  ], 'Skeletons, joints and muscles'));
+  G.deepen('bones', body => G.parts(body, 'bn-part', [['Shoulders and hips', box => box.append(p('Two flat shoulder blades sit on your back. They hold your arms. Your hip bones make a strong ring. They hold your legs and carry your weight.'), p('Feel your own shoulder blade move when you lift your arm.'))]], 'Find more bones'));
+
+  lab('bodysystems', 'Body systems at a glance', 'CAPS Gr 9', body => {
+    const SYS = { dig: ['Digestive system', 'breaks food down and absorbs it', 'mouth, stomach, liver, pancreas, intestines', 'Ulcers: sores in the lining of the stomach or gut, often caused by a germ or some painkillers. Anorexia: an eating disorder.'],
+      circ: ['Circulatory system', 'carries oxygen, food and waste', 'heart, blood vessels, blood', 'High blood pressure: it strains the heart and arteries.'], resp: ['Respiratory system', 'takes in oxygen and gives out carbon dioxide', 'nose, trachea, lungs', 'Asthma, bronchitis and lung cancer. Smoking raises the risk of the last two.'],
+      musc: ['Skeleton and muscles', 'support, protect and move', 'bones, joints, muscles', 'Rickets, arthritis and osteoporosis.'], exc: ['Excretory system', 'removes waste made by the body', 'kidneys, bladder, skin, lungs', 'Kidney stones: hard lumps that can block urine.'],
+      ctrl: ['Nervous and hormone systems', 'control and coordinate', 'brain, nerves, glands such as the pancreas and thyroid', 'Deafness and short sight affect the senses. Diabetes affects hormones.'], rep: ['Reproductive system', 'makes new people', 'ovaries, uterus, testes', 'Infertility: not being able to have a child. Foetal alcohol syndrome: harm to a baby caused by alcohol during pregnancy.'] };
+    body.append(p('Choose a system to see its organs, its job and health problems. The pancreas belongs to two systems: it makes digestive juice and it makes hormones.'));
+    G.parts(body, 'bs-part', [['Explore', box => {
+      const o = {}, put = (k, el) => (o[k] = el);
+      box.append(art('A body outline with the organs of each system', 300, 340, shape('path', { d: 'M150 10 a30 30 0 1 1 -1 0 M110 75 h80 l30 100 h-18 l-18 -60 v90 l12 120 h-24 l-12 -105 l-12 105 h-24 l12 -120 v-90 l-18 60 h-18 Z', fill: '#f4efe6' }),
+        put('ctrl', shape('circle', { cx: 150, cy: 34, r: 16 })), put('resp', shape('path', { d: 'M126 90 h20 v40 h-20 Z M154 90 h20 v40 h-20 Z' })), put('circ', shape('circle', { cx: 152, cy: 112, r: 12, fill: '#e99a9a' })), put('dig', shape('path', { d: 'M128 138 h44 v18 h-44 Z M132 160 h36 v32 h-36 Z' })), put('exc', shape('path', { d: 'M116 148 h12 v22 h-12 Z M172 148 h12 v22 h-12 Z' })), put('rep', shape('circle', { cx: 150, cy: 204, r: 10 })), put('musc', svg('path', { d: 'M150 55 V200 M115 80 H185 M135 212 L126 320 M165 212 L174 320', stroke: G.INK, 'stroke-width': 4, fill: 'none' }))));
+      G.choose(box, 'bs-s', 'System', Object.entries(SYS).map(([k, v]) => [k, v[0]]), k => { for (const j in o) o[j].setAttribute(j === 'musc' ? 'stroke' : 'fill', j === k ? '#e08a00' : j === 'musc' ? G.INK : j === 'circ' ? '#e99a9a' : G.OFF); const d = SYS[k]; return [table(['Job', 'Main organs'], [[d[1], d[2]]]), p(d[3])]; });
+    }]]);
+  });
 })();

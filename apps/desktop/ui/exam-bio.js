@@ -196,6 +196,30 @@
     T('Name the type of fertilisation in humans.', 'Internal'),
     W('Give ONE advantage of internal fertilisation.', ['gametes do not dry out', 'higher chance of meeting'], 1),
     W('Name the two kinds of gametogenesis.', ['spermatogenesis', 'oogenesis'])]);
+  lesson('skeletondeep', 'skeleton', 'Skeletons, joints and muscles', { CAPS: 'Gr 10 support in animals' },
+    ['Animals have hydrostatic skeletons, exoskeletons or endoskeletons.', 'Joints differ in the movement they allow.', 'Muscles pull in pairs. Inside them are myofibrils.'],
+    [['Which joint is in the shoulder?', 'ball and socket', 'hinge', 'pivot', 'gliding', 'It moves all ways.'], ['An earthworm has a…', 'hydrostatic skeleton', 'exoskeleton', 'bony skeleton', 'shell', 'Fluid under pressure.']],
+    ['Explain why muscles work in pairs.', 'A muscle can only pull. One muscle bends the joint and the other pulls it straight again.', ['can only pull', 'opposite actions']]);
+  ex('sk-10', '10', 'Support in animals', 'The arm', 'A learner lifts a 20 N bag. The hand is 32 cm and the biceps 4 cm from the elbow.', [
+    W('Calculate the force in the biceps.', ['20 × 32 ÷ 4', '160 N']),
+    W('State ONE difference between an exoskeleton and an endoskeleton.', ['outside or inside', 'must be shed to grow or grows with body'], 1),
+    T('Name the thread-like rods inside a muscle fibre.', 'Myofibrils')]);
+  ex('sk-5', '5', 'Skeletons', 'Bones we feel', 'Amahle feels the bones in her back and hips.', [
+    T('Which bones hold your arms at the back?', 'Shoulder blades'),
+    W('Give ONE job of the hip bones.', ['hold the legs', 'carry body weight'], 1),
+    MC('Which bones protect your brain?', ['skull', 'ribs', 'hips', 'arm bones'], 'The skull.')]);
+  lesson('bodysystems', 'bodysystems', 'Body systems', { CAPS: 'Gr 9 body systems' },
+    ['Organs that work together make a system.', 'Each system has its own job.', 'Each system can have health problems.'],
+    [['The lungs belong to the…', 'respiratory system', 'digestive system', 'skeleton', 'reproductive system', 'They exchange gases.'], ['Which organ is in two systems?', 'pancreas', 'heart', 'femur', 'bladder', 'Digestive juice and hormones.']],
+    ['Name one illness of the lungs and one habit that raises the risk.', 'Bronchitis or lung cancer. Smoking raises the risk.', ['bronchitis, asthma or lung cancer', 'smoking']]);
+  ex('bs-9', '9', 'Body systems', 'Matching systems', 'A chart lists organs and illnesses.', [
+    W('Name the system for each: kidney, ovary.', ['kidney: excretory', 'ovary: reproductive']),
+    W('Explain why the pancreas belongs to two systems.', ['makes digestive enzymes', 'makes hormones']),
+    W('Name TWO illnesses of bones or joints.', ['rickets', 'arthritis', 'osteoporosis'], 2)]);
+  ex('bs-9b', '9', 'Body systems', 'Health', 'A nurse talks about health.', [
+    T('What causes foetal alcohol syndrome?', 'Alcohol during pregnancy'),
+    MC('Which illness is in the excretory system?', ['kidney stones', 'asthma', 'ulcer', 'deafness'], 'Stones form in the kidney.'),
+    W('Give ONE risk of high blood pressure.', ['damage to heart or arteries', 'stroke'], 1)]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

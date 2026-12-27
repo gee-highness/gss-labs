@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Skeletons, joints and muscle; new lab on body systems.
 - Human reproduction in full: both systems, puberty, gametes, the cycle, pregnancy and birth, birth control, infections.
 - Hormones, balance and drugs: glands, feedback, skin temperature control, diabetes, drugs.
 - New lab: the eye and the ear.

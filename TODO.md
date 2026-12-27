@@ -23,8 +23,8 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [x] `eyeear` The eye and the ear (new, with `senses`)
 - [x] `hormonesdeep` Hormones, balance and drugs (with `control`)
 - [x] `humanrepro` Human reproduction in full (with `reproduction`, `vertrepro`)
-- [ ] `skeletondeep` Skeleton, joints and movement (with `skeleton`, `bones`)
-- [ ] `bodysystems` Body systems at a glance (new, Grade 9)
+- [x] `skeletondeep` Skeleton, joints and movement (with `skeleton`, `bones`)
+- [x] `bodysystems` Body systems at a glance (new, Grade 9)
 
 ### Wave 2: cells, chemistry and plants
 - [ ] `enzymedeep` Enzymes and useful microbes (with `enzyme`, `biotech`)
