@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Each lab's own calculation is now tested against the plan's worked answers.
 - Grades 4 to 9 see their own parts of a lab first, with a button for the rest.
 - Fact check: brain sizes, Taung child dates and the smoking law corrected; sources recorded.
 - Practice papers follow the official formats; CAPS papers use the official topics and marks.

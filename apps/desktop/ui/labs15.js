@@ -53,9 +53,7 @@
     ['Views on origins', box => box.append(p('The evidence comes from fossils, dating and DNA. Scientists explain it by evolution.'), p('There are also different views on origins. Creationism holds that life was made as a religious text describes. Intelligent design holds that a designer shaped living things.'), p('These ideas are not tested as science is. Many religious people also accept evolution. Respect one another’s views.'))],
   ], 'Evidence in Africa'));
 
-  // selectiondeep: with no variation, or no difference in survival, nothing changes
-  const change = (variation, survivalGap) => variation && survivalGap ? 1 : 0;
-  M.selection = { change };
+  // selectiondeep
   G.deepen('selection', body => G.parts(body, 'sl-part', [
     ['A barrier makes two species', box => G.steps(box, [['One population', 'All can breed with each other.'], ['Barrier', 'A river, mountain or sea splits it. This is geographic isolation.'], ['Differences build', 'Each side has its own mutations and conditions. Natural selection favours different features. Galápagos finches got different beaks on different islands.'], ['Two species', 'If they meet again and cannot give fertile offspring, they are separate species.']])],
     ['What keeps species apart', box => box.append(table(['Barrier', 'How it works'], [['Breeding at different times', 'they flower or mate in different seasons'], ['Courtship behaviour', 'calls or dances that the other does not answer'], ['Different pollinators', 'each flower is visited by its own animal'], ['Body parts do not fit', 'mating or pollen transfer fails'], ['Infertile hybrids', 'a mule, from a horse and a donkey, is sterile']]))],

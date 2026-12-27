@@ -91,6 +91,27 @@ if (!GEO) test('younger grades: a lab starts with their own parts and offers the
   await p.locator('#lab-body button', { hasText: 'higher grades' }).click(); assert.equal(await p.locator('#lab-body select[id$="-part"] option').count(), 3);
   assert.equal((await open('11')).length, 3); assert.equal(await p.locator('#lab-body button', { hasText: 'higher grades' }).count(), 0);
 });
+if (!GEO) test('lab models: each lab\u2019s own function gives the plan\u2019s worked answers, and stays possible at the extremes', async p => {
+  const bad = await p.evaluate(() => { const M = window.GL_MODELS, D = M.digestion, K = M.kidney, B = M.breathing, out = [];
+    const near = (what, got, want, tol = 1e-9) => { if (!(Math.abs(got - want) <= tol)) out.push(what + ': ' + got + ', should be ' + want); }, yes = (what, ok) => { if (!ok) out.push(what); };
+    near('cardiac output', M.heart.cardiac(70, 70), 4.9); near('breathed air', B.airPerMin(0.5, 12), 6); near('1 cm cube', B.saToV(1), 6); near('3 cm cube', B.saToV(3), 2);
+    near('filtrate a day', K.filtrate(125, 24), 180); near('taken back', K.takenBack(180, 1.5), 99.2, 0.05); near('reaction time', M.nerves.dropTime(20), 0.2, 0.003);
+    near('eye far', M.eye.eyePower(Infinity), 58.8, 0.05); near('eye near', M.eye.eyePower(0.25), 62.8, 0.05); near('bacteria', M.immunity.bacteria(8, 20) / 1e6, 16.8, 0.05);
+    near('mark-recapture', M.population.markRecapture(40, 50, 10), 200); near('logistic', M.population.logistic(0.5, 500, 1000), 125); near('energy', M.foodweb.energyAt(10000, 3), 10);
+    near('potometer', M.transpiration.water(1, 50), 39.3, 0.05); near('magnification', M.cell.magnification(40, 0.05), 800); near('carbon-14', M.lifehistory.age(0.25, 5730), 11460);
+    near('chromosome mixes', M.dna.mixes(23) / 1e6, 8.4, 0.02); near('Q10', M.enzyme.rate(20, 2) * (1 + Math.exp(-10)) / (M.enzyme.rate(0, 2) * (1 + Math.exp(-18))), 4, 0.01); near('BMI', M.diet.bmi(70, 1.75), 22.9, 0.05); near('lever', M.skeleton.effort(20, 32, 4), 160);
+    yes('pepsin works in acid, not at pH 8', D.rate('pep', 2) > 0.9 && D.rate('pep', 8) < 0.01); yes('trypsin the other way round', D.rate('try', 8) > 0.9 && D.rate('try', 2) < 0.01); yes('maltase ignores starch', D.rate('mal', 7, 'starch') === 0);
+    for (let ph = 1; ph <= 14; ph++) for (const e in D.ENZ) yes('enzyme speed 0 to 1', D.rate(e, ph) >= 0 && D.rate(e, ph) <= 1);
+    yes('hot body corrects down, cold up', M.control.correction(39, 37) < 0 && M.control.correction(35, 37) > 0);
+    yes('LH peaks at ovulation', M.reproduction.cycle(13.5).lh > M.reproduction.cycle(10).lh && M.reproduction.cycle(13.5).lh > M.reproduction.cycle(17).lh);
+    yes('progesterone stays high only with an embryo', M.reproduction.cycle(28, true).pro > 60 && M.reproduction.cycle(28, false).pro < 20);
+    yes('dark gives off carbon dioxide, bright takes it in', M.photosynthesis.gas(0) < 0 && M.photosynthesis.gas(10) > 0);
+    yes('no net movement when equal', M.osmosis.netMove(20, 20) === 0);
+    yes('nothing below zero', M.pollution.nextFish(100, 500, 1000, 0.4) === 0 && M.pollution.carbon(0, 0) === 0 && M.diet.acidHours(0) === 0);
+    let low = 700, high = 700; for (let i = 0; i < 60; i++) { low = M.pollution.nextFish(low, 80, 1000, 0.4); high = M.pollution.nextFish(high, 110, 1000, 0.4); } yes('a catch within breeding lasts, above it collapses', low > 500 && high === 0);
+    return out; });
+  assert.deepEqual(bad, []);
+});
 if (GEO) {
   test('curriculum: switching changes the syllabus links', async p => { await p.evaluate(() => openLab('rivers')); const a = await p.innerText('#lab-syl'); await tab(p, 'settings'); await p.selectOption('#curr', 'caps'); await p.evaluate(() => openLab('rivers')); await p.waitForTimeout(150); assert.notEqual(await p.innerText('#lab-syl'), a); });
   test('teacher: set, open and complete an assignment; collect results', async p => {

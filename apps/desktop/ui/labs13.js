@@ -141,8 +141,6 @@
   ], 'More on tissues'));
 
   // flowers
-  const selfPollination = (samePlant) => samePlant;
-  M.flowers = { selfPollination };
   G.deepen('plantrepro', body => G.parts(body, 'fl-part', [
     ['Take a flower apart', box => {
       const o = {}, put = (k, el) => (o[k] = el);

@@ -59,8 +59,6 @@
   ], 'Populations and living together'));
 
   // biomes
-  const northFacingWarmer = southernHemisphere => southernHemisphere;
-  M.biomes = { northFacingWarmer };
   lab('biomes', 'Biomes and conditions for life', 'CAPS Gr 10', body => {
     body.append(p('A biome is a large region with its own climate, plants and animals. See what sets the conditions for life.'));
     G.parts(body, 'bm-part', [
