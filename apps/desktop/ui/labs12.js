@@ -128,4 +128,62 @@
     ['Added things in food', box => box.append(p('Food made in a factory is called processed food. Things may be added to it.'), table(['Additive', 'Why it is added'], [['Preservative', 'stops food going bad'], ['Colouring', 'changes the colour'], ['Flavouring', 'changes the taste'], ['Sweetener', 'makes it sweet']]), p('Read the label to see what is in your food.'))],
     ['Sugar, teeth and body fat', box => box.append(p('Germs in the mouth turn sugar into acid. The acid makes holes. This is tooth decay. Brush your teeth and have fewer sweet things.'), p('Obesity means having so much body fat that health can suffer. Eating well and playing actively help the body.'))],
   ], 'Food and health'));
+
+  // heartdeep
+  const cardiac = (rate, mL) => rate * mL / 1000;
+  window.GL_MODELS.heart = { cardiac };
+  G.deepen('heart', body => G.parts(body, 'hd-part', [
+    ['Inside the heart', box => {
+      const o = {}, put = (k, el) => (o[k] = el);
+      // the owner's right side is on the reader's left
+      box.append(art('The heart seen from the front: right atrium and right ventricle on the reader’s left, left atrium and left ventricle on the reader’s right, with the septum between', 340, 300,
+        put('ra', shape('rect', { x: 62, y: 80, width: 96, height: 66, rx: 16 })), put('la', shape('rect', { x: 182, y: 80, width: 96, height: 66, rx: 16 })),
+        put('rv', shape('path', { d: 'M62 160 H158 V270 Q80 250 62 160 Z' })), put('lv', shape('path', { d: 'M182 160 H278 Q270 262 182 276 Z' })),
+        shape('rect', { x: 162, y: 80, width: 16, height: 194, fill: '#b98a8a' }), put('av', svg('path', { d: 'M82 153 l26 12 l26 -12 M206 153 l26 12 l26 -12', stroke: G.INK, 'stroke-width': 4, fill: 'none' })),
+        put('sl', svg('path', { d: 'M124 66 q8 12 16 0 M200 66 q8 12 16 0', stroke: G.INK, 'stroke-width': 4, fill: 'none' })),
+        arrow(70, 30, 82, 76), txt(6, 22, 'vena cava'), arrow(132, 72, 128, 34), txt(96, 22, 'pulmonary artery'), arrow(208, 72, 214, 34), txt(212, 22, 'aorta'), arrow(306, 60, 272, 86), txt(262, 50, 'pulmonary'), txt(280, 64, 'vein'),
+        txt(74, 118, 'right atrium'), txt(196, 118, 'left atrium'), txt(84, 200, 'right'), txt(84, 216, 'ventricle'), txt(204, 200, 'left'), txt(204, 216, 'ventricle'), txt(148, 292, 'septum')));
+      box.append(note('Right and left mean the sides of the person whose heart it is, so they look swapped. AV is short for atrioventricular.'));
+      G.steps(box, [
+        ['The heart fills', 'All chambers are relaxed (diastole). Blood flows from the veins into the atria and on into the ventricles. The atrioventricular valves are open. The semilunar valves are shut.', 'ra la av', 0],
+        ['Atria contract', 'The pacemaker (the SA node, in the wall of the right atrium) sends a signal. Both atria contract (atrial systole) and push the last blood into the ventricles.', 'ra la', 0],
+        ['Ventricles contract', 'Both ventricles contract (ventricular systole). Rising pressure pushes the atrioventricular valves shut and the semilunar valves open. Blood leaves in the arteries.', 'rv lv sl', 0],
+      ], (i, s) => { const on = s[2].split(' '); for (const k of ['ra', 'la', 'rv', 'lv']) paint(o[k], on.includes(k)); o.av.setAttribute('stroke', i === 2 ? '#b3261e' : G.INK); o.sl.setAttribute('stroke', i === 2 ? G.INK : '#b3261e'); });
+      box.append(table(['Valve', 'Where', 'Job'], [['Tricuspid (right atrioventricular)', 'between right atrium and ventricle', 'stops backflow into the atrium'], ['Bicuspid (left atrioventricular)', 'between left atrium and ventricle', 'stops backflow into the atrium'], ['Semilunar', 'start of the pulmonary artery and aorta', 'stops backflow into the ventricles']]),
+        p('The septum keeps blood rich in oxygen apart from blood low in oxygen. Valves do not pull: blood pressure pushes them open and shut.'));
+    }],
+    ['Pulse and exercise', box => {
+      box.append(p('Each beat makes a wave in the arteries. You feel it as the pulse. An ECG records the electrical signals of the heart. Cardiac output is heart rate times the volume pumped each beat.'),
+        h('div', { class: 'row' }, field('hd-e', 'Effort (0 rest to 10 flat out)', 'number', 0, { min: 0, max: 10, step: 1 })));
+      const o = out(), cv = canvas('hd-cv', 700, 200, 'Model ECG trace');
+      const run = () => { const e = num('hd-e'), rate = 70 + 11 * e, vol = 70 + 4 * e;
+        o.replaceChildren(p('Pulse about ' + rate + ' beats a minute, ' + vol + ' mL a beat: ' + f(cardiac(rate, vol), 1) + ' litres a minute from each side. ' + (e > 4 ? 'Muscles respire faster, so they need more oxygen and glucose.' : '')));
+        const bump = (t, at, w, h2) => h2 * Math.exp(-(((t - at) / w) ** 2)), xs = Array.from({ length: 601 }, (_, i) => i / 100), period = 60 / rate;
+        lineChart(cv, [{ name: 'ECG (model)', color: C.red, xs, ys: xs.map(x => { const t = (x % period); return bump(t, 0.12, 0.035, 0.15) + bump(t, 0.24, 0.012, 1) - bump(t, 0.27, 0.014, 0.25) + bump(t, 0.45, 0.05, 0.3); }), width: 2 }], { ymin: -0.4, ymax: 1.2, xmax: 6, xlabel: 'seconds' }); };
+      box.append(GLH.button('Run the trace', run), o, cv, note('A model trace for an imagined teenager. It is not for reading a real ECG.')); box._show = run; run();
+    }],
+    ['Two kinds of circulation', box => {
+      box.append(art('Fish: heart to gills to body and back, one circuit. Mammal: two circuits, to the lungs and to the body', 340, 250,
+        txt(8, 18, 'Fish: single circulation', { 'font-weight': 700 }), shape('rect', { x: 10, y: 45, width: 70, height: 36, rx: 8 }), txt(28, 68, 'heart'), arrow(82, 63, 130, 63), shape('rect', { x: 132, y: 45, width: 70, height: 36, rx: 8 }), txt(152, 68, 'gills'), arrow(204, 63, 252, 63), shape('rect', { x: 254, y: 45, width: 70, height: 36, rx: 8 }), txt(274, 68, 'body'), svg('path', { d: 'M289 83 V100 H45 V84', stroke: G.INK, fill: 'none', 'stroke-width': 2 }),
+        txt(8, 128, 'Mammal: double circulation', { 'font-weight': 700 }), shape('rect', { x: 132, y: 138, width: 76, height: 30, rx: 8 }), txt(154, 158, 'lungs'), shape('rect', { x: 132, y: 172, width: 76, height: 34, rx: 8, fill: G.ON }), txt(153, 194, 'heart'), shape('rect', { x: 132, y: 212, width: 76, height: 30, rx: 8 }), txt(155, 232, 'body'),
+        arrow(132, 182, 100, 182), svg('path', { d: 'M100 182 V153 H130', stroke: G.INK, fill: 'none', 'stroke-width': 2 }), arrow(208, 153, 240, 185), arrow(240, 185, 210, 185), txt(20, 170, 'pulmonary'), arrow(132, 200, 100, 227), arrow(100, 227, 130, 227), txt(214, 224, 'systemic')),
+        list(['A fish heart pumps each drop once per trip: heart, gills, body, heart.', 'In mammals the pulmonary circulation goes to the lungs and back. The systemic circulation goes to the body and back.', 'The second pumping keeps blood pressure high, so blood reaches the body fast.']),
+        table(['Vessel', 'Carries blood from… to…'], [['Pulmonary artery', 'heart to lungs (low in oxygen)'], ['Pulmonary vein', 'lungs to heart (rich in oxygen)'], ['Aorta', 'heart to the body'], ['Vena cava', 'body to heart'], ['Renal artery', 'aorta to the kidneys'], ['Renal vein', 'kidneys to the vena cava'], ['Hepatic portal vein', 'small intestine to the liver']]));
+    }],
+    ['Clotting and defence', box => {
+      G.steps(box, [['A cut', 'A blood vessel is damaged and blood escapes.'], ['Platelets', 'Platelets stick at the wound and release chemicals that start clotting.'], ['Fibrin', 'The dissolved protein fibrinogen is turned into fibrin, which is not soluble. Fibrin forms a mesh of threads.'], ['Clot and scab', 'Red cells are trapped in the mesh. The clot dries to a scab, which keeps germs out.']]);
+      box.append(table(['White cell', 'What it does'], [['Phagocytes', 'engulf and digest germs (phagocytosis)'], ['Lymphocytes', 'make antibodies']]));
+    }],
+    ['Tissue fluid and lymph', box => {
+      G.steps(box, [['Out of the capillary', 'At the start of a capillary the blood pressure is high. Water and small dissolved substances are pushed out. This is tissue fluid.'], ['Exchange', 'Cells take oxygen and glucose from tissue fluid and put carbon dioxide and waste into it.'], ['Back into the blood', 'Most of the fluid goes back into the capillary.'], ['Lymph', 'The rest drains into lymph vessels and is now called lymph. Valves and body movement move it along.'], ['Lymph nodes', 'Lymph nodes hold many lymphocytes that trap and attack germs. They can swell during an infection.'], ['Home again', 'The lymphatic system empties lymph back into the blood near the neck.']]);
+      box.append(p('Red blood cells and most large proteins stay inside the capillary.'));
+    }],
+    ['Blocked arteries', box => G.choose(box, 'hd-t', 'Show', [['risk', 'What raises the risk'], ['bp', 'Blood pressure'], ['ha', 'Heart attack'], ['stent', 'Stent'], ['bypass', 'Bypass surgery'], ['valve', 'Valve replacement']], k => p({
+      risk: 'Some things raise the risk of coronary heart disease. They are smoking, too much saturated fat and salt, and little exercise. Obesity, long stress, high blood pressure and diabetes raise it too. So do older age and family history.',
+      bp: 'Blood pressure is the force of blood on artery walls. It is written as two numbers, such as 120/80: during a beat and between beats. High blood pressure often causes no signs, but it damages arteries and the heart. A health worker can measure it.',
+      ha: 'A fatty layer narrows a coronary artery. A clot can block it. Heart muscle beyond the block gets no oxygen and is damaged: this is a heart attack. It is an emergency.',
+      stent: 'A stent is a small mesh tube. A balloon opens it inside the narrowed artery, and it holds the artery open.',
+      bypass: 'In bypass surgery a piece of blood vessel from elsewhere in the body carries blood round the blocked part.',
+      valve: 'A valve that leaks or is too stiff can be replaced with a mechanical valve or one made from animal tissue.' }[k]))],
+  ], 'Heart, blood and lymph'));
 })();

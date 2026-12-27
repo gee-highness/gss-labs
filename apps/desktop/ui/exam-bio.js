@@ -51,6 +51,22 @@
   ex('nh-6', '6', 'Nutrients and nutrition', 'A lunch box', 'Lindiwe packs a sweet drink, chips and an apple.', [
     MC('Why is a preservative added to food?', ['to stop it going bad', 'to add colour', 'to make it hot', 'to add water'], 'It keeps food longer.'),
     W('Name TWO ways to prevent tooth decay.', ['brush teeth', 'eat fewer sweet things'])]);
+  lesson('heartdeep', 'heart', 'Heart, blood and lymph', { EGCSE: '7.2', IGCSE: '9', CAPS: 'Gr 10 transport in mammals' },
+    ['The ventricles contract to push blood out. Valves stop it flowing back.', 'Mammals have a double circulation: pulmonary and systemic. Fish have a single one.', 'Fluid leaks from capillaries as tissue fluid. The extra drains into the lymphatic system.'],
+    [['Which valve is on the left side between atrium and ventricle?', 'bicuspid', 'tricuspid', 'semilunar', 'pulmonary', 'Bicuspid is on the left.'], ['Where is the pacemaker?', 'right atrium', 'left ventricle', 'aorta', 'septum', 'In the wall of the right atrium.']],
+    ['Describe how a clot forms after a cut.', 'Platelets start clotting at the wound. Fibrinogen is changed into fibrin. Fibrin threads trap red blood cells to make a clot.', ['platelets', 'fibrinogen to fibrin', 'mesh traps cells']]);
+  ex('hd-10', '10', 'Transport in mammals', 'The cardiac cycle', 'A diagram shows a mammal heart while the ventricles contract.', [
+    W('State whether the atrioventricular and semilunar valves are open or shut.', ['atrioventricular valves shut', 'semilunar valves open']),
+    W('A heart beats 75 times a minute and pumps 70 mL each beat. Calculate the cardiac output in litres a minute.', ['75 × 70 = 5250 mL', '5.25 L']),
+    W('Explain how tissue fluid forms and returns.', ['high pressure pushes water and small substances out of capillaries', 'most returns to capillaries', 'the rest enters lymph vessels'], 2)]);
+  ex('hd-ig', 'ig', '9 Transport in animals', 'Fish and mammals', 'Compare the circulation of a fish and a human.', [
+    W('Describe ONE difference between single and double circulation.', ['fish blood passes through the heart once per circuit', 'human blood passes through the heart twice']),
+    MC('Which vessel carries blood from the small intestine to the liver?', ['hepatic portal vein', 'hepatic artery', 'renal vein', 'vena cava'], 'The hepatic portal vein.'),
+    W('Give TWO risk factors for coronary heart disease.', ['smoking', 'diet high in saturated fat', 'little exercise', 'stress', 'obesity', 'high blood pressure'], 2)]);
+  ex('hd-eg', '45', 'Transport, plants and humans', 'Blood and lymph', 'A learner cuts a finger.', [
+    W('Describe the part played by platelets and fibrin.', ['platelets start clotting', 'fibrinogen becomes fibrin which forms a mesh']),
+    T('Name the white cells that engulf germs.', 'Phagocytes'),
+    W('State TWO jobs of the lymphatic system.', ['returns tissue fluid to the blood', 'lymph nodes and lymphocytes fight germs'])]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

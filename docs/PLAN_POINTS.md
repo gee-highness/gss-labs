@@ -13,9 +13,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `heartdeep` Heart, blood and lymph (with `heart`)
 
-- IG 9 Transport in animals: single circulation of a fish; septum; atrioventricular valves; semilunar valves; ECG; pulse rate; heart disease risk factors; renal artery; lymphocytes; phagocytes; fibrinogen to fibrin
-- EG Transport, plants and humans: tricuspid and bicuspid valves; septum; semilunar valves; phagocytes; lymphocytes; fibrinogen to fibrin; tissue fluid; lymph nodes; lymphatic system
-- C10 Transport in mammals: pulmonary and systemic; cardiac cycle; pacemaker; pulse and exercise; tissue fluid; lymph; lymph nodes; heart attack; stents; valve replacement; bypass surgery
+- Nothing left: every point is in the app.
 
 ## `immunitydeep` Defence against disease (with `immunity`)
 
@@ -113,7 +111,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 ## `plantdeep` Plant transport, support and tissues (with `transpiration`, `tissues`)
 
 - IG 8 Transport in plants: lignin; root cortex; transpiration pull; source and sink
-- EG Transport, plants and humans: cohesion and transpiration pull; systemic pesticides
+- EG Transport, plants and humans: cohesion and transpiration pull
 - C10 Plant and animal tissues: parenchyma; stem cell research; IVF; traditional healers; blood transfusion
 - C10 Support and transport in plants: secondary thickening; annual rings; guttation; capillarity; root pressure; transpiration pull
 
@@ -127,7 +125,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 ## `tropismdeep` Plant responses (with `tropism`)
 
 - EG Hormones, tropisms, nerves, homeostasis, drugs: hormones in food production; weed killers
-- C12 Plant responses: weed control; apical dominance; klinostat; chemical defences; thorns
+- C12 Plant responses: weed control; apical dominance; klinostat; thorns
 
 ## `foodwebdeep` Food webs, pyramids and cycles (with `foodweb`, `foodchain`, `ecosystem`)
 
