@@ -45,8 +45,8 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 ### Wave 4: diversity, genes and evolution
 - [x] `classifydeep` Sorting living things (with `classify`, `animals`, `parts`, `habitats`)
 - [x] `lifehistorydeep` History of life (with `lifehistory`, `timeline`)
-- [ ] `humanevodeep` Human evolution and the Cradle (with `humanevo`)
-- [ ] `selectiondeep` Species and evidence for evolution (with `selection`)
+- [x] `humanevodeep` Human evolution and the Cradle (with `humanevo`)
+- [x] `selectiondeep` Species and evidence for evolution (with `selection`)
 - [ ] `dnadeep` DNA: its story and parts (with `dna`)
 - [ ] `foodkeeping` Keeping food (with `foodprocess`)
 

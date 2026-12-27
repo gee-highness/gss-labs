@@ -105,15 +105,15 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `lifehistorydeep` History of life (with `lifehistory`, `timeline`)
 
-- C10 History of life: sixth extinction
+- Nothing left: every point is in the app.
 
 ## `humanevodeep` Human evolution and the Cradle (with `humanevo`)
 
-- C12 Human evolution: Ardipithecus; Kromdraai; Swartkrans; Border Cave and Blombos; different views on origins
+- C12 Human evolution: different views on origins
 
 ## `selectiondeep` Species and evidence for evolution (with `selection`)
 
-- C12 Natural selection: breeding at different times
+- Nothing left: every point is in the app.
 
 ## `dnadeep` DNA: its story and parts (with `dna`)
 
