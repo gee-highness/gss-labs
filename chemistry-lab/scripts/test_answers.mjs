@@ -40,14 +40,14 @@ for (const l of CL.labs) {
   const tries = def => Array.isArray(def) ? def : typeof def === 'string' ? ['', 'abc', '0', '-1', '1,1,1,1,1,1,1,1,1,1', '999999999, -999999999', def] : null;
   for (const [k, , def, min, max] of l.in) for (const v of tries(def) || [min, max, def, Math.min(max, Math.max(min, 0)), Math.min(max, Math.max(min, 1))]) for (const rest of ['def', 'min', 'max']) {
     const raw = Object.fromEntries(l.in.map(([K, , D, lo, hi]) => [K, typeof D === 'number' ? (rest === 'def' ? D : rest === 'min' ? lo : hi) : undefined]).filter(x => x[1] !== undefined)); raw[k] = v;
-    try { const r = l.run(CL.values(l, raw)), s = JSON.stringify(r, (_, x) => typeof x === 'number' && !isFinite(x) && !Number.isNaN(x) ? 'INF' : Number.isNaN(x) ? 'NaNvalue' : x); const words = flat([r.say, r.table]); if (/NaN|Infinity|undefined|\[object/.test(words) || /NaNvalue/.test(s)) fail(`${l.id} ${JSON.stringify(raw)}: broken value: ${words.slice(0, 120)}`); }
-    catch (e) { if (/is not|Cannot|undefined|Invalid/.test(e.message)) fail(`${l.id} ${JSON.stringify(raw)}: ${e.message}`); }
+    try { const r = l.run(CL.values(l, raw)), s = JSON.stringify(r, (_, x) => typeof x === 'number' && !isFinite(x) && !Number.isNaN(x) ? 'INF' : Number.isNaN(x) ? 'NaNvalue' : x); const words = flat([r.say, r.table]); if (/NaN(?![A-Za-z₀-₉])|Infinity|undefined|\[object/.test(words) || /NaNvalue/.test(s)) fail(`${l.id} ${JSON.stringify(raw)}: broken value: ${words.slice(0, 120)}`); }
+    catch (e) { if (/is not (a function|defined|iterable)|Cannot |undefined|Invalid/.test(e.message)) fail(`${l.id} ${JSON.stringify(raw)}: ${e.message}`); }
   }
 }
 // every "Check:" sum in the plan: the sum itself, and the lab's own screen must show the same number
 const near = (got, want) => Math.abs(got - +want) <= (want.includes('.') ? 0.55 * 10 ** -want.split(/e/)[0].split('.')[1].length * (want.includes('e') ? 10 ** +want.split('e')[1] : 1) : Math.max(0.5, Math.abs(+want) * 0.005)) || Math.abs(got - +want) <= Math.abs(+want) * 0.005;
 for (const l of plan()) for (const { expr, want } of sums(l.Check || '')) { n.sums = (n.sums || 0) + 1; const got = Function('const {sqrt,log10,min,max,PI}=Math; return +(' + expr + ')')(); if (!near(got, want)) fail(`plan ${l.id}: ${expr} is ${got}, not ${want}`); }
-for (const l of CL.labs) { const T = (await import(pathToFileURL(join(root, 'tests', l.id + '.mjs')))).default, p = plan().find(x => x.id === l.id), need = sums(p.Check || '');
+for (const l of CL.labs) { const T = (await import(pathToFileURL(join(root, 'tests', l.id + '.mjs')))).default, p = plan().find(x => x.id === l.id), need = sums(p.Check || '').filter(s => !s.expr.startsWith('Number(')); // a yes/no sum is shown in words, checked by a case
   const shown = T.cases.map(([inp]) => { try { return flat(l.run(CL.values(l, inp))); } catch (e) { return String(e.message); } }).join(' ');
   const nums = numbers(shown.replace(/(\d) (?=\d{3}(?!\d))/g, '$1')).map(x => x.v).concat((shown.replace(/(\d) (?=\d{3}(?!\d))/g, '$1').match(/-?\d+(\.\d+)?/g) || []).map(Number)); // also the number in front of a power of ten
   for (const { want } of need) if (!nums.some(v => near(v, want))) fail(`${l.id}: no worked case shows the plan's answer ${want}`); }

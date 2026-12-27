@@ -25,6 +25,10 @@ for z in sorted(mass):
     rows.append([z, sym, name, A, en, num(r, 'IonizationEnergy'), num(r, 'AtomicRadius'), r.get('StandardState') or None, num(r, 'MeltingPoint'), num(r, 'BoilingPoint')])
 CODE = {'Explosive': 1, 'Flammable': 2, 'Oxidizer': 3, 'Compressed Gas': 4, 'Corrosive': 5, 'Acute Toxic': 6, 'Irritant': 7, 'Health Hazard': 8, 'Environmental Hazard': 9}
 haz = {n: sorted(CODE[x] for x in v[1]) for n, v in json.load(open(d + '/ghs.json')).items() if v}
+haz['hydrogen chloride gas'] = haz.pop('hydrochloric acid'); haz['hydrochloric acid'] = [5, 7]  # concentrated acid: H314, H335 (EU harmonised class, not fetched: see SOURCES.md)
+haz['ammonia gas'] = haz.pop('ammonia')
+for row in rows:
+    if row[0] in (2, 10, 18, 36, 54): row[6] = None  # no empirical radius for noble gases
 pts = {n: [v.get('bp'), v.get('mp')] for n, v in json.load(open(d + '/nist.json')).items() if v}
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ui', 'data.js')
 open(out, 'w').write('// Made by scripts/make_data.py; sources are listed there and in docs/SOURCES.md (read 27 December 2026). Never edit by hand.\n'
