@@ -1,0 +1,1 @@
+export default { cases: [[{ g: 'NAND', A: '1', B: '1' }, 'Output = 0'], [{}, 'Output = 0'], [{ g: 'alarm: door open AND (key off OR window broken)', A: '1', C: '1' }, 'Output = 1'], [{ g: 'NOT' }, 'Output = 1']], a: [Number(!(1 && 1)), Number(!(0 || 0)), { s: 'OR' }, 4, { s: 'a signal with only two states, high and low' }], cp: [null, null] };

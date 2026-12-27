@@ -66,3 +66,4 @@ No teacher has checked anything here.
 - [x] engines: Heat engines and fridges (4 exam questions)
 - [x] capacitor: Capacitors (4 exam questions)
 - [x] semicon: Semiconductors, diodes and LEDs (7 exam questions)
+- [x] logic: Logic gates (5 exam questions)
