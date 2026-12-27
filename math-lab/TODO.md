@@ -44,3 +44,4 @@ No teacher has checked anything here.
 - [x] similarity: Similarity, congruence and proportion (12 exam questions)
 - [x] circles: Circle theorems (7 exam questions)
 - [x] circlegeom: Equations of circles (4 exam questions)
+- [x] transforms: Transformations and symmetry (13 exam questions)
