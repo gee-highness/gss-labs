@@ -1,5 +1,7 @@
 // Drawings of our own, used where the emoji picture is hard to name. Loaded after pics.js.
 Object.assign(window.XPICS, {
+  // \uE005 a card with phone numbers on it.
+  '\uE005': '<svg viewBox="0 0 36 36"><rect x="2" y="6" width="32" height="24" rx="2" fill="#fff" stroke="#55606b" stroke-width="1.5"/><path fill="#c0392b" d="M2 8a2 2 0 0 1 2-2h28a2 2 0 0 1 2 2v4H2z"/><path fill="#2b3a4a" d="M7 16c2-1 3 0 3.500 2.500L9 20c1 2 3 4 5 5l1.500-1.500c2.500.500 3.500 1.500 2.500 3.500-1 1.500-4 1.500-7-.500-3-2-6-6-4-10.500z"/><path stroke="#2b3a4a" stroke-width="2" d="M20 17h10M20 22h10M20 26h7"/></svg>',
   // \uE004 a face with a nose and ears a child can point to.
   '\uE004': '<svg viewBox="0 0 36 36"><g fill="#ffcc4d" stroke="#8a5a00" stroke-width=".8"><ellipse cx="5" cy="19" rx="3.5" ry="5"/><ellipse cx="31" cy="19" rx="3.5" ry="5"/><circle cx="18" cy="18" r="13.5"/></g><ellipse cx="13" cy="14" rx="1.7" ry="2.3" fill="#3b2505"/><ellipse cx="23" cy="14" rx="1.7" ry="2.3" fill="#3b2505"/><path d="M17.5 14.5 14.8 21c-.6 1.6.6 2.6 3.2 2.6s3.8-1 3.2-2.6L18.5 14.500" fill="#f4a73b" stroke="#8a5a00" stroke-width=".9" stroke-linejoin="round"/><path d="M12 26c3.500 3 8.500 3 12 0" fill="none" stroke="#3b2505" stroke-width="1.600" stroke-linecap="round"/></svg>',
   // \uE001 chrysalis, \uE002 tadpole, \uE003 scales: no emoji exists for these.
