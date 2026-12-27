@@ -49,3 +49,4 @@ No teacher has checked anything here.
 - [x] circular: Moving in a circle (4 exam questions)
 - [x] hydraulics: Pressure and hydraulics (5 exam questions)
 - [x] temperature: Temperature and expansion (7 exam questions)
+- [x] heatcap: Specific heat (5 exam questions)
