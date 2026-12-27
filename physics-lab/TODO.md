@@ -38,3 +38,4 @@ No teacher has checked anything here.
 - [x] spectrum: The electromagnetic spectrum (12 exam questions)
 - [x] transformer: Transformers and the grid (6 exam questions)
 - [x] magnets: Magnets and the Earth’s field (10 exam questions)
+- [x] emfield: The field around a current (5 exam questions)
