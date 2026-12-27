@@ -1,0 +1,19 @@
+[package]
+name = "chemistry-lab-desktop"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[lib]
+name = "chemistry_lab_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+
+# Not part of the root workspace: it needs platform GUI libraries.
+[workspace]
