@@ -7,6 +7,7 @@ export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 globalThis.window = globalThis;
 const run = f => vm.runInThisContext(readFileSync(f, 'utf8'), { filename: f });
 run(join(root, 'ui/engine.js'));
+run(join(root, 'ui/geo.js'));
 export const labFiles = readdirSync(join(root, 'ui/labs')).filter(f => f.endsWith('.js')).sort();
 for (const f of labFiles) run(join(root, 'ui/labs', f));
 if (existsSync(join(root, 'ui/papers.js'))) run(join(root, 'ui/papers.js'));

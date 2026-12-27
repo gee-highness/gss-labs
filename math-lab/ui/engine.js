@@ -98,6 +98,7 @@
     };
     body.append(h('p', { text: d.about }), h('form', { class: 'row', novalidate: true, onsubmit: e => { e.preventDefault(); go(); } }, ...fields, h('button', { type: 'submit', class: 'primary', text: 'Run' })), box);
     go();
+    if (d.extra) d.extra(body);
   }
   ML.build = build;
 

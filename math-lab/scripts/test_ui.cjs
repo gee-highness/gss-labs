@@ -51,6 +51,14 @@ test('typed answers: right, wrong and blank are told apart and marked', async p 
   await tab(p, 'learn'); await p.uncheck('#learn-mine').catch(() => { }); await p.locator('#learn-body button:text-is("Practise")').first().click(); const f = p.locator('#learn-body fieldset').first(), check = f.locator('button:has-text("Check my answer")');
   await check.click(); assert.match(await f.innerText(), /Type an answer first/); await f.locator('textarea').fill('1, 2, 3'); await check.click(); assert.match(await f.innerText(), /Not the same/); await f.locator('textarea').fill('2400, 2450, 2500'); await check.click(); assert.match(await f.innerText(), /Correct/); assert.match(await p.innerText('#learn-body'), /Marks so far: 2 of/);
 });
+test('construction board: draw a perpendicular bisector, undo, clear and tap', async p => {
+  await open(p, 'construct'); const draw = async (tool, a, b) => { await p.selectOption('#geo-tool', tool); await p.selectOption('#geo-from', a); await p.selectOption('#geo-to', b); await p.click('button:text-is("Draw it")'); };
+  await draw('circle', '0', '0'); assert.match(await p.innerText('#lab-body'), /two different points/); await draw('circle', '0', '1'); await draw('circle', '1', '0'); const n = await p.locator('#geo-from option').count(); assert.ok(n >= 4);
+  const at = await p.evaluate(() => { const s = ML.geo.start('bisect the line AB at 90°'); ML.geo.add(s, 'circle', 0, 1); ML.geo.add(s, 'circle', 1, 0); return s.points.map((q, i) => [q, i]).filter(([q]) => Math.abs(q[0] - 5) < 0.01).map(x => String(x[1])); });
+  await draw('line', at[0], at[1]); assert.match(await p.innerText('#lab-body'), /construction is correct/); await p.click('button:text-is("Undo")'); await p.click('button:text-is("Clear")'); assert.equal(await p.locator('#geo-from option').count(), 2);
+  for (const t of await p.locator('#geo-task option').allInnerTexts()) await p.selectOption('#geo-task', t);
+  const box = await p.locator('#lab-body svg').last().boundingBox(); await p.mouse.click(box.x + box.width * 0.35, box.y + box.height * 0.5); assert.match(await p.innerText('#lab-body'), /point A/);
+});
 test('practice papers: every paper opens with its marks and time', async p => {
   await tab(p, 'learn'); const papers = await p.evaluate(() => GL_PAPERS.map(x => [x.id, x.marks, x.minutes])); assert.equal(papers.length, 14);
   for (const [id, marks, min] of papers) { await p.selectOption('#practice-paper', id); await p.click('button:has-text("Start the paper")'); const t = await p.innerText('#learn-body'); assert.match(t, new RegExp(marks + ' marks'), id); assert.match(t, new RegExp('Time left: ' + min + ':00'), id); assert.doesNotMatch(t, /NaN|undefined/, id); await p.click('button:has-text("Stop and go back")'); }

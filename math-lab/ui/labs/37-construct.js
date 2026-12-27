@@ -1,4 +1,4 @@
-ML.lab({ id: 'construct', area: 'geo', title: 'Constructions, scale and bearings',
+ML.lab({ id: 'construct', extra: body => ML.geo.board(body), area: 'geo', title: 'Constructions, scale and bearings',
   about: 'Build a triangle from three sides. Then turn a bearing and a map scale.',
   in: [['a', 'Side BC in cm', 6, 1, 100, 'any'], ['b', 'Side CA in cm', 5, 1, 100, 'any'], ['c', 'Side AB in cm', 4, 1, 100, 'any'], ['brg', 'Bearing of Q from P in degrees', 60, 0, 359], ['map', 'Length on the map in cm', 3, 0, 1000, 'any'], ['scale', 'Map scale 1 :', 50000, 1, 10000000]],
   run: v => { const { f } = ML.u, { a, b, c, brg, map, scale } = v, three = x => String(x).padStart(3, '0');
