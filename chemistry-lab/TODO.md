@@ -26,3 +26,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] organicnames: Naming carbon compounds (7 exam questions)
 - [x] organicprops: Boiling points and chains (6 exam questions)
 - [x] organicreact: Reactions of carbon compounds (7 exam questions)
+- [x] alcohols: Alcohols, acids and esters (6 exam questions)
