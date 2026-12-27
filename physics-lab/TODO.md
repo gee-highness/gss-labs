@@ -45,3 +45,4 @@ No teacher has checked anything here.
 - [x] incline: Friction and slopes (5 exam questions)
 - [x] gravity: Universal gravitation (4 exam questions)
 - [x] moments: Turning forces and balance (6 exam questions)
+- [x] springs: Springs, stretching and stiffness (7 exam questions)

@@ -1,0 +1,1 @@
+export default { cases: [[{}, '5 cm'], [{ F: 30 }, 'Past the limit'], [{ what: 'a wire' }, '10 MPa'], [{ F: 10, k: 200 }, '= 200 ×']], a: [10 / 0.05, 4 / 50, { s: 'it is stored in the spring' }, { s: 'limit of proportionality' }, 200 / 2e-6, 0.001 / 2, { s: 'putty' }], cp: [null, null] };
