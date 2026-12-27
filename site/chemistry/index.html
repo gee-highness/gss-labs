@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#3a1854">
+<title>Chemistry Lab: school chemistry you can change and see</title>
+<meta name="description" content="A free chemistry lab app for Grades 4 to 12, EGCSE and IGCSE. It works offline. No accounts.">
+<link rel="icon" href="app/icon.svg">
+<link rel="stylesheet" href="app/kit.css">
+<link rel="stylesheet" href="../land.css">
+<style>
+:root{--bg:#f8f5fb;--surface:#fff;--ink:#221630;--muted:#5d4a70;--line:#ded3e8;--edge:#81699a;--accent:#6b2d91;--on:#fff;--soft:#efe4f7;--focus:#b35c00;--bar:#3a1854;--bar-ink:#f5ecfc;--logo:url(app/icon.svg)}
+@media (prefers-color-scheme:dark){:root{--bg:#120c18;--surface:#1c1425;--ink:#efe7f6;--muted:#bcabcd;--line:#32263f;--edge:#88709f;--accent:#d3a6f5;--on:#1c0a2b;--soft:#2b1d3a;--focus:#ffc04d;--bar:#2a1140}}
+.bench input{width:6em;font:inherit;min-height:44px;padding:4px 8px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="in" aria-label="Main"><a class="name" href="../"><img src="app/icon.svg" alt="">GSS Labs</a><a href="../#genome">Genome Lab</a><a href="../#geography">Geography Lab</a><a href="app/index.html">Open Chemistry Lab</a></nav></header>
+<main id="main">
+<section class="open"><div class="in"><div>
+<h1>Change a number. See what happens.</h1>
+<p>Chemistry Lab is a free app for school chemistry. It has 51 labs. It covers Grades 4 to 12, EGCSE and IGCSE. It works with no internet.</p>
+<div class="go"><a class="btn main" href="app/index.html">Open Chemistry Lab</a></div></div>
+<div class="bench"><h2>Try the mole</h2>
+<p>Type a mass of water. See how many moles it is.</p>
+<p><label>Grams of water <input id="a" type="number" min="0" max="100000" value="18"></label></p>
+<p id="said" role="status"></p></div>
+</div></section>
+<section class="plain"><div class="in"><h2>What is in it</h2>
+<dl class="topics"><dt>Matter, atoms and bonding</dt><dd>States, mixtures, atoms, the Periodic Table, bonds, shapes, gases</dd><dt>Amounts and reactions</dt><dd>Formulas, equations, moles, energy, speed, equilibrium, redox</dd><dt>Acids, salts and metals</dt><dd>pH, titration, ion tests, reactivity, rust, extraction, cells</dd><dt>Carbon, air and industry</dt><dd>Organic names and reactions, fuels, plastics, pollution, fertilisers</dd></dl>
+<p>Each lab ends with two questions. The Learn tab has lessons, exam-style questions and practice papers. The Family tab shows time and marks. All questions are original. They are not from past papers.</p></div></section>
+<section class="plain" id="download"><div class="in"><h2>Download</h2>
+<p>Open the web app once. Then choose “Install” or “Add to home screen” in your browser menu.</p>
+<p id="files">No installers have been released yet. Use the web app.</p>
+<p class="hint">The installers are not signed with a certificate, so Windows and macOS warn about an unknown publisher.</p></div></section>
+<section class="plain"><div class="in"><h2>Before you rely on it</h2>
+<p>No teacher has checked it yet. Check your textbook too. Every screen is a teaching model and leaves things out. Never try an experiment from a screen: practical work needs a teacher and eye protection.</p></div></section>
+</main>
+<footer class="end"><div class="in">GSS Labs is made by G Solutions Squared, who also make GSS LMS for schools. <a href="https://gss-lms.vercel.app/demo?src=gsslabs&amp;role=teacher">Try the GSS LMS demo</a></div><p><a href="mailto:g.solutions.squared@gmail.com?subject=Website%20mistake">Report a mistake on this page</a></p>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+function show() { const a = +$('a').value; $('said').textContent = $('a').value !== '' && a >= 0 && a <= 100000 ? 'That is ' + +(a / 18).toFixed(3) + ' mol of water.' : 'Type a mass from 0 to 100000 grams.'; }
+$('a').oninput = show; show();
+const KIND = { msi: 'Windows installer for schools (.msi)', exe: 'Windows installer (.exe)', dmg: 'macOS (.dmg)', appimage: 'Any Linux (.AppImage)', deb: 'Debian and Ubuntu (.deb)', rpm: 'Fedora and openSUSE (.rpm)', apk: 'Android (.apk)', zip: 'Offline copy: unzip and open index.html (.zip)' };
+fetch('../downloads/chemistry/manifest.json').then(r => r.ok ? r.json() : null).then(m => { const fs = m ? m.files.filter(f => KIND[f.name.split('.').pop().toLowerCase()]) : []; if (!fs.length) return; const ul = document.createElement('ul'); for (const f of fs) { const li = document.createElement('li'), a = document.createElement('a'); a.href = '../downloads/chemistry/' + encodeURIComponent(f.name); a.textContent = KIND[f.name.split('.').pop().toLowerCase()]; li.append(a, ', ' + (f.size / 1048576).toFixed(1) + ' MB'); ul.append(li); } $('files').replaceChildren(ul); }).catch(() => { });
+</script>
+</body></html>

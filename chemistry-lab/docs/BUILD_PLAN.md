@@ -1,7 +1,7 @@
 # Build plan: Chemistry Lab
 
 **Goal:** every school experiment, safely, on a phone: what a school cannot afford or should not risk.
-**State:** started 27 December 2026. Built the way `physics-lab/` is; the ten gates are in the main `docs/BUILD_PLAN.md`.
+**State:** all 51 labs built 27 December 2026; not checked by a teacher. Built the way `physics-lab/` is; the ten gates are in the main `docs/BUILD_PLAN.md`.
 **Who:** Grades 4 to 12 and Forms 1 to 5 first. Sources and what was not checked: `SOURCES.md`.
 **Teaches:** the skills (lab.part) from `SYLLABUS_POINTS.txt`; `scripts/check_plan.mjs` keeps the two in step.
 

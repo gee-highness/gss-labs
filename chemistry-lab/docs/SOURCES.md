@@ -22,3 +22,20 @@ The 2023/24 teaching plans do not list the hydrosphere (Grade 10), lithosphere (
 | Atomic masses | IUPAC/CIAAW abridged standard atomic weights, https://ciaaw.org/abridged-atomic-weights.htm | school values (H 1, C 12, …) are those rounded |
 | Pauling electronegativity | https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page) (CRC Handbook values) | see below |
 | Avogadro, Faraday and gas constants | NIST CODATA, https://physics.nist.gov/cuu/Constants | exact SI definitions (BIPM) |
+| Ionisation energy, atomic radius, state, melting and boiling points of elements | PubChem element pages (`scripts/fetch_elements.py`) | not compared with a second source |
+| Boiling and melting points of compounds | NIST Chemistry WebBook, https://webbook.nist.gov (`scripts/fetch_nist.py`) | not compared with a second source |
+| Hazard pictograms | PubChem GHS classification (`scripts/fetch_ghs.py`), the first report on each page | UN GHS, https://unece.org/ghs, for what each pictogram means. "Hydrochloric acid" (GHS05, GHS07) is the EU harmonised class written from memory, not fetched |
+| Ion, gas and flame tests | Cambridge 0620 syllabus 2026-2028, "Notes for use in qualitative analysis" | EGCSE 6888 C9.4 and C9.5 names the tests; results were not all printed there |
+| Standard electrode potentials (rounded to 2 decimals) | https://en.wikipedia.org/wiki/Standard_electrode_potential_(data_page) | school data-sheet values from memory; the DBE data sheet was not fetched |
+| Carbon dioxide, 425.6 ppm global mean for 2025 | NOAA GML, https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_gl.csv | not compared |
+| Less than 1% of hydrogen in 2024 was low-emissions | IEA Global Hydrogen Review 2025, https://www.iea.org/reports/global-hydrogen-review-2025/executive-summary (seen as a search summary) | 2024 edition, same direction for 2023 |
+| Household water treatment (settle, filter, boil, chlorinate) | WHO household water treatment pages | CDC, https://www.cdc.gov/global-water-sanitation-hygiene/about/about-household-water-treatment.html (both seen as search summaries) |
+| Practice paper marks, times and topic weights | CAPS Physical Sciences section 4 (Paper 2), EGCSE 6888 and IGCSE 0620 assessment sections | not compared |
+
+## Not checked one by one
+
+The facts, definitions, reaction conditions and safety lines in lessons, labs and questions are standard school chemistry written from general knowledge. They do **not** each have two recorded sources.
+Bond energies, pH of kitchen liquids, solubility rules, melting points in the structures lab, reaction conditions of industrial processes and the salt solubility curve are rounded textbook values or teaching shapes, not traced to a source.
+Calculated answers were re-worked by a second calculation in `tests/`. Answers in words were only compared with what the test author wrote.
+The syllabus points were lifted by script: some are fragments, and each point's topic and skill were assigned by keyword, then spot-checked only. A topic rated good means each skill has a question, not that every point has one.
+Not tried: real phones, a screen reader, any installer on a real device.

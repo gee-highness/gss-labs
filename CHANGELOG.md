@@ -1,5 +1,8 @@
 # Changelog
 
+## Chemistry Lab (unreleased)
+- New app in `chemistry-lab/`: 51 labs for CAPS (Grades 4 to 12, with Technical Sciences), EGCSE 6888 chemistry and IGCSE 0620, with lessons, exam questions, practice papers, the Family tab and offline use. A formula, balancing, pH, naming and shape engine with tests. Not checked by a teacher.
+
 ## Physics Lab (unreleased)
 - New app in `physics-lab/`: 55 labs for CAPS (Grades 4 to 12, with Technical Sciences), EGCSE 6888 physics and IGCSE 0625 topics 1 to 5, with lessons, exam questions, practice papers, the Family tab and offline use. A movement, circuit and ray engine with tests. Not checked by a teacher.
 

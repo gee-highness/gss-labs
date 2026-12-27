@@ -54,3 +54,15 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] separate: Separating mixtures (6 exam questions)
 - [x] water: Clean water (8 exam questions)
 - [x] metalsort: Metals and non-metals (6 exam questions)
+
+## Done with the labs
+- [x] Practice papers, website page, CI, release workflow, offline install
+
+## Waiting on the owner
+- [ ] A chemistry teacher checks content, hazard lines and ratings
+- [ ] Merge, publish the site, tag `chemistry-v0.1.0` for installers
+- [ ] IEB Subject Assessment Guidelines (IEB sign-in)
+
+## Open
+- [ ] Two sources for every fact in lessons and questions (see `docs/SOURCES.md`)
+- [ ] Try on real phones, with a screen reader, and each installer on a device

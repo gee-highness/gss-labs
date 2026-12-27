@@ -2,7 +2,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: ["site/**", "crates/**", "apps/desktop/ui/**", "scripts/build_web.sh", "math-lab/**", "physics-lab/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "crates/**", "apps/desktop/ui/**", "scripts/build_web.sh", "math-lab/**", "physics-lab/**", "chemistry-lab/**", ".github/workflows/pages.yml"]
   release:
     types: [published]
   workflow_dispatch:
@@ -24,6 +24,7 @@ jobs:
           ./scripts/build_web.sh
           bash math-lab/scripts/build_web.sh
           bash physics-lab/scripts/build_web.sh
+          bash chemistry-lab/scripts/build_web.sh
       - name: Put the latest release files on the site
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
@@ -47,6 +48,7 @@ jobs:
           fetch "geo-v" site/downloads/geo
           fetch "math-v" site/downloads/math
           fetch "physics-v" site/downloads/physics
+          fetch "chemistry-v" site/downloads/chemistry
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }

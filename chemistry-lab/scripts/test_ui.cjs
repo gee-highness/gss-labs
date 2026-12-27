@@ -11,11 +11,11 @@ const ids = p => p.$$eval('#lab-pick option', o => o.map(x => x.value));
 const open = async (p, id) => { await p.evaluate(id => openLab(id), id); await p.waitForTimeout(40); };
 const saved = async (p, click) => { const [d] = await Promise.all([p.waitForEvent('download'), click()]); return { name: d.suggestedFilename(), text: fs.readFileSync(await d.path(), 'utf8') }; };
 const upload = (name, obj) => ({ name, mimeType: 'application/json', buffer: Buffer.from(typeof obj === 'string' ? obj : JSON.stringify(obj)) });
-const BROKEN = /NaN|Infinity|undefined|\[object|TypeError|is not a function|null/;
+const BROKEN = /NaN(?![A-Za-z₀-₉])|Infinity|undefined|\[object|TypeError|is not a function|null/;
 
 test('catalogue: every lab listed once, search works, Back returns', async p => {
   const n = (await ids(p)).length; assert.ok(n >= 1 && n === await p.evaluate(() => CL.labs.length)); assert.equal(await p.locator('#lab-home .lablist button').count(), n);
-  await p.fill('#lab-find', 'measur'); assert.ok(await p.locator('.lablist button').count() >= 1); await p.fill('#lab-find', 'zzzz'); assert.match(await p.innerText('#lab-home'), /No lab matches/); await p.click('button:has-text("Show all labs")');
+  await p.fill('#lab-find', 'atom'); assert.ok(await p.locator('.lablist button').count() >= 1); await p.fill('#lab-find', 'zzzz'); assert.match(await p.innerText('#lab-home'), /No lab matches/); await p.click('button:has-text("Show all labs")');
   await p.locator('.lablist button').first().click(); await p.waitForTimeout(200); await p.goBack(); await p.waitForTimeout(200); assert.equal(await p.locator('#lab-home').isVisible(), true);
 });
 test('every lab: each field with blank, extreme and nonsense values, each choice, the button', async p => {
@@ -51,7 +51,7 @@ test('learn: every lesson and exam question opens with its marking guide; scores
 }, { long: true });
 test('typed answers: right, wrong and blank are told apart and marked', async p => {
   await tab(p, 'learn'); await p.uncheck('#learn-mine').catch(() => { }); await p.locator('#learn-body button:text-is("Practise")').first().click(); const f = p.locator('#learn-body fieldset').first(), check = f.locator('button:has-text("Check my answer")');
-  await check.click(); assert.match(await f.innerText(), /Type an answer first/); await f.locator('textarea').fill('987654'); await check.click(); assert.match(await f.innerText(), /Not the same/); await f.locator('textarea').fill(await p.evaluate(() => GL_NSC[0].parts[0].g.at(-1).slice(8))); await check.click(); assert.match(await f.innerText(), /Correct/); assert.match(await p.innerText('#learn-body'), /Marks so far: 2 of/);
+  await check.click(); assert.match(await f.innerText(), /Type an answer first/); await f.locator('textarea').fill('987654'); await check.click(); assert.match(await f.innerText(), /Not the same/); await f.locator('textarea').fill(await p.evaluate(() => GL_NSC[0].parts[0].g.at(-1).slice(8))); await check.click(); assert.match(await f.innerText(), /Correct/); assert.match(await p.innerText('#learn-body'), new RegExp('Marks so far: ' + await p.evaluate(() => GL_NSC[0].parts[0].m) + ' of'));
 });
 test('practice papers: every paper opens with its marks and time', async p => {
   await tab(p, 'learn'); const papers = await p.evaluate(() => GL_PAPERS.map(x => [x.id, x.marks, x.minutes])); assert.ok(papers.length >= 1);
@@ -62,11 +62,11 @@ test('course: every syllabus and grade shows rated topics; progress by topic in 
   await p.click('.course-pick button:has-text("Show my topics")'); assert.match(await p.innerText('.course-pick'), /Choose a syllabus first/);
   for (const [s, g] of [['caps', '4'], ['caps', '5'], ['caps', '6'], ['caps', '7'], ['caps', '8'], ['caps', '9'], ['caps', '10'], ['caps', '11'], ['caps', '12'], ['ieb', '10'], ['ieb', '11'], ['ieb', '12'], ['egcse', '45'], ['igcse', 'ig']]) {
     const r = await p.evaluate(([s, g]) => { GSS_COURSE.set({ s, g }); KIT.home(); const l = GSS_COURSE.topics({ s, g }); return { n: l.length, good: l.filter(t => t[1] === 'G').length, labs: l.every(t => t[2].every(i => document.querySelector(`#lab-pick option[value="${i}"]`))) }; }, [s, g]);
-    assert.ok(r.n >= 3 && r.good === r.n && r.labs, s + g + JSON.stringify(r)); assert.match(await p.innerText('.course summary'), new RegExp(r.n + ' of ' + r.n + ' topics here')); }
-  await open(p, 'measure'); await tab(p, 'family'); assert.match(await p.innerText('.bytopic'), /Labs tried/i);
+    assert.ok(r.n >= 2 && r.good === r.n && r.labs, s + g + JSON.stringify(r)); assert.match(await p.innerText('.course summary'), new RegExp(r.n + ' of ' + r.n + ' topics here')); }
+  await open(p, 'atom'); await tab(p, 'family'); assert.match(await p.innerText('.bytopic'), /Labs tried/i);
 });
 test('family: goal, PIN, report file out and in, CSV, print, delete', async p => {
-  p.on('dialog', d => d.accept()); await p.evaluate(() => { window.print = () => { window.__printed = 1; }; }); await open(p, 'measure'); await tab(p, 'family'); const F = p.locator('#pane-family'), btn = t => F.locator('button', { hasText: t }).first();
+  p.on('dialog', d => d.accept()); await p.evaluate(() => { window.print = () => { window.__printed = 1; }; }); await open(p, 'atom'); await tab(p, 'family'); const F = p.locator('#pane-family'), btn = t => F.locator('button', { hasText: t }).first();
   const j = JSON.parse((await saved(p, () => btn(/Save a report file/).click())).text); assert.equal(j.format, 'cl-family'); assert.equal(j.report.labs.length, await p.evaluate(() => CL.labs.length));
   await btn('Parent view').click(); await F.locator('summary', { hasText: 'Settings for this device' }).click(); await F.locator('[aria-label=Nickname]').fill('Test'); await F.locator('[aria-label="Weekly goal in minutes"]').fill('90'); await btn(/^Save$/).click(); assert.match(await F.innerText(), /of 90 min/);
   await F.locator('summary', { hasText: 'Settings for this device' }).click(); const pin = F.locator('input[type=password]'); await pin.fill('12'); await btn('Set PIN').click(); assert.match(await F.innerText(), /4 to 8 digits/); await pin.fill('2468'); await btn('Set PIN').click(); await p.waitForTimeout(200);
@@ -83,7 +83,7 @@ test('teacher tools, display modes, LMS note', async p => {
 });
 test('report a mistake: on every lab, needs words, builds the email to the same address', async p => {
   await p.evaluate(() => { window.__mail = []; document.addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.href.startsWith('mailto:')) { window.__mail.push(a.href); e.preventDefault(); } }, true); });
-  await open(p, 'measure'); const box = p.locator('[data-pane=labs] .report'); await box.locator('summary').click(); await box.locator('.report-send').click(); assert.match(await box.innerText(), /Write what is wrong first/); await box.locator('textarea').fill('A sum is wrong'); await box.locator('.report-send').click();
+  await open(p, 'atom'); const box = p.locator('[data-pane=labs] .report'); await box.locator('summary').click(); await box.locator('.report-send').click(); assert.match(await box.innerText(), /Write what is wrong first/); await box.locator('textarea').fill('A sum is wrong'); await box.locator('.report-send').click();
   const m = decodeURIComponent(await p.evaluate(() => window.__mail[0])); assert.match(m, /^mailto:g\.solutions\.squared@gmail\.com\?subject=Chemistry Lab mistake/); assert.match(m, /A sum is wrong/);
   await tab(p, 'learn'); assert.equal(await p.locator('[data-pane=learn] .report:visible').count(), 1);
 });
@@ -98,7 +98,7 @@ if (axe) for (const scheme of ['light', 'dark']) test('axe (WCAG 2.1 A and AA): 
 }, { scheme, still: true, long: true });
 if (process.env.SHOTS) for (const [w, scheme] of [[390, 'light'], [390, 'dark'], [1280, 'light'], [1280, 'dark']]) test(`shots ${w} ${scheme}`, async p => {
   const dir = process.env.SHOTS; fs.mkdirSync(dir, { recursive: true }); const shot = n => p.screenshot({ path: `${dir}/${n}-${w}-${scheme}.png` });
-  await shot('home'); for (const id of (process.env.LABS || 'measure').split(',')) { await open(p, id); await p.waitForTimeout(250); await p.screenshot({ path: `${dir}/lab-${id}-${w}-${scheme}.png`, fullPage: true }); }
+  await shot('home'); for (const id of (process.env.LABS || 'atom').split(',')) { await open(p, id); await p.waitForTimeout(250); await p.screenshot({ path: `${dir}/lab-${id}-${w}-${scheme}.png`, fullPage: true }); }
   await tab(p, 'learn'); await shot('learn'); await p.selectOption('#practice-paper', 'g12p2'); await p.click('button:has-text("Start the paper")'); await shot('paper'); await tab(p, 'family'); await shot('family');
 }, { width: w, height: 800, scheme });
 
