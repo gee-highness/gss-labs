@@ -46,3 +46,7 @@ Other pages were found by web search and checked from the search summary only, u
 - Flag (six colours) and anthem (five languages): P https://www.gov.za/about-sa/national-symbols/national-flag and /national-anthem
 - Children's rights: P https://www.gov.za/documents/constitution (section 28, 29) ; https://www.unicef.org/child-rights-convention
 - Safe and unsafe touch, secrets, telling: P https://www.nspcc.org.uk/keeping-children-safe/support-for-parents/pants-underwear-rule/ ; CAPS
+
+## fromfarm
+- Dairy, butter, wool, sugar cane, clay brick: P CAPS; https://sasa.org.za (sugar cane, KwaZulu-Natal) ; https://www.capewools.co.za (wool).
+- Raw milk can carry germs: P https://www.who.int/news-room/fact-sheets/detail/food-safety ; https://www.cdc.gov/food-safety/foods/raw-milk.html

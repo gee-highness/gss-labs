@@ -1,5 +1,7 @@
 // Drawings of our own, used where the emoji picture is hard to name. Loaded after pics.js.
 Object.assign(window.XPICS, {
+  // \uE006 sugar cane.
+  '\uE006': '<svg viewBox="0 0 36 36"><g stroke="#8aa632" stroke-width="4.5" fill="none"><path d="M10 35 12 6M19 35V3M28 35 26 7"/></g><path stroke="#55691c" stroke-width="1.2" d="M8 27h7M9 17h6M16 24h6M16 13h6M24 29h7M24 18h6"/><path fill="#5ca542" d="M12 7C8 1 3 2 1 6c5-1 8 0 11 3zM19 5c1-4 5-5 9-4-4 1-6 3-7 6zM26 9c4-4 8-3 9 1-4-2-6-1-9 1z"/></svg>',
   // \uE005 a card with phone numbers on it.
   '\uE005': '<svg viewBox="0 0 36 36"><rect x="2" y="6" width="32" height="24" rx="2" fill="#fff" stroke="#55606b" stroke-width="1.5"/><path fill="#c0392b" d="M2 8a2 2 0 0 1 2-2h28a2 2 0 0 1 2 2v4H2z"/><path fill="#2b3a4a" d="M7 16c2-1 3 0 3.500 2.500L9 20c1 2 3 4 5 5l1.500-1.500c2.500.500 3.500 1.500 2.500 3.500-1 1.500-4 1.500-7-.500-3-2-6-6-4-10.500z"/><path stroke="#2b3a4a" stroke-width="2" d="M20 17h10M20 22h10M20 26h7"/></svg>',
   // \uE004 a face with a nose and ears a child can point to.
