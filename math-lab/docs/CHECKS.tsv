@@ -1,4 +1,12 @@
 # id	status	url	quote	url	quote
+cp:adbinomial:97a5f8012e	unconfirmed
+cp:adbinomial:e11ed1b78e	unconfirmed
+cp:adcalculus:3f3e85dd0e	unconfirmed
+cp:adcalculus:78010822c2	unconfirmed
+cp:admodulus:75320ff0a7	unconfirmed
+cp:admodulus:a7182b97cb	unconfirmed
+cp:adtrig:75592c0ec5	unconfirmed
+cp:adtrig:aadf208c71	unconfirmed
 cp:angles:1c074761c6	unconfirmed
 cp:angles:fb618b8cff	unconfirmed
 cp:annuity:b370b567ff	unconfirmed
@@ -141,6 +149,10 @@ cp:vectors:763a5a4cee	unconfirmed
 cp:vectors:d517e3042c	unconfirmed
 cp:volume:101efeb41e	unconfirmed
 cp:volume:ab21a5d61e	unconfirmed
+lesson:adbinomial	unconfirmed
+lesson:adcalculus	unconfirmed
+lesson:admodulus	unconfirmed
+lesson:adtrig	unconfirmed
 lesson:angles	unconfirmed
 lesson:annuity	unconfirmed
 lesson:area	unconfirmed
@@ -212,6 +224,30 @@ lesson:trigrules	unconfirmed
 lesson:units	unconfirmed
 lesson:vectors	unconfirmed
 lesson:volume	unconfirmed
+q:adbinomial:0bee34cea1	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	binomial theorem	https://en.wikipedia.org/wiki/Binomial_theorem	binomial theorem
+q:adbinomial:c6a1ece5b2	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	binomial theorem	https://en.wikipedia.org/wiki/Binomial_theorem	binomial theorem
+q:adbinomial:ca3fc796b1	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	binomial theorem	https://en.wikipedia.org/wiki/Binomial_theorem	binomial theorem
+q:adcalculus:01c795093c	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	reverse process of differentiation	https://en.wikipedia.org/wiki/Antiderivative	whose derivative is
+q:adcalculus:0bdff0015e	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	velocity	https://en.wikipedia.org/wiki/Kinematics	velocity
+q:adcalculus:17cfab4fff	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	velocity	https://en.wikipedia.org/wiki/Kinematics	velocity
+q:adcalculus:2a642ac0a6	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	connected rates of	https://en.wikipedia.org/wiki/Related_rates	rate
+q:adcalculus:6123a4fbb3	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	reverse process of differentiation	https://en.wikipedia.org/wiki/Antiderivative	whose derivative is
+q:adcalculus:62a2a3a2cb	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	connected rates of	https://en.wikipedia.org/wiki/Related_rates	rate
+q:adcalculus:65f7232758	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	velocity	https://en.wikipedia.org/wiki/Kinematics	velocity
+q:adcalculus:ab198fdca9	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	products and quotients	https://en.wikipedia.org/wiki/Product_rule	derivative
+q:adcalculus:acbe0cb765	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	connected rates of	https://en.wikipedia.org/wiki/Related_rates	rate
+q:adcalculus:b993db3a9b	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	products and quotients	https://en.wikipedia.org/wiki/Product_rule	derivative
+q:adcalculus:e2e50e23bb	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	reverse process of differentiation	https://en.wikipedia.org/wiki/Antiderivative	whose derivative is
+q:adcalculus:f6ffd54006	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	products and quotients	https://en.wikipedia.org/wiki/Product_rule	derivative
+q:admodulus:4902b16e33	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	modulus	https://en.wikipedia.org/wiki/Absolute_value	non-negative
+q:admodulus:68b0c2eb04	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	straight-line form	https://en.wikipedia.org/wiki/Log%E2%80%93log_plot	straight line
+q:admodulus:80e5655631	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	modulus	https://en.wikipedia.org/wiki/Absolute_value	non-negative
+q:admodulus:a2950ffc5c	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	straight-line form	https://en.wikipedia.org/wiki/Log%E2%80%93log_plot	straight line
+q:admodulus:b273735944	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	straight-line form	https://en.wikipedia.org/wiki/Log%E2%80%93log_plot	straight line
+q:admodulus:d3dd67bdbd	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	modulus	https://en.wikipedia.org/wiki/Absolute_value	non-negative
+q:adtrig:0cd2433b2b	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	cosecant	https://en.wikipedia.org/wiki/Trigonometric_functions	cosecant
+q:adtrig:defbbfda3b	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	cosecant	https://en.wikipedia.org/wiki/Trigonometric_functions	cosecant
+q:adtrig:f8220f873a	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	cosecant	https://en.wikipedia.org/wiki/Trigonometric_functions	cosecant
 q:angles:0c0c31f69e	unconfirmed
 q:angles:1bf1df7d8c	unconfirmed
 q:angles:3c9c01d561	unconfirmed
@@ -758,6 +794,7 @@ q:similarity:ee9514d541	unconfirmed
 q:simultaneous:115beca263	unconfirmed
 q:simultaneous:30d3b0dcfd	unconfirmed
 q:simultaneous:4fd4d8f632	unconfirmed
+q:simultaneous:79ac2a0983	unconfirmed
 q:simultaneous:b833e92b93	unconfirmed
 q:simultaneous:d98bb45f41	unconfirmed
 q:solids:15609ac337	unconfirmed

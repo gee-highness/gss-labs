@@ -27,7 +27,9 @@ The method is Genome Lab's (`../../docs/BUILD_PLAN.md`). A lab is done when it p
 
 | CAPS Technical Mathematics, Grades 10-12 | CAPS | current | https://www.education.gov.za/LinkClick.aspx?fileticket=baoY_t3ZgsA%3D&tabid=570&portalid=0&mid=1558 |
 
-Technical Mathematics reuses CAPS questions through `ui/tech.js`, with three labs of its own (`tm...`). Open: Additional Mathematics is not covered. Mathematical Literacy is built (labs `lit...`), without its own practice papers yet.
+Technical Mathematics reuses CAPS questions through `ui/tech.js`, with three labs of its own (`tm...`). | Cambridge IGCSE Additional Mathematics | 0606 | 2025-2027 | https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf |
+
+Additional Mathematics reuses questions through `ui/tech.js`, with four labs of its own (`ad...`). Mathematical Literacy is built (labs `lit...`), without its own practice papers yet.
 
 ## The labs
 
@@ -456,6 +458,30 @@ Technical Mathematics reuses CAPS questions through `ui/tech.js`, with three lab
 - Model: F(hi) − F(lo); x²/a² + y²/b² = 1
 - Case: x² from 0 to 3 gives 9
 - Traps: area below the axis is negative
+
+**`admodulus` Modulus and straight-line form**
+- Teaches: admodulus adlinear
+- Model: ax + b = ±c; lg y = n lg x + lg k
+- Case: |2x − 3| = 7 gives −2 or 5
+- Traps: a modulus is never negative
+
+**`adbinomial` The binomial theorem**
+- Teaches: adbinomial
+- Model: coefficient nCr aⁿ⁻ʳ bʳ
+- Case: (1 + 2x)⁴ has 5 terms
+- Traps: keep the sign of b with its power
+
+**`adcalculus` More calculus: rules and motion**
+- Teaches: adrules adintegrate adkinematics adrates
+- Model: s, ds/dt, d²s/dt² of a cubic
+- Case: t = 2 gives velocity −3
+- Traps: distance is not displacement when the direction changes
+
+**`adtrig` Six trigonometric functions**
+- Teaches: adsix
+- Model: reciprocal ratios; period 360 ÷ B
+- Case: 3 sin 2x has period 180
+- Traps: not defined where the denominator is 0
 
 ## Mistakes made while building, and what stops each
 

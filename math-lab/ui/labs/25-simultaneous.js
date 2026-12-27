@@ -21,4 +21,5 @@ ML.lab({ id: 'simultaneous', area: 'alg', title: 'Simultaneous equations',
     'simul|10 E I|Solve 3x + 2y = 4 and 5x − 3y = 13.|x = 2, y = −1|Times the first by 3 and the second by 2;19x = 38',
     'simul|E I|2 pies and 3 drinks cost R55. 4 pies and 1 drink cost R65. Find the cost of a pie and of a drink.|R14 and R9|2p + 3d = 55 and 4p + d = 65;d = 65 − 4p;−10p = −140',
     'simulquad|11 E I|Solve y = x + 2 and y = x².|(−1 ; 1) and (2 ; 4)|x² − x − 2 = 0;(x − 2)(x + 1) = 0',
-    'simulquad|11 E I|Solve x + y = 5 and xy = 6.|x = 2, y = 3 or x = 3, y = 2|y = 5 − x;x² − 5x + 6 = 0'] });
+    'simulquad|11 E I|Solve x + y = 5 and xy = 6.|x = 2, y = 3 or x = 3, y = 2|y = 5 − x;x² − 5x + 6 = 0',
+    'simulquad|11 E I|Solve y = x and y = x² − 6. Give the positive value of x.|3|x² − x − 6 = 0;(x − 3)(x + 2) = 0'] });

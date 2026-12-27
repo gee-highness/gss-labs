@@ -192,3 +192,18 @@ tm|12|Trigonometry|identities >trigid;general solutions of equations >trigeq;pro
 tm|12|Circles, angles and angular movement|arcs, sectors and segments >tmarc;angular and circumferential velocity >tmangvel
 tm|12|Finance, growth and decay|solve for n >findn;effective and nominal rates, compounding periods >effective;annuities, sinking funds and bond repayments >annuity
 tm|12|Mensuration|mid-ordinate rule >tmmidord;volume and surface area with spheres, pyramids, cones >solidsvol
+# Cambridge IGCSE Additional Mathematics 0606, 2025-2027: subject content topics 1 to 14.
+add|ig|Functions|definition of a function and inverses >inverse;compound shapes and parts >composite;modulus equations and inequalities >admodulus
+add|ig|Quadratic functions|linear and quadratic functions, shifts and stretches >parabola;quadratic equations and nature of roots >nature;quadratic inequalities >quadineq
+add|ig|Factors of polynomials|remainder and factor theorems >factorthm;cubic polynomials >cubic
+add|ig|Equations, inequalities and graphs|modulus equations and inequalities >admodulus;cubic polynomials >cubic
+add|ig|Simultaneous equations|one linear and one quadratic equation >simulquad
+add|ig|Logarithmic and exponential functions|logarithms >logs;exponential equations >expeq
+add|ig|Straight-line graphs|line through two points, parallel or perpendicular >lineeq2;parallel and perpendicular lines >perp;relationships in straight-line form >adlinear
+add|ig|Coordinate geometry of the circle|equation of a circle >circleeq
+add|ig|Circular measure|radians and degrees >tmradian;arcs, sectors and segments >tmarc
+add|ig|Trigonometry|six trigonometric functions, amplitude and period >adsix;identities >trigid;general solutions of equations >trigeq;sine, cosine, tangent graphs >trigraph
+add|ig|Permutations and combinations|fundamental counting principle >counting
+add|ig|Series|binomial theorem >adbinomial;arithmetic sequences and series >arith;geometric sequences and infinite series, sigma notation >geom
+add|ig|Vectors in two dimensions|column vectors, add, subtract, scalar multiple >vector
+add|ig|Calculus|rules of differentiation >deriv;chain, product and quotient rules >adrules;optimisation and rates of change, motion >optimise;integration and areas >adintegrate;motion in a straight line >adkinematics;connected rates of change >adrates
