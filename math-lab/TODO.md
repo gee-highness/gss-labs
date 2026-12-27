@@ -16,3 +16,4 @@ No teacher has checked anything here.
 - [x] ratio: Ratio, rate and proportion (9 exam questions)
 - [x] money: Money, tax and exchange (10 exam questions)
 - [x] growth: Growth and decay (10 exam questions)
+- [x] annuity: Annuities and loans (4 exam questions)
