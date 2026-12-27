@@ -37,7 +37,9 @@ const site = u => new URL(u).hostname.replace(/^www\./, '').split('.').slice(-3)
 let bad = 0; const fail = m => { bad++; console.log('FAIL', m); };
 const plain = s => s.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').toLowerCase();
 const pages = new Map();
-const get = u => { try { return plain(execFileSync('curl', ['-sfL', '--retry', '3', '--retry-delay', '5', '-m', '60', '--compressed', '-A', 'Mozilla/5.0 (school content check)', u], { maxBuffer: 1 << 26 }).toString()); } catch { return ''; } };
+const get = u => { try {
+  const raw = execFileSync('curl', ['-sfL', '--retry', '3', '--retry-delay', '5', '-m', '90', '--compressed', '-A', 'Mozilla/5.0 (school content check)', u], { maxBuffer: 1 << 26 });
+  return plain((raw.subarray(0, 5).toString() === '%PDF-' ? execFileSync('pdftotext', ['-', '-'], { input: raw, maxBuffer: 1 << 26 }) : raw).toString()); } catch { return ''; } };
 const page = u => { if (!pages.has(u)) pages.set(u, get(u)); return pages.get(u); };
 const seen = new Set(); let ok = 0;
 for (const [id, status, ...rest] of rows) {

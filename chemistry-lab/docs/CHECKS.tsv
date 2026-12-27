@@ -47,7 +47,7 @@ cp:imf:1ceec4ad19	unconfirmed
 cp:imf:36fe6470a5	unconfirmed
 cp:ionic:0c21792e3d	unconfirmed
 cp:ionic:b85125acfa	unconfirmed
-cp:iontests:885cca3aaf	unconfirmed
+cp:iontests:885cca3aaf	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	red-brown ppt., insoluble in excess	https://en.wikipedia.org/wiki/Qualitative_inorganic_analysis	reddish-brown precipitate indicates Fe
 cp:iontests:ca39c8d035	unconfirmed
 cp:kc:2d351a567e	unconfirmed
 cp:kc:4f59f70f67	unconfirmed
@@ -309,13 +309,13 @@ q:ionic:51297ab365	unconfirmed
 q:ionic:90e1d275ea	unconfirmed
 q:ionic:bcd28d1325	unconfirmed
 q:ionic:f1c5310103	unconfirmed
-q:iontests:002a2a0c81	unconfirmed
-q:iontests:16e205a2ce	unconfirmed
+q:iontests:002a2a0c81	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	potassium, K+ lilac	https://en.wikipedia.org/wiki/Potassium	appears lilac colored in a flame test
+q:iontests:16e205a2ce	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	turns damp red litmus paper blue	https://en.wikipedia.org/wiki/Litmus	ammonia gas, which is alkaline, turns red litmus paper blue
 q:iontests:3a51dbd054	unconfirmed
 q:iontests:53293fc08c	unconfirmed
-q:iontests:8758d8df5f	unconfirmed
+q:iontests:8758d8df5f	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	sulfate	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	aqueous barium nitrate	https://en.wikipedia.org/wiki/Sulfate	if one adds a solution of most barium salts
 q:iontests:bb0779f8f6	unconfirmed
-q:iontests:bf410ee537	unconfirmed
+q:iontests:bf410ee537	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	bleaches damp litmus paper	https://en.wikipedia.org/wiki/Litmus	the litmus dye is bleached
 q:kc:34fe0d7c7f	unconfirmed
 q:kc:c2ac020327	unconfirmed
 q:kc:c49633a98d	unconfirmed
