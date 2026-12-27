@@ -64,3 +64,4 @@ No teacher has checked anything here.
 - [x] cells: Making a cell (4 exam questions)
 - [x] machines: Simple machines (4 exam questions)
 - [x] engines: Heat engines and fridges (4 exam questions)
+- [x] capacitor: Capacitors (4 exam questions)
