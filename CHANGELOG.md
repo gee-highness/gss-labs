@@ -1,5 +1,8 @@
 # Changelog
 
+## Math Lab proofs (unreleased)
+- 12 geometry proofs and riders and 12 identities for Grades 11 and 12: put the steps in order and pick the reasons. Shown in three labs and under Grade 11 and 12 Paper 2.
+
 ## Unreleased
 - Every lab now has a picture or chain, a source note and, for study labs, a lesson. 16 new lessons.
 - Labs now teach the syllabus words that were only tested before, under Key words and in their lessons.

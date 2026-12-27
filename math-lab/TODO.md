@@ -2,6 +2,10 @@
 
 No teacher has checked anything here.
 
+## Proofs (27 December 2026)
+- [x] 12 geometry and 12 identity proofs (ui/proofs.js). Theorem list: DBE Grade 12 Examination Guidelines 2021, section 3.3.
+- [ ] Proofs are not marked into papers or progress; no diagrams beside them; a maths teacher has not checked them.
+
 ## Open: needs the owner or a teacher
 
 - [ ] A subject teacher checks each grade, including the marking guides.

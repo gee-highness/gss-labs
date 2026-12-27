@@ -63,5 +63,10 @@ const G = ML.geo, at = (s, x, y) => { const i = s.points.findIndex(p => Math.hyp
 { const s = G.start('bisect the line AB at 90°'); G.add(s, 'circle', 0, 1); G.add(s, 'circle', 1, 0); if (G.done(s)) fail('bisector accepted too early'); G.add(s, 'line', at(s, 5, 3 + 1.5 * Math.sqrt(3)), at(s, 5, 3 - 1.5 * Math.sqrt(3))); if (!G.done(s)) fail('perpendicular bisector not accepted'); }
 { const s = G.start('make a 60° angle at A'); G.add(s, 'circle', 0, 1); G.add(s, 'circle', 1, 0); G.add(s, 'line', 0, 1); if (G.done(s)) fail('60 degrees accepted too early'); G.add(s, 'line', 0, at(s, 5, 3 + 1.5 * Math.sqrt(3))); if (!G.done(s)) fail('60 degree angle not accepted'); }
 { const s = G.start('bisect the angle CAB'), R = Math.PI / 180; G.add(s, 'circle', 0, 1); const B = 1, C = 2; G.add(s, 'circle', B, 0); G.add(s, 'circle', C, 0); const m = s.points.findIndex(p => Math.hypot(p[0] - (3.5 + 6 * Math.cos(35 * R) ** 2), p[1] - (3 + 6 * Math.cos(35 * R) * Math.sin(35 * R))) < 0.02); if (m < 0) fail('angle bisector: arcs do not cross'); G.add(s, 'line', 0, m); if (!G.done(s)) fail('angle bisector not accepted'); }
+// proofs: each identity at 20 random angles, each geometry claim on 20 random diagrams (the same ones every run)
+let seed = 7; const rand = () => (seed = seed * 48271 % 2147483647) / 2147483647;
+for (const p of ML.proofs) for (let n = 0; n < 20; n++) for (const [a, b] of p.check(rand)) if (!(Math.abs(a - b) < 1e-6 * Math.max(1, Math.abs(a)))) { console.log('FAIL', p.id, 'claim', a, 'is not', b); process.exit(1); }
+if (ML.proofs.filter(p => p.kind === 'geo').length < 12 || ML.proofs.filter(p => p.kind === 'identity').length < 12) { console.log('FAIL fewer than 12 proofs or 12 identities'); process.exit(1); }
+for (const p of ML.proofs) if (new Set(p.lines.map(l => l[0])).size !== p.lines.length) { console.log('FAIL', p.id, 'repeats a statement'); process.exit(1); }
 console.log(bad ? bad + ' problem(s)' : `answers OK: ${n.calc} re-worked by a second calculation, ${n.hand} in words, checked by hand, ${n.cases} worked cases, ${ML.labs.length} labs`);
 process.exit(bad ? 1 : 0);
