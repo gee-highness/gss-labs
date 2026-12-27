@@ -60,3 +60,6 @@ Other pages were found by web search and checked from the search summary only, u
 - Massospondylus: southern Africa, eggs with embryos at Golden Gate, adult about 5 m: P https://www.wits.ac.za/news/latest-news/research-news/2020/2020-04/dinosaur-easter-eggs-reveal-their-contents-in-3d.html ; https://embryo.asu.edu/pages/study-fossilized-massospondylus-dinosaur-embryos-south-africa-1978-2012
 - Non-bird dinosaurs died out about 66 million years ago; birds are dinosaurs: P https://www.nhm.ac.uk/discover/dino-directory.html ; https://www.usgs.gov/faqs/did-people-and-dinosaurs-live-same-time
 - The Evolutionary Studies Institute has not been asked to check these screens.
+
+## waste
+- Re-use, reduce, recycle, compost, pollution kinds: P CAPS; https://www.epa.gov/recycle. Local collection rules differ: the screen tells the adult to check.
