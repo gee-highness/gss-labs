@@ -79,6 +79,8 @@ if (!GEO) test('practice papers: every paper has its exact marks and opens with 
   await tab(p, 'learn'); await p.waitForTimeout(300);
   const papers = await p.evaluate(() => window.GL_PAPERS.map(x => ({ id: x.id, marks: x.marks, got: window.GL_COMPOSE(x).reduce((a, q) => a + q.parts.reduce((b, y) => b + y.m, 0), 0) })));
   assert.deepEqual(papers.filter(x => x.got !== x.marks), [], 'papers add up');
+  const off = await p.evaluate(() => window.GL_PAPERS.filter(x => x.split).flatMap(x => { const qs = window.GL_COMPOSE(x); return x.split.filter((v, i) => i % 2 === 0).map((t, i) => [x.id, t, qs.filter(q => q.topic === t || (t === 'Natural selection' && q.topic === 'Evolution')).reduce((a, q) => a + q.parts.reduce((b, y) => b + y.m, 0), 0), x.split[2 * i + 1]]).filter(r => Math.abs(r[2] - r[3]) > 3); }));
+  assert.deepEqual(off, [], 'CAPS papers keep each topic within 3 marks of the official weighting');
   await p.selectOption('#practice-paper', 'g12p1'); await p.locator('#pane-learn .card button', { hasText: 'Start the paper' }).click();
   const t = await p.innerText('#pane-learn'); assert.match(t, /150 marks/); assert.match(t, /Time left: 15?0?:?\d*/); assert.doesNotMatch(t, /undefined|NaN/);
   assert.ok(await p.locator('#pane-learn .card').count() > 10, 'questions shown');

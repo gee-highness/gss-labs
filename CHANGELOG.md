@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Practice papers follow the official formats; CAPS papers use the official topics and marks.
 - README counts updated.
 - Labels on the cell, flower, pyramid and skull drawings.
 - Three exam-style questions for every biology topic, and practice papers in the exam formats.

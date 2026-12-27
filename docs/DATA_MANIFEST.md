@@ -70,3 +70,10 @@ Textbook-level facts, rounded. A subject teacher has not checked them.
 | Biomes and conditions for life | Biome names; savanna is the largest biome in South Africa | South African National Biodiversity Institute vegetation map (Mucina and Rutherford) |
 | Human reproduction in full | Male circumcision lowers female-to-male HIV risk by about 60% | World Health Organization fact sheet |
 | Body labs | Heart rate, breathed air, kidney filtrate, eye depth, energy and food figures | OpenStax, Anatomy and Physiology 2e; standard school values, rounded |
+
+## Practice paper formats (read 2026-12-27)
+| Exam | Source | What we took |
+|---|---|---|
+| CAPS Life Sciences Grades 10 to 12 | DBE Curriculum and Assessment Policy Statement, section 4.5 | two papers of 150 marks and 2½ hours a grade; topics and marks in each paper |
+| Cambridge IGCSE Biology 0610 | Syllabus for 2026, 2027 and 2028 | Paper 2: 45 min, 40 marks; Paper 4: 1 h 15, 80 marks; Paper 6: 1 h, 40 marks |
+| EGCSE Biology 6884 | ECESWA syllabus, 2024 to 2026 | Paper 1: 1 h, 40 marks; Paper 2: 1 h 15, 80 marks; Paper 4: 1 h, 40 marks |
