@@ -22,3 +22,4 @@ No teacher has checked anything here.
 - [x] bounds: Upper and lower bounds (4 exam questions)
 - [x] sets: Sets and Venn diagrams (6 exam questions)
 - [x] patterns: Number patterns and flow diagrams (11 exam questions)
+- [x] sequences: The nth term (7 exam questions)
