@@ -14,7 +14,13 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 
 ## Plans
 - [x] Every plan checked against the app (27 December 2026); `docs/PLANS.md` says which are current and what is next
-- [~] Little Explorers (Grades R to 3): started 27 December 2026, plan in `docs/explorers/`; no voices, a parent reads to the child
+- [~] Little Explorers (Grades R to 3): a tab in Genome Lab (`apps/desktop/ui/explorers/`), plan in `docs/explorers/`; no voices, a parent reads to the child
+  - [x] Tab, engine and pictures (Twemoji, CC BY 4.0)
+  - [x] CAPS Life Skills points copied word for word (`docs/explorers/CAPS_POINTS.txt`, 306 points)
+  - [x] `mysenses`  [x] `growfood`  [x] `weather`  [x] `animalsort`  [ ] `animalhomes`  [ ] `daysmaps`
+  - [ ] `helpers`  [ ] `fromfarm`  [ ] `nightday`  [ ] `dinos`  [ ] `waste`  [ ] `watersoil`  [ ] `longago`
+  - [owner] Try paper or phone pictures with five children aged 5 to 7 (the plan asked for this before code; not done)
+  - [owner] A Grade R teacher reads the screens; Eswatini primary syllabuses not obtained
 - [ ] All labs have content for all ages, Grade R to adult (owner, 27 December 2026)
 - [x] Chemistry Lab: 51 labs, lessons, questions and papers in `chemistry-lab/`; open items in `chemistry-lab/TODO.md` (teacher check, merge, installers)
 - [x] Physics Lab: 55 labs, papers, website and CI built (not released, no teacher check); open items in `physics-lab/TODO.md`

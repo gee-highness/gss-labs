@@ -1,0 +1,10 @@
+// Drawings of our own, used where the emoji picture is hard to name. Loaded after pics.js.
+Object.assign(window.XPICS, {
+  // \uE001 chrysalis, \uE002 tadpole, \uE003 scales: no emoji exists for these.
+  '\uE001': '<svg viewBox="0 0 36 36"><path fill="#7a4a2b" d="M4 3h28v3H4z"/><path fill="none" stroke="#7a4a2b" d="M18 6v5"/><path fill="#7ab55c" d="M18 10c7 0 9 7 7 13-1 5-4 10-7 11-3-1-6-6-7-11-2-6 0-13 7-13z"/><path fill="none" stroke="#3f7a2e" stroke-width="1.5" d="M12 18c4 2 8 2 12 0M13 24c3 2 7 2 10 0M15 29c2 1 4 1 6 0"/></svg>',
+  '\uE002': '<svg viewBox="0 0 36 36"><path fill="#4a5d3a" d="M20 16c6-1 9 3 15-3-2 9-8 9-15 10z"/><ellipse cx="13" cy="19" rx="11" ry="9" fill="#4a5d3a"/><circle cx="9" cy="16" r="2.5" fill="#fff"/><circle cx="8.5" cy="16" r="1.3" fill="#111"/></svg>',
+  '\uE003': '<svg viewBox="0 0 36 36"><rect x="2" y="2" width="32" height="32" rx="5" fill="#5ca542"/><path fill="none" stroke="#2f6423" stroke-width="2" d="M2 11a5.3 5.3 0 0 0 10.7 0a5.3 5.3 0 0 0 10.6 0a5.3 5.3 0 0 0 10.7 0M2 20a5.3 5.3 0 0 0 10.7 0a5.3 5.3 0 0 0 10.6 0a5.3 5.3 0 0 0 10.7 0M2 29a5.3 5.3 0 0 0 10.7 0a5.3 5.3 0 0 0 10.6 0a5.3 5.3 0 0 0 10.7 0"/></svg>',
+  '🪾': '<svg viewBox="0 0 36 36"><path fill="none" stroke="#7a4a2b" stroke-width="3" stroke-linecap="round" d="M18 34V14M18 22l-9-9M9 13V6M9 13l-6-2M18 18l9-9M27 9V3M27 9l6-1M18 14V3M18 8l-5-5M18 26l8-5 6 1"/><path fill="#7a4a2b" d="M12 34h12l-4-5h-4z"/></svg>',
+  '🟫': '<svg viewBox="0 0 36 36"><path fill="#7a4a2b" d="M1 33c3-12 9-18 17-18s14 6 17 18z"/><path fill="#5a3418" d="M8 29h3v2H8zM17 23h3v2h-3zM25 28h3v2h-3zM15 30h2v2h-2z"/><path fill="none" stroke="#3a7d2c" stroke-width="2" d="M18 15V7"/><path fill="#5ca542" d="M18 10c-1-4-5-5-8-4 1 3 4 5 8 4zM18 8c1-4 5-5 8-4-1 3-4 5-8 4z"/></svg>',
+  '🪨': '<svg viewBox="0 0 36 36"><path fill="#8d939b" d="M4 30c-3-3-1-10 4-13 2-7 9-11 15-8 6 1 11 7 11 14 1 5-2 8-7 8H10c-3 0-5 0-6-1z"/><path fill="#b9bfc6" d="M10 17c2-5 7-8 12-6-4 1-8 3-9 8-2 1-4 0-3-2z"/><path fill="#6b7178" d="M20 31c1-5 5-8 14-8 1 5-2 8-7 8z"/></svg>',
+});
