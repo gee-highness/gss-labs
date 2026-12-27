@@ -44,7 +44,10 @@
     model: pick('g5-f', 'Feature', [['Kilimanjaro', 'Africa’s highest mountain, in Tanzania.'], ['Lake Victoria', 'Africa’s largest lake, shared by Uganda, Kenya and Tanzania.'], ['Victoria Falls', 'A great waterfall on the Zambezi River.'], ['Sahara', 'A very large hot desert in the north.'], ['Drakensberg', 'High mountains along the Great Escarpment.'], ['Augrabies Falls', 'A waterfall on the Orange River.'], ['Lake St Lucia', 'An estuary in KwaZulu-Natal, where river meets sea.'], ['Table Mountain', 'A flat-topped mountain above Cape Town.']]),
     cards: [
       ['Africa', ['The equator crosses Africa. The North Pole and South Pole are far away.', 'Eight compass points: N, NE, E, SE, S, SW, W and NW.', 'Countries have borders and capital cities.', 'A landlocked country has no coast, like Eswatini.', 'Big rivers: the Nile, Niger, Congo and Zambezi.']],
-      ['South Africa’s land', ['A low coastal plain lies along the sea.', 'The escarpment rises to a high plateau.', 'The Highveld is high and cool. The Lowveld is low and hot.', 'The Karoo is dry. Table Mountain and the Drakensberg are high.', 'Tributaries are small rivers that join a bigger one. All that land is a catchment.', 'People change the land with a dam, farms, towns and road building.']]
+      ['South Africa’s land', ['A low coastal plain lies along the sea.', 'The escarpment rises to a high plateau.', 'The Highveld is high and cool. The Lowveld is low and hot.', 'The Karoo is dry. Table Mountain and the Drakensberg are high.', 'Tributaries are small rivers that join a bigger one. All that land is a catchment.', 'People change the land with a dam, farms, towns and road building.']],
+      ['Weather', ['Weather has temperature, wind, cloud cover and rainfall.', 'A thermometer measures temperature. A rain gauge measures rain.', 'Wind direction is where the wind comes from.', 'Keep a weather diary for two weeks.']],
+      ['Climate and plants', ['Weather is one day. There is a difference between weather and climate.', 'Some places get summer rain. The south-west gets winter rain.', 'Savanna grassland has grass and some trees.', 'Plants adapt to climate. An aloe stores water.']],
+      ['Minerals and mining', ['Minerals are non-renewable. They can run out.', 'South Africa mines gold, platinum and diamonds.', 'It also mines iron ore, chrome, copper and manganese.', 'Coal formed from plants buried long ago.', 'Open pit mining digs from the top. Shaft mining goes deep down.', 'Mining leaves waste and can cause pollution.', 'Miners need ventilation and support against rock fall.', 'Mine dust can cause silicosis, a lung disease.']]
     ],
     source: 'Heights and places as in school atlases.',
     check: [['A landlocked country has', ['no coast', 'no rivers', 'no capital', 'no land']], ['Victoria Falls is on the', ['Zambezi', 'Nile', 'Niger', 'Orange']]],
@@ -67,7 +70,9 @@
     },
     cards: [
       ['World maps', ['Latitude and longitude fix places. The equator and the Greenwich Meridian make hemispheres.', 'A word scale says 1 cm is so many kilometres. A line scale is a ruler.', 'A large-scale map shows a small area. A small-scale map shows a large area.', 'The longest river is usually given as the Nile; some studies say the Amazon.', 'Longest three: Nile, Amazon, Yangtze. Highest mountain: Everest, then K2 and Kangchenjunga.', 'Biggest countries by area: Russia, Canada, then the USA or China.']],
-      ['Trade', ['People once used barter, swapping goods. Money makes exchange easier.', 'Imports come in. Exports go out.', 'Raw materials are turned into manufactured goods.', 'The maker of the final good usually earns more than the farmer or miner.']]
+      ['Trade', ['People once used barter, swapping goods. Money makes exchange easier.', 'Imports come in. Exports go out.', 'Raw materials are turned into manufactured goods.', 'The maker of the final good usually earns more than the farmer or miner.']],
+      ['Climates of the world', ['There are hot, mild and cold climate zones. Near the poles is a cold climate.', 'Maps show January and July temperatures.', 'A tropical rainforest is hot and wet all year.', 'Deforestation is cutting forests down.', 'A hot desert is very dry. Some San and nomad people live in deserts.', 'A coniferous forest has cone trees. It grows where winters are cold.']],
+      ['Where people live', ['Population distribution shows where people live.', 'Population density is people per square kilometre.', 'Each province has its own density. Gauteng is crowded.', 'Rural places are farms and villages. Urban places are towns.', 'Many move from rural to urban areas to find work.', 'Climate, water and minerals affect where people settle.', 'Cape Town grew by a harbour.']]
     ],
     source: 'Ranks as in school atlases; measures of length and area differ a little.',
     check: [['An export is', ['sold to another country', 'bought from abroad', 'a map', 'a price']], ['Barter means', ['swapping goods', 'using coins', 'mining', 'shipping']]],
@@ -114,6 +119,36 @@
       ['x-g81', 3, ['C8 Transport and trade'], 'Modes', 'Choose a mode for oil, flowers and ore overseas, with reasons implied.', ['Oil: pipeline or tanker (1)', 'Flowers: air (1)', 'Ore: ship (1)']],
       ['x-g82', 3, ['C8 Transport and trade'], 'Road or rail', 'Give two advantages of rail and one of road.', ['Carries heavy loads cheaply (1)', 'Less road damage and congestion (1)', 'Road goes door to door (1)']],
       ['x-g83', 3, ['C8 Transport and trade'], 'Traffic', 'Suggest three ways to cut city traffic.', ['Better public transport (1)', 'Bus lanes (1)', 'Park and ride or car sharing (1)']]
+    ]
+  }));
+})();
+// Grade 7: local maps, earthquakes, volcanoes, floods and population.
+(function () {
+  const { h } = window.GEO;
+  const pick = (id, label, items) => body => geoPick(body, id, label, items, ([, t]) => h('p', { text: t }));
+  geoLab('earthgr7', 'Maps, earth hazards and people', { eswatini: 'map reading, earth hazards and population', caps: 'Grade 7: local maps, earthquakes, volcanoes, floods, population' }, geoUnit('earthgr7', {
+    intro: 'Choose a topic. Read one idea at a time.',
+    model: body => {
+      pick('g7-s', 'What happens', [['An earthquake', 'Rock breaks deep down. The ground shakes. The point above is the epicentre.'], ['A volcano', 'Hot melted rock is called magma. When it comes out, it is called lava.'], ['A flood', 'Water covers land that is usually dry. Heavy rain can cause it.']])(body);
+      body.append(h('h4', { text: 'Population sum' }));
+      geoCalc(body, [['g7-b', 'Births in a year', 30, 0, 100000000], ['g7-d', 'Deaths in a year', 10, 0, 100000000]], (b, d) => 'Natural change: ' + (b - d) + '. ' + (b > d ? 'The population grows.' : b < d ? 'The population gets smaller.' : 'It stays the same.'));
+    },
+    cards: [
+      ['Local map skills', ['A street map shows roads and buildings.', 'A symbol stands for a thing. The key tells you which.', 'A grid reference uses letters and numbers.', 'Scale tells you how far it is on the ground.', 'A compass bearing is an angle from north. East is 90 degrees.']],
+      ['Earthquakes and volcanoes', ['The crust of the Earth is in big plates.', 'Most earthquakes happen where plates meet.', 'Seismic waves carry the shaking.', 'In an eruption, a volcano throws out lava and ash.', 'Drop, cover and hold on when the ground shakes.']],
+      ['Floods', ['Rivers can flood after heavy rain.', 'A warning gives people time to move to high ground.', 'Never walk or drive through flood water.']],
+      ['Population', ['Birth rate is births for each 1000 people in a year.', 'Death rate is deaths for each 1000 people in a year.', 'Population growth is fast when births are far more than deaths.', 'Migration is people moving to live somewhere else.', 'Life expectancy is how long people live on average.', 'Family planning helps people choose when to have children.']],
+      ['Map skills', ['An atlas index gives a grid for each place.', 'A sketch map is a quick simple drawing.', 'A line scale is a marked bar. A word scale uses words.', 'Use string to measure a road that bends. Then estimate the distance.', 'When places are in the news, find their latitude and longitude.']],
+      ['Inside the Earth', ['The Earth has a crust, mantle and core.', 'Effects of earthquakes include fallen buildings and a tsunami.', 'Poor areas can be at higher risk.', 'Prepare with a drill and an emergency bag.', 'South Africa had a bad flood in KwaZulu-Natal in 2022.']],
+      ['People through time', ['The world had few people in year 1. Now there are billions.', 'Food production, medicine and sanitation helped numbers grow.', 'Infant mortality is the death of babies.', 'Malaria, HIV and TB raise death rates.', 'Long ago the Black Death and smallpox killed many.', 'China had a one child policy.']]
+    ],
+    source: 'Source: CAPS Social Sciences Geography, Grade 7. Not checked by a teacher.',
+    check: [['The point above where an earthquake starts is the', ['epicentre', 'crater', 'delta', 'equator']], ['Melted rock that comes out of a volcano is', ['lava', 'silt', 'coal', 'hail']]],
+    lesson: { title: 'Earth hazards and population', notes: ['An earthquake shakes the ground.', 'Magma that comes out is lava.', 'Floods can follow heavy rain.', 'Population grows when births are more than deaths.'], quiz: [['Melted rock on the surface is', 'lava', ['ash', 'silt', 'coal']], ['People moving to live elsewhere is', 'migration', ['erosion', 'eruption', 'irrigation']], ['A line scale is', 'a marked bar', ['a key', 'a grid', 'a compass']]] },
+    exams: [
+      ['x-g7a', 2, ['C7 Earthquakes, volcanoes, floods'], 'Staying safe', 'Give two ways to stay safe in an earthquake or flood.', ['Drop, cover and hold on (1)', 'Move to high ground in a flood (1)']],
+      ['x-g7b', 2, ['C7 Population growth'], 'Why numbers change', 'Name two things that change the number of people in a place.', ['Births or deaths (1)', 'Migration (1)']],
+      ['x-g7c', 2, ['C7 Local maps'], 'Scale', 'Name two kinds of scale.', ['Line scale (1)', 'Word scale (1)']]
     ]
   }));
 })();

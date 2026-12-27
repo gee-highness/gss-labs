@@ -75,4 +75,5 @@ One stable id per lab, for mapping to your school's curriculum outcomes. Tags ar
 | `geo.worldgr6` | The world and trade | the world: maps and trade | Grade 6: world map skills and trade |
 | `geo.resourcesgr7` | Natural resources and conservation | environment: conservation of resources | Grade 7: natural resources and conservation |
 | `geo.transportgr8` | Transport and trade | transport and its importance | Grade 8: transport and trade |
+| `geo.earthgr7` | Maps, earth hazards and people | map reading, earth hazards and population | Grade 7: local maps, earthquakes, volcanoes, floods, population |
 | `geo.sustain` | Sustainable development | economic development: sustainable development | resources and sustainability |

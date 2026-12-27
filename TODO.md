@@ -43,7 +43,8 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Adults level: Math, Physics, Chemistry
 - [x] Geography: ages 5 to 9 and Adults
 - [x] Genome: Adults course and a health-news lab
-- [ ] Stage 2 left: Junior gaps (ages 9 to 13); source checks for new items
+- [x] Junior level: Geography Grades 4 to 8
+- [ ] Source checks, including all new items
 
 ## Now: teach every official learning point (CAPS, IEB, EGCSE, IGCSE)
 How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. What each lab still owes: `docs/PLAN_POINTS.md`. Update this section whenever an item starts, finishes or appears.

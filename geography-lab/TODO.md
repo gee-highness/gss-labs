@@ -5,6 +5,7 @@ Plan: `docs/PLAN.md`. Legend: [x] done and verified, [ ] to do, [~] partly done,
 ## Ages (27 December 2026)
 - [x] Ages 5 to 9: my street, weather, picture maps
 - [x] Adults course over existing labs (5 topics)
+- [x] Ages 9 to 13: CAPS Grades 4 to 8 topics listed; new Grade 7 lab; missing points taught
 - [ ] Source checks for the new items
 
 ## Source checks

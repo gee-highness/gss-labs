@@ -425,6 +425,12 @@
   "eswatini": "transport and its importance",
   "caps": "Grade 8: transport and trade"
  },
+ "earthgr7": {
+  "outcome": "geo.earthgr7",
+  "title": "Maps, earth hazards and people",
+  "eswatini": "map reading, earth hazards and population",
+  "caps": "Grade 7: local maps, earthquakes, volcanoes, floods, population"
+ },
  "sustain": {
   "outcome": "geo.sustain",
   "title": "Sustainable development",

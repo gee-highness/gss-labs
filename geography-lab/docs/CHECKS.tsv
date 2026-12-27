@@ -29,6 +29,8 @@ cp:developmentdeep:a8f1a835ff	unconfirmed
 cp:developmentdeep:b9d02139a0	unconfirmed
 cp:drought:75c3781daf	unconfirmed
 cp:drought:b49a1fb2c5	unconfirmed
+cp:earthgr7:500e7ac550	unconfirmed
+cp:earthgr7:8448c32ccd	unconfirmed
 cp:economy:d4013576ca	unconfirmed
 cp:economy:d8cce04570	unconfirmed
 cp:energy:ac35bdaf59	unconfirmed
@@ -158,6 +160,7 @@ lab:cyclonedeep	unconfirmed
 lab:development	unconfirmed
 lab:developmentdeep	unconfirmed
 lab:drought	unconfirmed
+lab:earthgr7	unconfirmed
 lab:economy	unconfirmed
 lab:energy	unconfirmed
 lab:eswatini	unconfirmed
@@ -228,6 +231,7 @@ lesson:l-cyclone:d08f7343bc	unconfirmed
 lesson:l-cyclonedeep:d7d6272c73	unconfirmed
 lesson:l-developmentdeep:1d101a34e0	unconfirmed
 lesson:l-drought:827b7ea1e9	unconfirmed
+lesson:l-earthgr7:9a5e197094	unconfirmed
 lesson:l-economy:4bf37f5711	unconfirmed
 lesson:l-energy:322f1f2290	unconfirmed
 lesson:l-farming:a1f4a5b365	unconfirmed
@@ -393,6 +397,9 @@ q:x-g66:1e8f0a565a	unconfirmed
 q:x-g71:aa6b92f57c	unconfirmed
 q:x-g72:9708582b76	unconfirmed
 q:x-g73:6028cce674	unconfirmed
+q:x-g7a:20a18eb8b3	unconfirmed
+q:x-g7b:aaa31fa3d6	unconfirmed
+q:x-g7c:eb3f648ec0	unconfirmed
 q:x-g81:badcee19f9	unconfirmed
 q:x-g82:e356277b8b	unconfirmed
 q:x-g83:4dd56e8349	unconfirmed

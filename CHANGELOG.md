@@ -2,6 +2,7 @@
 
 ## Geography Lab (unreleased)
 - An ages 5 to 9 level and an Adults course.
+- CAPS Grades 4 to 8: topics, a Grade 7 lab and the missing points.
 
 ## Physics and Chemistry Labs (unreleased)
 - An Adults course in Math, Physics and Chemistry, and a home chemical safety lab.

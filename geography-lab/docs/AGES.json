@@ -1,10 +1,8 @@
 {
  "rivers": [
-  "primary",
   "high"
  ],
  "riverland": [
-  "primary",
   "high",
   "adult"
  ],
@@ -15,25 +13,20 @@
   "high"
  ],
  "biomes": [
-  "primary",
   "high"
  ],
  "climate": [
-  "primary",
   "high",
   "adult"
  ],
  "climateregions": [
-  "primary",
   "high",
   "adult"
  ],
  "tectonics": [
-  "primary",
   "high"
  ],
  "quakes": [
-  "primary",
   "high",
   "adult"
  ],
@@ -42,7 +35,6 @@
   "adult"
  ],
  "tectonicdeep": [
-  "primary",
   "high",
   "adult"
  ],
@@ -57,14 +49,12 @@
   "high"
  ],
  "population": [
-  "primary",
   "high"
  ],
  "migration": [
   "high"
  ],
  "popdeep": [
-  "primary",
   "high",
   "adult"
  ],
@@ -108,12 +98,10 @@
   "high"
  ],
  "scale": [
-  "primary",
   "high",
   "adult"
  ],
  "gridref": [
-  "primary",
   "high",
   "adult"
  ],
@@ -141,7 +129,6 @@
   "adult"
  ],
  "coords": [
-  "primary",
   "high"
  ],
  "myplace": [
@@ -157,7 +144,6 @@
   "high"
  ],
  "weatherstation": [
-  "primary",
   "high",
   "adult"
  ],
@@ -165,7 +151,6 @@
   "high"
  ],
  "mining": [
-  "primary",
   "high"
  ],
  "sustain": [
@@ -175,32 +160,19 @@
   "high"
  ],
  "pandemics": [
-  "primary",
   "high"
  ],
  "placesgr4": [
   "primary"
  ],
- "gamecapitals": [
-  "primary"
- ],
  "sagr5": [
   "primary"
- ],
- "rocks": [
-  "primary",
-  "high"
- ],
- "southafrica": [
-  "primary",
-  "high"
  ],
  "worldgr6": [
   "primary"
  ],
- "pyramids": [
-  "primary",
-  "high"
+ "earthgr7": [
+  "primary"
  ],
  "resourcesgr7": [
   "primary"
@@ -224,6 +196,12 @@
  "synoptic": [
   "high"
  ],
+ "rocks": [
+  "high"
+ ],
+ "pyramids": [
+  "high"
+ ],
  "water": [
   "high",
   "adult"
@@ -231,6 +209,9 @@
  "circulation": [
   "high",
   "adult"
+ ],
+ "southafrica": [
+  "high"
  ],
  "drought": [
   "high",
