@@ -59,3 +59,4 @@ No teacher has checked anything here.
 - [x] datacharts: Collecting data and charts (18 exam questions)
 - [x] averages: Averages and spread (16 exam questions)
 - [x] scatter: Scatter plots and regression (6 exam questions)
+- [x] probability: Probability (10 exam questions)
