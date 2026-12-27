@@ -340,6 +340,34 @@
     T('What kind of substance is a hormone weed killer?', 'Synthetic auxin'),
     W('Give ONE benefit and ONE concern of hormones in food production.', ['less waste or better yield', 'effect on health or wildlife']),
     MC('Which gas ripens fruit?', ['ethene', 'oxygen', 'nitrogen', 'helium'], 'Ethene.')]);
+  lesson('foodwebdeep', 'foodweb', 'Webs and pyramids', { EGCSE: '16', IGCSE: '19', CAPS: 'Gr 8 and 10 ecosystems' },
+    ['Arrows in a food web point to the eater.', 'About a tenth of the energy passes to the next level.', 'Matter cycles. Energy flows one way.'],
+    [['A vulture is a…', 'scavenger', 'producer', 'herbivore', 'decomposer', 'It eats dead animals.'], ['Which pyramid can never be upside down?', 'energy', 'numbers', 'biomass', 'none of them', 'Energy is lost at each step.']],
+    ['Explain why food chains are short.', 'Energy is lost at each level as heat, waste and uneaten parts. Little is left for a higher level.', ['energy lost each level', 'too little left']]);
+  ex('fw-ig', 'ig', '19 Organisms and their environment', 'A savanna', 'Grass is eaten by impala, which are eaten by lions.', [
+    W('If the grass holds 10,000 kJ, how much reaches the lions?', ['1000 kJ to impala', '100 kJ to lions']),
+    T('Name the trophic level of the impala.', 'Primary consumer'),
+    W('Explain the effect of removing the lions.', ['impala increase', 'grass overgrazed'])]);
+  ex('fw-eg', '45', 'Energy flow, food webs, nutrient cycles', 'A tree', 'One tree feeds thousands of caterpillars, eaten by birds.', [
+    W('Sketch or describe the pyramid of numbers.', ['narrow base of one tree', 'wide level of caterpillars']),
+    W('State how the pyramid of energy differs.', ['widest at the producer']),
+    W('Name TWO processes that return carbon dioxide to the air.', ['respiration', 'combustion', 'decomposition'], 2)]);
+  ex('fw-8', '8', 'Ecosystems', 'Who eats what', 'A list: lion, eagle, frog, bee-eater, pig.', [
+    T('What do we call an animal that eats insects?', 'Insectivore'),
+    T('What do we call an animal that eats plants and animals?', 'Omnivore'),
+    W('Name TWO dangers to an ecosystem.', ['drought', 'floods', 'poaching', 'pollution'], 2)]);
+  ex('fw-10', '10', 'Biosphere to ecosystems', 'Water', 'A diagram shows the water cycle.', [
+    W('Name the process that turns vapour into cloud drops.', ['condensation']),
+    W('Name TWO ways water enters the air.', ['evaporation', 'transpiration']),
+    MC('Producers are at trophic level…', ['1', '2', '3', '4'], 'They are the first level.')]);
+  ex('fw-5', '5', 'Food chains', 'At the farm', 'A farm has cows, cats and pigs.', [
+    T('What is an animal that eats only plants?', 'Herbivore'),
+    W('Name an animal that eats both plants and meat.', ['pig or person']),
+    MC('A cat is a…', ['carnivore', 'herbivore', 'plant', 'producer'], 'It eats meat.')]);
+  ex('fw-6', '6', 'Ecosystems and food webs', 'A dead log', 'A log rots on the ground.', [
+    T('What goes back into the soil when it rots?', 'Nutrients'),
+    W('Name TWO things that help it rot.', ['fungi', 'bacteria or germs', 'worms or insects'], 2),
+    W('Name ONE threat to a forest.', ['fire', 'cutting trees', 'drought'], 1)]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

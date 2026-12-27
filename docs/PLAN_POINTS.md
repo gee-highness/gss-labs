@@ -85,12 +85,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `foodwebdeep` Food webs, pyramids and cycles (with `foodweb`, `foodchain`, `ecosystem`)
 
-- IG 19 Organisms and their environment: herbivore; carnivore; trophic level; pyramid of numbers; pyramid of biomass; pyramid of energy; overharvesting and foreign species; fossil fuels
-- EG Energy flow, food webs, nutrient cycles: food web; herbivore; carnivore; trophic level; pyramids of numbers, biomass, energy
-- C5 Food chains: herbivore; carnivore; omnivore
-- C6 Ecosystems and food webs: nutrients return to soil; threats to an ecosystem
-- C8 Ecosystems: scavenger; insectivore; omnivore; trophic level; food web; floods, drought, poaching; mimicry
-- C10 Biosphere to ecosystems: water cycle; trophic level; food pyramids
+- Nothing left: every point is in the app.
 
 ## `populationdeep` Populations and living together (with `population`)
 
@@ -105,11 +100,11 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 ## `impact` Human impact and conservation (with `pollution`)
 
 - IG 20 Human influences on ecosystems: monoculture; intensive livestock; habitat destruction; non-biodegradable plastic; fish stocks: quotas, mesh, closed seasons; captive breeding
-- EG Biodiversity: habitat change; alien invasive species; wild fires; soil erosion
+- EG Biodiversity: habitat change; wild fires; soil erosion
 - EG Pollution: oxides of nitrogen
 - EG Conservation: non-renewable resources; captive breeding; education
-- C11 Human impact: carbon footprint; desertification; ozone; boreholes and aquifers; thermal pollution; Eichhornia (water hyacinth); monoculture; fertilisers and topsoil; loss of wild varieties; food wastage; overgrazing; poaching; alien plant control; devil's claw; rooibos; African potato and hoodia; landfill and dumpsites
-- C12 Human impact (taught in Gr 11): ozone; desertification; food security; monoculture; overgrazing; alien plants; poaching; indigenous plants used sustainably; solid waste
+- C11 Human impact: carbon footprint; desertification; ozone; boreholes and aquifers; thermal pollution; Eichhornia (water hyacinth); monoculture; fertilisers and topsoil; loss of wild varieties; food wastage; overgrazing; alien plant control; devil's claw; rooibos; African potato and hoodia; landfill and dumpsites
+- C12 Human impact (taught in Gr 11): ozone; desertification; food security; monoculture; overgrazing; indigenous plants used sustainably; solid waste
 
 ## `classifydeep` Sorting living things (with `classify`, `animals`, `parts`, `habitats`)
 
