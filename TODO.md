@@ -29,8 +29,8 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 ### Wave 2: cells, chemistry and plants
 - [x] `enzymedeep` Enzymes and useful microbes (with `enzyme`, `biotech`)
 - [x] `chemdeep` Food chemistry and tests (with `chemlife`)
-- [ ] `celldeep` Inside the cell (with `cellbasics`, `mitosis`)
-- [ ] `movementdeep` Into and out of cells (with `osmosis`)
+- [x] `celldeep` Inside the cell (with `cellbasics`, `mitosis`)
+- [x] `movementdeep` Into and out of cells (with `osmosis`)
 - [ ] `photodeep` Photosynthesis experiments (with `photosynthesis`)
 - [ ] `plantdeep` Plant transport, support and tissues (with `transpiration`, `tissues`)
 - [ ] `flowers` Flowers, seeds and plant groups (with `plantrepro`)

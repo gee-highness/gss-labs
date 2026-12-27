@@ -61,13 +61,11 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `celldeep` Inside the cell (with `cellbasics`, `mitosis`)
 
-- EG Cell structure: liver cell; light and electron microscope
-- C10 Cells: history of the microscope; cell theory; nucleolus; endoplasmic reticulum; Golgi body; lysosome; plastids; centrioles
-- C10 Mitosis: centromere; cytokinesis; cancer treatments; radiotherapy
+- Nothing left: every point is in the app.
 
 ## `movementdeep` Into and out of cells (with `osmosis`)
 
-- IG 3 Movement into and out of cells: dialysis tubing; protein carriers
+- Nothing left: every point is in the app.
 
 ## `photodeep` Photosynthesis experiments (with `photosynthesis`)
 

@@ -252,6 +252,34 @@
     T('Which nutrient is present?', 'Protein'),
     W('How would you compare the vitamin C in two juices with DCPIP?', ['same volume of DCPIP', 'count drops to lose the colour; fewer drops means more vitamin C']),
     T('Which solution turns blue-black with starch?', 'Iodine')]);
+  lesson('celldeep', 'cellbasics', 'Inside the cell', { EGCSE: '3.0', IGCSE: '2', CAPS: 'Gr 10 cells' },
+    ['An electron microscope shows far more detail than a light microscope.', 'Each organelle has its own job.', 'Stem cells can divide and become other kinds of cell.'],
+    [['Which makes proteins?', 'ribosome', 'lysosome', 'vacuole', 'centriole', 'Ribosomes make proteins.'], ['Who first used the word cell?', 'Robert Hooke', 'Rudolf Virchow', 'Gregor Mendel', 'Charles Darwin', 'He saw them in cork.']],
+    ['Give one reason why ribosomes cannot be seen with a light microscope.', 'They are too small. A light microscope cannot separate detail that small, so an electron microscope is needed.', ['too small', 'electron microscope needed']]);
+  ex('ce-10', '10', 'Cells', 'Organelles', 'An electron micrograph shows a liver cell.', [
+    W('State the job of the Golgi body and of a lysosome.', ['Golgi: packages proteins', 'lysosome: digests worn parts']),
+    W('Write the THREE ideas of cell theory.', ['living things are made of cells', 'cell is the basic unit', 'cells come from cells'], 3),
+    W('A nucleus is 30 mm wide in a picture at 3000 times. Find its real width in micrometres.', ['30 ÷ 3000 = 0.01 mm', '10 µm'])]);
+  ex('ce-10m', '10', 'Mitosis', 'Dividing cells', 'A cell is dividing.', [
+    T('What joins the two chromatids?', 'Centromere'),
+    W('Distinguish between mitosis and cytokinesis.', ['mitosis: nucleus divides', 'cytokinesis: cytoplasm divides']),
+    W('Explain why radiotherapy can treat cancer.', ['damages DNA', 'dividing cells die'])]);
+  ex('ce-9', '9', 'Cells', 'Stem cells', 'A news story tells of a bone marrow transplant.', [
+    T('What can stem cells do that most cells cannot?', 'Divide and become other kinds of cell'),
+    MC('Which organelle holds DNA?', ['nucleus', 'ribosome', 'vacuole', 'cell wall'], 'The nucleus.'),
+    W('Name TWO parts found in plant cells but not animal cells.', ['cell wall', 'chloroplast', 'large vacuole'], 2)]);
+  ex('ce-eg', '45', 'Cell structure', 'Microscopes', 'Two pictures show the same liver cell.', [
+    W('State ONE advantage of each kind of microscope.', ['light: can see living cells, cheap', 'electron: much more detail']),
+    T('Name the cell that makes mucus.', 'Goblet cell'),
+    W('Explain why a liver cell has many mitochondria.', ['needs much energy', 'respiration'])]);
+  lesson('movementdeep', 'osmosis', 'Membranes and carriers', { IGCSE: '3', CAPS: 'Gr 10 cells' },
+    ['Warmer particles have more kinetic energy and diffuse faster.', 'Small molecules pass through dialysis tubing. Large ones do not.', 'Carrier proteins use energy to move particles against a gradient.'],
+    [['Which passes through dialysis tubing?', 'glucose', 'starch', 'protein', 'a whole cell', 'It is small.'], ['Active transport needs…', 'energy from respiration', 'no membrane', 'light only', 'equal concentrations', 'It goes against the gradient.']],
+    ['Explain why diffusion is faster in warm water.', 'The particles have more kinetic energy, so they move faster and spread out sooner.', ['more kinetic energy', 'move faster']]);
+  ex('mv-ig', 'ig', '3 Movement into and out of cells', 'A tubing bag', 'A bag of dialysis tubing holds starch solution and sits in iodine solution.', [
+    W('State and explain the colour change inside the bag.', ['turns blue-black', 'iodine is small and diffuses in']),
+    W('Explain why the outside stays orange-brown.', ['starch molecules too large to pass out']),
+    W('Describe how a carrier protein moves ions into a root hair.', ['ion joins protein', 'protein changes shape using energy'])]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

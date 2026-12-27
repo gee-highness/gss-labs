@@ -54,4 +54,53 @@
       box.append(p('Sucrose gives no colour change with Benedict’s solution. Wear eye protection and heat in a water bath.'));
     }],
   ], 'Food chemistry'));
+
+  // celldeep
+  const magnification = (imageMm, realMm) => imageMm / realMm;
+  M.cell = { magnification };
+  G.deepen('cellbasics', body => G.parts(body, 'ce-part', [
+    ['Under two microscopes', box => {
+      const o = {}, put = (k, el) => (o[k] = el);
+      box.append(art('A plant and animal cell drawing with organelles that show or hide with the type of microscope', 340, 220,
+        shape('rect', { x: 10, y: 10, width: 320, height: 200, rx: 14, fill: '#eef6e6' }), put('nuc', shape('circle', { cx: 90, cy: 80, r: 34 })), put('nul', shape('circle', { cx: 90, cy: 80, r: 10, fill: '#8aa6cc' })),
+        put('vac', shape('ellipse', { cx: 215, cy: 120, rx: 70, ry: 45, fill: '#dff1fb' })), put('chl', shape('ellipse', { cx: 280, cy: 45, rx: 24, ry: 13, fill: '#8cc56b' })), put('mit', shape('ellipse', { cx: 55, cy: 165, rx: 22, ry: 11, fill: '#f0b27a' })),
+        put('er', svg('path', { d: 'M130 60 q20 -18 40 0 t40 0 M132 74 q20 -18 40 0 t40 0', fill: 'none', stroke: '#7d3c98', 'stroke-width': 3 })), put('gol', svg('path', { d: 'M120 180 q25 -14 50 0 M124 189 q21 -12 42 0 M128 198 q17 -10 34 0', fill: 'none', stroke: '#b03a2e', 'stroke-width': 4 })),
+        put('rib', svg('path', { d: 'M180 50 h.1 M192 56 h.1 M145 90 h.1 M160 92 h.1 M110 140 h.1', stroke: G.INK, 'stroke-width': 4, 'stroke-linecap': 'round' })), put('lys', shape('circle', { cx: 300, cy: 180, r: 11, fill: '#f5b7b1' })), put('cen', svg('path', { d: 'M45 110 h18 M54 101 v18', stroke: G.INK, 'stroke-width': 5 }))));
+      G.choose(box, 'ce-m', 'Microscope', [['light', 'Light microscope'], ['em', 'Electron microscope']], k => { for (const j of ['er', 'gol', 'rib', 'lys', 'cen', 'nul']) o[j].style.visibility = k === 'em' || j === 'nul' ? 'visible' : 'hidden';
+        return p(k === 'light' ? 'Uses light and magnifies up to about 1500 times. It shows the nucleus, vacuole and chloroplasts. Living cells can be seen.' : 'Uses a beam of electrons and magnifies hundreds of thousands of times. Shows ribosomes and membranes. The specimen must be dead.'); });
+      box.append(table(['Organelle', 'Job'], [['Nucleus', 'holds DNA'], ['Nucleolus', 'makes ribosomes'], ['Mitochondria', 'aerobic respiration, in plant and animal cells'], ['Endoplasmic reticulum', 'membranes that move substances; rough ER carries ribosomes'], ['Ribosomes', 'make proteins'], ['Golgi body', 'packages and sends proteins'], ['Lysosome', 'digests worn-out parts'], ['Plastids', 'in plants: chloroplasts, chromoplasts (colour), leucoplasts (stores)'], ['Vacuole', 'large in plants, holds cell sap'], ['Centrioles', 'in animal cells; help in cell division']]),
+        note('A drawing with parts of both plant and animal cells, not to scale.'));
+    }],
+    ['Magnification', box => {
+      box.append(p('Magnification = image size ÷ real size. Use the same unit for both.'), h('div', { class: 'row' }, field('ce-i', 'Image size (mm)', 'number', 40, { min: 1, max: 500, step: 1 }), field('ce-r', 'Real size (mm)', 'number', 0.05, { min: 0.001, max: 100, step: 0.001 })));
+      const o = out(), run = () => o.replaceChildren(p('Magnification: ' + f(magnification(num('ce-i'), num('ce-r')), 1) + ' times.')); box.append(GLH.button('Work it out', run), o); run();
+    }],
+    ['History and cell theory', box => box.append(table(['When', 'What happened'], [['1665', 'Robert Hooke saw boxes in cork and called them cells'], ['1670s', 'Antonie van Leeuwenhoek saw living microbes with his own lenses'], ['1838–1839', 'Matthias Schleiden and Theodor Schwann: plants and animals are made of cells'], ['1855', 'Rudolf Virchow: cells come from other cells'], ['1930s', 'the first electron microscopes']]), p('Cell theory says all living things are made of cells. The cell is the basic unit of life. New cells come from existing cells.'))],
+    ['Special cells and stem cells', box => box.append(table(['Cell', 'Suited to its job'], [['Liver cell', 'many mitochondria and much endoplasmic reticulum; stores glycogen'], ['Goblet cell', 'makes and releases mucus; many Golgi bodies'], ['Red blood cell', 'no nucleus, full of haemoglobin'], ['Root hair cell', 'long hair gives a large surface']]),
+      p('Stem cells are cells that can divide many times and can become other kinds of cell. They are found in embryos, in cord blood and, in smaller numbers, in adult bone marrow. Bone marrow transplants use them. Using embryo stem cells raises ethical questions.'))],
+  ], 'Inside the cell'));
+  G.deepen('mitosis', body => G.parts(body, 'mi-part', [
+    ['Words of division', box => box.append(table(['Word', 'Meaning'], [['Chromatid', 'one of the two identical copies of a chromosome'], ['Centromere', 'where two chromatids are joined'], ['Mitosis', 'division of the nucleus'], ['Cytokinesis', 'division of the cytoplasm into two cells']]), p('When chromatids are pulled apart, each is called a chromosome. In animals the cell pinches in. In plants a new cell wall forms.'))],
+    ['Cancer treatments', box => box.append(p('Cancer is cell division out of control, which forms a tumour. Treatments aim to remove or kill the dividing cells.'), table(['Treatment', 'What it does', 'Side effects'], [['Surgery', 'cuts out the tumour', 'pain, healing time'], ['Radiotherapy', 'radiation damages the DNA of cancer cells', 'tiredness, sore skin'], ['Chemotherapy', 'medicines kill fast-dividing cells', 'hair loss, sickness, infections']]))],
+  ], 'Division in more detail'));
+
+  // movementdeep
+  const netMove = (left, right) => left - right;
+  M.osmosis = { netMove };
+  G.deepen('osmosis', body => G.parts(body, 'mv-part', [
+    ['Particles and heat', box => {
+      box.append(h('div', { class: 'row' }, field('mv-l', 'Particles on the left', 'number', 20, { min: 0, max: 40, step: 1 }), field('mv-r', 'Particles on the right', 'number', 5, { min: 0, max: 40, step: 1 }), field('mv-t', 'Temperature (°C)', 'number', 20, { min: 0, max: 60, step: 5 })));
+      const g = svg('g', {}), o = out(); box.append(art('Particles on two sides of a membrane', 320, 160, shape('rect', { x: 5, y: 5, width: 310, height: 150, fill: '#fff' }), line(160, 5, 160, 155, { 'stroke-dasharray': '8 6' }), g));
+      const run = () => { const l = num('mv-l'), r = num('mv-r'), t = num('mv-t'), dot = (i, x0) => svg('circle', { cx: x0 + (i * 47 % 140), cy: 15 + (i * 31 % 130), r: 5, fill: '#e08a00' });
+        g.replaceChildren(...Array.from({ length: l }, (_, i) => dot(i, 12)), ...Array.from({ length: r }, (_, i) => dot(i, 168)));
+        const n = netMove(l, r); o.replaceChildren(p((n === 0 ? 'No net movement. Particles still move both ways in equal numbers.' : 'Net diffusion to the ' + (n > 0 ? 'right' : 'left') + ', from higher to lower concentration.')), p('At ' + t + ' °C diffusion is ' + (t > 30 ? 'faster: particles have more kinetic energy.' : t < 10 ? 'slower: particles have less kinetic energy.' : 'at an ordinary speed.'))); };
+      box.append(GLH.button('Check the movement', run), o, p('Diffusion needs no energy from respiration.')); run();
+    }],
+    ['Dialysis tubing', box => box.append(p('Dialysis tubing is a partially permeable membrane. It has tiny holes.'), G.list(['Fill a bag of tubing with starch and glucose solution. Put it in water with iodine.', 'Glucose molecules are small: they pass out into the water.', 'Iodine is small: it passes in, and the starch inside turns blue-black.', 'Starch molecules are too big to pass out.', 'With sugar solution inside and water outside, water moves in by osmosis. The bag swells.'], 'ol'))],
+    ['Carrier proteins', box => {
+      box.append(p('Active transport moves particles from low to high concentration. A carrier protein in the membrane does it, using energy from respiration.'));
+      G.steps(box, [['Join', 'A particle outside joins a carrier protein with a matching shape.'], ['Change shape', 'Energy from respiration changes the shape of the carrier.'], ['Release', 'The particle is let go on the other side, where there is already more of it.']]);
+      box.append(p('Root hair cells take in mineral ions this way. The gut takes in glucose this way.'));
+    }],
+  ], 'Movement in more detail'));
 })();
