@@ -29,3 +29,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] alcohols: Alcohols, acids and esters (6 exam questions)
 - [x] polymers: Plastics (7 exam questions)
 - [x] fertiliser: Fertilisers and the big processes (6 exam questions)
+- [x] iontests: Tests for ions and gases (7 exam questions)
