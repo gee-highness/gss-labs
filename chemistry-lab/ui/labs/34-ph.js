@@ -14,6 +14,7 @@ CL.lab({ id: 'ph', area: 'acid', title: 'The pH scale',
     'ph.scale|12|Find the pH of 0.01 mol/dm³ hydrochloric acid.|2|−log(0.01)',
     'ph.scale|12|Find the pH of 0.001 mol/dm³ sodium hydroxide at 25 °C.|11|pOH = 3;14 − 3',
     'ph.scale|9 12 E I|Which is more acidic: pH 2 or pH 5?|pH 2|Lower pH means more H⁺',
+    'ph.scale|9 12 E I|Name an indicator that shows a different colour across the pH range.|universal indicator|Its colour gives a rough pH',
     'ph.water|12|What is the value of Kw at 25 °C?|1 × 10⁻¹⁴|[H₃O⁺][OH⁻]',
     'ph.water|12|Is a solution of sodium ethanoate acidic, neutral or basic?|basic|Ethanoic acid is weak',
     'ph.water|12|Is a solution of ammonium chloride acidic, neutral or basic?|acidic|Ammonia is a weak base'] });
