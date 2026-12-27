@@ -31,3 +31,4 @@ No teacher has checked anything here.
 - [x] induction: Making a voltage with a magnet (6 exam questions)
 - [x] motorgen: Motors and generators (9 exam questions)
 - [x] photo: The photoelectric effect (5 exam questions)
+- [x] spectra: Emission and absorption spectra (4 exam questions)
