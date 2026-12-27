@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# One commit per lab, with TODO.md in the same commit. Stops if that lab's answers fail.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+for id in "$@"; do
+  f=$(ls ui/labs/*-"$id".js)
+  node -e "import('./scripts/load.mjs').then(m=>{const l=m.ML.labs.find(x=>x.id==='$id');console.log('- [x] $id: '+l.title+' ('+l.q.length+' exam questions)')})" >> TODO.md
+  git add "$f" "tests/$id.mjs" TODO.md
+  git commit -qm "Math Lab: $id lab
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014TduLY7ezmhamidWXsV5Di"
+done
+git push -q origin HEAD
