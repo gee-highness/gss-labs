@@ -1,0 +1,2 @@
+export default { cases: [[{}, 'move together at 2 m/s'], [{ how: 'bounce' }, 'B at 4 m/s'], [{ what: 'stop with a padded or hard stop', m1: 1000, u1: -20 }, '200 000 N'], [{ u1: -1 }, 'towards B']],
+  a: [3 * 4, { s: 'vector' }, 0.5 * -6 - 0.5 * 6, 6 / 3, 0.02 * 200 / 4, { s: 'kinetic energy' }, 1000 * 20 / 0.1, 5 * 3, { s: 'it makes the stopping time longer so the force is smaller' }], cp: [null, null] };
