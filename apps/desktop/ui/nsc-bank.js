@@ -95,7 +95,7 @@
       W('List, in order, the parts of the pathway from the receptor to the effector.', ['receptor', 'sensory neurone', 'interneurone in the spinal cord', 'motor neurone', 'effector (muscle)'], 5),
       MC('Which part of the brain controls balance?', ['cerebrum', 'cerebellum', 'medulla', 'hypothalamus'], 1, 'The cerebellum.'),
       W('Explain how the eye adjusts to look at a near object.', ['ciliary muscles contract', 'suspensory ligaments slacken', 'lens becomes more convex', 'light is bent more onto the retina'], 4)] },
-    { id: 'n-end1', topic: 'Endocrine system and homeostasis', title: 'Blood glucose', intro: 'A person eats a meal rich in carbohydrate.', parts: [
+    { id: 'n-end1', topic: 'Endocrine system', title: 'Blood glucose', intro: 'A person eats a meal rich in carbohydrate.', parts: [
       TERM('Name the hormone released when blood glucose rises.', 'Insulin'),
       TERM('Name the organ that releases this hormone.', 'Pancreas'),
       W('Describe how the hormone brings blood glucose back to normal.', ['cells take up more glucose', 'liver (and muscles) store glucose as glycogen', 'blood glucose falls, so less hormone is released (negative feedback)'], 3),
@@ -120,14 +120,14 @@
       W('Explain what a forward foramen magnum shows.', ['the skull sat on top of the spine', 'the animal walked upright on two legs'], 2),
       TERM('Name the hypothesis that modern humans spread from Africa.', 'Out of Africa hypothesis'),
       W('State TWO kinds of evidence for that hypothesis.', ['fossils: the oldest are in Africa', 'mitochondrial DNA is most varied in Africa', 'Y chromosome evidence'], 2)] },
-    { id: 'n-dna1', topic: 'DNA: the code of life', title: 'Protein synthesis', intro: 'Part of a gene has this template strand of DNA: TAC CCT GGA ACT.\nUse this part of the genetic code: AUG = methionine, GGA = glycine, CCU = proline, CCC = proline, UGA = stop.', parts: [
+    { id: 'n-dna1', topic: 'DNA: code of life', title: 'Protein synthesis', intro: 'Part of a gene has this template strand of DNA: TAC CCT GGA ACT.\nUse this part of the genetic code: AUG = methionine, GGA = glycine, CCU = proline, CCC = proline, UGA = stop.', parts: [
       TERM('Name the process in which mRNA is made from a DNA template.', 'Transcription'),
       W('Write down the base sequence of the mRNA made from this template strand.', ['AUG GGA CCU UGA', 'every base is the complement of the template, with U instead of T (mark for correct complement; the second mark is for U in place of T)'].slice(0, 1).concat(['U used (not T) in the mRNA']), 2),
       W('How many amino acids will the protein contain? Explain your answer.', ['3', 'UGA is a stop codon and codes for no amino acid'], 2),
       MC('Which molecule carries amino acids to the ribosome?', ['mRNA', 'tRNA', 'rRNA', 'DNA'], 1, 'tRNA carries amino acids and matches its anticodon to the mRNA codon.'),
       W('A substitution changes the third codon on the mRNA from CCU to CCC, but the protein does not change. Explain why.', ['The genetic code is degenerate / more than one codon codes for the same amino acid', 'Both CCU and CCC code for proline'], 2),
       W('Give THREE differences between a DNA molecule and an mRNA molecule.', ['DNA is double stranded; mRNA is single stranded', 'DNA has deoxyribose; mRNA has ribose', 'DNA has thymine; mRNA has uracil', 'DNA is much longer / stays in the nucleus; mRNA leaves the nucleus (accept)'], 3)] },
-    { id: 'n-dna2', topic: 'DNA: the code of life', title: 'Replication and mutation', intro: 'Before a cell divides, its DNA is copied.', parts: [
+    { id: 'n-dna2', topic: 'DNA: code of life', title: 'Replication and mutation', intro: 'Before a cell divides, its DNA is copied.', parts: [
       TERM('During which stage of the cell cycle is DNA replicated?', 'Interphase (S phase)'),
       MC('DNA replication is described as semi-conservative because each new DNA molecule has…', ['two old strands', 'two new strands', 'one old strand and one new strand', 'a mixture of RNA and DNA'], 2, 'Each new molecule keeps one original strand and gets one newly made strand.'),
       W('Explain why DNA must be replicated before a cell divides by mitosis.', ['So that each daughter cell receives a full/identical set of DNA (genetic information)', 'Otherwise the daughter cells would have half the DNA / would not function'], 2),
@@ -160,16 +160,16 @@
       W('Explain why the condition cannot be caused by an X-linked recessive allele.', ['An affected daughter must receive an X with the allele from her father', 'Her father is unaffected, so he does not carry the allele on his X chromosome'], 2),
       W('Write down the genotype of II-1 (use A and a).', ['aa'], 1),
       W('What is the probability that II-2, who is unaffected, is a carrier?', ['2/3 (66.7%): the unaffected possibilities are AA, Aa, Aa'], 1)] },
-    { id: 'n-evo1', topic: 'Evolution', title: 'Natural selection and resistance', intro: 'Mosquitoes in a region are sprayed with an insecticide. After several years most mosquitoes survive the spray.', parts: [
+    { id: 'n-evo1', topic: 'Natural selection', title: 'Natural selection and resistance', intro: 'Mosquitoes in a region are sprayed with an insecticide. After several years most mosquitoes survive the spray.', parts: [
       W('Use the theory of natural selection to explain how the population became resistant.', ['There is variation in the population; some mosquitoes already have an allele for resistance (arising by mutation)', 'The insecticide kills the non-resistant mosquitoes', 'Resistant mosquitoes survive and reproduce', 'They pass the resistance allele to their offspring', 'The frequency of the allele increases over the generations'], 5),
       TERM('Name the source of new alleles in a population.', 'Mutation'),
       W('Explain how Lamarck’s explanation of long necks in giraffes differs from Darwin’s.', ['Lamarck: use and disuse; neck lengthened by stretching and this acquired feature was passed on', 'Darwin: variation in neck length exists; longer-necked giraffes survived and reproduced more, passing on the inherited trait'], 2)] },
-    { id: 'n-evo2', topic: 'Evolution', title: 'Speciation and evidence', intro: 'Two populations of a lizard species are separated when a river changes course.', parts: [
+    { id: 'n-evo2', topic: 'Natural selection', title: 'Speciation and evidence', intro: 'Two populations of a lizard species are separated when a river changes course.', parts: [
       W('Define the term species.', ['A group of organisms that can interbreed', 'and produce fertile offspring'], 2),
       W('Describe how the separation of the two populations could lead to the formation of two new species.', ['The river is a geographical barrier: no gene flow between the populations', 'The environments differ, so different phenotypes are selected', 'Mutations occur independently in each population', 'Over time the populations can no longer interbreed (reproductive isolation), so they are separate species'], 4),
       MC('Which of these is evidence for evolution from molecular biology?', ['Fossils in rock layers', 'Similar DNA or protein sequences in related species', 'Similar bones in limbs', 'Pollination by insects'], 1, 'Comparing DNA or protein sequences shows how closely species are related.'),
       W('Fossils of early hominids have been found in the Cradle of Humankind in South Africa. State TWO reasons why African fossils support the Out of Africa hypothesis.', ['The oldest hominid fossils (and the oldest modern human fossils) are found in Africa', 'Genetic diversity is highest in African populations, suggesting they are the oldest', 'Fossil and DNA evidence show later migration from Africa to other continents (accept)'], 2)] },
-    { id: 'n-dna3', topic: 'DNA: the code of life', title: 'DNA profiling', intro: 'DNA profiles (band positions on a gel) were made for a child, its mother and two men, A and B.\nChild: 3, 5, 7, 9.   Mother: 3, 7.   Man A: 5, 9.   Man B: 2, 4.', parts: [
+    { id: 'n-dna3', topic: 'DNA: code of life', title: 'DNA profiling', intro: 'DNA profiles (band positions on a gel) were made for a child, its mother and two men, A and B.\nChild: 3, 5, 7, 9.   Mother: 3, 7.   Man A: 5, 9.   Man B: 2, 4.', parts: [
       W('Which man is the biological father? Explain your answer.', ['Man A', 'The child has bands 3 and 7 from the mother, and the remaining bands 5 and 9 must come from the father; Man A has 5 and 9'], 2),
       W('Explain why short DNA fragments are found further from the wells than long ones.', ['Short fragments move more easily/faster through the gel pores', 'Longer fragments are slowed more by the gel'], 2),
       W('Give ONE reason why DNA profiles are more reliable than blood group tests to decide parentage.', ['DNA profiles compare many places in the genome, so a chance match is very unlikely; blood groups have only a few types'], 1)] },
@@ -193,12 +193,12 @@
       W('Explain how a change of one base can change the protein.', ['The base change alters the mRNA codon', 'A different amino acid is coded for, so the shape of the protein changes'], 2),
       W('People with one sickle allele (HbA HbS) survive malaria better than people with two normal alleles. Explain why the sickle allele stays common in malaria regions.', ['Heterozygous people have an advantage in malaria areas', 'They survive and reproduce more and pass on the allele', 'Natural selection keeps the allele in the population'], 3),
       MC('A person with genotype HbA HbS is called:', ['homozygous dominant', 'homozygous recessive', 'heterozygous', 'haploid'], 2, 'The two alleles are different.')] },
-    { id: 'n-evo3', topic: 'Evolution', title: 'Human origins: the evidence', intro: 'Fossils of early humans have mostly been found in Africa. DNA studies compare people living today.', parts: [
+    { id: 'n-evo3', topic: 'Natural selection', title: 'Human origins: the evidence', intro: 'Fossils of early humans have mostly been found in Africa. DNA studies compare people living today.', parts: [
       W('Name TWO kinds of evidence that scientists use to study human evolution.', ['Fossils', 'DNA comparison (genetic evidence)', 'Cultural evidence such as tools', 'Comparative anatomy'], 2),
       W('Mitochondrial DNA is passed on only from mothers. Give ONE reason why this makes it useful for tracing ancestry.', ['It is not mixed by meiosis and fertilisation, so it changes only by mutation', 'Differences can be counted to show how closely related people are'], 1),
       W('Explain why fossil evidence is incomplete.', ['Few organisms become fossils', 'Fossils may be destroyed or not yet found'], 2),
       MC('Which feature is evidence of walking upright (bipedalism)?', ['Long arms', 'Foramen magnum under the skull', 'Large canine teeth', 'Narrow chest'], 1, 'The spinal cord enters the skull from below when the head is balanced on an upright spine.')] },
-    { id: 'n-dna4', topic: 'DNA: the code of life', title: 'Making human insulin in bacteria', intro: 'Bacteria can be given the human gene for insulin so that they make the hormone for people with diabetes.', parts: [
+    { id: 'n-dna4', topic: 'DNA: code of life', title: 'Making human insulin in bacteria', intro: 'Bacteria can be given the human gene for insulin so that they make the hormone for people with diabetes.', parts: [
       TERM('Name the type of enzyme that cuts DNA at a specific base sequence.', 'Restriction enzyme (endonuclease)'),
       TERM('Name the enzyme that joins the human gene into the plasmid.', 'Ligase'),
       W('Give TWO reasons bacteria are used to make insulin.', ['They reproduce quickly', 'Large amounts can be made cheaply', 'They can be grown in fermenters', 'They can be given the human gene (the code is universal)'], 2),
@@ -207,7 +207,7 @@
       TERM('Name the abnormal division in meiosis that causes extra or missing chromosomes.', 'Non-disjunction'),
       W('Explain how non-disjunction can lead to a baby with Down syndrome.', ['Chromosome 21 pair fails to separate during meiosis', 'The gamete has 24 chromosomes (two of chromosome 21)', 'After fertilisation by a normal gamete the zygote has three copies of chromosome 21'], 3),
       MC('The chance of non-disjunction increases with:', ['the mother’s age', 'the baby’s sex', 'the father’s height', 'the number of siblings'], 0, 'Older mothers have a higher chance of babies with trisomy 21.')] },
-    { id: 'n-dna5', topic: 'DNA: the code of life', title: 'DNA and RNA compared', intro: 'DNA and RNA are both nucleic acids.', parts: [
+    { id: 'n-dna5', topic: 'DNA: code of life', title: 'DNA and RNA compared', intro: 'DNA and RNA are both nucleic acids.', parts: [
       W('Give TWO differences between DNA and mRNA.', ['DNA is double-stranded, mRNA is single-stranded', 'DNA has thymine, mRNA has uracil', 'DNA has deoxyribose sugar, mRNA has ribose sugar'], 2),
       TERM('Name the organelle where translation takes place.', 'Ribosome'),
       MC('The sequence of three bases on tRNA that matches an mRNA codon is the:', ['anticodon', 'gene', 'exon', 'allele'], 0, 'The anticodon pairs with the codon.'),
@@ -220,11 +220,11 @@
       W('Explain why the offspring are pink and neither red nor white.', ['Neither allele is completely dominant over the other', 'Both alleles influence the phenotype, giving an intermediate colour'], 2),
       W('Two pink plants are crossed. Give the genotype and phenotype ratio of the offspring.', ['1 RR : 2 RW : 1 WW', '1 red : 2 pink : 1 white'], 2),
       MC('Which term describes a heterozygote that shows both alleles equally, as in AB blood?', ['codominance', 'epistasis', 'linkage', 'mutation'], 0, 'Both alleles are fully expressed.')] },
-    { id: 'n-evo4', topic: 'Evolution', title: 'Speciation and isolation', intro: 'Two populations of a lizard species were separated by a new river. Over many generations they stopped interbreeding.', parts: [
+    { id: 'n-evo4', topic: 'Natural selection', title: 'Speciation and isolation', intro: 'Two populations of a lizard species were separated by a new river. Over many generations they stopped interbreeding.', parts: [
       TERM('Name the type of isolation caused by the river.', 'Geographical isolation'),
       W('Explain how the two populations could become separate species.', ['No gene flow between the populations', 'Different environments select for different alleles (natural selection)', 'Mutations accumulate separately until they can no longer interbreed to give fertile offspring'], 3),
       MC('A species is best defined as a group of organisms that can:', ['interbreed to produce fertile offspring', 'live in the same place', 'look alike', 'eat the same food'], 0, 'This is the biological species concept.')] },
-    { id: 'n-evo5', topic: 'Evolution', title: 'Variation and selection pressure', intro: 'A population of beetles is green or brown. Birds eat the beetles that are easiest to see on the brown soil.', parts: [
+    { id: 'n-evo5', topic: 'Natural selection', title: 'Variation and selection pressure', intro: 'A population of beetles is green or brown. Birds eat the beetles that are easiest to see on the brown soil.', parts: [
       TERM('Name the process by which the better-adapted beetles survive and reproduce more.', 'Natural selection'),
       W('Predict how the proportions of colour will change over many generations. Give a reason.', ['More brown beetles over time', 'Brown beetles are better camouflaged, survive and pass on the allele'], 2),
       W('Give ONE reason why variation is important for a population when the environment changes.', ['Some individuals may have alleles that help them survive the change', 'Without variation all may be affected the same way and the population may die out'], 1)] },

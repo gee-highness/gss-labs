@@ -160,7 +160,7 @@
     ['A hormone is carried in the blood to a target organ.', 'Negative feedback brings a value back to its set point.', 'Arterioles widen to lose heat and narrow to save it.'],
     [['Which gland makes TSH?', 'pituitary', 'thyroid', 'adrenal', 'pancreas', 'TSH acts on the thyroid.'], ['In the cold, skin arterioles…', 'narrow', 'widen', 'move deeper', 'burst', 'Less blood near the surface.']],
     ['Explain how the body lowers a high blood glucose level.', 'The pancreas releases insulin. The liver and muscles take in glucose and store it as glycogen. So the level falls back to the set point.', ['insulin', 'liver or muscles store glycogen', 'back to set point']]);
-  ex('hm-12', '12', 'Endocrine system and homeostasis', 'Thyroxin', 'A graph shows thyroxin and TSH levels.', [
+  ex('hm-12', '12', 'Homeostasis', 'Thyroxin', 'A graph shows thyroxin and TSH levels.', [
     W('Explain what happens when the thyroxin level is too low.', ['pituitary releases more TSH', 'thyroid makes more thyroxin', 'negative feedback']),
     W('Name the condition caused by too much growth hormone in childhood.', ['gigantism']),
     W('Describe TWO skin changes on a hot day.', ['vasodilation', 'more sweating', 'hairs lie flat'], 2)]);
@@ -474,7 +474,7 @@
     ['A nucleotide has a phosphate, a sugar and a base.', 'Franklin, Wilkins, Watson and Crick all played a part.', 'A child’s DNA bands come from the two parents.'],
     [['A nucleotide is made of phosphate, sugar and…', 'a base', 'a fat', 'an amino acid', 'a vitamin', 'A base.'], ['Whose X-ray pictures showed a helix?', 'Rosalind Franklin', 'Charles Darwin', 'Gregor Mendel', 'Robert Hooke', 'Franklin.']],
     ['Explain how DNA bands can show that a man is not the father.', 'A child gets each band from the mother or the father. A band in the child that neither the mother nor the man has means he is not the father.', ['band from mother or father', 'unmatched band']]);
-  ex('dn-12', '12', 'DNA: the code of life', 'The model', 'DNA was described in 1953.', [
+  ex('dn-12', '12', 'DNA: code of life', 'The model', 'DNA was described in 1953.', [
     T('Name the THREE parts of a nucleotide in one line.', 'Phosphate, sugar, base'),
     W('State the contribution of Franklin and of Watson and Crick.', ['Franklin: X-ray pictures', 'Watson and Crick: double helix model']),
     W('Give ONE use of non-coding DNA.', ['controls genes', 'makes RNA'], 1)]);
@@ -494,6 +494,4 @@
     W('Name ONE view on origins that is not a scientific theory.', ['creationism', 'intelligent design', 'a religious creation account'], 1),
     W('Explain why evolution is a scientific theory.', ['tested with evidence', 'fossils or DNA can support or disprove it']),
     T('Name ONE kind of evidence for human evolution.', 'Fossils or DNA')]);
-  // number the parts
-  for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

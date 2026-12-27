@@ -51,8 +51,8 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [x] `foodkeeping` Keeping food (with `foodprocess`)
 
 ### Exam practice
-- [ ] Three exam-style questions for every topic, tagged with grade and topic
-- [ ] Practice papers in the current exam format
+- [x] Three exam-style questions for every biology topic, tagged with grade and topic
+- [x] Practice papers: CAPS Grade 10 to 12 (two each), IGCSE 0610 papers 2, 4, 6 and EGCSE 6884 papers 1, 2, 4 (no diagrams; a teacher has not checked them)
 
 ### Already done
 - [x] Ask for syllabus and grade; show the topics covered, partly covered and missing

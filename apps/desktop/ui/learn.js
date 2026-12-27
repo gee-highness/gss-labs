@@ -73,8 +73,8 @@
   }
 
   // ---------- Build a timed paper (about one minute per mark, as in the NSC) ----------
-  function paperView(box, qs, back) {
-    const total = qs.reduce((a, q) => a + q.parts.reduce((b, x) => b + x.m, 0), 0); let left = total * 60;
+  function paperView(box, qs, back, minutes) {
+    const total = qs.reduce((a, q) => a + q.parts.reduce((b, x) => b + x.m, 0), 0); let left = (minutes || total) * 60;
     const clock = h('p', { role: 'timer', 'aria-live': 'off', class: 'hint' });
     const fmt = n => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
     const tick = setInterval(() => { if (!document.body.contains(clock)) return clearInterval(tick); left = Math.max(0, left - 1); clock.textContent = left ? 'Time left: ' + fmt(left) : 'Time is up. Finish the question you are on, then compare with the guidelines.'; }, 1000);
@@ -89,6 +89,13 @@
       for (const q of pool) { const m = q.parts.reduce((a, x) => a + x.m, 0); if (sum + m <= want) { pick.push(q); sum += m; } }
       if (!pick.length) return; paperView(box, pick, back);
     } }), h('p', { class: 'hint', text: 'Random questions up to that many marks. About one minute per mark, like the real paper.' }));
+  }
+
+  // full papers in the current exam formats, built from original questions
+  function practiceCard(box, back) {
+    const c = window.GSS_COURSE && GSS_COURSE.get(), mine = (window.GL_PAPERS || []).filter(p => !c || p.grade === c.g), list = mine.length ? mine : window.GL_PAPERS || [];
+    const pick = h('select', { id: 'practice-paper', 'aria-label': 'Practice paper' }); for (const p of list) pick.append(new Option(p.name + ': ' + p.marks + ' marks, ' + p.minutes + ' minutes', p.id));
+    return h('div', { class: 'card' }, h('b', { text: 'Practice papers' }), h('br'), pick, ' ', h('button', { text: 'Start the paper', onclick: () => { const p = list.find(x => x.id === pick.value); paperView(box, window.GL_COMPOSE(p), back, p.minutes); } }), h('p', { class: 'hint', text: 'Original questions in the marks and time of each paper. Not past papers. Check your own exam timetable and rules.' }));
   }
 
   function summary(box) {
@@ -113,7 +120,7 @@
     const course = () => window.GSS_COURSE && GSS_COURSE.get(), topicNames = l => window.GSS_COURSE ? GSS_COURSE.topicsOf(l.topicLab || l.lab) : [];
     const mineLabel = h('label', { class: 'chk' }, mine, ' Only my grade');
     const examPool = () => { const c = course(); return (window.GL_NSC || []).filter(q => !(mine.checked && c && c.s !== 'egcse' && c.s !== 'igcse' && +c.g >= 10) || q.grade === c.g); };
-    const examList = () => { const p = load(); exam.replaceChildren(h('h3', { text: 'Exam practice (Life Sciences and Biology)' }), h('p', { class: 'hint', text: 'Questions with marks and a marking guideline, written fresh for Genome Lab (not past papers). Answer, then compare with the guideline and tick the points you earned.' })); exam.append(paperCard(exam, examList, examPool)); for (const q of examPool()) { const m = q.parts.reduce((a, x) => a + x.m, 0); exam.append(h('div', { class: 'card' }, h('b', { text: q.title }), ' ', h('span', { class: 'hint', text: 'Grade ' + q.grade + ' \u00b7 ' + q.topic + ' \u00b7 ' + m + ' marks' + (p['nsc:' + q.id] ? ' \u00b7 last ' + p['nsc:' + q.id].right + '/' + p['nsc:' + q.id].of : '') }), h('br'), h('button', { text: 'Practise', onclick: () => { list.hidden = true; prog.hidden = true; const box = h('div'); exam.replaceChildren(box); examView(box, q, () => { list.hidden = false; prog.hidden = false; home(); }); } }))); } };
+    const examList = () => { const p = load(); exam.replaceChildren(h('h3', { text: 'Exam practice (Life Sciences and Biology)' }), h('p', { class: 'hint', text: 'Questions with marks and a marking guideline, written fresh for Genome Lab (not past papers). Answer, then compare with the guideline and tick the points you earned.' })); exam.append(paperCard(exam, examList, examPool), practiceCard(exam, examList)); for (const q of examPool()) { const m = q.parts.reduce((a, x) => a + x.m, 0); exam.append(h('div', { class: 'card' }, h('b', { text: q.title }), ' ', h('span', { class: 'hint', text: 'Grade ' + q.grade + ' \u00b7 ' + q.topic + ' \u00b7 ' + m + ' marks' + (p['nsc:' + q.id] ? ' \u00b7 last ' + p['nsc:' + q.id].right + '/' + p['nsc:' + q.id].of : '') }), h('br'), h('button', { text: 'Practise', onclick: () => { list.hidden = true; prog.hidden = true; const box = h('div'); exam.replaceChildren(box); examView(box, q, () => { list.hidden = false; prog.hidden = false; home(); }); } }))); } };
     const home = () => {
       const p = load(); list.replaceChildren(); try { localStorage.setItem('gl-syl', sel.value); } catch (e) { }
       mineLabel.hidden = !course(); const only = mine.checked && !!course(), ls = window.GL_LESSONS.filter(l => only ? topicNames(l).length : !sel.value || tagOf(l));

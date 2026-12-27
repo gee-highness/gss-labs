@@ -75,6 +75,14 @@ if (!GEO) test('deeper labs: every part, button, choice and number works on a sm
   }
   assert.deepEqual(errs, []);
 }, { width: 320, height: 640 });
+if (!GEO) test('practice papers: every paper has its exact marks and opens with its own time', async p => {
+  await tab(p, 'learn'); await p.waitForTimeout(300);
+  const papers = await p.evaluate(() => window.GL_PAPERS.map(x => ({ id: x.id, marks: x.marks, got: window.GL_COMPOSE(x).reduce((a, q) => a + q.parts.reduce((b, y) => b + y.m, 0), 0) })));
+  assert.deepEqual(papers.filter(x => x.got !== x.marks), [], 'papers add up');
+  await p.selectOption('#practice-paper', 'g12p1'); await p.locator('#pane-learn .card button', { hasText: 'Start the paper' }).click();
+  const t = await p.innerText('#pane-learn'); assert.match(t, /150 marks/); assert.match(t, /Time left: 15?0?:?\d*/); assert.doesNotMatch(t, /undefined|NaN/);
+  assert.ok(await p.locator('#pane-learn .card').count() > 10, 'questions shown');
+});
 if (GEO) {
   test('curriculum: switching changes the syllabus links', async p => { await p.evaluate(() => openLab('rivers')); const a = await p.innerText('#lab-syl'); await tab(p, 'settings'); await p.selectOption('#curr', 'caps'); await p.evaluate(() => openLab('rivers')); await p.waitForTimeout(150); assert.notEqual(await p.innerText('#lab-syl'), a); });
   test('teacher: set, open and complete an assignment; collect results', async p => {
