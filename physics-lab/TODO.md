@@ -13,3 +13,4 @@ No teacher has checked anything here.
 
 ## Built labs
 - [x] measure: Measuring and uncertainty (18 exam questions)
+- [x] vectors: Vectors: adding and splitting (8 exam questions)
