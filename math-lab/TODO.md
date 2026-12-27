@@ -24,3 +24,4 @@ No teacher has checked anything here.
 - [x] patterns: Number patterns and flow diagrams (11 exam questions)
 - [x] sequences: The nth term (7 exam questions)
 - [x] series: Arithmetic and geometric series (8 exam questions)
+- [x] expressions: Algebra: letters and brackets (8 exam questions)
