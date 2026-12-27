@@ -551,28 +551,28 @@ safety:charge:ab0dbc17d7	unconfirmed
 safety:circuits:702d840074	unconfirmed
 safety:circular:ee17c3d940	unconfirmed
 safety:conductors:6da1551a83	unconfirmed
-safety:diffraction:3054d46970	unconfirmed
+safety:diffraction:3054d46970	confirmed	https://www.gov.uk/government/publications/laser-radiation-safety-advice/laser-radiation-safety-advice	risks to the eyes range from temporary visual impairment to permanent sight loss	https://en.wikipedia.org/wiki/Laser_safety	can lead to permanent eye injuries
 safety:emfield:ae362135f9	unconfirmed
 safety:energyforms:8b47ccaed3	unconfirmed
-safety:engines:ef5318b2a7	unconfirmed
-safety:fuelpower:0df19c9178	unconfirmed
+safety:engines:ef5318b2a7	confirmed	https://www.hse.gov.uk/gas/domestic/co.htm	poisonous gas produced by incomplete burning	https://en.wikipedia.org/wiki/Carbon_monoxide_poisoning	Generators and propulsion engines on boats
+safety:fuelpower:0df19c9178	confirmed	https://www.hse.gov.uk/electricity/information/overhead.htm	voltages lower than 230 volts can kill and injure people	https://en.wikipedia.org/wiki/Overhead_power_line	dangerous contact with the line
 safety:gaslaws:b1e1f054e0	unconfirmed
-safety:halflife:0425c26317	unconfirmed
+safety:halflife:0425c26317	confirmed	https://www.epa.gov/radiation/protecting-yourself-radiation	time, distance and shielding	https://en.wikipedia.org/wiki/Radiation_protection	time, distance and shielding
 safety:heatcap:c34fdba0c9	unconfirmed
 safety:heatflow:17f1fe0bb1	unconfirmed
-safety:homepower:5e577f3086	unconfirmed
+safety:homepower:5e577f3086	confirmed	https://www.hse.gov.uk/electricity/information/overhead.htm	voltages lower than 230 volts can kill and injure people	https://en.wikipedia.org/wiki/Electrical_injury	the cause of death is generally referred to as electrocution
 safety:internalr:2bbca79f15	unconfirmed
 safety:lens:158c67ff5d	unconfirmed
 safety:machines:c0170c4a0e	unconfirmed
 safety:motorgen:73ae41653c	unconfirmed
-safety:nucleus:9047f753e3	unconfirmed
+safety:nucleus:9047f753e3	confirmed	https://www.epa.gov/radiation/protecting-yourself-radiation	time, distance and shielding	https://en.wikipedia.org/wiki/Radiation_protection	time, distance and shielding
 safety:ohm:a2f8859639	unconfirmed
-safety:photo:ddcaa1469d	unconfirmed
-safety:reflect:8eb9ebd6b9	unconfirmed
-safety:refract:2ae83a8b51	unconfirmed
+safety:photo:ddcaa1469d	confirmed	https://www.gov.uk/government/publications/laser-radiation-safety-advice/laser-radiation-safety-advice	risks to the eyes range from temporary visual impairment to permanent sight loss	https://en.wikipedia.org/wiki/Laser_safety	can lead to permanent eye injuries
+safety:reflect:8eb9ebd6b9	confirmed	https://www.gov.uk/government/publications/laser-radiation-safety-advice/laser-radiation-safety-advice	risks to the eyes range from temporary visual impairment to permanent sight loss	https://en.wikipedia.org/wiki/Laser_safety	can lead to permanent eye injuries
+safety:refract:2ae83a8b51	confirmed	https://www.gov.uk/government/publications/laser-radiation-safety-advice/laser-radiation-safety-advice	risks to the eyes range from temporary visual impairment to permanent sight loss	https://en.wikipedia.org/wiki/Laser_safety	can lead to permanent eye injuries
 safety:semicon:58d291de1e	unconfirmed
 safety:sound:6a369a813a	unconfirmed
-safety:spectrum:da5284fede	unconfirmed
+safety:spectrum:da5284fede	confirmed	https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation	Acute effects of UVR include DNA damage	https://en.wikipedia.org/wiki/Ultraviolet	UV damages DNA
 safety:statechange:5334fa11fb	unconfirmed
 safety:temperature:1d46447c25	unconfirmed
-safety:transformer:b950c51743	unconfirmed
+safety:transformer:b950c51743	confirmed	https://www.hse.gov.uk/electricity/information/overhead.htm	voltages lower than 230 volts can kill and injure people	https://en.wikipedia.org/wiki/Overhead_power_line	dangerous contact with the line
