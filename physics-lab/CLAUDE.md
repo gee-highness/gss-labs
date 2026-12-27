@@ -1,0 +1,8 @@
+# Physics Lab
+
+- Build: `bash physics-lab/scripts/build_web.sh` (writes `site/physics/app`).
+- Check: `node physics-lab/scripts/test_sim.mjs`, `check_syllabus.mjs --done`, `check_plan.mjs --done`, `test_answers.mjs`; after building, `test_ui.cjs [name]` and `check_reading.cjs`.
+- One lab, one file: `ui/labs/NN-id.js` with `tests/id.mjs`. A new question needs its own check there.
+- After changing points or questions: `check_syllabus.mjs --write` (writes `ui/topics.js`).
+- `kit.js`, `kit.css`, `fonts/`, `course.js`, `report.js` are copies: `scripts/check_kit.sh physics-lab/ui`.
+- Gates and past mistakes: `docs/BUILD_PLAN.md`.

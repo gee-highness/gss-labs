@@ -1,0 +1,14 @@
+# Physics Lab to-do
+
+No teacher has checked anything here.
+
+## Foundations
+- [x] Official learning points from the six documents (docs/SYLLABUS_POINTS.txt)
+- [x] App shell; movement, circuit and ray engine with tests
+- [ ] Practice papers, CI, website place, installers
+
+## Not obtained
+- IEB's own assessment guideline (needs an IEB sign-in).
+- Any 2026 teaching directive for CAPS Natural Sciences Grades 4-9 (Circular S19 of 2025 says one is coming); CAPS 2011 is used.
+
+## Built labs
