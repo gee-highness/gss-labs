@@ -1,0 +1,1 @@
+export default { cases: [[{}, 'make a right-angled triangle'], [{ c: 20 }, 'cannot make'], [{ c: 6 }, 'do not make']], a: [Math.hypot(8, 15), Math.sqrt(25 - 1.96), { s: '√13' }, { s: 49 + 576 === 625 ? 'yes' : 'no' }, { s: 64 + 81 === 144 ? 'yes' : 'no' }], cp: [5, null] };

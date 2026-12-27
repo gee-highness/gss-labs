@@ -51,3 +51,4 @@ No teacher has checked anything here.
 - [x] time: Time, calendars and time zones (9 exam questions)
 - [x] area: Perimeter and area (14 exam questions)
 - [x] volume: Volume and surface area (12 exam questions)
+- [x] pythagoras: Pythagoras (5 exam questions)
