@@ -14,7 +14,8 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 
 ## Plans
 - [x] Every plan checked against the app (27 December 2026); `docs/PLANS.md` says which are current and what is next
-- [ ] Small children (Grades R to 3): planned, not started; no voices, a parent reads to the child
+- [~] Little Explorers (Grades R to 3): started 27 December 2026, plan in `docs/explorers/`; no voices, a parent reads to the child
+- [ ] All labs have content for all ages, Grade R to adult (owner, 27 December 2026)
 - [x] Chemistry Lab: 51 labs, lessons, questions and papers in `chemistry-lab/`; open items in `chemistry-lab/TODO.md` (teacher check, merge, installers)
 - [x] Physics Lab: 55 labs, papers, website and CI built (not released, no teacher check); open items in `physics-lab/TODO.md`
 

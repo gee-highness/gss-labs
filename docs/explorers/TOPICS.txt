@@ -1,0 +1,15 @@
+# syllabus|grade|official topic >labs that teach it. Read from the CAPS Life Skills Grades R-3 document, December 2026.
+ls|R-3|Me, my body, senses: touch, taste and smell, sight, sound >mysenses
+ls|R-3|My family, home, homes, at school, my community, jobs, people who help us >helpers
+ls|R-3|Healthy habits, healthy eating, food, fruit, vegetables >health.healthyday growfood
+ls|R-3|Wool farming, dairy farming, products and processes >fromfarm
+ls|R-3|Seasons: summer, autumn, winter, spring; weather >weather
+ls|R-3|Day and night, space, the sky at night, life at night >nightday space.daynight
+ls|R-3|Animals: wild animals, pets, birds, reptiles, insects, water animals, homes, helpers >animalsort animalhomes
+ls|R-3|Dinosaurs >dinos
+ls|R-3|Plants and seeds; what we need to live; life cycles >growfood @genome
+ls|R-3|Water, soil, recycling, pollution, healthy environment >waste watersoil
+ls|R-3|Transport, road safety, safety, disasters, public safety >health.homesafe
+ls|R-3|Shapes and colours; books; days of the week; picture maps >daysmaps math.shapes
+ls|R-3|Feelings, manners, rights and responsibilities, everyone is special >health.feelings civics.rights
+ls|R-3|Ways we communicate; how people lived long ago; our country; sport >longago history.inventions
