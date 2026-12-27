@@ -43,3 +43,4 @@ No teacher has checked anything here.
 - [x] construct: Constructions, scale and bearings (8 exam questions)
 - [x] similarity: Similarity, congruence and proportion (12 exam questions)
 - [x] circles: Circle theorems (7 exam questions)
+- [x] circlegeom: Equations of circles (4 exam questions)
