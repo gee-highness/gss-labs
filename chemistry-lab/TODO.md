@@ -33,3 +33,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] salts: Making salts (6 exam questions)
 - [x] reactivity: The reactivity series (6 exam questions)
 - [x] extraction: From ore to metal (7 exam questions)
+- [x] limiting: Limiting reagents, yield and empirical formula (6 exam questions)
