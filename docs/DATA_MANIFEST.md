@@ -71,6 +71,22 @@ Textbook-level facts, rounded. A subject teacher has not checked them.
 | Human reproduction in full | Male circumcision lowers female-to-male HIV risk by about 60% | World Health Organization fact sheet |
 | Body labs | Heart rate, breathed air, kidney filtrate, eye depth, energy and food figures | OpenStax, Anatomy and Physiology 2e; standard school values, rounded |
 
+## Facts checked on 2026-12-27
+| Claim | Source read |
+|---|---|
+| Dates of Ardipithecus, A. africanus, Lucy, Laetoli, Homo habilis, erectus, naledi, sapiens, A. sediba; Paranthropus robustus 1938; human brain about 1300 cm3 | Smithsonian Human Origins species pages |
+| Chimpanzee brain 275 to 500 cm3; Franklin died 1958 and the 1962 Nobel Prize; coelacanth 1938; Lystrosaurus and Thrinaxodon in the Karoo; carbon-14 5730 years, limit about 50,000; 98 to 99% of the genome does not code for protein; Hooke 1665 and Virchow 1855; potato late blight is an oomycete | Wikipedia (secondary source) |
+| Boundaries 539, 252 and 66 million years | ICS chart values as reported by a secondary source |
+| Adult BMI 25 and 30 | World Health Organization, obesity fact sheet |
+| Male circumcision lowers risk by about 60% | World Health Organization recommendations |
+| About 125 mL filtrate a minute, 180 litres a day (male values) | OpenStax, Anatomy and Physiology 2e, 25.5 |
+| About a million nephrons a kidney | NIDDK, Your Kidneys and How They Work |
+| Exhaled air about 16% oxygen and 4% carbon dioxide | Save My Exams revision notes (school value, secondary) |
+| Savanna largest and forest smallest biome | SANBI PlantZAfrica biome pages, by search summary |
+| Smoking and sales under 18 | Tobacco Products Control Act 83 of 1993 as amended, secondary summaries |
+
+Not checked one by one: everyday textbook statements such as what each organ, organelle or hormone does.
+
 ## Practice paper formats (read 2026-12-27)
 | Exam | Source | What we took |
 |---|---|---|

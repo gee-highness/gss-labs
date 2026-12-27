@@ -452,7 +452,7 @@
     W('Explain what a transitional fossil shows.', ['features of two groups', 'link in evolution'])]);
   lesson('humanevodeep', 'humanevo', 'Fossils of southern Africa', { CAPS: 'Gr 12 human evolution' },
     ['Humans and chimpanzees share an ancestor.', 'South African sites hold many early fossils.', 'Skulls show brain size growing and faces getting flatter.'],
-    [['Who described the Taung child?', 'Raymond Dart', 'Robert Broom', 'Lee Berger', 'Phillip Tobias', 'Dart, in 1924.'], ['Where was Australopithecus sediba found?', 'Malapa', 'Olduvai', 'Laetoli', 'Hadar', 'At Malapa.']],
+    [['Who described the Taung child?', 'Raymond Dart', 'Robert Broom', 'Lee Berger', 'Phillip Tobias', 'Dart described it in 1925.'], ['Where was Australopithecus sediba found?', 'Malapa', 'Olduvai', 'Laetoli', 'Hadar', 'At Malapa.']],
     ['Describe two ways an Australopithecus skull differs from a human skull.', 'It has a much smaller brain case and jaws that stick out. The brow is heavier.', ['smaller brain', 'prognathous', 'brow or chin']]);
   ex('he-12', '12', 'Human evolution', 'The Cradle', 'A table gives fossil sites and dates.', [
     T('What does prognathism mean?', 'Jaws that stick out'),

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Fact check: brain sizes, Taung child dates and the smoking law corrected; sources recorded.
 - Practice papers follow the official formats; CAPS papers use the official topics and marks.
 - README counts updated.
 - Labels on the cell, flower, pyramid and skull drawings.

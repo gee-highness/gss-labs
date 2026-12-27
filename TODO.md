@@ -53,7 +53,7 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 ### Exam practice
 - [x] Three exam-style questions for every biology topic, tagged with grade and topic
 - [x] Practice papers: CAPS Grade 10 to 12 (two each), IGCSE 0610 papers 2, 4, 6 and EGCSE 6884 papers 1, 2, 4 (no diagrams; a teacher has not checked them)
-- [ ] Check every fact and date in the new biology labs against a named source (most are from memory at textbook level)
+- [~] Dates and figures in the new biology labs checked against sources (docs/DATA_MANIFEST.md); everyday textbook statements still need a teacher [owner]
 - [x] Paper formats checked against the official documents (CAPS Life Sciences section 4.5, Cambridge 0610 syllabus 2026-2028, ECESWA 6884 syllabus 2024-2026); CAPS papers follow the official topic marks
 
 ### Already done

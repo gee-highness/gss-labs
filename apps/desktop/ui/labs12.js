@@ -267,7 +267,7 @@
       tar: 'Tar in smoke coats the lungs, stops cilia and contains chemicals that cause cancer.', nic: 'Nicotine is addictive. It raises heart rate and blood pressure.', co: 'Carbon monoxide joins haemoglobin more strongly than oxygen does, so the blood carries less oxygen.',
       emp: 'In emphysema the walls of the alveoli break down. The surface gets much smaller, so a person is short of breath.', br: 'Bronchitis is swelling of the bronchi with a lot of mucus and a cough. Chronic bronchitis lasts a long time and is often caused by smoking.',
       ca: 'Cells in the lung divide out of control and form a tumour. Smoking is the biggest cause; some people who never smoked also get it.', as: 'In asthma the bronchioles narrow and fill with mucus, often set off by dust, pollen, smoke or cold air. It is treated with medicine from a health worker.',
-      hay: 'Hay fever is an allergy to pollen or dust. The nose runs and itches and the eyes water.', law: 'In South Africa the law bans smoking in enclosed public places and selling tobacco to people under 18. Laws like this protect people from other people’s smoke.',
+      hay: 'Hay fever is an allergy to pollen or dust. The nose runs and itches and the eyes water.', law: 'South African law limits smoking in enclosed public places. It bans selling tobacco to people under 18. Laws like this protect people from other people’s smoke.',
       alt: 'High up, the air pressure is lower, so each breath holds less oxygen. You breathe faster. After some weeks the body makes more red blood cells.', aid: 'Rescue breathing blows air into the lungs of a person who is not breathing. Learn it on a first aid course, and call for emergency help.' }[k]))],
   ], 'Breathing and gas exchange'));
 
