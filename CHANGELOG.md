@@ -1,10 +1,10 @@
 # Changelog
 
 ## Math Lab (unreleased)
-- Little Explorers (ages 5 to 9) is offered on the opening screen.
 - CAPS Mathematical Literacy, Grades 10 to 12: 10 new labs and its own syllabus choice. Not checked by a teacher.
 
 ## Little Explorers (unreleased)
+- Little Explorers (ages 5 to 9) is offered on the opening screen.
 - New tab in Genome Lab for ages 5 to 9 (Grades R to 3): 13 picture labs covering the 306 CAPS Life Skills points of the beginning knowledge and well-being topics. A grown-up reads; the child touches pictures. No sound, scores or timers; only "seen" is saved. Not tried with children, not checked by a teacher.
 ## Genome Lab (unreleased)
 - Conservation lab: removed a broken crocodile cytochrome c sequence; doubtful matches now say "unconfirmed".
