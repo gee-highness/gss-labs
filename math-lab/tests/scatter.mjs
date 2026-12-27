@@ -1,0 +1,3 @@
+const reg = (x, y) => { const n = x.length, S = a => a.reduce((p, q) => p + q, 0), sx = S(x), sy = S(y), sxy = S(x.map((t, i) => t * y[i])), sxx = S(x.map(t => t * t)), syy = S(y.map(t => t * t)); return { b: (n * sxy - sx * sy) / (n * sxx - sx * sx), r: (n * sxy - sx * sy) / Math.sqrt((n * sxx - sx * sx) * (n * syy - sy * sy)), a: function () { return (sy - this.b * sx) / n; } }; };
+const L = reg([1, 2, 3, 4], [3, 5, 7, 9]);
+export default { cases: [[{}, 'y = 1 + 2x'], [{ xs: '1,1' , ys: '2,3' }, 'must not all be the same'], [{ ys: '1' }, 'same number']], a: [{ s: 'negative' }, 24, { s: 'exponential' }, 0, [L.a(), L.b], reg([1, 2, 3, 4], [2, 4, 5, 9]).r], cp: [null, null] };
