@@ -66,3 +66,6 @@ Other pages were found by web search and checked from the search summary only, u
 
 ## watersoil
 - Water uses, saving, safe storage; soils and soil creatures: P CAPS; https://www.who.int/news-room/fact-sheets/detail/drinking-water ; https://www.fao.org/soils-portal
+
+## longago
+- Timelines, objects, older people's stories: P CAPS. No outside facts claimed.
