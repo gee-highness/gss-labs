@@ -1,0 +1,2 @@
+export default { cases: [[{}, 'iron is an element'], [{ s: 'air' }, 'mixture'], [{ s: 'water' }, 'compound'], [{ s: 'sand and iron filings' }, 'heterogeneous']],
+  a: [{ s: 'compound' }, { s: 'molecule' }, { s: 'a substance with only one kind of atom' }, { s: 'homogeneous' }, { s: 'heterogeneous' }, { s: 'its parts can be separated by physical means' }, { s: 'Na' }, { s: 'metalloid' }, { s: 'potassium' }], cp: [null, null] };

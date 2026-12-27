@@ -10,3 +10,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] balance: Balancing equations (7 exam questions)
 - [x] mole: The mole (8 exam questions)
 - [x] states: Solids, liquids and gases (9 exam questions)
+- [x] classify: Elements, compounds and mixtures (9 exam questions)
