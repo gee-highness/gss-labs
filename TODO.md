@@ -27,8 +27,8 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 
 ## Source checks, all labs (stage 1)
 - [x] Record file and CI check for Math, Physics and Chemistry (`scripts/check_sources.mjs`)
-- [~] Chemistry: 13 safety lines and all hazard signs checked; lessons and questions unconfirmed
-- [ ] Physics, Math: safety lines, lessons and questions
+- [~] Safety lines checked: Chemistry 13 of 40, Physics 11. Chemistry hazard signs all checked. All lessons and questions unconfirmed
+- [ ] Chemistry, Physics, Math: the other safety lines, then lessons and questions
 - [ ] Geography, then Genome: record file, CI check, checks; orthologue predictions (crocodile CYCS)
 - [ ] Stage 2: missing content (Math courses, long exam questions, drawings, all age levels)
 
