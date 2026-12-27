@@ -52,3 +52,4 @@ No teacher has checked anything here.
 - [x] heatcap: Specific heat (5 exam questions)
 - [x] statechange: Melting, boiling and evaporation (4 exam questions)
 - [x] heatflow: Conduction, convection and radiation (9 exam questions)
+- [x] gaslaws: Particles and gas laws (6 exam questions)
