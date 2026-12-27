@@ -1,6 +1,7 @@
 // Key words: syllabus points that were only tested before. Short plain sentences with the exam term, shown under the lab and added to its lesson.
 // Written from general school geography; no teacher has checked them.
 window.GEO_KEYWORDS = {
+  developmentdeep: ['GDP is the value of all goods and services a country makes in a year.', 'GDP per person shares it between the people. It does not show who gets it.'],
   coasts: ['Waves erode by hydraulic action, abrasion and corrosion, which dissolves rock.', 'A tropical storm, or tropical cyclone, can cause coastal erosion and floods.'],
   biomes: ['Convection causes convectional rainfall: warm air rises, cools and forms clouds.'],
   tectonics: ['Monitoring and prediction: scientists monitor shaking and gases to warn people.'],
