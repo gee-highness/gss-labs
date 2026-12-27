@@ -48,3 +48,4 @@ No teacher has checked anything here.
 - [x] springs: Springs, stretching and stiffness (7 exam questions)
 - [x] circular: Moving in a circle (4 exam questions)
 - [x] hydraulics: Pressure and hydraulics (5 exam questions)
+- [x] temperature: Temperature and expansion (7 exam questions)
