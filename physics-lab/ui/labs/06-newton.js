@@ -15,6 +15,6 @@ PL.lab({ id: 'newton', area: 'mech', title: 'Newton’s three laws',
     'newton.second|11 12 E I|A 1 200 kg car speeds up at 2.5 m/s². Find the net force.|3000 N|F = ma;1 200 × 2.5',
     'newton.second|11 12 E I|Trolleys of 4 kg and 2 kg are joined and pulled with 12 N. There is no friction. Find the tension between them.|4 N|a = 12 ÷ 6 = 2 m/s²;T = 2 × 2',
     'newton.second|11 12 E I|A net force of 45 N gives a box 3 m/s². Find its mass.|15 kg|m = F ÷ a;45 ÷ 3',
-    'newton.third|11|State Newton’s third law.|when A pushes B, B pushes A with an equal force the opposite way|Equal size;Opposite direction, on different bodies',
-    'newton.third|11|A rocket pushes gas down. Name the other force of this pair.|the gas pushes the rocket up|Swap the two bodies;Reverse the direction',
-    'newton.third|11|Why do the two forces of a third-law pair not cancel?|they act on different bodies|Each body has only one of them'] });
+    'newton.third|11 12|State Newton’s third law.|when A pushes B, B pushes A with an equal force the opposite way|Equal size;Opposite direction, on different bodies',
+    'newton.third|11 12|A rocket pushes gas down. Name the other force of this pair.|the gas pushes the rocket up|Swap the two bodies;Reverse the direction',
+    'newton.third|11 12|Why do the two forces of a third-law pair not cancel?|they act on different bodies|Each body has only one of them'] });
