@@ -23,3 +23,4 @@ No teacher has checked anything here.
 - [x] sets: Sets and Venn diagrams (6 exam questions)
 - [x] patterns: Number patterns and flow diagrams (11 exam questions)
 - [x] sequences: The nth term (7 exam questions)
+- [x] series: Arithmetic and geometric series (8 exam questions)
