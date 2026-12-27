@@ -28,12 +28,13 @@ if (process.argv.includes('--add')) {
   rows.splice(0, rows.length, ...all);
 }
 // Official bodies and laws.
-const PRIMARY = /(^|\.)(gov|gov\.uk|gov\.za|europa\.eu|who\.int|nist\.gov|rsc\.org|iupac\.org|cambridgeinternational\.org|examscouncil\.org\.sz)$|^pubchem\.ncbi\.nlm\.nih\.gov$/;
+const PRIMARY = /(^|\.)(gov|gov\.uk|gov\.za|europa\.eu|who\.int|nist\.gov|rsc\.org|iupac\.org|nhs\.uk|cambridgeinternational\.org|examscouncil\.org\.sz)$|^pubchem\.ncbi\.nlm\.nih\.gov$/;
 const site = u => new URL(u).hostname.replace(/^www\./, '').split('.').slice(-3).join('.');
 let bad = 0; const fail = m => { bad++; console.log('FAIL', m); };
 const plain = s => s.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').toLowerCase();
 const pages = new Map();
-const page = u => { if (!pages.has(u)) { try { pages.set(u, plain(execFileSync('curl', ['-sL', '-m', '60', '--compressed', '-A', 'Mozilla/5.0 (school content check)', u], { maxBuffer: 1 << 26 }).toString())); } catch { pages.set(u, ''); } } return pages.get(u); };
+const get = u => { try { return plain(execFileSync('curl', ['-sfL', '--retry', '3', '--retry-delay', '5', '-m', '60', '--compressed', '-A', 'Mozilla/5.0 (school content check)', u], { maxBuffer: 1 << 26 }).toString()); } catch { return ''; } };
+const page = u => { if (!pages.has(u)) pages.set(u, get(u)); return pages.get(u); };
 const seen = new Set(); let ok = 0;
 for (const [id, status, ...rest] of rows) {
   const pairs = []; for (let i = 0; i < rest.length; i += 2) pairs.push([rest[i], rest[i + 1]]);

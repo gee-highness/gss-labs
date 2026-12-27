@@ -487,13 +487,13 @@ q:water:fbb76d8aae	unconfirmed
 safety:acids:e2c915395c	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/313/JSON?heading=GHS+Classification	H314	https://en.wikipedia.org/wiki/Hydrochloric_acid	H314
 safety:air:691dbdd38f	unconfirmed
 safety:alcohols:200421d4f4	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/887/JSON?heading=GHS+Classification	H370	https://en.wikipedia.org/wiki/Methanol	cause blindness
-safety:carbonates:202404523e	unconfirmed
+safety:carbonates:202404523e	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/14778/JSON?heading=GHS+Classification	H318	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6093208/JSON?heading=GHS+Classification	H315	https://en.wikipedia.org/wiki/Calcium_hydroxide	can cause skin burns
 safety:corrosion:069afcb60c	unconfirmed
 safety:diffusion:322f81b030	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/222/JSON?heading=GHS+Classification	H314	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/222/JSON?heading=GHS+Classification	H331	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/313/JSON?heading=GHS+Classification	H314	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/313/JSON?heading=GHS+Classification	H331	https://en.wikipedia.org/wiki/Ammonia	H314
-safety:electrolysis:7a53f298b3	unconfirmed
+safety:electrolysis:7a53f298b3	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24526/JSON?heading=GHS+Classification	H331	https://en.wikipedia.org/wiki/Halogen	toxic chlorine gas
 safety:energychange:c475ff2216	unconfirmed
-safety:equilibrium:d3392a2678	unconfirmed
-safety:extraction:d3fd65ed22	unconfirmed
+safety:equilibrium:d3392a2678	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/1119/JSON?heading=GHS+Classification	H331	https://en.wikipedia.org/wiki/Sulfur_dioxide	Sulfur dioxide is somewhat toxic to humans
+safety:extraction:d3fd65ed22	confirmed	https://www.msha.gov/stay-out-stay-alive	Active and abandoned mine sites are dangerous, potentially fatal	https://en.wikipedia.org/wiki/Abandoned_mine	may be a hazard to health	https://en.wikipedia.org/wiki/Cyanide	extremely toxic
 safety:fertiliser:ccd800dc6f	unconfirmed
 safety:fuelcell:a545f71a8e	confirmed	https://www.energy.gov/eere/fuelcells/safe-use-hydrogen	wide range of flammable concentrations in air	https://en.wikipedia.org/wiki/Hydrogen_safety	flammable when mixed even in small amounts with ordinary air
 safety:fuels:4e983366a7	confirmed	https://www.hse.gov.uk/gas/domestic/co.htm	colourless, odourless, tasteless, poisonous gas	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/281/JSON?heading=GHS+Classification	H331	https://en.wikipedia.org/wiki/Carbon_monoxide	odorless
@@ -502,26 +502,26 @@ safety:groups:077cbcbfd7	confirmed	https://periodic-table.rsc.org/element/11/sod
 safety:idealgas:50f499a4ff	unconfirmed
 safety:imf:6fbfc36ebf	unconfirmed
 safety:iontests:1962ee5977	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/14798/JSON?heading=GHS+Classification	H314	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/944/JSON?heading=GHS+Classification	H314	https://en.wikipedia.org/wiki/Sodium_hydroxide	H314
-safety:kc:1f85f2422d	unconfirmed
+safety:kc:1f85f2422d	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/807/JSON?heading=GHS+Classification	H332	https://en.wikipedia.org/wiki/Iodine	H332
 safety:limiting:81b794af6e	unconfirmed
 safety:materials:9aaa593b51	unconfirmed
 safety:metallic:10b3b1e284	unconfirmed
 safety:metalsort:1892153b65	confirmed	https://www.who.int/news-room/fact-sheets/detail/mercury-and-health	Mercury is toxic to human health	https://en.wikipedia.org/wiki/Mercury_(element)	is toxic to the nervous system
 safety:organicprops:efec4b2146	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/702/JSON?heading=GHS+Classification	H225	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/887/JSON?heading=GHS+Classification	H225	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8058/JSON?heading=GHS+Classification	H225	https://en.wikipedia.org/wiki/Ethanol	Ethanol is very flammable and should not be used around an open flame
-safety:organicreact:3ca6d55ad9	unconfirmed
-safety:oxides:e7d3408674	unconfirmed
+safety:organicreact:3ca6d55ad9	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24408/JSON?heading=GHS+Classification	H330	https://en.wikipedia.org/wiki/Bromine	toxicity and volatility
+safety:oxides:e7d3408674	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/1119/JSON?heading=GHS+Classification	H331	https://en.wikipedia.org/wiki/Sulfur_dioxide	Sulfur dioxide is somewhat toxic to humans	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/281/JSON?heading=GHS+Classification	H331	https://en.wikipedia.org/wiki/Magnesium	can permanently damage the retina
 safety:ph:cb029f633b	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/14798/JSON?heading=GHS+Classification	H314	https://en.wikipedia.org/wiki/Sodium_hydroxide	H314
 safety:polymers:eb70cea6e1	unconfirmed
 safety:purity:082377d331	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/702/JSON?heading=GHS+Classification	H225	https://en.wikipedia.org/wiki/Ethanol	Ethanol is very flammable and should not be used around an open flame
 safety:rate:35cc002ad0	unconfirmed
 safety:reactions:c6cef28897	unconfirmed
 safety:reactivity:4e20578104	confirmed	https://periodic-table.rsc.org/element/11/sodium	reacts vigorously with water	https://en.wikipedia.org/wiki/Alkali_metal	Potassium reacts violently with water	https://periodic-table.rsc.org/element/20/calcium	reacts vigorously with water
-safety:redox:956883b99b	unconfirmed
+safety:redox:956883b99b	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/516875/JSON?heading=GHS+Classification	H302	https://en.wikipedia.org/wiki/Potassium_permanganate	stains one
 safety:salts:02df8ddecc	unconfirmed
 safety:separate:a39cb2d882	unconfirmed
 safety:shapes:7cccb40cdf	unconfirmed
 safety:solutions:1dbf47cd65	unconfirmed
-safety:states:3c5d811624	unconfirmed
-safety:structures:365b621c3e	unconfirmed
+safety:states:3c5d811624	confirmed	https://www.nhs.uk/conditions/burns-and-scalds/	Scalds are caused by hot liquids or steam	https://en.wikipedia.org/wiki/Scalding	Hot liquids, steam	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24408/JSON?heading=GHS+Classification	H330
+safety:structures:365b621c3e	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/807/JSON?heading=GHS+Classification	H332	https://en.wikipedia.org/wiki/Iodine	H332
 safety:titration:1a42679614	unconfirmed
 safety:water:b53221a492	confirmed	https://www.who.int/news-room/fact-sheets/detail/drinking-water	Microbiologically contaminated drinking water can transmit diseases	https://en.wikipedia.org/wiki/Drinking_water	pathogens

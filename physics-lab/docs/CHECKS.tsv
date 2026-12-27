@@ -547,7 +547,7 @@ q:workpower:981f88c27b	unconfirmed
 q:workpower:9c5d092ad0	unconfirmed
 safety:capacitor:6080c9bae1	unconfirmed
 safety:cells:4606f9efa7	unconfirmed
-safety:charge:ab0dbc17d7	unconfirmed
+safety:charge:ab0dbc17d7	confirmed	https://www.weather.gov/safety/lightning-outdoors	Stay away from tall, isolated trees	https://en.wikipedia.org/wiki/Lightning_strike	trees also attract lightning strikes
 safety:circuits:702d840074	unconfirmed
 safety:circular:ee17c3d940	unconfirmed
 safety:conductors:6da1551a83	unconfirmed
@@ -558,11 +558,11 @@ safety:engines:ef5318b2a7	confirmed	https://www.hse.gov.uk/gas/domestic/co.htm	p
 safety:fuelpower:0df19c9178	confirmed	https://www.hse.gov.uk/electricity/information/overhead.htm	voltages lower than 230 volts can kill and injure people	https://en.wikipedia.org/wiki/Overhead_power_line	dangerous contact with the line
 safety:gaslaws:b1e1f054e0	unconfirmed
 safety:halflife:0425c26317	confirmed	https://www.epa.gov/radiation/protecting-yourself-radiation	time, distance and shielding	https://en.wikipedia.org/wiki/Radiation_protection	time, distance and shielding
-safety:heatcap:c34fdba0c9	unconfirmed
+safety:heatcap:c34fdba0c9	confirmed	https://www.nhs.uk/conditions/burns-and-scalds/	Scalds are caused by hot liquids or steam	https://en.wikipedia.org/wiki/Scalding	Hot liquids, steam
 safety:heatflow:17f1fe0bb1	unconfirmed
 safety:homepower:5e577f3086	confirmed	https://www.hse.gov.uk/electricity/information/overhead.htm	voltages lower than 230 volts can kill and injure people	https://en.wikipedia.org/wiki/Electrical_injury	the cause of death is generally referred to as electrocution
 safety:internalr:2bbca79f15	unconfirmed
-safety:lens:158c67ff5d	unconfirmed
+safety:lens:158c67ff5d	confirmed	https://science.nasa.gov/eclipses/safety/	Do NOT look at the Sun through a camera lens	https://en.wikipedia.org/wiki/Solar_retinopathy	Vision loss due to solar retinopathy
 safety:machines:c0170c4a0e	unconfirmed
 safety:motorgen:73ae41653c	unconfirmed
 safety:nucleus:9047f753e3	confirmed	https://www.epa.gov/radiation/protecting-yourself-radiation	time, distance and shielding	https://en.wikipedia.org/wiki/Radiation_protection	time, distance and shielding
@@ -571,8 +571,8 @@ safety:photo:ddcaa1469d	confirmed	https://www.gov.uk/government/publications/las
 safety:reflect:8eb9ebd6b9	confirmed	https://www.gov.uk/government/publications/laser-radiation-safety-advice/laser-radiation-safety-advice	risks to the eyes range from temporary visual impairment to permanent sight loss	https://en.wikipedia.org/wiki/Laser_safety	can lead to permanent eye injuries
 safety:refract:2ae83a8b51	confirmed	https://www.gov.uk/government/publications/laser-radiation-safety-advice/laser-radiation-safety-advice	risks to the eyes range from temporary visual impairment to permanent sight loss	https://en.wikipedia.org/wiki/Laser_safety	can lead to permanent eye injuries
 safety:semicon:58d291de1e	unconfirmed
-safety:sound:6a369a813a	unconfirmed
+safety:sound:6a369a813a	confirmed	https://www.nhs.uk/conditions/hearing-loss/	damage from loud noise over many years	https://en.wikipedia.org/wiki/Hearing_loss	most commonly caused by long-term exposure to loud noises
 safety:spectrum:da5284fede	confirmed	https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation	Acute effects of UVR include DNA damage	https://en.wikipedia.org/wiki/Ultraviolet	UV damages DNA
-safety:statechange:5334fa11fb	unconfirmed
-safety:temperature:1d46447c25	unconfirmed
+safety:statechange:5334fa11fb	confirmed	https://www.nhs.uk/conditions/burns-and-scalds/	Scalds are caused by hot liquids or steam	https://en.wikipedia.org/wiki/Scalding	Hot liquids, steam
+safety:temperature:1d46447c25	confirmed	https://www.nhs.uk/conditions/burns-and-scalds/	Scalds are caused by hot liquids or steam	https://en.wikipedia.org/wiki/Scalding	Hot liquids, steam
 safety:transformer:b950c51743	confirmed	https://www.hse.gov.uk/electricity/information/overhead.htm	voltages lower than 230 volts can kill and injure people	https://en.wikipedia.org/wiki/Overhead_power_line	dangerous contact with the line
