@@ -21,7 +21,7 @@ No teacher has checked anything here.
 - [ ] IGCSE papers do not split Core from Extended. Papers repeat some questions between versions.
 - [ ] Typed answers are marked only for numbers, simple algebra and short words.
 - [ ] Questions are short and more recall than the real exams; long structured questions are few.
-- [ ] The installers were not built or run.
+- [ ] Installers: GitHub built Windows, Linux and Android on 27 December 2026. macOS was not built (no runner was free): re-run the "Physics Lab release" workflow. None has been run on a device.
 
 ## Built labs
 - [x] measure: Measuring and uncertainty (18 exam questions)
