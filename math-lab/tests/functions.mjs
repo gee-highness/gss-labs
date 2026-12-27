@@ -1,0 +1,2 @@
+export default { cases: [[{}, 'f(4) = 11'], [{ kind: 'exponential aˣ', a: 2, x: 8 }, 'log base 2 of 8 = 3'], [{ a: 0 }, 'no inverse'], [{ kind: 'exponential aˣ', a: 1 }, 'above 0 and not 1']],
+  a: [3 * 5 - 7, [-2, 0, 3].map(x => x * x + 1), { e: '(x+2)/5' }, 2 * 9 + 1, { s: '√x' }, Math.log(81) / Math.log(3), Math.log10(4) + Math.log10(25), Math.log(20) / Math.log(2), Math.log2(8)], cp: [{ e: '(x-3)/2' }, 5] };
