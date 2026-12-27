@@ -14,7 +14,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 
 ## Plans
 - [x] Every plan checked against the app (27 December 2026); `docs/PLANS.md` says which are current and what is next
-- [ ] Small children (Grades R to 3): planned, not started; needs voices, made with text-to-speech and checked by a person
+- [ ] Small children (Grades R to 3): planned, not started; no voices, a parent reads to the child
 - [~] Physics Lab: started 27 December 2026, plan in `physics-lab/docs/BUILD_PLAN.md` (55 labs)
 
 ## Now: teach every official learning point (CAPS, IEB, EGCSE, IGCSE)
