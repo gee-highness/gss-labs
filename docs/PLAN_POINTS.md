@@ -57,9 +57,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `chemdeep` Food chemistry and tests (with `chemlife`)
 
-- IG 4 Biological molecules: ethanol emulsion test; DCPIP test
-- EG Nutrition, plants and humans: DCPIP test; fat test with ethanol
-- C10 Chemistry of life: minerals: macro and micro elements; monosaccharides; disaccharides; polysaccharides; saturated and unsaturated
+- Nothing left: every point is in the app.
 
 ## `celldeep` Inside the cell (with `cellbasics`, `mitosis`)
 

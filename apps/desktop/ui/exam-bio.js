@@ -236,6 +236,22 @@
     T('What type of stain does protease remove?', 'Protein'),
     W('Explain why washing at 90 °C is not useful with this powder.', ['enzyme denatured', 'active site changes shape']),
     MC('An enzyme is a…', ['biological catalyst', 'type of sugar', 'living cell', 'mineral'], 'It speeds up reactions.')]);
+  lesson('chemdeep', 'chemlife', 'Food molecules and tests', { EGCSE: '6.1', IGCSE: '4', CAPS: 'Gr 10 chemistry of life' },
+    ['Single sugars join to make double sugars and long chains.', 'Unsaturated fats have double bonds. Saturated fats have none.', 'Each nutrient has its own food test.'],
+    [['Maltose is a…', 'disaccharide', 'monosaccharide', 'polysaccharide', 'protein', 'Two glucose units.'], ['Vitamin C turns DCPIP…', 'colourless', 'purple', 'blue-black', 'brick red', 'The blue colour goes.']],
+    ['Describe the test for fat.', 'Shake the food with ethanol. Pour the liquid into water. A milky white emulsion shows fat.', ['ethanol', 'water', 'milky white']]);
+  ex('ch-10', '10', 'Chemistry of life', 'Sugars and fats', 'A learner sorts food molecules.', [
+    W('Name ONE monosaccharide, ONE disaccharide and ONE polysaccharide.', ['glucose or fructose', 'maltose or sucrose or lactose', 'starch or glycogen or cellulose']),
+    W('State the difference between saturated and unsaturated fats.', ['unsaturated have double bonds'], 1),
+    W('Name ONE macro element and ONE micro element.', ['calcium or another macro', 'iron, iodine or zinc'])]);
+  ex('ch-ig', 'ig', '4 Biological molecules', 'Testing juice', 'A learner tests orange juice and milk.', [
+    MC('Which test shows vitamin C?', ['DCPIP', 'biuret', 'iodine', 'ethanol emulsion'], 'DCPIP loses its blue colour.'),
+    W('Describe the ethanol emulsion test on milk and its result.', ['mix with ethanol then water', 'milky white emulsion']),
+    W('Which test needs heat, and what colour shows a positive result?', ['Benedict’s', 'green to brick red'])]);
+  ex('ch-eg', '45', 'Nutrition, plants and humans', 'Food tests', 'A food gives purple with biuret.', [
+    T('Which nutrient is present?', 'Protein'),
+    W('How would you compare the vitamin C in two juices with DCPIP?', ['same volume of DCPIP', 'count drops to lose the colour; fewer drops means more vitamin C']),
+    T('Which solution turns blue-black with starch?', 'Iodine')]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

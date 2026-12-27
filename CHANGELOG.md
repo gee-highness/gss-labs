@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Food chemistry: sugars and chains, fats, minerals and all five food tests.
 - Enzymes: collisions and shape, temperature model, washing powder, fermenters, gene cutting and changed crops.
 - Clearer body drawings.
 - Skeletons, joints and muscle; new lab on body systems.
