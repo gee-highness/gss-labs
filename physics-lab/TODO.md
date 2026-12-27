@@ -37,3 +37,4 @@ No teacher has checked anything here.
 - [x] reflect: Reflection and mirrors (5 exam questions)
 - [x] spectrum: The electromagnetic spectrum (12 exam questions)
 - [x] transformer: Transformers and the grid (6 exam questions)
+- [x] magnets: Magnets and the Earth’s field (10 exam questions)
