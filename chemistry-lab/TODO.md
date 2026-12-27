@@ -13,3 +13,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] classify: Elements, compounds and mixtures (9 exam questions)
 - [x] ionic: Ionic bonds (6 exam questions)
 - [x] covalent: Covalent bonds (6 exam questions)
+- [x] reactions: Physical or chemical change? (6 exam questions)
