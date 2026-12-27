@@ -14,7 +14,7 @@ for (const t of points) {
   const n = ML.labs.flatMap(l => l.q).filter(q => q.grades.includes(g) && t.list.some(p => p.skill === q.skill)).length;
   if (rate === 'G' && n < 3) { bad++; console.log(`FAIL ${t.syl} ${t.grade} ${t.topic}: only ${n} question(s), 3 needed`); }
 }
-const out = '// Made by scripts/check_syllabus.mjs --write. Never edit by hand.\nwindow.GSS_TOPICS = ' + JSON.stringify(T) + ';\n', file = join(root, 'ui/topics.js');
+const out = '// Made by scripts/check_syllabus.mjs --write. Never edit by hand.\nwindow.GSS_TOPICS = ' + JSON.stringify(T) + ';\nif (window.ML) window.ML.topicSkills = ' + JSON.stringify(Object.fromEntries(points.filter(t => t.syl === 'caps' && +t.grade >= 10).map(t => [t.grade + '|' + t.topic, [...new Set(t.list.map(p => p.skill))]]))) + ';\n', file = join(root, 'ui/topics.js');
 if (process.argv.includes('--write')) writeFileSync(file, out); else if (!existsSync(file) || readFileSync(file, 'utf8') !== out) { bad++; console.log('FAIL ui/topics.js is out of date: run with --write'); }
 if (process.argv.includes('--missing')) console.log(short.join('\n'));
 for (const [k, s] of Object.entries(sum)) console.log(`${k}: good ${s[0]}, partly ${s[1]}, not yet ${s[2]} | ${s[3]} of ${s[4]} points`);

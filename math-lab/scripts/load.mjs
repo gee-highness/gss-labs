@@ -4,6 +4,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+globalThis.window = globalThis;
 const run = f => vm.runInThisContext(readFileSync(f, 'utf8'), { filename: f });
 run(join(root, 'ui/engine.js'));
 export const labFiles = readdirSync(join(root, 'ui/labs')).filter(f => f.endsWith('.js')).sort();

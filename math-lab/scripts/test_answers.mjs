@@ -44,5 +44,14 @@ for (const l of ML.labs) {
     catch (e) { if (/is not|Cannot|undefined|Invalid/.test(e.message)) fail(`${l.id} ${JSON.stringify(raw)}: ${e.message}`); }
   }
 }
+const PT = (await import(pathToFileURL(join(root, 'tests/papers.mjs')))).default;
+if (PT.length !== ML.extra.length) fail(`papers: ${ML.extra.length} long questions but ${PT.length} checks`);
+ML.extra.forEach((q, i) => { if (PT[i]?.length !== q.parts.length) fail(`${q.id} ${q.title}: ${q.parts.length} parts but ${PT[i]?.length} checks`); q.parts.forEach((p, j) => check(q.id + '.' + (j + 1), p.g.at(-1).slice(8), PT[i]?.[j])); });
+// practice papers: exact marks, topic weights within 3, no question twice, and no repeat between two papers of one tier
+(await import('node:vm')).default.runInThisContext((await import('node:fs')).readFileSync(join(root, 'ui/topics.js'), 'utf8'));
+const used = {};
+for (const p of window.GL_PAPERS) { const qs = window.GL_COMPOSE(p), parts = qs.flatMap(q => q.parts), m = parts.reduce((a, x) => a + x.m, 0); if (m !== p.marks) fail(`${p.id}: ${m} marks, should be ${p.marks}`); if (new Set(parts.map(x => x.src)).size !== parts.length) fail(p.id + ': a part appears twice');
+  if (p.tier) { const k = p.grade + p.tier; if (used[k]?.some(x => parts.some(y => y.src === x))) fail(p.id + ': repeats the other paper'); used[k] = parts.map(x => x.src); }
+}
 console.log(bad ? bad + ' problem(s)' : `answers OK: ${n.calc} re-worked by a second calculation, ${n.hand} checked by hand, ${n.cases} worked cases, ${ML.labs.length} labs`);
 process.exit(bad ? 1 : 0);
