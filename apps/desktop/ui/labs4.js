@@ -48,7 +48,7 @@
     ['DMD', ['Skeletal and heart muscle'], 'Dystrophin protects muscle fibres; loss gives Duchenne muscular dystrophy (X-linked).']
   ];
   lab('whereexpressed', 'Where a gene works in the body', 'IB D2.1/D3.1; AP 4; CAPS Gr 12; A-level cell specialisation', body => {
-    body.append(h('p', {}, 'Every cell carries the same DNA, but each cell type switches on only the genes it needs. That is why one gene change can harm one organ and not another. Choose a gene to see where it works and what goes wrong. These are textbook-level facts, not measured expression values.'));
+    body.append(h('p', {}, 'Almost every cell in your body carries the same DNA. Red blood cells have none. Eggs and sperm have half. Each cell type switches on only the genes it needs. That is why one gene change can harm one organ and not another. Choose a gene to see where it works and what goes wrong. These are textbook-level facts, not measured expression values.'));
     const sel = h('select', { 'aria-label': 'Gene' }); WHERE.forEach((w, i) => sel.append(new Option(w[0], i))); const o = out(); body.append(h('label', {}, 'Gene ', sel), o);
     const show = () => { const w = WHERE[+sel.value]; o.replaceChildren(h('h3', { text: w[0] }), h('p', {}, h('b', { text: 'Switched on in: ' }), w[1].join('; ')), h('p', { text: w[2] }), w[3] ? button('Open its cell model', () => { window.openLab('cellmodel'); const s = $('cm-gene'); s.value = w[3]; s.onchange(); }) : h('span'), note('Reference-level summary. For measured tissue expression see GTEx (gtexportal.org).')); };
     sel.onchange = show; show();

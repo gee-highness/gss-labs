@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Corrected wording about antibiotic courses and about which cells carry the same DNA.
 - Web app: Variant to Fix works for all three examples, Evolutionary Trees builds offline from built-in genes, and controls that need the desktop app are hidden.
 - Fixed the chicken cytochrome c sequence, which placed chicken further from humans than a fruit fly.
 

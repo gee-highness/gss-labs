@@ -4,6 +4,7 @@ Last audit: 2026-12-09 (branch `build/full`). This file is the single tracker. R
 Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs the owner's accounts, devices or people · [blocked] needs an input I do not have.
 
 ## Lab patches (27 December 2026 assessment)
+- [x] Task 5: wording corrections.
 - [x] Tasks 2 to 4: no dead ends on the web; chicken CYCS fixed.
 - [ ] Check the other bundled orthologues for broken predictions like the chicken CYCS one (crocodile CYCS looks broken too).
 
