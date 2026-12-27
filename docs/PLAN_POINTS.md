@@ -109,7 +109,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `humanevodeep` Human evolution and the Cradle (with `humanevo`)
 
-- C12 Human evolution: different views on origins
+- Nothing left: every point is in the app.
 
 ## `selectiondeep` Species and evidence for evolution (with `selection`)
 

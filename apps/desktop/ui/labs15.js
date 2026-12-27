@@ -50,7 +50,7 @@
       p('Phillip Tobias, also of South Africa, helped to name Homo habilis in 1964. Part of this area is the Cradle of Humankind.'))],
     ['Timeline and the Rift Valley', box => box.append(table(['Species or find', 'About when', 'Where'], [['Ardipithecus ramidus', '4.4 million years', 'Ethiopia'], ['Laetoli footprints', '3.6 million years', 'Tanzania'], ['“Lucy” (A. afarensis), Hadar', '3.2 million years', 'Ethiopia'], ['Homo habilis, Olduvai', '2.4 to 1.4 million years', 'East and southern Africa'], ['Homo erectus', '1.9 million to about 110,000 years', 'Africa and Asia'], ['Homo sapiens', 'about 300,000 years to now', 'first in Africa']]),
       p('These Rift Valley sites are in East Africa. The dates overlap. Human evolution is a bush with many branches, not a ladder.'))],
-    ['Views on origins', box => box.append(p('The evidence comes from fossils, dating and DNA. Scientists explain it by evolution.'), p('There are also different views on origins. Many religions have creation accounts. Some people accept both faith and evolution.'), p('Those views rest on belief, not on scientific testing. Respect one another’s views.'))],
+    ['Views on origins', box => box.append(p('The evidence comes from fossils, dating and DNA. Scientists explain it by evolution.'), p('There are also different views on origins. Creationism holds that life was made as a religious text describes. Intelligent design holds that a designer shaped living things.'), p('These ideas are not tested as science is. Many religious people also accept evolution. Respect one another’s views.'))],
   ], 'Evidence in Africa'));
 
   // selectiondeep: with no variation, or no difference in survival, nothing changes

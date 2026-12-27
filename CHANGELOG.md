@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Human evolution: different views on origins, kept apart from the evidence.
 - DNA story and parts; keeping food.
 - Human evolution in southern Africa; species and evidence for evolution.
 - Sorting living things and the history of life in more detail.

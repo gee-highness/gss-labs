@@ -490,6 +490,10 @@
     W('Name TWO ways to keep the mangoes.', ['dry', 'freeze', 'pickle'], 2),
     T('What local food is made by fermenting milk?', 'Emasi'),
     W('Which spoils first: warm wet food or cold dry food?', ['warm wet food'])]);
+  ex('he-12v', '12', 'Human evolution', 'Views on origins', 'A class talks about where humans come from.', [
+    W('Name ONE view on origins that is not a scientific theory.', ['creationism', 'intelligent design', 'a religious creation account'], 1),
+    W('Explain why evolution is a scientific theory.', ['tested with evidence', 'fossils or DNA can support or disprove it']),
+    T('Name ONE kind of evidence for human evolution.', 'Fossils or DNA')]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();
