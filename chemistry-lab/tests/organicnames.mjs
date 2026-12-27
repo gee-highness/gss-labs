@@ -1,0 +1,2 @@
+export default { cases: [[{}, 'Atoms of hydrogen: 14'], [{ mode: 'a name' }, 'C₅H₁₂'], [{ n: 4, br: 3 }, '2-methylpentane'.slice(0, 0) + '2-methylbutane'], [{ kind: 'alcohol', n: 3, pos: 2 }, 'propan-2-ol'], [{ kind: 'alkene', n: 1 }, 'at least 2'], [{ mode: 'a name', name: 'xyz' }, 'cannot read']],
+  a: [{ s: 'butane' }, { s: 'propan-2-ol' }, 2 * 6 + 2, { s: 'ethyl ethanoate' }, { s: 'carboxyl group' }, { s: 'alkenes' }, { s: 'isomers' }], cp: [null, null] };

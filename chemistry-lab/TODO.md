@@ -23,3 +23,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] redox: Oxidation and reduction (6 exam questions)
 - [x] galvanic: Cells and batteries (6 exam questions)
 - [x] electrolysis: Electrolysis (7 exam questions)
+- [x] organicnames: Naming carbon compounds (7 exam questions)
