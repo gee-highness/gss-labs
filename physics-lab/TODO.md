@@ -44,3 +44,4 @@ No teacher has checked anything here.
 - [x] density: Density, floating and sinking (6 exam questions)
 - [x] incline: Friction and slopes (5 exam questions)
 - [x] gravity: Universal gravitation (4 exam questions)
+- [x] moments: Turning forces and balance (6 exam questions)
