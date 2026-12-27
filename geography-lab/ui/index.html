@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geography Lab</title>
+<link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit.css">
+<style>
+/* Geography Lab theme: the ink, green, water and contour brown of a printed topographic sheet. */
+:root{--bg:#f4f7f2;--surface:#fff;--ink:#14231a;--muted:#47584d;--line:#cbd6cc;--edge:#77897b;--accent:#1b6b34;--on:#fff;--soft:#e0ecdf;--focus:#b35c00;--bar:#14492a;--bar-ink:#f2f8f0;--logo:url(img/icon.png)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1812;--surface:#16241b;--ink:#e6f0e7;--muted:#a7bbac;--line:#2b3d31;--edge:#688271;--accent:#7fd399;--on:#08170d;--soft:#1f3527;--focus:#ffc04d;--bar:#0f3520}}
+/* topic swatches are map-key symbols: grid, water, contours, settlement, boundary, plain */
+.key{background-color:#fff}.k-map{background:linear-gradient(#5b7fae 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,#5b7fae 1px,#fff 1px) 0 0/8px 8px}.k-climate{background:#a9d3ee}.k-land{background:repeating-radial-gradient(circle at 20% 120%,#efe3cd 0 3px,#9a6a3a 3px 4px)}.k-people{background:radial-gradient(circle at 50% 50%,#b3372b 0 4px,#fff 4.5px)}.k-home{background:repeating-linear-gradient(90deg,#333 0 5px,#fff 5px 8px)}.k-tools{background:#8fc79b}
+.mapwrap canvas{touch-action:none}
+</style>
+</head>
+<body class="m-lab">
+<header class="bar"><div class="bar-in"><h1>Geography Lab</h1>
+<nav aria-label="Main"><div id="tabs" role="tablist" aria-label="Sections"><button role="tab" data-tab="labs" aria-selected="true">Labs</button><button role="tab" data-tab="settings" aria-selected="false">Settings</button></div></nav></div></header>
+<main>
+<section id="pane-labs" role="tabpanel" data-pane="labs">
+<div class="row"><label><span>Switch lab</span><br><select id="lab-pick"></select></label></div>
+<p><small id="lab-syl"></small></p>
+<div id="lab-body"></div>
+</section>
+<section id="pane-settings" role="tabpanel" data-pane="settings" hidden>
+<h2>Settings and data</h2>
+<div class="row"><label><span>Curriculum for this school</span><br><select id="curr" aria-describedby="curr-note"><option value="eswatini">Eswatini (EGCSE)</option><option value="caps">South Africa (CAPS and IEB)</option></select></label></div>
+<p id="curr-note" class="hint">Changes the topic tags and examples shown with each lab. Labs and marks stay the same. Topic level only: check your own syllabus.</p>
+<p class="hint"><a href="about.html">About Geography Lab and downloads</a></p>
+<h3>Data in this app</h3>
+<ul id="credits"></ul>
+<p class="hint">Privacy: nothing leaves this device unless you save a file or press the optional NASA button in My own place. Not for navigation or safety decisions: teaching models and reference data only.</p>
+</section>
+</main>
+<div id="print-area"></div>
+<script src="topics.js"></script>
+<script src="course.js"></script>
+<script src="report.js"></script>
+<script src="kit.js"></script>
+<script src="core.js"></script>
+<script src="packs.js"></script>
+<script src="family-core.js"></script>
+<script src="checkpoints.js"></script>
+<script src="shell.js"></script>
+<script src="models.js"></script>
+<script src="unit.js"></script>
+<script src="labs-map.js"></script>
+<script src="labs-map2.js"></script>
+<script src="labs-climate.js"></script>
+<script src="labs-climate2.js"></script>
+<script src="labs-land.js"></script>
+<script src="labs-land2.js"></script>
+<script src="labs-people.js"></script>
+<script src="labs-people2.js"></script>
+<script src="labs-local.js"></script>
+<script src="labs-teacher.js"></script>
+<script src="labs-u-maps.js"></script>
+<script src="labs-u-contours.js"></script>
+<script src="labs-u-fieldwork.js"></script>
+<script src="labs-u-gis.js"></script>
+<script src="labs-u-globe.js"></script>
+<script src="labs-u-graphs.js"></script>
+<script src="labs-u-mapread.js"></script>
+<script src="labs-u-riverland.js"></script>
+<script src="labs-u-ruralsettle.js"></script>
+<script src="labs-u-weatherstation.js"></script>
+<script src="labs-u-farming.js"></script>
+<script src="labs-u-industry.js"></script>
+<script src="labs-u-tourism.js"></script>
+<script src="labs-u-townmodels.js"></script>
+<script src="labs-u-water.js"></script>
+<script src="labs-u-climateregions.js"></script>
+<script src="labs-u-pandemics.js"></script>
+<script src="labs-u-popdeep.js"></script>
+<script src="labs-u-tectonicdeep.js"></script>
+<script src="labs-u-thermal.js"></script>
+<script src="labs-u-cyclonedeep.js"></script>
+<script src="labs-u-economy.js"></script>
+<script src="labs-u-localclimate.js"></script>
+<script src="labs-u-mining.js"></script>
+<script src="labs-u-synoptic.js"></script>
+<script src="labs-u-atmosphere.js"></script>
+<script src="labs-u-circulation.js"></script>
+<script src="labs-u-drought.js"></script>
+<script src="labs-u-rocks.js"></script>
+<script src="labs-u-slopes.js"></script>
+<script src="labs-u-climatechange.js"></script>
+<script src="labs-u-coastmanage.js"></script>
+<script src="labs-u-developmentdeep.js"></script>
+<script src="labs-u-pyramids.js"></script>
+<script src="labs-u-trade.js"></script>
+<script src="labs-u-young.js"></script>
+<script src="labs-u-sustain.js"></script>
+<script src="parts-data.js"></script>
+<script src="flows.js"></script>
+<script src="parts.js"></script>
+<script src="labs.js"></script>
+<script src="activity.js"></script>
+<script src="promo.js"></script>
+<script src="family.js"></script>
+<script src="exam-long.js"></script>
+<script src="exam-labs.js"></script>
+<script src="exam-figs-data.js"></script>
+<script src="exam-figs.js"></script>
+<script src="learn.js"></script>
+<script src="lessons-deep.js"></script>
+<script src="points.js"></script>
+<script src="papers.js"></script>
+<script src="polish.js"></script>
+<script>GEO_SHELL.init();GEO_POLISH();</script>
+</body>
+</html>
