@@ -51,3 +51,4 @@ No teacher has checked anything here.
 - [x] temperature: Temperature and expansion (7 exam questions)
 - [x] heatcap: Specific heat (5 exam questions)
 - [x] statechange: Melting, boiling and evaporation (4 exam questions)
+- [x] heatflow: Conduction, convection and radiation (9 exam questions)
