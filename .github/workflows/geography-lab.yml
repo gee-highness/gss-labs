@@ -21,6 +21,7 @@ jobs:
       - run: node scripts/check_syllabus.mjs
       - run: node scripts/check_plan.mjs
       - run: node scripts/check_sources.mjs .
+      - run: node ../scripts/lab_ages.mjs .
       - run: npm i --no-save --prefix /tmp/pw playwright axe-core && npx --prefix /tmp/pw playwright install --with-deps chromium
       - run: NODE_PATH=/tmp/pw/node_modules node scripts/test_ui.cjs
       - run: NODE_PATH=/tmp/pw/node_modules node scripts/check_reading.cjs

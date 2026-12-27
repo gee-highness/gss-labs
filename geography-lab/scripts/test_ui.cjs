@@ -146,6 +146,24 @@ if (GEO) {
   test('other tools: factor, evolution, population, inheritance', async p => { await setSel(p, '#mode', 'lab'); await tab(p, 'lab'); await p.click('#runf'); await p.waitForTimeout(300); assert.ok((await p.innerText('#fout')).length > 20); await tab(p, 'evo'); await p.click('#evo-run'); await p.waitForTimeout(400); assert.equal(await p.locator('#evo-chart').isVisible(), true); await p.click('#p-run'); await p.waitForTimeout(500); assert.ok((await p.innerText('#p-out')).length > 20); await p.click('#x-run'); await p.waitForTimeout(1500); assert.ok((await p.innerText('#x-out')).length > 10); await tab(p, 'inherit'); await p.click('#i-run'); await p.waitForTimeout(300); assert.ok((await p.innerText('#i-out')).length > 10); });
 }
 test('offline: loads again with no network', async (p, ctx, base) => { await p.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 8000 }).catch(() => p.reload()); await p.waitForTimeout(1800); await ctx.setOffline(true); await p.reload(); await p.waitForTimeout(900); assert.ok(await p.locator('.lablist button').count() >= 36); assert.ok(await p.evaluate(() => document.fonts.load('16px Atkinson').then(f => f.length)) >= 1, 'fonts offline'); await p.locator('.lablist button').nth(3).click(); await p.waitForTimeout(400); assert.ok((await p.innerText('#lab-body')).length > 100); }, { sw: true, net: true });
+if (GEO) test('ages 5 to 9: every screen on a small phone: big buttons, every picture, no sideways scroll, every topic has a screen', async p => {
+  await tab(p, 'explore');
+  const bad = await p.evaluate(() => { const out = [], seg = new Intl.Segmenter(), root = document.getElementById('explore-body'), before = Object.keys(localStorage);
+    const check = where => { if (document.documentElement.scrollWidth > innerWidth) out.push(where + ' scrolls sideways'); for (const b of root.querySelectorAll('button')) { const r = b.getBoundingClientRect(); if (r.height < 56 || r.width < 56) out.push(where + ' small button ' + b.textContent); } };
+    XEXPLORE.home(); check('home');
+    for (const l of XEXPLORE.labs) for (const [i, set] of l.sets.entries()) for (const [n, sc] of set[3].entries()) {
+      XEXPLORE.open(l.id, i, n); const where = l.id + ' ' + set[0] + ' ' + (n + 1); check(where);
+      const [, words, adult, pic, choices = []] = sc; if (!words || !adult) out.push(where + ' no words');
+      for (const s of [pic || '', ...choices.map(c => c.replace(/^[>+]/, '').split(' ')[0])]) for (const g of seg.segment(s.replace(/ /g, ''))) if (!XPICS[g.segment.replace(/\uFE0F/g, '')]) out.push(where + ' no drawing for ' + g.segment);
+      for (const b of root.querySelectorAll('.xrow button, .xstep')) b.click(); check(where + ' after touch');
+    }
+    const extra = Object.keys(localStorage).filter(k => !before.includes(k) && k !== 'geo-explorers'); if (extra.length) out.push('saved ' + extra);
+    return out; });
+  assert.deepEqual(bad, []);
+  const want = fs.readFileSync(path.join(__dirname, '../docs/explorers/CAPS_POINTS.txt'), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')[0]);
+  const got = await p.evaluate(() => XEXPLORE.labs.flatMap(l => l.sets.flatMap(([, , , sc]) => sc.flatMap(s => s[0].split(' ')))));
+  assert.deepEqual(want.filter(w => !got.includes(w)), [], 'topics without a screen'); assert.deepEqual(got.filter(g => !want.includes(g)), [], 'unknown topic');
+}, { width: 320, height: 640 });
 test('course: choose syllabus and grade, see topics, progress by topic in Family', async p => {
   await p.click('.course-pick button:has-text("Show my topics")'); assert.match(await p.innerText('.course-pick'), /Choose a syllabus first/);
   await p.selectOption('#course-syl', 'caps'); await p.selectOption('#course-grade', '12'); await p.fill('#lab-find', 'a'); assert.equal(await p.inputValue('#course-grade'), '12', 'search keeps the choice'); await p.fill('#lab-find', '');

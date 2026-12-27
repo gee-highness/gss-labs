@@ -2,6 +2,11 @@
 
 Plan: `docs/PLAN.md`. Legend: [x] done and verified, [ ] to do, [~] partly done, [owner] needs the owner's accounts, devices or people, [blocked] needs an input I do not have. v1 = every item below except [owner]/[blocked] ones, then the owner tags `geo-v0.0.1`.
 
+## Ages (27 December 2026)
+- [x] Ages 5 to 9: my street, weather, picture maps
+- [x] Adults course over existing labs (5 topics)
+- [ ] Source checks for the new items
+
 ## Source checks
 - [x] Record file and CI check (`scripts/check_sources.mjs`)
 - [ ] Check every item against two sources; all are unconfirmed

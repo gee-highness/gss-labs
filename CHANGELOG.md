@@ -1,5 +1,8 @@
 # Changelog
 
+## Geography Lab (unreleased)
+- An ages 5 to 9 level and an Adults course.
+
 ## Physics and Chemistry Labs (unreleased)
 - An Adults course in Math, Physics and Chemistry, and a home chemical safety lab.
 - An ages 5 to 9 level in each, read aloud by a grown-up.

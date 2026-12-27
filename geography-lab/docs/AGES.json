@@ -1,0 +1,251 @@
+{
+ "rivers": [
+  "primary",
+  "high"
+ ],
+ "riverland": [
+  "primary",
+  "high",
+  "adult"
+ ],
+ "coasts": [
+  "high"
+ ],
+ "coastmanage": [
+  "high"
+ ],
+ "biomes": [
+  "primary",
+  "high"
+ ],
+ "climate": [
+  "primary",
+  "high",
+  "adult"
+ ],
+ "climateregions": [
+  "primary",
+  "high",
+  "adult"
+ ],
+ "tectonics": [
+  "primary",
+  "high"
+ ],
+ "quakes": [
+  "primary",
+  "high",
+  "adult"
+ ],
+ "risk": [
+  "high",
+  "adult"
+ ],
+ "tectonicdeep": [
+  "primary",
+  "high",
+  "adult"
+ ],
+ "greenhouse": [
+  "high"
+ ],
+ "warming": [
+  "high",
+  "adult"
+ ],
+ "climatechange": [
+  "high"
+ ],
+ "population": [
+  "primary",
+  "high"
+ ],
+ "migration": [
+  "high"
+ ],
+ "popdeep": [
+  "primary",
+  "high",
+  "adult"
+ ],
+ "settlement": [
+  "high"
+ ],
+ "townmodels": [
+  "high",
+  "adult"
+ ],
+ "development": [
+  "high"
+ ],
+ "developmentdeep": [
+  "high",
+  "adult"
+ ],
+ "trade": [
+  "high",
+  "adult"
+ ],
+ "industry": [
+  "high"
+ ],
+ "tourism": [
+  "high"
+ ],
+ "food": [
+  "high"
+ ],
+ "energy": [
+  "high"
+ ],
+ "soil": [
+  "high"
+ ],
+ "farming": [
+  "high"
+ ],
+ "thermal": [
+  "high"
+ ],
+ "scale": [
+  "primary",
+  "high",
+  "adult"
+ ],
+ "gridref": [
+  "primary",
+  "high",
+  "adult"
+ ],
+ "contours": [
+  "high"
+ ],
+ "imagery": [
+  "high"
+ ],
+ "gis": [
+  "high",
+  "adult"
+ ],
+ "graphs": [
+  "high"
+ ],
+ "fieldwork": [
+  "high"
+ ],
+ "gamesymbols": [
+  "high"
+ ],
+ "mapread": [
+  "high",
+  "adult"
+ ],
+ "coords": [
+  "primary",
+  "high"
+ ],
+ "myplace": [
+  "high"
+ ],
+ "wind": [
+  "high"
+ ],
+ "rainshadow": [
+  "high"
+ ],
+ "cyclone": [
+  "high"
+ ],
+ "weatherstation": [
+  "primary",
+  "high",
+  "adult"
+ ],
+ "eswatini": [
+  "high"
+ ],
+ "mining": [
+  "primary",
+  "high"
+ ],
+ "sustain": [
+  "high"
+ ],
+ "ruralsettle": [
+  "high"
+ ],
+ "pandemics": [
+  "primary",
+  "high"
+ ],
+ "placesgr4": [
+  "primary"
+ ],
+ "gamecapitals": [
+  "primary"
+ ],
+ "sagr5": [
+  "primary"
+ ],
+ "rocks": [
+  "primary",
+  "high"
+ ],
+ "southafrica": [
+  "primary",
+  "high"
+ ],
+ "worldgr6": [
+  "primary"
+ ],
+ "pyramids": [
+  "primary",
+  "high"
+ ],
+ "resourcesgr7": [
+  "primary"
+ ],
+ "globe": [
+  "high"
+ ],
+ "transportgr8": [
+  "high"
+ ],
+ "slope": [
+  "high"
+ ],
+ "slopes": [
+  "high"
+ ],
+ "atmosphere": [
+  "high",
+  "adult"
+ ],
+ "synoptic": [
+  "high"
+ ],
+ "water": [
+  "high",
+  "adult"
+ ],
+ "circulation": [
+  "high",
+  "adult"
+ ],
+ "drought": [
+  "high",
+  "adult"
+ ],
+ "cyclonedeep": [
+  "high"
+ ],
+ "localclimate": [
+  "high"
+ ],
+ "economy": [
+  "high"
+ ],
+ "explorers/myworld": [
+  "little"
+ ]
+}

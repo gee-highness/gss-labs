@@ -41,7 +41,8 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [ ] Geography, then Genome: the checks themselves
 - [~] Stage 2: Math courses, long exam questions, drawings and ages 5 to 9 (Math, Physics, Chemistry) done
 - [x] Adults level: Math, Physics, Chemistry
-- [ ] Stage 2 left: Geography (ages 5 to 9, Adults), Genome (Adults), Junior gaps
+- [x] Geography: ages 5 to 9 and Adults
+- [ ] Stage 2 left: Genome (Adults), Junior gaps
 
 ## Now: teach every official learning point (CAPS, IEB, EGCSE, IGCSE)
 How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. What each lab still owes: `docs/PLAN_POINTS.md`. Update this section whenever an item starts, finishes or appears.

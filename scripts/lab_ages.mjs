@@ -6,10 +6,15 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 const dir = resolve(process.argv[2] || ''), file = join(dir, 'docs/AGES.json');
-const m = await import(pathToFileURL(join(dir, 'scripts/load.mjs')));
 const band = g => g === 'U' ? 'adult' : /^\d+$/.test(g) && +g <= 7 ? 'primary' : 'high';
 const out = {};
-for (const l of (m.CL || m.ML || m.PL).labs) out[l.id] = [...new Set(l.q.flatMap(q => q.grades.map(band)))].sort().reverse();
+if (existsSync(join(dir, 'scripts/load.mjs'))) {
+  const m = await import(pathToFileURL(join(dir, 'scripts/load.mjs')));
+  for (const l of (m.CL || m.ML || m.PL).labs) out[l.id] = [...new Set(l.q.flatMap(q => q.grades.map(band)))].sort().reverse();
+} else { // no questions with grades: take the grades of the syllabus topics that use each lab
+  const win = {}; win.window = win; vm.runInNewContext(readFileSync(join(dir, 'ui/topics.js'), 'utf8'), win);
+  for (const [syl, grades] of Object.entries(win.GSS_TOPICS)) for (const [g, rows] of Object.entries(grades)) for (const [, , labs] of rows) for (const id of labs) out[id] = [...new Set([...(out[id] || []), syl === 'adult' ? 'adult' : band(g)])].sort().reverse();
+}
 const sets = join(dir, 'ui/explorers/sets.js');
 if (existsSync(sets)) { const win = {}; win.window = win; win.XLAB = id => { out['explorers/' + id] = ['little']; }; vm.runInNewContext(readFileSync(sets, 'utf8'), win); }
 const text = JSON.stringify(out, null, 1) + '\n';

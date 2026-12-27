@@ -115,3 +115,9 @@ caps|6|Map skills: world|latitude and longitude~longitude;hemispheres~hemisphere
 caps|6|Trade|exchange and money~exchange|barter;imports and exports~import;raw materials~raw material;manufactured goods~manufactur;cocoa to chocolate~cocoa;gold to jewellery~jeweller;fair trade
 caps|6|Climate and vegetation of the world|hot, mild and cold climates~cold climate|polar;January and July temperatures~july;tropical rainforest~rainforest;deforestation~deforest;hot desert~desert;life in a desert~nomad|\bsan\b;coniferous forest~conifer|taiga|boreal
 caps|6|Why people live where they do|population distribution~distribution;population density~density;density of each province~province;rural and urban~rural;why people move to towns~rural.{0,8}urban;influence of climate, water and minerals~mineral;reasons for a major city's site~harbour|crossing
+# Adults: everyday use and a start on first-year topics. See docs/ADULT.md.
+adult|adult|Maps in work and travel|grid reference;scale;contour;direction;layers~layer
+adult|adult|Weather and climate data|rainfall;temperature;climate graph;humidity;pressure
+adult|adult|Your place: risk and water|hazard;vulnerability~vulnerab;drought;water supply~supply;earthquake
+adult|adult|First year: physical geography|plate boundary~boundar;discharge;meander;insolation;Coriolis
+adult|adult|First year: human geography|migration;urbanisation~urbani;GDP;trade;population pyramid~pyramid

@@ -13,17 +13,30 @@
 /* topic swatches are map-key symbols: grid, water, contours, settlement, boundary, plain */
 .key{background-color:#fff}.k-map{background:linear-gradient(#5b7fae 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,#5b7fae 1px,#fff 1px) 0 0/8px 8px}.k-climate{background:#a9d3ee}.k-land{background:repeating-radial-gradient(circle at 20% 120%,#efe3cd 0 3px,#9a6a3a 3px 4px)}.k-people{background:radial-gradient(circle at 50% 50%,#b3372b 0 4px,#fff 4.5px)}.k-home{background:repeating-linear-gradient(90deg,#333 0 5px,#fff 5px 8px)}.k-tools{background:#8fc79b}
 .mapwrap canvas{touch-action:none}
+#pane-explore button{min-height:56px;min-width:56px}
+.xgrid,.xrow{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.xbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:1 1 130px;max-width:220px;padding:12px;font-size:1.15rem}
+.xbtn small{font-size:.9rem}.xbtn.ok{background:var(--good-bg);color:var(--good)}.xbtn.bad{background:var(--bad-bg);color:var(--bad)}
+.xbtn .xp{background:var(--plate);border-radius:8px;padding:4px}
+.xp{display:inline-flex;gap:6px;justify-content:center;flex-wrap:wrap}.xp svg{width:56px;height:56px}
+.xbig svg{width:clamp(72px,22vw,128px);height:clamp(72px,22vw,128px)}
+.xplate{background:var(--plate);color:#13212d;border-radius:8px;padding:16px;text-align:center;max-width:720px}
+.xstep{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;background:var(--plate);color:#13212d;font-size:1.3rem}
+#pane-explore h3{font-size:clamp(1.5rem,6vw,2.1rem);margin:.4em 0}.xwhere{color:var(--muted);margin:.8em 0 0}
+.xnav .xp svg{width:32px;height:32px}.xdo{font-weight:700}.xreply{font-size:1.3rem;min-height:1.6em}.xnav{display:flex;gap:12px;max-width:460px}
+[data-tab=explore]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8.5 14.5c1.8 2 5.2 2 7 0M9 9.5h.01M15 9.5h.01'/%3E%3C/svg%3E")}
 </style>
 </head>
 <body class="m-lab">
 <header class="bar"><div class="bar-in"><h1>Geography Lab</h1>
-<nav aria-label="Main"><div id="tabs" role="tablist" aria-label="Sections"><button role="tab" data-tab="labs" aria-selected="true">Labs</button><button role="tab" data-tab="settings" aria-selected="false">Settings</button></div></nav></div></header>
+<nav aria-label="Main"><div id="tabs" role="tablist" aria-label="Sections"><button role="tab" data-tab="labs" aria-selected="true">Labs</button><button role="tab" data-tab="explore" aria-selected="false">Ages 5 to 9</button><button role="tab" data-tab="settings" aria-selected="false">Settings</button></div></nav></div></header>
 <main>
 <section id="pane-labs" role="tabpanel" data-pane="labs">
 <div class="row"><label><span>Switch lab</span><br><select id="lab-pick"></select></label></div>
 <p><small id="lab-syl"></small></p>
 <div id="lab-body"></div>
 </section>
+<section id="pane-explore" role="tabpanel" data-pane="explore" hidden><h2>Ages 5 to 9</h2><div id="explore-body"></div><p><small>Pictures: Twemoji, CC BY 4.0. No teacher has checked it yet.</small></p></section>
 <section id="pane-settings" role="tabpanel" data-pane="settings" hidden>
 <h2>Settings and data</h2>
 <div class="row"><label><span>Curriculum for this school</span><br><select id="curr" aria-describedby="curr-note"><option value="eswatini">Eswatini (EGCSE)</option><option value="caps">South Africa (CAPS and IEB)</option></select></label></div>
@@ -37,6 +50,9 @@
 <div id="print-area"></div>
 <script src="topics.js"></script>
 <script src="course.js"></script>
+<script src="explorers/engine.js"></script>
+<script src="explorers/pics.js"></script>
+<script src="explorers/sets.js"></script>
 <script src="report.js"></script>
 <script src="kit.js"></script>
 <script src="core.js"></script>
