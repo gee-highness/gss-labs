@@ -20,3 +20,4 @@ No teacher has checked anything here.
 - [x] newton: Newton’s three laws (10 exam questions)
 - [x] energycons: Potential and kinetic energy (9 exam questions)
 - [x] workpower: Work, energy and power (10 exam questions)
+- [x] ohm: Current, voltage and resistance (11 exam questions)
