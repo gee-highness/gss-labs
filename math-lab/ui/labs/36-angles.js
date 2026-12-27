@@ -20,4 +20,6 @@ ML.lab({ id: 'angles', area: 'geo', title: 'Angles',
     'parallel|8 9 10 E I|Parallel lines are cut by a line. One co-interior angle is 68°. Find the other.|112°|Co-interior angles add to 180°',
     'parallel|9 10 E I|Three angles round a point are 2x, 3x and 4x. Find x.|40°|9x = 360',
     'polyangles|8 9 E I|Find one interior angle of a regular octagon.|135°|(8 − 2) × 180 = 1 080;1 080 ÷ 8',
-    'polyangles|9 E I|Each exterior angle of a regular polygon is 24°. How many sides has it?|15|360 ÷ 24'] });
+    'polyangles|9 E I|Each exterior angle of a regular polygon is 24°. How many sides has it?|15|360 ÷ 24',
+    'lines|7|Two lines in a plane never meet. What are they called?|parallel|They stay the same distance apart',
+    'parallel|8|Two lines cross. One angle is 72°. Find the angle opposite it.|72°|Vertically opposite angles are equal'] });

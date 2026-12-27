@@ -18,4 +18,5 @@ ML.lab({ id: 'probability', area: 'data', title: 'Probability',
     'probsingle|E I|P(win) = 0.15. Find P(not win).|0.85|1 − 0.15',
     'relfreq|7 8 9|A spinner lands on red 18 times in 60 spins. Find the relative frequency.|0.3|18 ÷ 60',
     'relfreq|10 E I|P(faulty) = 0.02. How many faulty bulbs do you expect in 1 500?|30|0.02 × 1 500',
-    'relfreq|10 E I|A coin lands heads 7 times in 10. Is the coin certainly unfair? Say yes or no.|no|10 trials are too few to tell'] });
+    'relfreq|10 E I|A coin lands heads 7 times in 10. Is the coin certainly unfair? Say yes or no.|no|10 trials are too few to tell',
+    'probsingle|7|A fair die is rolled. Find the probability of a number greater than 4.|1/3|5 and 6 are 2 of 6'] });

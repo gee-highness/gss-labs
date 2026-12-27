@@ -22,4 +22,5 @@ ML.lab({ id: 'equations', area: 'alg', title: 'Solving equations',
     'fraceq|E I|Solve 2/(x + 1) = 3/(x + 4).|x = 5|2(x + 4) = 3(x + 1);2x + 8 = 3x + 3',
     'expeq|10 E|Solve 3ˣ = 81.|x = 4|81 = 3⁴',
     'expeq|10 E|Solve 2 × 5ˣ = 50.|x = 2|5ˣ = 25',
-    'expeq|10 E|Solve 9ˣ = 3.|x = 0.5|9ˣ = 3²ˣ;2x = 1'] });
+    'expeq|10 E|Solve 9ˣ = 3.|x = 0.5|9ˣ = 3²ˣ;2x = 1',
+    'linear|7|Solve x + 19 = 45.|x = 26|Take 19 from both sides'] });

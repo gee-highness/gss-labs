@@ -15,4 +15,6 @@ ML.lab({ id: 'expressions', area: 'alg', title: 'Algebra: letters and brackets',
     'substitute|E I|v = u + at. Find v when u = 5, a = −2 and t = 7.|−9|5 + (−2)(7)',
     'expand|8 9 E I|Expand and simplify 3x(2x − 5) − 4(x − 2).|6x² − 19x + 8|6x² − 15x;−4x + 8',
     'expand|9 10 E I|Expand (2x + 3)².|4x² + 12x + 9|Square the first and last;Twice the product is 12x',
-    'expand|10 E I|Expand (x + 2)(x² − 3x + 4).|x³ − x² − 2x + 8|x times the trinomial;2 times the trinomial;Collect like terms'] });
+    'expand|10 E I|Expand (x + 2)(x² − 3x + 4).|x³ − x² − 2x + 8|x times the trinomial;2 times the trinomial;Collect like terms',
+    'algebra|7|In 6y + 2, what is the number 6 called?|coefficient|It multiplies the variable',
+    'algebra|7|Write in algebra: five less than a number n.|n − 5|Start with n and take away 5'] });

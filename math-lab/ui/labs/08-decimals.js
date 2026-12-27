@@ -18,4 +18,7 @@ ML.lab({ id: 'decimals', area: 'num', title: 'Decimals',
     'decops|8 9 E|Calculate 7.5 ÷ 0.15.|50|Multiply both by 100;750 ÷ 15',
     'power10|6|Calculate 4.07 × 100.|407|Each digit moves two places left',
     'recurring|I|Write 0.272727… as a fraction in simplest form.|3/11|100x − x = 27;x = 27/99;Divide by 9',
-    'recurring|I|Write 0.1666… as a fraction.|1/6|10x = 1.666… and 100x = 16.666…;90x = 15'] });
+    'recurring|I|Write 0.1666… as a fraction.|1/6|10x = 1.666… and 100x = 16.666…;90x = 15',
+    'decops|8|Calculate 2.4 × 1.5.|3.6|24 × 15 = 360;Two decimal places',
+    'decops|9|Calculate 4.5 − 1.2 × 3.|0.9|Multiply first: 3.6;4.5 − 3.6',
+    'decops|9|Calculate (0.3)² ÷ 0.45.|0.2|0.09 ÷ 0.45'] });

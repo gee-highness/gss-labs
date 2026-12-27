@@ -15,4 +15,5 @@ ML.lab({ id: 'travel', area: 'meas', title: 'Travel and speed graphs',
     'travel|E I|R1 is worth 0.055 dollars on a conversion graph. How many dollars is R600?|33|600 × 0.055',
     'travel|E I|A walker goes 6 km in 1.5 h, rests 0.5 h, then returns at 4 km/h. How long is the whole trip?|3.5 h|Return time 6 ÷ 4 = 1.5 h;1.5 + 0.5 + 1.5',
     'speedtime|E I|A train speeds up from 0 to 24 m/s in 60 s. Find the acceleration.|0.4 m/s²|24 ÷ 60',
-    'speedtime|E I|A car speeds up to 18 m/s in 6 s, then holds it for 20 s. How far does it go?|414 m|Triangle: ½ × 6 × 18 = 54;Rectangle: 18 × 20 = 360'] });
+    'speedtime|E I|A car speeds up to 18 m/s in 6 s, then holds it for 20 s. How far does it go?|414 m|Triangle: ½ × 6 × 18 = 54;Rectangle: 18 × 20 = 360',
+    'storygraph|7|A graph of distance against time is a straight line going up. Is the speed changing?|no|A straight line means a steady rate'] });

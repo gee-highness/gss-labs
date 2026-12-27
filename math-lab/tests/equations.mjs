@@ -1,3 +1,3 @@
 const root = f => { let lo = -1e4, hi = 1e4; for (let k = -2000; k <= 2000; k++) { const x = k / 4; if (Math.abs(f(x)) < 1e-9) return x; } throw new Error('no root'); };
 export default { cases: [[{}, 'x = 4'], [{ a: 2, c: 2 }, 'No value'], [{ a: 2, b: 14, c: 2 }, 'Every value']],
-  a: [63 - 27, 84 / 7, (72 - 3) / 3, root(x => 4 * x - 40), root(x => 7 * x - 21), root(x => x / 3 + x / 4 - 14), root(x => 4 * x - 28), { s: 'r = √(A/π)' }, { e: '(y+2)/(y-1)' }, root(x => 6 - 3 * (x - 2)), root(x => 2 * (x + 4) - 3 * (x + 1)), Math.log(81) / Math.log(3), Math.log(25) / Math.log(5), 0.5], cp: [4, null] };
+  a: [63 - 27, 84 / 7, (72 - 3) / 3, root(x => 4 * x - 40), root(x => 7 * x - 21), root(x => x / 3 + x / 4 - 14), root(x => 4 * x - 28), { s: 'r = √(A/π)' }, { e: '(y+2)/(y-1)' }, root(x => 6 - 3 * (x - 2)), root(x => 2 * (x + 4) - 3 * (x + 1)), Math.log(81) / Math.log(3), Math.log(25) / Math.log(5), 0.5, 45 - 19], cp: [4, null] };

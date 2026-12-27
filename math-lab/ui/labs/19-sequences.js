@@ -13,4 +13,9 @@ ML.lab({ id: 'sequences', area: 'alg', title: 'The nth term',
     'nthquad|9 11 E I|Find the nth term of 3, 6, 11, 18.|n² + 2|Second difference is 2, so a = 1;Each term is n² plus 2',
     'nthquad|11 E I|Find the nth term of 4, 13, 26, 43.|2n² + 3n − 1|Second difference 4, so a = 2;Take 2n² away: 2, 5, 8, 11;That is 3n − 1',
     'nthquad|E I|Find the nth term of 2, 9, 28, 65.|n³ + 1|Each term is one more than a cube',
-    'nthquad|E I|Find the nth term of 3, 9, 27, 81.|3ⁿ|Each term is 3 times the one before'] });
+    'nthquad|E I|Find the nth term of 3, 9, 27, 81.|3ⁿ|Each term is 3 times the one before',
+    'nthlinear|8|Write the nth term of 10, 8, 6, 4.|12 − 2n|The difference is −2',
+    'nthquad|9|Write the next two terms of 2, 5, 10, 17.|26, 37|Add 9, then 11',
+    'nthquad|9|The nth term is n² − 1. Find the 8th term.|63|64 − 1',
+    'nthlinear|10|The nth term of a linear pattern is 4n + 1. Which term is 101?|25|4n = 100',
+    'nthquad|11|The nth term is n² + 3n. Which term equals 130?|10|n² + 3n − 130 = 0;(n − 10)(n + 13) = 0'] });

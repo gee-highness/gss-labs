@@ -17,4 +17,7 @@ ML.lab({ id: 'construct', area: 'geo', title: 'Constructions, scale and bearings
     'scale|E I|A room 6 m long is drawn at 1 : 50. How long is it on the drawing?|12 cm|600 cm ÷ 50',
     'scale|E I|A map scale is 1 : 25 000. How many km is 8 cm?|2 km|8 × 25 000 = 200 000 cm',
     'bearing|E I|The bearing of B from A is 025°. Find the bearing of A from B.|205°|Add 180°',
-    'bearing|E I|A ship sails on a bearing of 310°. What is the back bearing?|130°|310 − 180'] });
+    'bearing|E I|A ship sails on a bearing of 310°. What is the back bearing?|130°|310 − 180',
+    'construct|7|You draw a line at 90° to another line. What is it called?|a perpendicular line|90° means perpendicular',
+    'construct|8|To make a 45° angle, which angle do you bisect?|90°|Half of 90',
+    'bearing|E|A man walks 3 km north and then 4 km east. On what bearing is he from the start, to the nearest degree?|053°|tan θ = 4 ÷ 3;Three figures'] });

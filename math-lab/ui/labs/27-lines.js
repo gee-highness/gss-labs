@@ -20,4 +20,6 @@ ML.lab({ id: 'lines', area: 'alg', title: 'Straight-line graphs',
     'perp|10 E I|Find the equation of the line through (0 ; 5) parallel to y = −2x + 1.|y = −2x + 5|Same gradient −2;c = 5',
     'distance|10 E I|Find the length from (−2 ; 3) to (6 ; −3).|10|√(8² + 6²)',
     'distance|10 E I|Find the mid-point of (3 ; −4) and (9 ; 10).|(6 ; 3)|Average the x values and the y values',
-    'incline|11|Find the inclination of a line with gradient −1.|135°|tan θ = −1;θ is between 90° and 180°'] });
+    'incline|11|Find the inclination of a line with gradient −1.|135°|tan θ = −1;θ is between 90° and 180°',
+    'lineq|9|The table x = 0, 1, 2 gives y = 3, 5, 7. Write the equation of the graph.|y = 2x + 3|Gradient 2;y is 3 when x is 0',
+    'incline|11|Find the gradient of a line with inclination 45°.|1|tan 45°'] });

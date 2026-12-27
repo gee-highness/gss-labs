@@ -20,4 +20,5 @@ ML.lab({ id: 'solids', area: 'geo', title: 'Solids, nets and views',
     'solidsym|E I|What is the order of rotational symmetry of an equilateral triangular prism about the axis through its end faces?|3|The end face has order 3',
     'views|4|What shape do you see looking down on a tin can?|circle|The top of a cylinder is a circle',
     'views|5 6|A stack of 3 cubes stands upright. How many squares do you see from the front?|3|One square for each cube',
-    'views|6|From above, a cone looks like which shape?|circle|You see the round base'] });
+    'views|6|From above, a cone looks like which shape?|circle|You see the round base',
+    'nets|7|How many rectangles are in the net of a box?|6|One for each face'] });

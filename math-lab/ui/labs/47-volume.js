@@ -24,4 +24,6 @@ ML.lab({ id: 'volume', area: 'meas', title: 'Volume and surface area',
     'solidsvol|10 11 E I|Find the volume of a sphere of radius 6, to 2 decimals.|904.78|4/3 × π × 216',
     'solidsvol|10 11 E I|A cone has radius 6 and height 8. Find its slant height and curved surface area, to 2 decimals.|10 and 188.50|√(36 + 64);π × 6 × 10',
     'solidsvol|10 11 E I|A square pyramid has base side 9 and height 10. Find its volume.|270|⅓ × 81 × 10',
-    'solidsvol|E I|A solid is a cylinder of radius 3 and height 4 with a half sphere on top. Find its volume, to 2 decimals.|169.65|36π + 18π = 54π'] });
+    'solidsvol|E I|A solid is a cylinder of radius 3 and height 4 with a half sphere on top. Find its volume, to 2 decimals.|169.65|36π + 18π = 54π',
+    'prismvol|7|A box is 8 cm by 5 cm by 2 cm. How many millilitres can it hold?|80|Volume 80 cm³;1 cm³ is 1 ml',
+    'prismvol|7|A cube holds 27 cm³. How long is each edge?|3 cm|3 × 3 × 3 = 27'] });

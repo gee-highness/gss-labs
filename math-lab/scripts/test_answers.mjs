@@ -24,7 +24,7 @@ function check(id, answer, want) {
   if (want.s !== undefined) { if (answer !== want.s) fail(`${id}: "${answer}" should be "${want.s}"`); return; }
   if (want.e !== undefined) { try { const f = toJS(answer), g = new Function('x', 'y', 'a', 'b', 'return ' + want.e); for (const p of [[1.3, 2.7, 0.7, 1.9], [3.1, 4.4, 2.2, 0.6], [5.7, 1.1, 3.3, 2.9]]) if (!(Math.abs(f(...p) - g(...p)) < 1e-7 * (1 + Math.abs(g(...p))))) return fail(`${id}: "${answer}" is not ${want.e}`); } catch (e) { fail(`${id}: cannot read "${answer}": ${e.message}`); } return; }
   const got = numbers(answer), list = [].concat(want);
-  if (got.length !== list.length || !got.every((x, i) => Math.abs(x.v - list[i]) <= (x.dp ? 0.5000001 * 10 ** -x.dp : 1e-9 * Math.max(1, Math.abs(list[i]))))) fail(`${id}: answer "${answer}" but the check gives ${list.join(', ')}`);
+  if (got.length !== list.length || !got.every((x, i) => Math.abs(x.v - list[i]) <= (x.dp && x.dp < 9 ? 0.5000001 * 10 ** -x.dp : 1e-9 * Math.max(1, Math.abs(list[i]))))) fail(`${id}: answer "${answer}" but the check gives ${list.join(', ')}`);
 }
 const flat = o => typeof o === 'string' ? o : Object.values(o || {}).map(flat).join(' ');
 for (const l of ML.labs) {

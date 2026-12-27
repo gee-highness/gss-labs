@@ -16,4 +16,5 @@ ML.lab({ id: 'integers', area: 'num', title: 'Negative numbers',
     'intops|7 E|Calculate 6 − (−9) + (−4).|11|6 + 9 − 4',
     'intops|8 E|Calculate (−12) × 5 ÷ (−4).|15|−12 × 5 = −60;−60 ÷ (−4) is positive',
     'intops|9 E|Calculate (−3)² − √64 × (−2).|25|(−3)² = 9;√64 × (−2) = −16;9 − (−16)',
-    'intops|8 9|A diver is at −18 m and goes up 7 m, then down 12 m. Where is the diver?|−23|−18 + 7 = −11;−11 − 12'] });
+    'intops|8 9|A diver is at −18 m and goes up 7 m, then down 12 m. Where is the diver?|−23|−18 + 7 = −11;−11 − 12',
+    'intops|9|Calculate (−2)³ + √49 × (−3).|−29|−8 + 7 × (−3)'] });

@@ -19,4 +19,9 @@ ML.lab({ id: 'patterns', area: 'alg', title: 'Number patterns and flow diagrams'
     'geopattern|7|Dots make 1, 3, 6, 10 in triangles. How many dots in the 6th triangle?|21|Add 5, then add 6',
     'flow|4|A flow diagram multiplies by 6. The input is 9. What is the output?|54|9 × 6',
     'flow|5 6|A rule is × 3 then − 2. The output is 19. What was the input?|7|Undo: 19 + 2 = 21;21 ÷ 3',
-    'flow|7 8|y = 5x − 3. Find y when x = −2.|−13|5 × (−2) = −10;−10 − 3'] });
+    'flow|7 8|y = 5x − 3. Find y when x = −2.|−13|5 × (−2) = −10;−10 − 3',
+    'geopattern|7|A pattern of squares uses 1, 4, 9 and 16 tiles. How many tiles are in the 7th square?|49|7 × 7',
+    'flow|7|A flow diagram adds 8, then divides by 2. The input is 14. What is the output?|11|14 + 8 = 22;22 ÷ 2',
+    'flow|7 8|The formula is P = 4s. Find s when P = 36.|9|36 ÷ 4',
+    'flow|8|A table gives x = 1, 2, 3 and y = 7, 10, 13. Find y when x = 10.|34|y = 3x + 4;3 × 10 + 4',
+    'flow|8|y = x² − 4. Find the two inputs that give an output of 21.|5 and −5|x² = 25'] });
