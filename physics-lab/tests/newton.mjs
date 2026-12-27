@@ -1,0 +1,2 @@
+export default { cases: [[{}, '2 m/s²'], [{}, '4 N'], [{ F: 0 }, 'stay at rest']],
+  a: [{ s: 'a body stays at rest or in uniform motion unless a net force acts on it' }, { s: 'inertia' }, 0, 12 / 6, 1200 * 2.5, 2 * (12 / (4 + 2)), 45 / 3, { s: 'when A pushes B, B pushes A with an equal force the opposite way' }, { s: 'the gas pushes the rocket up' }, { s: 'they act on different bodies' }], cp: [null, null] };
