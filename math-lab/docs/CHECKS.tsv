@@ -537,30 +537,30 @@ paper:p99:e5f821b908	unconfirmed
 paper:p99:fe39434582	unconfirmed
 paper:p9:20615dc426	unconfirmed
 paper:p9:fd67f65d8d	unconfirmed
-q:adbinomial:0bee34cea1	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	binomial theorem	https://en.wikipedia.org/wiki/Binomial_theorem	binomial theorem
-q:adbinomial:c6a1ece5b2	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	binomial theorem	https://en.wikipedia.org/wiki/Binomial_theorem	binomial theorem
-q:adbinomial:ca3fc796b1	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	binomial theorem	https://en.wikipedia.org/wiki/Binomial_theorem	binomial theorem
-q:adcalculus:01c795093c	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	reverse process of differentiation	https://en.wikipedia.org/wiki/Antiderivative	whose derivative is
-q:adcalculus:0bdff0015e	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	velocity	https://en.wikipedia.org/wiki/Kinematics	velocity
-q:adcalculus:17cfab4fff	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	velocity	https://en.wikipedia.org/wiki/Kinematics	velocity
-q:adcalculus:2a642ac0a6	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	connected rates of	https://en.wikipedia.org/wiki/Related_rates	rate
-q:adcalculus:6123a4fbb3	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	reverse process of differentiation	https://en.wikipedia.org/wiki/Antiderivative	whose derivative is
-q:adcalculus:62a2a3a2cb	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	connected rates of	https://en.wikipedia.org/wiki/Related_rates	rate
-q:adcalculus:65f7232758	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	velocity	https://en.wikipedia.org/wiki/Kinematics	velocity
-q:adcalculus:ab198fdca9	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	products and quotients	https://en.wikipedia.org/wiki/Product_rule	derivative
-q:adcalculus:acbe0cb765	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	connected rates of	https://en.wikipedia.org/wiki/Related_rates	rate
-q:adcalculus:b993db3a9b	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	products and quotients	https://en.wikipedia.org/wiki/Product_rule	derivative
-q:adcalculus:e2e50e23bb	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	reverse process of differentiation	https://en.wikipedia.org/wiki/Antiderivative	whose derivative is
-q:adcalculus:f6ffd54006	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	products and quotients	https://en.wikipedia.org/wiki/Product_rule	derivative
-q:admodulus:4902b16e33	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	modulus	https://en.wikipedia.org/wiki/Absolute_value	non-negative
-q:admodulus:68b0c2eb04	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	straight-line form	https://en.wikipedia.org/wiki/Log%E2%80%93log_plot	straight line
-q:admodulus:80e5655631	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	modulus	https://en.wikipedia.org/wiki/Absolute_value	non-negative
-q:admodulus:a2950ffc5c	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	straight-line form	https://en.wikipedia.org/wiki/Log%E2%80%93log_plot	straight line
-q:admodulus:b273735944	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	straight-line form	https://en.wikipedia.org/wiki/Log%E2%80%93log_plot	straight line
-q:admodulus:d3dd67bdbd	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	modulus	https://en.wikipedia.org/wiki/Absolute_value	non-negative
-q:adtrig:0cd2433b2b	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	cosecant	https://en.wikipedia.org/wiki/Trigonometric_functions	cosecant
-q:adtrig:defbbfda3b	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	cosecant	https://en.wikipedia.org/wiki/Trigonometric_functions	cosecant
-q:adtrig:f8220f873a	confirmed	https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf	cosecant	https://en.wikipedia.org/wiki/Trigonometric_functions	cosecant
+q:adbinomial:0bee34cea1	unconfirmed
+q:adbinomial:c6a1ece5b2	unconfirmed
+q:adbinomial:ca3fc796b1	unconfirmed
+q:adcalculus:01c795093c	unconfirmed
+q:adcalculus:0bdff0015e	unconfirmed
+q:adcalculus:17cfab4fff	unconfirmed
+q:adcalculus:2a642ac0a6	unconfirmed
+q:adcalculus:6123a4fbb3	unconfirmed
+q:adcalculus:62a2a3a2cb	unconfirmed
+q:adcalculus:65f7232758	unconfirmed
+q:adcalculus:ab198fdca9	unconfirmed
+q:adcalculus:acbe0cb765	unconfirmed
+q:adcalculus:b993db3a9b	unconfirmed
+q:adcalculus:e2e50e23bb	unconfirmed
+q:adcalculus:f6ffd54006	unconfirmed
+q:admodulus:4902b16e33	unconfirmed
+q:admodulus:68b0c2eb04	unconfirmed
+q:admodulus:80e5655631	unconfirmed
+q:admodulus:a2950ffc5c	unconfirmed
+q:admodulus:b273735944	unconfirmed
+q:admodulus:d3dd67bdbd	unconfirmed
+q:adtrig:0cd2433b2b	unconfirmed
+q:adtrig:defbbfda3b	unconfirmed
+q:adtrig:f8220f873a	unconfirmed
 q:angles:0c0c31f69e	unconfirmed
 q:angles:1bf1df7d8c	unconfirmed
 q:angles:3c9c01d561	unconfirmed
@@ -810,112 +810,112 @@ q:lines:ddf1abd227	unconfirmed
 q:lines:e6aa3aa8ca	unconfirmed
 q:lines:e852326bb3	unconfirmed
 q:lines:ecc7742edd	unconfirmed
-q:litbank:2b431354f1	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	loans and investments	https://en.wikipedia.org/wiki/Loan	required to pay interest for the use of the money
-q:litbank:594c31a2e1	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	inflation	https://en.wikipedia.org/wiki/Inflation	general increase in prices
-q:litbank:6800124f7b	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	inflation	https://en.wikipedia.org/wiki/Inflation	general increase in prices
-q:litbank:81d685c051	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	loans and investments	https://en.wikipedia.org/wiki/Loan	required to pay interest for the use of the money
-q:litbank:9bae940425	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	compound interest	https://en.wikipedia.org/wiki/Compound_interest	interest on
-q:litbank:a0c245ec76	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	inflation	https://en.wikipedia.org/wiki/Inflation	general increase in prices
-q:litbank:b1d140934a	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	compound interest	https://en.wikipedia.org/wiki/Compound_interest	interest on
-q:litbank:cffa35f55b	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	compound interest	https://en.wikipedia.org/wiki/Compound_interest	interest on
-q:litbank:f104b28bf5	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	loans and investments	https://en.wikipedia.org/wiki/Loan	required to pay interest for the use of the money
+q:litbank:2b431354f1	unconfirmed
+q:litbank:594c31a2e1	unconfirmed
+q:litbank:6800124f7b	unconfirmed
+q:litbank:81d685c051	unconfirmed
+q:litbank:9bae940425	unconfirmed
+q:litbank:a0c245ec76	unconfirmed
+q:litbank:b1d140934a	unconfirmed
+q:litbank:cffa35f55b	unconfirmed
+q:litbank:f104b28bf5	unconfirmed
 q:litchance:09af2bef57	unconfirmed
-q:litchance:0fd355e894	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Expressions of probability	https://en.wikipedia.org/wiki/Probability	is a number between 0 and 1
-q:litchance:347c21b520	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Expressions of probability	https://en.wikipedia.org/wiki/Probability	is a number between 0 and 1
-q:litchance:3fe61a96eb	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Prediction	https://en.wikipedia.org/wiki/Expected_value	long-run average of results
+q:litchance:0fd355e894	unconfirmed
+q:litchance:347c21b520	unconfirmed
+q:litchance:3fe61a96eb	unconfirmed
 q:litchance:7efe145718	unconfirmed
-q:litchance:8aae174fc4	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Prediction	https://en.wikipedia.org/wiki/Expected_value	long-run average of results
+q:litchance:8aae174fc4	unconfirmed
 q:litchance:9c7823fd02	unconfirmed
-q:litchance:a5eead9f82	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Prediction	https://en.wikipedia.org/wiki/Expected_value	long-run average of results
-q:litchance:b7e56eeb23	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Expressions of probability	https://en.wikipedia.org/wiki/Probability	is a number between 0 and 1
+q:litchance:a5eead9f82	unconfirmed
+q:litchance:b7e56eeb23	unconfirmed
 q:litchance:c2be344ab1	unconfirmed
 q:litchance:c3342abcda	unconfirmed
 q:litchance:ea9f5a5af3	unconfirmed
-q:litdata:18138443b2	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Interpreting and analysing data	https://en.wikipedia.org/wiki/Range_(statistics)	difference between the largest and smallest values
-q:litdata:42d1174eea	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Representing data	https://en.wikipedia.org/wiki/Pie_chart	divided into slices to illustrate numerical proportion
-q:litdata:5ae525e901	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Summarising data	https://en.wikipedia.org/wiki/Median	the middle number when the numbers are arranged in order
-q:litdata:6a6144f9e1	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Summarising data	https://en.wikipedia.org/wiki/Median	the middle number when the numbers are arranged in order
-q:litdata:96bd6b797a	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Interpreting and analysing data	https://en.wikipedia.org/wiki/Range_(statistics)	difference between the largest and smallest values
+q:litdata:18138443b2	unconfirmed
+q:litdata:42d1174eea	unconfirmed
+q:litdata:5ae525e901	unconfirmed
+q:litdata:6a6144f9e1	unconfirmed
+q:litdata:96bd6b797a	unconfirmed
 q:litdata:9d1bd0bd93	unconfirmed
 q:litdata:b0ea0b41b6	unconfirmed
-q:litdata:ba371ebbe3	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Representing data	https://en.wikipedia.org/wiki/Pie_chart	divided into slices to illustrate numerical proportion
-q:litdata:dd686e7ea5	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Representing data	https://en.wikipedia.org/wiki/Pie_chart	divided into slices to illustrate numerical proportion
-q:litdata:e5ad7d91d7	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Interpreting and analysing data	https://en.wikipedia.org/wiki/Range_(statistics)	difference between the largest and smallest values
+q:litdata:ba371ebbe3	unconfirmed
+q:litdata:dd686e7ea5	unconfirmed
+q:litdata:e5ad7d91d7	unconfirmed
 q:litdata:f46a3c448e	unconfirmed
-q:litdata:fbeba2c86b	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Summarising data	https://en.wikipedia.org/wiki/Median	the middle number when the numbers are arranged in order
-q:litdocs:13276fa450	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Cost price and selling price	https://en.wikipedia.org/wiki/Markup_(business)	difference between the selling price
-q:litdocs:1e5daaa78e	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Break-even analysis	https://en.wikipedia.org/wiki/Break-even_(economics)	total cost and total revenue are equal
+q:litdata:fbeba2c86b	unconfirmed
+q:litdocs:13276fa450	unconfirmed
+q:litdocs:1e5daaa78e	unconfirmed
 q:litdocs:4f9d449182	unconfirmed
-q:litdocs:5527c71009	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Cost price and selling price	https://en.wikipedia.org/wiki/Markup_(business)	difference between the selling price
-q:litdocs:60708a912b	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Break-even analysis	https://en.wikipedia.org/wiki/Break-even_(economics)	total cost and total revenue are equal
-q:litdocs:6f3f9dffd4	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	income-and-expenditure statements	https://en.wikipedia.org/wiki/Budget	allocates future personal income
-q:litdocs:84bb7e9499	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Break-even analysis	https://en.wikipedia.org/wiki/Break-even_(economics)	total cost and total revenue are equal
-q:litdocs:b183369b86	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	income-and-expenditure statements	https://en.wikipedia.org/wiki/Budget	allocates future personal income
-q:litdocs:d4da5a59af	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	income-and-expenditure statements	https://en.wikipedia.org/wiki/Budget	allocates future personal income
-q:litdocs:d52b250635	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Cost price and selling price	https://en.wikipedia.org/wiki/Markup_(business)	difference between the selling price
+q:litdocs:5527c71009	unconfirmed
+q:litdocs:60708a912b	unconfirmed
+q:litdocs:6f3f9dffd4	unconfirmed
+q:litdocs:84bb7e9499	unconfirmed
+q:litdocs:b183369b86	unconfirmed
+q:litdocs:d4da5a59af	unconfirmed
+q:litdocs:d52b250635	unconfirmed
 q:litdocs:df3b296e75	unconfirmed
 q:litdocs:ec57c74a74	unconfirmed
-q:litgraphs:1773f44966	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	inverse proportion	https://en.wikipedia.org/wiki/Proportionality_(mathematics)	inversely proportional if corresponding elements have a constant product
+q:litgraphs:1773f44966	unconfirmed
 q:litgraphs:24ce352289	unconfirmed
-q:litgraphs:2579b26ecd	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	fixed and linear relationships	https://en.wikipedia.org/wiki/Linear_function	whose graph is a straight line
+q:litgraphs:2579b26ecd	unconfirmed
 q:litgraphs:306b453a51	unconfirmed
 q:litgraphs:7b0f6325fb	unconfirmed
 q:litgraphs:7fb77a03ef	unconfirmed
 q:litgraphs:7fd623600b	unconfirmed
-q:litgraphs:8780944065	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	fixed and linear relationships	https://en.wikipedia.org/wiki/Linear_function	whose graph is a straight line
-q:litgraphs:a4c5d87604	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	inverse proportion	https://en.wikipedia.org/wiki/Proportionality_(mathematics)	inversely proportional if corresponding elements have a constant product
-q:litgraphs:a53ca3c4f2	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	inverse proportion	https://en.wikipedia.org/wiki/Proportionality_(mathematics)	inversely proportional if corresponding elements have a constant product
-q:litgraphs:bb6f3df434	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	fixed and linear relationships	https://en.wikipedia.org/wiki/Linear_function	whose graph is a straight line
+q:litgraphs:8780944065	unconfirmed
+q:litgraphs:a4c5d87604	unconfirmed
+q:litgraphs:a53ca3c4f2	unconfirmed
+q:litgraphs:bb6f3df434	unconfirmed
 q:litgraphs:d0e8836b79	unconfirmed
 q:litmaps:09bfff7891	unconfirmed
-q:litmaps:3ec27bcae4	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Scale	https://en.wikipedia.org/wiki/Scale_(map)	ratio of a distance on the map to the corresponding distance on the ground
+q:litmaps:3ec27bcae4	unconfirmed
 q:litmaps:4982083117	unconfirmed
-q:litmaps:61d07fadcd	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Scale	https://en.wikipedia.org/wiki/Scale_(map)	ratio of a distance on the map to the corresponding distance on the ground
+q:litmaps:61d07fadcd	unconfirmed
 q:litmaps:6707422fcd	unconfirmed
 q:litmaps:a0233ed689	unconfirmed
-q:litmaps:bb72cc8cd9	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Plans	https://en.wikipedia.org/wiki/Floor_plan	downward from above
-q:litmaps:c70b5927f3	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Plans	https://en.wikipedia.org/wiki/Floor_plan	downward from above
+q:litmaps:bb72cc8cd9	unconfirmed
+q:litmaps:c70b5927f3	unconfirmed
 q:litmaps:c8e0af749c	unconfirmed
-q:litmaps:d42477d1b3	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Scale	https://en.wikipedia.org/wiki/Scale_(map)	ratio of a distance on the map to the corresponding distance on the ground
+q:litmaps:d42477d1b3	unconfirmed
 q:litmaps:e4b6301aae	unconfirmed
-q:litmaps:ebcc9a0f82	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Plans	https://en.wikipedia.org/wiki/Floor_plan	downward from above
-q:litmeasure:0bec74051d	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Conversions	https://en.wikipedia.org/wiki/Metric_prefix	one kilogram is equal to one thousand grams
-q:litmeasure:0e07d9cf4e	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Conversions	https://en.wikipedia.org/wiki/Metric_prefix	one kilogram is equal to one thousand grams
-q:litmeasure:599a5e9275	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Conversions	https://en.wikipedia.org/wiki/Metric_prefix	one kilogram is equal to one thousand grams
-q:litmeasure:6628a342bd	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Work with time formats	https://en.wikipedia.org/wiki/24-hour_clock	passed since midnight
+q:litmaps:ebcc9a0f82	unconfirmed
+q:litmeasure:0bec74051d	unconfirmed
+q:litmeasure:0e07d9cf4e	unconfirmed
+q:litmeasure:599a5e9275	unconfirmed
+q:litmeasure:6628a342bd	unconfirmed
 q:litmeasure:7f40a99ec3	unconfirmed
-q:litmeasure:86b1475e2a	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Work with time formats	https://en.wikipedia.org/wiki/24-hour_clock	passed since midnight
+q:litmeasure:86b1475e2a	unconfirmed
 q:litmeasure:b1c7ae7357	unconfirmed
 q:litmeasure:de4a3f737d	unconfirmed
-q:litmeasure:ec469586af	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Work with time formats	https://en.wikipedia.org/wiki/24-hour_clock	passed since midnight
-q:litnumbers:10befe9b5c	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Order of operations (BODMAS)	https://en.wikipedia.org/wiki/Order_of_operations	multiplication is granted a higher precedence than addition
+q:litmeasure:ec469586af	unconfirmed
+q:litnumbers:10befe9b5c	unconfirmed
 q:litnumbers:13d586bf6c	unconfirmed
-q:litnumbers:30e71b4f83	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Percentage notation and percentage calculations	https://en.wikipedia.org/wiki/Percentage	by a hundred
-q:litnumbers:4420ce450f	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Percentage notation and percentage calculations	https://en.wikipedia.org/wiki/Percentage	by a hundred
-q:litnumbers:59ee40011f	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Basic ratio concepts and ratio calculations	https://en.wikipedia.org/wiki/Ratio	When a ratio is written in the form A : B
-q:litnumbers:7713acf454	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Basic ratio concepts and ratio calculations	https://en.wikipedia.org/wiki/Ratio	When a ratio is written in the form A : B
-q:litnumbers:acdda71b44	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Order of operations (BODMAS)	https://en.wikipedia.org/wiki/Order_of_operations	multiplication is granted a higher precedence than addition
-q:litnumbers:b01f4e460c	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Order of operations (BODMAS)	https://en.wikipedia.org/wiki/Order_of_operations	multiplication is granted a higher precedence than addition
-q:litnumbers:b1735f5b7b	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Percentage notation and percentage calculations	https://en.wikipedia.org/wiki/Percentage	by a hundred
+q:litnumbers:30e71b4f83	unconfirmed
+q:litnumbers:4420ce450f	unconfirmed
+q:litnumbers:59ee40011f	unconfirmed
+q:litnumbers:7713acf454	unconfirmed
+q:litnumbers:acdda71b44	unconfirmed
+q:litnumbers:b01f4e460c	unconfirmed
+q:litnumbers:b1735f5b7b	unconfirmed
 q:litnumbers:c7848245f8	unconfirmed
-q:litnumbers:fa5cfe2400	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Basic ratio concepts and ratio calculations	https://en.wikipedia.org/wiki/Ratio	When a ratio is written in the form A : B
+q:litnumbers:fa5cfe2400	unconfirmed
 q:litnumbers:fe8d1e60ac	unconfirmed
-q:litshape:22171bfb58	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Calculating perimeter, area and volume	https://en.wikipedia.org/wiki/Perimeter	path that
-q:litshape:6139efd584	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Calculating perimeter, area and volume	https://en.wikipedia.org/wiki/Perimeter	path that
+q:litshape:22171bfb58	unconfirmed
+q:litshape:6139efd584	unconfirmed
 q:litshape:70d5150688	unconfirmed
 q:litshape:9b5f03bfba	unconfirmed
-q:litshape:a9f338adca	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Calculating perimeter, area and volume	https://en.wikipedia.org/wiki/Perimeter	path that
-q:litshape:ca942b26d8	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Calculating perimeter, area and volume	https://en.wikipedia.org/wiki/Volume	cubic metre
-q:litshape:d0d8211475	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Calculating perimeter, area and volume	https://en.wikipedia.org/wiki/Volume	cubic metre
+q:litshape:a9f338adca	unconfirmed
+q:litshape:ca942b26d8	unconfirmed
+q:litshape:d0d8211475	unconfirmed
 q:litshape:d72a0763ac	unconfirmed
-q:litshape:df721a94e7	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Calculating perimeter, area and volume	https://en.wikipedia.org/wiki/Volume	cubic metre
-q:littax:253261d14d	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Exchange rates	https://en.wikipedia.org/wiki/Exchange_rate	rate at which
+q:litshape:df721a94e7	unconfirmed
+q:littax:253261d14d	unconfirmed
 q:littax:35e9a64fde	unconfirmed
-q:littax:399be94e7d	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	VAT	https://www.sars.gov.za/types-of-tax/value-added-tax/	VAT is levied at the standard rate of 15%
-q:littax:62fad5d223	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Exchange rates	https://en.wikipedia.org/wiki/Exchange_rate	rate at which
-q:littax:7e8f0dcf26	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	VAT	https://www.sars.gov.za/types-of-tax/value-added-tax/	VAT is levied at the standard rate of 15%
-q:littax:82d4f9705c	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	VAT	https://www.sars.gov.za/types-of-tax/value-added-tax/	VAT is levied at the standard rate of 15%
-q:littax:8de7166431	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf	Exchange rates	https://en.wikipedia.org/wiki/Exchange_rate	rate at which
+q:littax:399be94e7d	unconfirmed
+q:littax:62fad5d223	unconfirmed
+q:littax:7e8f0dcf26	unconfirmed
+q:littax:82d4f9705c	unconfirmed
+q:littax:8de7166431	unconfirmed
 q:littax:b8bf0e7750	unconfirmed
 q:littax:c851068be3	unconfirmed
 q:matrices:0180f12cf2	unconfirmed
@@ -1138,28 +1138,28 @@ q:time:b190caf9d3	unconfirmed
 q:time:b6ffddf6ed	unconfirmed
 q:time:ddf4249b7c	unconfirmed
 q:time:fd7846a5a9	unconfirmed
-q:tmcalculus:4207d299e3	confirmed	https://www.education.gov.za/LinkClick.aspx?fileticket=baoY_t3ZgsA%3D&tabid=570&portalid=0&mid=1558	ellipse	https://en.wikipedia.org/wiki/Ellipse	a plane curve surrounding two focal points
+q:tmcalculus:4207d299e3	unconfirmed
 q:tmcalculus:7491fe4c97	unconfirmed
-q:tmcalculus:74ba130f05	confirmed	https://www.education.gov.za/LinkClick.aspx?fileticket=baoY_t3ZgsA%3D&tabid=570&portalid=0&mid=1558	ellipse	https://en.wikipedia.org/wiki/Ellipse	a plane curve surrounding two focal points
+q:tmcalculus:74ba130f05	unconfirmed
 q:tmcalculus:9060c6f312	unconfirmed
 q:tmcalculus:b7b702db71	unconfirmed
-q:tmcalculus:c1d17528a6	confirmed	https://www.education.gov.za/LinkClick.aspx?fileticket=baoY_t3ZgsA%3D&tabid=570&portalid=0&mid=1558	ellipse	https://en.wikipedia.org/wiki/Ellipse	a plane curve surrounding two focal points
+q:tmcalculus:c1d17528a6	unconfirmed
 q:tmcircles:20144e3a36	unconfirmed
-q:tmcircles:2f0906ea2e	confirmed	https://www.education.gov.za/LinkClick.aspx?fileticket=baoY_t3ZgsA%3D&tabid=570&portalid=0&mid=1558	circumferential velocity	https://en.wikipedia.org/wiki/Angular_velocity	the angular rate at which the object rotates
-q:tmcircles:4315127808	confirmed	https://www.education.gov.za/LinkClick.aspx?fileticket=baoY_t3ZgsA%3D&tabid=570&portalid=0&mid=1558	sectors and segments	https://en.wikipedia.org/wiki/Radian	ratio of the arc length to the radius
-q:tmcircles:4538b2f0f8	confirmed	https://www.education.gov.za/LinkClick.aspx?fileticket=baoY_t3ZgsA%3D&tabid=570&portalid=0&mid=1558	sectors and segments	https://en.wikipedia.org/wiki/Radian	ratio of the arc length to the radius
-q:tmcircles:4a211293e5	confirmed	https://www.education.gov.za/LinkClick.aspx?fileticket=baoY_t3ZgsA%3D&tabid=570&portalid=0&mid=1558	radian	https://en.wikipedia.org/wiki/Radian	an arc that is equal in length to the radius
-q:tmcircles:555cd20e71	confirmed	https://www.education.gov.za/LinkClick.aspx?fileticket=baoY_t3ZgsA%3D&tabid=570&portalid=0&mid=1558	radian	https://en.wikipedia.org/wiki/Radian	an arc that is equal in length to the radius
-q:tmcircles:877b3dfee1	confirmed	https://www.education.gov.za/LinkClick.aspx?fileticket=baoY_t3ZgsA%3D&tabid=570&portalid=0&mid=1558	radian	https://en.wikipedia.org/wiki/Radian	an arc that is equal in length to the radius
-q:tmcircles:9e63e32e8b	confirmed	https://www.education.gov.za/LinkClick.aspx?fileticket=baoY_t3ZgsA%3D&tabid=570&portalid=0&mid=1558	circumferential velocity	https://en.wikipedia.org/wiki/Angular_velocity	the angular rate at which the object rotates
-q:tmcircles:a75733c938	confirmed	https://www.education.gov.za/LinkClick.aspx?fileticket=baoY_t3ZgsA%3D&tabid=570&portalid=0&mid=1558	circumferential velocity	https://en.wikipedia.org/wiki/Angular_velocity	the angular rate at which the object rotates
-q:tmcircles:b809cf30f0	confirmed	https://www.education.gov.za/LinkClick.aspx?fileticket=baoY_t3ZgsA%3D&tabid=570&portalid=0&mid=1558	sectors and segments	https://en.wikipedia.org/wiki/Radian	ratio of the arc length to the radius
+q:tmcircles:2f0906ea2e	unconfirmed
+q:tmcircles:4315127808	unconfirmed
+q:tmcircles:4538b2f0f8	unconfirmed
+q:tmcircles:4a211293e5	unconfirmed
+q:tmcircles:555cd20e71	unconfirmed
+q:tmcircles:877b3dfee1	unconfirmed
+q:tmcircles:9e63e32e8b	unconfirmed
+q:tmcircles:a75733c938	unconfirmed
+q:tmcircles:b809cf30f0	unconfirmed
 q:tmcircles:c9935e4d6c	unconfirmed
 q:tmcircles:f017bd3929	unconfirmed
-q:tmnumbers:1dbaa6a32b	confirmed	https://www.education.gov.za/LinkClick.aspx?fileticket=baoY_t3ZgsA%3D&tabid=570&portalid=0&mid=1558	complex numbers	https://en.wikipedia.org/wiki/Complex_number	an expression of the form a + bi
+q:tmnumbers:1dbaa6a32b	unconfirmed
 q:tmnumbers:5fcebc371e	unconfirmed
-q:tmnumbers:7b75c3d097	confirmed	https://www.education.gov.za/LinkClick.aspx?fileticket=baoY_t3ZgsA%3D&tabid=570&portalid=0&mid=1558	complex numbers	https://en.wikipedia.org/wiki/Complex_number	an expression of the form a + bi
-q:tmnumbers:8d24b3eb34	confirmed	https://www.education.gov.za/LinkClick.aspx?fileticket=baoY_t3ZgsA%3D&tabid=570&portalid=0&mid=1558	complex numbers	https://en.wikipedia.org/wiki/Complex_number	an expression of the form a + bi
+q:tmnumbers:7b75c3d097	unconfirmed
+q:tmnumbers:8d24b3eb34	unconfirmed
 q:tmnumbers:b6a8f8ec1c	unconfirmed
 q:tmnumbers:d07e48e270	unconfirmed
 q:transforms:0099c243df	unconfirmed

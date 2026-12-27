@@ -10,3 +10,4 @@
 - Gates and past mistakes: `docs/BUILD_PLAN.md`.
 - Sources: `docs/CHECKS.tsv` has a record for every lesson, safety line and question. `node scripts/check_sources.mjs chemistry-lab [--add|--online]`. Mark `confirmed` only for pages you opened.
 - Age bands: `docs/AGES.json`, made by `node scripts/lab_ages.mjs chemistry-lab --write`.
+- One source pair covers one item. Never mark items confirmed in bulk from a topic keyword.

@@ -155,25 +155,25 @@ lesson:states	unconfirmed
 lesson:structures	unconfirmed
 lesson:titration	unconfirmed
 lesson:water	unconfirmed
-paper:p10:02831a70bc	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	thermal decomposition	https://en.wikipedia.org/wiki/Calcium_carbonate	calcium oxide
-paper:p10:1dfb4b8373	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	thermal decomposition	https://en.wikipedia.org/wiki/Calcium_carbonate	calcium oxide
+paper:p10:02831a70bc	unconfirmed
+paper:p10:1dfb4b8373	unconfirmed
 paper:p10:3cd6183f56	unconfirmed
-paper:p10:73ae009572	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	mole	https://en.wikipedia.org/wiki/Mole_(unit)	6.022 140 76
+paper:p10:73ae009572	unconfirmed
 paper:p10:cd8f13b996	unconfirmed
 paper:p11:72784e848a	unconfirmed
 paper:p11:93feb7173b	unconfirmed
 paper:p11:960df347c7	unconfirmed
 paper:p11:b62cfec876	unconfirmed
 paper:p11:d68d978bef	unconfirmed
-paper:p12:08ed522125	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	electrolysis	https://en.wikipedia.org/wiki/Electrolysis	where they lose electrons
+paper:p12:08ed522125	unconfirmed
 paper:p12:2aa0baa46e	unconfirmed
-paper:p12:402d978ea4	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	electrolysis	https://en.wikipedia.org/wiki/Electrolysis	where they lose electrons
+paper:p12:402d978ea4	unconfirmed
 paper:p12:921ff2293d	unconfirmed
-paper:p12:d0a55cc964	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	electrolysis	https://en.wikipedia.org/wiki/Electrolysis	where they lose electrons
+paper:p12:d0a55cc964	unconfirmed
 paper:p13:42cb09144a	unconfirmed
 paper:p13:547b669cfc	unconfirmed
 paper:p13:5ec42450e3	unconfirmed
-paper:p13:868afae3ed	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	mole	https://en.wikipedia.org/wiki/Mole_(unit)	6.022 140 76
+paper:p13:868afae3ed	unconfirmed
 paper:p13:c173f9908d	unconfirmed
 paper:p1:0faf933a08	unconfirmed
 paper:p1:1dcab3eb96	unconfirmed
@@ -211,24 +211,24 @@ paper:p5:7f83186969	unconfirmed
 paper:p5:b4f1da155b	unconfirmed
 paper:p6:25d4d10af8	unconfirmed
 paper:p6:699aebcc45	unconfirmed
-paper:p6:8879dad987	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	mole	https://en.wikipedia.org/wiki/Mole_(unit)	6.022 140 76
+paper:p6:8879dad987	unconfirmed
 paper:p6:b79dda39c5	unconfirmed
 paper:p6:c43e100be1	unconfirmed
-paper:p7:6d4664d7fd	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	mass number	https://en.wikipedia.org/wiki/Mass_number	protons and neutrons
+paper:p7:6d4664d7fd	unconfirmed
 paper:p7:723de28119	unconfirmed
-paper:p7:9cb4c1c972	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	ionic bond	https://en.wikipedia.org/wiki/Ionic_bonding	electrostatic attraction between oppositely charged ions
-paper:p7:c98dcf597c	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	ionic bond	https://en.wikipedia.org/wiki/Ionic_bonding	electrostatic attraction between oppositely charged ions
+paper:p7:9cb4c1c972	unconfirmed
+paper:p7:c98dcf597c	unconfirmed
 paper:p7:f2db609ad6	unconfirmed
 paper:p8:401bbaaab8	unconfirmed
 paper:p8:5b5a1cc66f	unconfirmed
-paper:p8:64365aa656	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	limiting	https://en.wikipedia.org/wiki/Limiting_reagent	Limiting reagent
-paper:p8:7eaf2e9796	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	limiting	https://en.wikipedia.org/wiki/Limiting_reagent	Limiting reagent
-paper:p8:f82eea1c95	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	limiting	https://en.wikipedia.org/wiki/Limiting_reagent	Limiting reagent
+paper:p8:64365aa656	unconfirmed
+paper:p8:7eaf2e9796	unconfirmed
+paper:p8:f82eea1c95	unconfirmed
 paper:p9:587a8519d2	unconfirmed
 paper:p9:7793d78af0	unconfirmed
-paper:p9:dc26331134	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	mole	https://en.wikipedia.org/wiki/Mole_(unit)	6.022 140 76
+paper:p9:dc26331134	unconfirmed
 paper:p9:ddd830c8ec	unconfirmed
-paper:p9:fe39d75d69	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	mole	https://en.wikipedia.org/wiki/Mole_(unit)	6.022 140 76
+paper:p9:fe39d75d69	unconfirmed
 q:acids:05b62bf2f6	unconfirmed
 q:acids:15818757f7	unconfirmed
 q:acids:1f2eb8f252	unconfirmed
@@ -369,7 +369,7 @@ q:groups:7b575a28d3	unconfirmed
 q:groups:a11f43bd5e	unconfirmed
 q:groups:b1d20efd15	unconfirmed
 q:homesafety:3801f6f592	confirmed	https://www.hse.gov.uk/gas/domestic/co.htm	colourless, odourless, tasteless, poisonous gas	https://en.wikipedia.org/wiki/Carbon_monoxide	odorless
-q:homesafety:5b5eb83668	confirmed	https://www.nhs.uk/conditions/poisoning/	store medicines and chemicals out of reach of children	https://en.wikipedia.org/wiki/Poison_control_center	poisoning
+q:homesafety:5b5eb83668	unconfirmed
 q:homesafety:8023ae5462	unconfirmed
 q:homesafety:e3e2b928ff	unconfirmed
 q:idealgas:4623f4aa75	unconfirmed
