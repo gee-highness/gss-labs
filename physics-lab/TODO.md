@@ -62,3 +62,4 @@ No teacher has checked anything here.
 - [x] fuelpower: Where electricity comes from (9 exam questions)
 - [x] conductors: Conductors and insulators (4 exam questions)
 - [x] cells: Making a cell (4 exam questions)
+- [x] machines: Simple machines (4 exam questions)
