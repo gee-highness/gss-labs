@@ -6,3 +6,4 @@ No teacher has checked anything here.
 
 - [x] places: Place value and rounding (12 exam questions)
 - [x] operations: The four operations (17 exam questions)
+- [x] factors: Factors, multiples and primes (7 exam questions)
