@@ -1,7 +1,9 @@
 # Changelog
 
-## Chemistry Lab (unreleased)
+## Genome Lab (unreleased)
 - Conservation lab: removed a broken crocodile cytochrome c sequence; doubtful matches now say "unconfirmed".
+
+## Chemistry Lab (unreleased)
 - New app in `chemistry-lab/`: 51 labs for CAPS (Grades 4 to 12, with Technical Sciences), EGCSE 6888 chemistry and IGCSE 0620, with lessons, exam questions, practice papers, the Family tab and offline use. A formula, balancing, pH, naming and shape engine with tests. Not checked by a teacher.
 
 ## Physics Lab (unreleased)
