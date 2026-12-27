@@ -25,3 +25,4 @@ No teacher has checked anything here.
 - [x] sequences: The nth term (7 exam questions)
 - [x] series: Arithmetic and geometric series (8 exam questions)
 - [x] expressions: Algebra: letters and brackets (8 exam questions)
+- [x] factorising: Factorising and algebraic fractions (11 exam questions)
