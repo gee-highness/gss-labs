@@ -384,6 +384,40 @@
     T('Which sphere is the rock and soil?', 'Lithosphere'),
     T('Which sphere is the water?', 'Hydrosphere'),
     W('Name THREE life processes.', ['growth', 'reproduction', 'feeding', 'moving', 'excretion', 'sensing'], 3)]);
+  lesson('biomes', 'biomes', 'Biomes of southern Africa', { CAPS: 'Gr 10 biosphere to ecosystems' },
+    ['Climate, soil and slope set which plants grow.', 'In the south, north-facing slopes are warmer and drier.', 'South Africa has nine biomes. Savanna is the largest.'],
+    [['Which biome has winter rain and proteas?', 'fynbos', 'savanna', 'grassland', 'forest', 'Fynbos.'], ['Higher places are usually…', 'cooler', 'warmer', 'the same', 'wetter always', 'Air cools with height.']],
+    ['Explain why two sides of a hill can have different plants.', 'The north side gets more direct sun, so it is warmer and drier than the south side. Different plants suit each.', ['more sun on north side', 'different temperature or water']]);
+  ex('bm-10', '10', 'Biosphere to ecosystems', 'A hillside', 'A class studies a hill near Pietermaritzburg.', [
+    W('Which slope is warmer, and why?', ['north-facing', 'receives more direct sun']),
+    W('Name TWO soil factors to measure.', ['pH', 'humus', 'texture', 'water content'], 2),
+    W('Give ONE good and ONE bad effect of ecotourism.', ['jobs or money', 'damage or disturbance'])]);
+  lesson('impact', 'pollution', 'People and nature', { EGCSE: '17, 18', IGCSE: '20', CAPS: 'Gr 11 and 12 human impact' },
+    ['Farming, mining and towns remove habitats.', 'A catch bigger than fish can breed ends in collapse.', 'Alien plants are controlled by cutting, spraying or biological control.'],
+    [['Which protects young fish?', 'larger net mesh', 'smaller net mesh', 'more boats', 'no quota', 'Young fish swim through.'], ['Water hyacinth is…', 'an alien invasive plant', 'a native tree', 'a fish', 'a fertiliser', 'It chokes dams.']],
+    ['Explain one harm of monoculture.', 'One crop over a large area gives little habitat and lets pests spread fast, so more spraying is needed.', ['less habitat or variety', 'pests spread']]);
+  ex('hi-ig', 'ig', '20 Human influences on ecosystems', 'A fishery', 'Catches from a lake have fallen for ten years.', [
+    W('Suggest TWO measures to protect the fish.', ['quotas', 'mesh size', 'closed season', 'protected area'], 2),
+    W('Explain how removing trees causes flooding.', ['soil washes away', 'less water absorbed or rivers fill with silt']),
+    W('State why plastic is a problem.', ['non-biodegradable', 'harms animals'])]);
+  ex('hi-11', '11', 'Human impact', 'A dam', 'A dam is covered in water hyacinth.', [
+    W('Explain how this harms fish.', ['blocks light', 'oxygen falls']),
+    W('Compare biological and chemical control.', ['biological: chosen organism, slow', 'chemical: fast, may harm other life']),
+    W('Calculate the carbon dioxide from 100 kWh and 20 litres of petrol.', ['100 × 1 + 20 × 2.3', '146 kg'])]);
+  ex('hi-12', '12', 'Human impact (taught in Gr 11)', 'Land use', 'A region loses grazing land each year.', [
+    T('What is the name for land turning into desert?', 'Desertification'),
+    W('Name TWO causes.', ['overgrazing', 'drought', 'cutting plants'], 2),
+    W('Explain how rooibos can be used sustainably.', ['farm it or limit harvest', 'share benefits'])]);
+  ex('hi-egb', '45', 'Biodiversity', 'A new housing estate', 'Wetland is filled in for houses.', [
+    W('Give TWO causes of loss of biodiversity.', ['habitat change', 'alien species', 'fire', 'pollution'], 2),
+    T('What is loss of topsoil by wind or water called?', 'Soil erosion')]);
+  ex('hi-egp', '45', 'Pollution', 'City air', 'Traffic is heavy in a town.', [
+    T('Name a gas from engines that causes acid rain.', 'Oxides of nitrogen'),
+    W('Give ONE effect of acid rain.', ['harms plants or lakes or buildings'], 1),
+    W('Why is coal a non-renewable resource?', ['used faster than it forms'])]);
+  ex('hi-egc', '45', 'Conservation', 'Rhino', 'A reserve protects rhino.', [
+    W('Give TWO ways to conserve rare animals.', ['protected areas', 'anti-poaching', 'captive breeding', 'education'], 2),
+    W('Explain why captive breeding helps.', ['increases numbers', 'can return to wild'])]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

@@ -57,4 +57,53 @@
     ['Bare ground to bush', box => G.steps(box, [['Pioneers', 'Lichens and mosses are the pioneer community on bare rock. They start to make soil.'], ['Grasses', 'With more soil, grasses grow.'], ['Shrubs', 'Shrubs shade out some grasses.'], ['Climax', 'A stable climax community, such as woodland, remains until something disturbs it. From bare rock this is primary succession; after a fire or ploughed field, secondary succession.']])],
     ['Earth’s spheres and life', box => box.append(table(['Sphere', 'What it is'], [['Lithosphere', 'rock and soil'], ['Hydrosphere', 'water'], ['Atmosphere', 'air'], ['Biosphere', 'all the places where life is found']]), p('Seven life processes: movement, breathing and respiration, sensing, growth, reproduction, excretion and feeding.'))],
   ], 'Populations and living together'));
+
+  // biomes
+  const northFacingWarmer = southernHemisphere => southernHemisphere;
+  M.biomes = { northFacingWarmer };
+  lab('biomes', 'Biomes and conditions for life', 'CAPS Gr 10', body => {
+    body.append(p('A biome is a large region with its own climate, plants and animals. See what sets the conditions for life.'));
+    G.parts(body, 'bm-part', [
+      ['South African biomes', box => G.choose(box, 'bm-b', 'Biome', [['sav', 'Savanna'], ['gra', 'Grassland'], ['fyn', 'Fynbos'], ['nk', 'Nama Karoo'], ['sk', 'Succulent Karoo'], ['for', 'Forest'], ['des', 'Desert'], ['thi', 'Albany Thicket'], ['coa', 'Indian Ocean Coastal Belt']], k => {
+        const d = { sav: ['summer rain, warm', 'grass with scattered trees; the largest biome'], gra: ['summer rain, cold dry winters with frost', 'grasses; few trees'], fyn: ['winter rain, dry summers', 'proteas, ericas, restios; fires are part of its life'], nk: ['little rain, mostly summer; hot and cold', 'low shrubs and grass'], sk: ['little rain, mostly winter', 'many succulents that store water'], for: ['high rainfall all year', 'tall trees with a closed canopy; the smallest biome'], des: ['very little rain', 'few plants, adapted to drought'], thi: ['moderate rain', 'dense shrubs and spekboom'], coa: ['warm, humid, summer rain', 'grassland and forest patches along the east coast'] }[k];
+        return table(['Climate', 'Plants'], [d]); })],
+      ['Slope and height', box => {
+        const sun = shape('circle', { cx: 40, cy: 35, r: 18, fill: '#f4d03f' }), n = txt(70, 180, ''), s = txt(230, 180, '');
+        box.append(art('A hill in the southern hemisphere: the north-facing slope gets more direct sun', 340, 200, sun, shape('path', { d: 'M30 165 L170 60 L310 165 Z', fill: '#c9d8a6' }), arrow(58, 45, 108, 95), txt(44, 160, 'north side'), txt(232, 160, 'south side'), n, s));
+        n.textContent = 'warmer, drier'; s.textContent = 'cooler, wetter';
+        box.append(p('In the southern hemisphere the sun is mostly in the north. So north-facing slopes are warmer and drier. This is aspect.'), table(['Factor', 'Effect'], [['Aspect', 'which way a slope faces'], ['Slope', 'steep ground loses water and soil faster'], ['Altitude', 'higher places are cooler']]));
+        box.append(field('bm-a', 'Height above the sea (m)', 'number', 1000, { min: 0, max: 3500, step: 100 }));
+        const o = out(), run = () => o.replaceChildren(p('About ' + f(22 - 6.5 * num('bm-a') / 1000, 1) + ' °C, if it is 22 °C at sea level. Air cools about 6.5 °C for each 1000 m.')); box.append(GLH.button('Work it out', run), o); run();
+      }],
+      ['Soil and light', box => box.append(table(['Measure', 'Tool', 'Why it matters'], [['Soil pH', 'pH paper or meter', 'some plants need acid soil, such as many fynbos plants'], ['Humus (dead matter)', 'burn a dried sample and weigh', 'holds water and nutrients'], ['Texture (sand, silt, clay)', 'shake soil in water and let it settle', 'sand drains fast, clay holds water'], ['Light intensity', 'light meter', 'needed for photosynthesis'], ['Day length', 'count the hours', 'starts flowering and breeding in many species'], ['Wind', 'anemometer', 'dries plants and soil']]))],
+      ['Ecotourism', box => box.append(p('Ecotourism is travel to natural places that looks after them and helps local people.'), table(['Good', 'Risk'], [['jobs and money for conservation', 'too many visitors damage paths and disturb animals'], ['people learn to value nature', 'money may not reach local people']]))],
+    ]);
+  });
+  // impact: fish left = fish + breeding - catch
+  const nextFish = (fish, catchT, k, r) => Math.max(0, fish + r * fish * (1 - fish / k) - catchT), carbon = (kwh, litres) => kwh * 1 + litres * 2.3;
+  M.pollution = { nextFish, carbon };
+  G.deepen('pollution', body => G.parts(body, 'im2-part', [
+    ['Fish quotas', box => {
+      box.append(p('A lake holds up to 1000 tonnes of fish. Fish left = fish + breeding − catch.'), field('hi-c', 'Catch each year (tonnes)', 'number', 80, { min: 0, max: 500, step: 10 }));
+      const o = out(), cv = canvas('hi-cv', 700, 200, 'Fish in the lake over 30 years');
+      const run = () => { const c = num('hi-c'), ys = [700]; for (let t = 1; t <= 30; t++) ys.push(nextFish(ys[t - 1], c, 1000, 0.4));
+        lineChart(cv, [{ name: 'fish (tonnes)', color: C.blue, xs: ys.map((_, i) => i), ys, width: 2 }], { ymin: 0, ymax: 1000, xmax: 30, xlabel: 'years' });
+        o.replaceChildren(p(c > 100 ? 'The catch is more than the fish can ever breed (100 tonnes a year here). The stock collapses.' : 'The catch is within what the fish can breed. The stock can last.')); };
+      box.append(GLH.button('Fish for 30 years', run), o, cv, p('Ways to protect fish: catch quotas, a minimum net mesh size so young fish escape, closed seasons and protected areas.')); box._show = run; run();
+    }],
+    ['Your carbon footprint', box => {
+      box.append(p('A carbon footprint is the greenhouse gas caused by what we do.'), h('div', { class: 'row' }, field('hi-k', 'Electricity used a month (kWh)', 'number', 200, { min: 0, max: 10000, step: 10 }), field('hi-l', 'Petrol used a month (litres)', 'number', 40, { min: 0, max: 2000, step: 5 })));
+      const o = out(), run = () => { const e = num('hi-k'), l = num('hi-l'); o.replaceChildren(p('About ' + f(carbon(e, l), 0) + ' kg of carbon dioxide a month: ' + f(e, 0) + ' from electricity and ' + f(2.3 * l, 0) + ' from petrol.')); };
+      box.append(GLH.button('Add it up', run), o, note('Rounded factors for South Africa. Food, flights and goods are left out.')); run();
+    }],
+    ['Land and water', box => G.choose(box, 'hi-t', 'Problem', [['mono', 'Monoculture'], ['live', 'Intensive livestock'], ['graze', 'Overgrazing'], ['des', 'Desertification'], ['soil', 'Soil erosion and flooding'], ['fire', 'Habitat loss and wild fires'], ['water', 'Boreholes and aquifers'], ['heat', 'Thermal pollution'], ['waste', 'Food waste and food security']], k => p({
+      mono: 'Growing one crop over a large area. It loses wild varieties and habitat, uses up the same minerals and lets pests spread. Fewer varieties means a smaller gene pool to breed from.', live: 'Many animals in little space give cheap food. Disease spreads fast, waste pollutes water and antibiotics may be overused.',
+      graze: 'Too many animals eat the plants faster than they grow. Soil is left bare.', des: 'Land turns into desert through drought, overgrazing and cutting down plants.', soil: 'With no roots to hold it, wind and water carry topsoil away. Silt fills rivers and floods are worse. Heavy use of fertiliser does not replace lost topsoil.',
+      fire: 'Habitat destruction for farms, mines and towns is a main cause of lost species. Wild fires that are too frequent or too hot also destroy habitat.', water: 'An aquifer is rock that holds water underground. If boreholes pump faster than rain refills it, the water level drops and wells run dry.',
+      heat: 'Warm water from power stations holds less oxygen, so fish and other life suffer.', waste: 'Much food is lost on farms, in shops and at home. Food security means everyone has enough safe food all the time. Wasting less helps.' }[k]))],
+    ['Air and waste', box => box.append(table(['Matter', 'Facts'], [['Oxides of nitrogen', 'from engines and power stations; cause acid rain and breathing problems'], ['Ozone layer', 'high up, it blocks harmful ultraviolet light; CFC gases damaged it. This is not the cause of global warming'], ['Plastic', 'non-biodegradable: decomposers cannot break it down, so it harms animals and water'], ['Non-renewable resources', 'coal, oil and gas run out; reduce, reuse and recycle'], ['Solid waste: landfill and dumpsites', 'a lined, covered landfill stops liquids reaching groundwater; open dumpsites spread disease and fumes']]))],
+    ['Alien plants and useful plants', box => box.append(p('Alien invasive plants are brought from elsewhere and spread. Water hyacinth (Eichhornia) covers dams, cuts off light and oxygen, and blocks pumps.'), table(['Control', 'How', 'Weak point'], [['Mechanical', 'pull or cut', 'hard work; regrows'], ['Chemical', 'spray weed killer', 'can harm other life'], ['Biological control', 'release a chosen insect or fungus that eats only that plant', 'slow; needs careful testing']]),
+      p('Rooibos, devil’s claw, hoodia and the African potato are South African plants that people use. To keep using them sustainably: harvest only part, farm them, issue permits and share the benefits with the people who hold the knowledge. No health claims are made here.'))],
+    ['Saving species', box => box.append(table(['Method', 'What it does'], [['Protected areas', 'keep habitats'], ['Anti-poaching work', 'stops illegal hunting of animals such as rhino'], ['Captive breeding', 'zoos and centres breed rare animals to return them to the wild'], ['Artificial insemination and IVF', 'breed animals that cannot mate, and keep more genes'], ['Seed banks', 'store seeds'], ['Education', 'people who understand a problem help to solve it']]))],
+  ], 'People and the planet'));
 })();

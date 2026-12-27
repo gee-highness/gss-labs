@@ -93,16 +93,11 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `biomes` Biomes and conditions for life (new)
 
-- C10 Biosphere to ecosystems: Karoo; soil pH, humus, texture; light and day length; ecotourism
+- Nothing left: every point is in the app.
 
 ## `impact` Human impact and conservation (with `pollution`)
 
-- IG 20 Human influences on ecosystems: monoculture; intensive livestock; habitat destruction; non-biodegradable plastic; fish stocks: quotas, mesh, closed seasons; captive breeding
-- EG Biodiversity: habitat change; wild fires; soil erosion
-- EG Pollution: oxides of nitrogen
-- EG Conservation: non-renewable resources; captive breeding; education
-- C11 Human impact: carbon footprint; desertification; ozone; boreholes and aquifers; thermal pollution; Eichhornia (water hyacinth); monoculture; fertilisers and topsoil; loss of wild varieties; food wastage; overgrazing; alien plant control; devil's claw; rooibos; African potato and hoodia; landfill and dumpsites
-- C12 Human impact (taught in Gr 11): ozone; desertification; food security; monoculture; overgrazing; indigenous plants used sustainably; solid waste
+- Nothing left: every point is in the app.
 
 ## `classifydeep` Sorting living things (with `classify`, `animals`, `parts`, `habitats`)
 

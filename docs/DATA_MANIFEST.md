@@ -66,3 +66,7 @@ Textbook-level facts, rounded. A subject teacher has not checked them.
 | Lab | Figures | Source |
 |---|---|---|
 | The journey of a meal | Best pH: pepsin about 2, amylase and maltase about 7, trypsin and lipase about 8 | Worthington Biochemical, "Effects of pH"; NCBI Bookshelf NBK544242; values differ a little between sources |
+| Human impact and conservation | Electricity about 1 kg CO2 per kWh; petrol about 2.3 kg CO2 per litre | DFFE (South Africa) Grid Emission Factors Report 2023; petrol from IPCC 2006 default factor |
+| Biomes and conditions for life | Biome names; savanna is the largest biome in South Africa | South African National Biodiversity Institute vegetation map (Mucina and Rutherford) |
+| Human reproduction in full | Male circumcision lowers female-to-male HIV risk by about 60% | World Health Organization fact sheet |
+| Body labs | Heart rate, breathed air, kidney filtrate, eye depth, energy and food figures | OpenStax, Anatomy and Physiology 2e; standard school values, rounded |

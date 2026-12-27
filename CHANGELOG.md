@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New lab on biomes; human impact and conservation in depth.
 - Populations: growth curves, mark-recapture, relationships, succession.
 - Food webs, pyramids, cycles and threats.
 - Plant responses: klinostat, auxin and apical dominance, hormones in farming, defences.

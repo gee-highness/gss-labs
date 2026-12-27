@@ -83,6 +83,7 @@
     nerves: [['The central nervous system is the…', ['brain and spinal cord', 'nerves in the arms', 'heart and lungs', 'eyes and ears']], ['At a synapse the signal crosses the gap as a…', ['chemical', 'spark of electricity', 'sound wave', 'muscle pull']]],
     eyeear: [['For a near object the lens becomes…', ['fatter', 'thinner', 'flat', 'cloudy']], ['The ossicles are in the…', ['middle ear', 'outer ear', 'inner ear', 'brain']]],
     bodysystems: [['Which system takes in oxygen?', ['respiratory', 'digestive', 'excretory', 'reproductive']], ['The pancreas makes digestive juice and…', ['hormones', 'blood cells', 'urine', 'bones']]],
+    biomes: [['In South Africa the warmer slope usually faces…', ['north', 'south', 'down', 'the sea']], ['The largest biome in South Africa is…', ['savanna', 'forest', 'desert', 'fynbos']]],
   });
   root.GL_CHECKPOINTS = Q; if (typeof module !== 'undefined') module.exports = Q;
 })(typeof window !== 'undefined' ? window : globalThis);

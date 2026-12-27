@@ -39,8 +39,8 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 ### Wave 3: ecology and human impact
 - [x] `foodwebdeep` Food webs, pyramids and cycles (with `foodweb`, `foodchain`, `ecosystem`)
 - [x] `populationdeep` Populations and living together (with `population`)
-- [ ] `biomes` Biomes and conditions for life (new)
-- [ ] `impact` Human impact and conservation (with `pollution`)
+- [x] `biomes` Biomes and conditions for life (new)
+- [x] `impact` Human impact and conservation (with `pollution`)
 
 ### Wave 4: diversity, genes and evolution
 - [ ] `classifydeep` Sorting living things (with `classify`, `animals`, `parts`, `habitats`)
