@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Hormones, balance and drugs: glands, feedback, skin temperature control, diabetes, drugs.
 - New lab: the eye and the ear.
 - Kidney and nephron detail; new lab on nerves, synapses and the brain.
 - Breathing: airways, muscles and pressure, gas tests, surface to volume, stages of respiration, lung disease.

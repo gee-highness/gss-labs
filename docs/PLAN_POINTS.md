@@ -37,21 +37,17 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `hormonesdeep` Hormones, balance and drugs (with `control`)
 
-- IG 14 Coordination and response: set point; Type 1 diabetes; hair erector muscles; vasodilation and vasoconstriction; arterioles
-- IG 15 Drugs: drug definition; MRSA
-- EG Hormones, tropisms, nerves, homeostasis, drugs: target organ; vasoconstriction; Type 1 and Type 2 diabetes; drug definition; paracetamol; solvents and glue; performance-enhancing drugs
-- C12 Endocrine system: prolactin; gigantism and dwarfism; hyperthyroidism
-- C12 Homeostasis: internal environment; thermoregulation; vasoconstriction
+- Nothing left: every point is in the app.
 
 ## `humanrepro` Human reproduction in full (with `reproduction`, `vertrepro`)
 
-- IG 16 Reproduction: scrotum; sperm duct; prostate gland; cervix; acrosome; umbilical cord; puberty
-- EG Reproduction, birth control, HIV and STIs: sperm and ovum adaptations; puberty; ante-natal care; stages of birth; rhythm and withdrawal; spermicide; pill, injection, implant; vasectomy; artificial insemination; surrogacy; fertility drugs; gonorrhoea; male circumcision; mother to child transmission
-- C7 Sexual reproduction: puberty; contraception
-- C9 Human reproduction: puberty; secondary sexual characteristics; scrotum; sperm duct; 40 weeks; contraceptives
+- IG 16 Reproduction: scrotum; sperm duct; prostate gland; cervix; acrosome; umbilical cord
+- EG Reproduction, birth control, HIV and STIs: sperm and ovum adaptations; ante-natal care; stages of birth; rhythm and withdrawal; spermicide; pill, injection, implant; vasectomy; artificial insemination; surrogacy; fertility drugs; gonorrhoea; male circumcision; mother to child transmission
+- C7 Sexual reproduction: contraception
+- C9 Human reproduction: secondary sexual characteristics; scrotum; sperm duct; 40 weeks; contraceptives
 - C12 Meiosis: gametogenesis
 - C12 Reproduction in vertebrates: internal fertilisation
-- C12 Human reproduction: prostate gland; epididymis; puberty; spermatogenesis; oogenesis; Graafian follicle; corpus luteum; zygote to blastocyst; gestation; umbilical cord; amnion and chorion; contraception
+- C12 Human reproduction: prostate gland; epididymis; spermatogenesis; oogenesis; Graafian follicle; corpus luteum; zygote to blastocyst; gestation; umbilical cord; amnion and chorion; contraception
 
 ## `skeletondeep` Skeleton, joints and movement (with `skeleton`, `bones`)
 

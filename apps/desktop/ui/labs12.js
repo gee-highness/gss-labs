@@ -390,4 +390,36 @@
         deaf: 'Deafness can come from wax, a damaged eardrum, stiff ossicles, or damaged hair cells or nerve. Loud noise damages hair cells for good, so protect your ears. Hearing aids, implants and sign language all help people communicate.' }[k]))],
     ]);
   });
+
+  // hormonesdeep: negative feedback pushes back harder the further a value is from its set point
+  const correction = (value, set) => -(value - set);
+  window.GL_MODELS.control = { correction };
+  G.deepen('control', body => G.parts(body, 'hm-part', [
+    ['Glands and hormones', box => G.choose(box, 'hm-g', 'Gland', [['pit', 'Pituitary'], ['thy', 'Thyroid'], ['adr', 'Adrenal'], ['pan', 'Pancreas'], ['tes', 'Testes'], ['ova', 'Ovaries']], k => {
+      const d = { pit: ['growth hormone, TSH, FSH, LH, ADH (stored there), prolactin', 'bones, thyroid, sex organs, kidneys, breasts', 'Too much growth hormone in childhood causes gigantism; too little causes dwarfism. Prolactin makes the breasts produce milk.'], thy: ['thyroxin', 'most cells', 'Sets the speed of metabolism. Too little (hypothyroidism) causes tiredness and weight gain. Too much (hyperthyroidism) causes weight loss and a fast heart.'], adr: ['adrenaline', 'heart, liver, muscles', 'Prepares the body for action: faster heart and breathing, more glucose in the blood.'], pan: ['insulin and glucagon', 'liver and muscles', 'They keep blood glucose steady.'], tes: ['testosterone', 'many tissues', 'Causes male changes at puberty.'], ova: ['oestrogen and progesterone', 'uterus, breasts', 'Cause female changes at puberty and control the menstrual cycle.'] }[k];
+      return [table(['Hormones', 'Target organs'], [[d[0], d[1]]]), p(d[2]), note('A hormone is a chemical made by a gland, carried in the blood, that changes what a target organ does.')];
+    })],
+    ['Feedback', box => {
+      box.append(p('The internal environment is the fluid round the cells. Homeostasis keeps it near a set point. Negative feedback pushes a value back towards the set point.'));
+      G.choose(box, 'hm-f', 'What has changed?', [['th+', 'Thyroxin above normal'], ['th-', 'Thyroxin below normal'], ['g+', 'Blood glucose above normal'], ['g-', 'Blood glucose below normal']], k => p({
+        'th+': 'The pituitary releases less TSH. The thyroid is told to make less thyroxin, so the level falls back.', 'th-': 'The pituitary releases more TSH. The thyroid makes more thyroxin, so the level rises back.',
+        'g+': 'The pancreas releases insulin. The liver and muscles take glucose in and store it as glycogen.', 'g-': 'The pancreas releases glucagon. The liver breaks glycogen down to glucose.' }[k]));
+    }],
+    ['Warm and cold', box => {
+      box.append(field('hm-t', 'Core body temperature (°C)', 'number', 37, { min: 33, max: 42, step: 0.1 }));
+      const o = out(), run = () => { const t = num('hm-t'), c = correction(t, 37), hot = c < -0.3, cold = c > 0.3;
+        o.replaceChildren(table(['Part of the skin', 'What it does'], [['Arterioles', hot ? 'widen (vasodilation): more blood near the surface' : cold ? 'narrow (vasoconstriction): less blood near the surface' : 'stay about the same'], ['Sweat glands', hot ? 'make more sweat, which cools as it evaporates' : cold ? 'make very little sweat' : 'make a little sweat'], ['Hair erector muscles', cold ? 'contract: hairs stand up' : 'relaxed: hairs lie flat'], ['Muscles', cold ? 'shiver to release heat' : 'no shivering']]),
+          p(t >= 40 || t <= 35 ? 'This is an emergency: the body cannot cope. Get medical help.' : hot ? 'Too hot: the body loses more heat.' : cold ? 'Too cold: the body saves and makes heat.' : 'Close to the set point of about 37 °C.')); };
+      box.append(GLH.button('Check the skin', run), o, p('This is thermoregulation. The hypothalamus in the brain is the control centre. Arterioles change width; capillaries do not move up or down.')); run();
+    }],
+    ['Diabetes', box => box.append(table(['', 'Type 1', 'Type 2'], [['Cause', 'the body’s defences destroy the cells that make insulin', 'cells stop responding well to insulin'], ['Usually starts', 'in childhood or youth', 'in adults, and more in young people now'], ['Linked to', 'genes and the immune system, not sugar eating', 'genes, excess body fat, little exercise, age'], ['Treatment', 'insulin injections, food planning, exercise', 'food, exercise, tablets, sometimes insulin']]), note('For learning only.'))],
+    ['Drugs', box => {
+      box.append(p('A drug is any substance taken into the body that changes or affects the chemical reactions in the body.'));
+      G.choose(box, 'hm-d', 'Drug', [['ab', 'Antibiotics'], ['para', 'Paracetamol'], ['alc', 'Alcohol'], ['tob', 'Tobacco'], ['can', 'Cannabis (dagga)'], ['solv', 'Solvents and glue'], ['her', 'Heroin'], ['perf', 'Performance-enhancing drugs']], k => p({
+        ab: 'Antibiotics kill bacteria or stop them growing. They do not work on viruses. Using them when not needed lets resistant bacteria such as MRSA spread.', para: 'Paracetamol eases pain and lowers fever. Too much damages the liver and can kill. Follow the pack and ask a health worker.',
+        alc: 'Alcohol slows the brain: slow reactions, poor judgement. Heavy use damages the liver and can harm an unborn baby.', tob: 'Nicotine is addictive. Smoke causes lung disease, cancer and heart disease.', can: 'Cannabis changes mood, memory and reaction time. It can harm mental health, more so in young people.',
+        solv: 'Breathing in fumes from glue or solvents can damage the brain, liver and lungs, and can kill suddenly.', her: 'Heroin is very addictive. An overdose stops breathing. Shared needles spread HIV and hepatitis.', perf: 'Some athletes use drugs such as anabolic steroids to build muscle. They are banned in sport and can harm the heart, liver and hormones.' }[k]));
+      box.append(p('If you or someone you know needs help with drugs, tell a trusted adult, a counsellor or a clinic.'));
+    }],
+  ], 'Hormones, balance and drugs'));
 })();

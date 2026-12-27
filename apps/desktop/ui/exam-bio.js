@@ -156,6 +156,22 @@
     W('Describe and explain the pupil reflex.', ['circular muscles contract / pupil gets smaller', 'protects the retina']),
     W('Suggest why it is difficult to see colour at dusk.', ['cones need bright light', 'rods do not see colour']),
     T('Name the part of the eye that controls how much light enters.', 'Iris')]);
+  lesson('hormonesdeep', 'control', 'Hormones, balance and drugs', { EGCSE: '11', IGCSE: '14, 15', CAPS: 'Gr 12 endocrine system and homeostasis' },
+    ['A hormone is carried in the blood to a target organ.', 'Negative feedback brings a value back to its set point.', 'Arterioles widen to lose heat and narrow to save it.'],
+    [['Which gland makes TSH?', 'pituitary', 'thyroid', 'adrenal', 'pancreas', 'TSH acts on the thyroid.'], ['In the cold, skin arterioles…', 'narrow', 'widen', 'move deeper', 'burst', 'Less blood near the surface.']],
+    ['Explain how the body lowers a high blood glucose level.', 'The pancreas releases insulin. The liver and muscles take in glucose and store it as glycogen. So the level falls back to the set point.', ['insulin', 'liver or muscles store glycogen', 'back to set point']]);
+  ex('hm-12', '12', 'Endocrine system and homeostasis', 'Thyroxin', 'A graph shows thyroxin and TSH levels.', [
+    W('Explain what happens when the thyroxin level is too low.', ['pituitary releases more TSH', 'thyroid makes more thyroxin', 'negative feedback']),
+    W('Name the condition caused by too much growth hormone in childhood.', ['gigantism']),
+    W('Describe TWO skin changes on a hot day.', ['vasodilation', 'more sweating', 'hairs lie flat'], 2)]);
+  ex('hm-ig', 'ig', '15 Drugs', 'Medicines', 'A patient with a cold asks for antibiotics.', [
+    W('Define the term drug.', ['substance taken into the body', 'changes chemical reactions']),
+    W('Explain why antibiotics are not given for a cold.', ['a cold is caused by a virus', 'antibiotics do not work on viruses']),
+    W('Explain how MRSA can arise.', ['resistant bacteria survive antibiotics', 'they reproduce and spread'])]);
+  ex('hm-eg', '45', 'Hormones, tropisms, nerves, homeostasis, drugs', 'Diabetes', 'Two people have diabetes.', [
+    W('Distinguish between Type 1 and Type 2 diabetes.', ['Type 1: little or no insulin made', 'Type 2: cells respond poorly to insulin']),
+    T('What is the organ a hormone acts on called?', 'Target organ'),
+    W('Give ONE harmful effect of sniffing glue and ONE of heroin.', ['glue: brain or organ damage', 'heroin: addiction or stops breathing'])]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

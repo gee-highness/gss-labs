@@ -21,7 +21,7 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [x] `kidneydeep` Kidney and nephron (with `kidney`)
 - [x] `nerves` Nerves, synapses and the brain (new, with `control`)
 - [x] `eyeear` The eye and the ear (new, with `senses`)
-- [ ] `hormonesdeep` Hormones, balance and drugs (with `control`)
+- [x] `hormonesdeep` Hormones, balance and drugs (with `control`)
 - [ ] `humanrepro` Human reproduction in full (with `reproduction`, `vertrepro`)
 - [ ] `skeletondeep` Skeleton, joints and movement (with `skeleton`, `bones`)
 - [ ] `bodysystems` Body systems at a glance (new, Grade 9)
