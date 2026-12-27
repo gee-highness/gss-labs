@@ -89,13 +89,11 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `populationdeep` Populations and living together (with `population`)
 
-- IG 19 Organisms and their environment: lag phase; exponential phase; stationary phase; death phase; sigmoid curve
-- C7 Biosphere: lithosphere; hydrosphere; seven life processes
-- C11 Population ecology: births, deaths, immigration, emigration; logistic growth; geometric growth; culling; interspecific competition; intraspecific competition; competitive exclusion; resource partitioning; mutualism; commensalism; primary and secondary succession; pioneer and climax community; human exponential growth
+- Nothing left: every point is in the app.
 
 ## `biomes` Biomes and conditions for life (new)
 
-- C10 Biosphere to ecosystems: hydrosphere, lithosphere, atmosphere; Karoo; soil pH, humus, texture; light and day length; ecotourism
+- C10 Biosphere to ecosystems: Karoo; soil pH, humus, texture; light and day length; ecotourism
 
 ## `impact` Human impact and conservation (with `pollution`)
 

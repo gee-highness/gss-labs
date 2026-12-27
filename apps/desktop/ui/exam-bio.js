@@ -368,6 +368,22 @@
     T('What goes back into the soil when it rots?', 'Nutrients'),
     W('Name TWO things that help it rot.', ['fungi', 'bacteria or germs', 'worms or insects'], 2),
     W('Name ONE threat to a forest.', ['fire', 'cutting trees', 'drought'], 1)]);
+  lesson('populationdeep', 'population', 'How populations grow', { IGCSE: '19', CAPS: 'Gr 11 population ecology' },
+    ['Births, deaths, immigration and emigration change numbers.', 'Logistic growth levels off at the carrying capacity.', 'Species compete, help, use or eat each other.'],
+    [['In the stationary phase…', 'births equal deaths', 'there are no births', 'all die', 'growth is fastest', 'The numbers stay level.'], ['Both gain in…', 'mutualism', 'parasitism', 'predation', 'competition', 'Both benefit.']],
+    ['Explain why growth slows as a population gets big.', 'Food, space and light run short and waste builds up, so deaths rise and births fall.', ['resources run short', 'deaths rise or births fall']]);
+  ex('po-11', '11', 'Population ecology', 'Counting tortoises', 'A student marks 40 tortoises, later catches 50, of which 10 are marked.', [
+    W('Estimate the population.', ['40 × 50 ÷ 10', '200']),
+    W('Give TWO things this method assumes.', ['marks do not come off', 'marked mix back in', 'no births, deaths or migration'], 2),
+    W('Explain competitive exclusion.', ['two species with the same niche', 'one is pushed out'])]);
+  ex('po-ig', 'ig', '19 Organisms and their environment', 'Bacteria in a flask', 'The number of bacteria is plotted over time.', [
+    W('Name the four phases of the curve.', ['lag', 'exponential', 'stationary', 'death'], 4),
+    W('Explain the death phase.', ['food used up', 'toxic waste builds up']),
+    T('What shape is the curve before the death phase?', 'Sigmoid or S-shaped')]);
+  ex('po-7', '7', 'Biosphere', 'Earth', 'A picture shows rock, a lake, air and animals.', [
+    T('Which sphere is the rock and soil?', 'Lithosphere'),
+    T('Which sphere is the water?', 'Hydrosphere'),
+    W('Name THREE life processes.', ['growth', 'reproduction', 'feeding', 'moving', 'excretion', 'sensing'], 3)]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

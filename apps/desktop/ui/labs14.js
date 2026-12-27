@@ -32,4 +32,29 @@
   ], 'Webs, pyramids and cycles'));
   G.deepen('foodchain', body => G.parts(body, 'fn-part', [['What animals eat', box => box.append(table(['Name', 'Eats', 'Example'], [['Herbivore', 'plants', 'cow'], ['Carnivore', 'animals', 'lion'], ['Omnivore', 'both', 'pig']]))]], 'Eaters'));
   G.deepen('ecosystem', body => G.parts(body, 'ec-part', [['Back to the soil', box => box.append(p('Leaves fall and animals die. Worms, fungi and germs break them down.'), p('Then the nutrients go back into the soil. New plants use them.'))], ['Threats', box => box.append(p('A threat is something that can harm a place.'), G.list(['Fire.', 'No rain.', 'Dirty water.', 'Cutting down too many trees.', 'Hunting too many animals.']))]], 'Look after it'));
+
+  // populationdeep
+  const logistic = (r, n, k) => r * n * (1 - n / k), markRecapture = (first, second, marked) => first * second / marked;
+  M.population = { logistic, markRecapture };
+  G.deepen('population', body => G.parts(body, 'po-part', [
+    ['Growth to a limit', box => {
+      box.append(p('Numbers change with births, deaths, immigration (moving in) and emigration (moving out).'), h('div', { class: 'row' }, field('po-r', 'Growth rate r', 'number', 0.5, { min: 0, max: 1, step: 0.05 }), field('po-k', 'Carrying capacity K', 'number', 1000, { min: 100, max: 100000, step: 100 }), field('po-n', 'Starting number', 'number', 10, { min: 0, max: 100000, step: 10 })));
+      const o = out(), cv = canvas('po-cv', 700, 220, 'Logistic and geometric growth over time');
+      const run = () => { const r = num('po-r'), k = num('po-k'), n0 = num('po-n'), xs = Array.from({ length: 31 }, (_, i) => i), lg = [n0], ge = [n0];
+        for (let t = 1; t <= 30; t++) { lg.push(Math.max(0, lg[t - 1] + logistic(r, lg[t - 1], k))); ge.push(ge[t - 1] * (1 + r)); }
+        lineChart(cv, [{ name: 'with limits (logistic)', color: C.blue, xs, ys: lg, width: 2 }, { name: 'no limits (geometric)', color: C.red, xs, ys: ge, width: 2 }], { ymin: 0, ymax: Math.max(k * 1.4, n0 * 1.1), xmax: 30, xlabel: 'time' });
+        o.replaceChildren(p(n0 === 0 ? 'With no organisms there is no growth.' : 'Logistic growth is fastest at half of K (' + f(k / 2, 0) + '), at ' + f(logistic(r, k / 2, k), 0) + ' per time step. It levels off near ' + f(k, 0) + '.')); };
+      box.append(GLH.button('Grow', run), o, cv, table(['Phase', 'What happens'], [['Lag phase', 'slow start while organisms adjust'], ['Exponential phase', 'doubling: births far above deaths'], ['Stationary phase', 'births equal deaths'], ['Death phase', 'deaths above births']]), p('The S-shaped curve is a sigmoid curve. The J-shaped curve is geometric or exponential growth. The human population grew roughly exponentially for a long time, and its growth rate is now slowing.')); box._show = run; run();
+    }],
+    ['Counting animals', box => {
+      box.append(p('Mark-recapture: catch and mark some, let them go, then catch again.'), h('div', { class: 'row' }, field('po-a', 'First catch, all marked', 'number', 40, { min: 0, max: 10000, step: 1 }), field('po-b', 'Second catch', 'number', 50, { min: 0, max: 10000, step: 1 }), field('po-c', 'Marked in second catch', 'number', 10, { min: 0, max: 10000, step: 1 })));
+      const o = out(), run = () => { const a = num('po-a'), b = num('po-b'), c = num('po-c'); o.replaceChildren(p(c === 0 ? 'No marked animals came back, so no estimate can be made. Catch more.' : c > a || c > b ? 'The marked number cannot be bigger than either catch. Check the numbers.' : 'Estimate: ' + a + ' × ' + b + ' ÷ ' + c + ' = ' + f(markRecapture(a, b, c), 0) + ' animals.')); };
+      box.append(GLH.button('Estimate', run), o, note('For plants and slow animals, count in quadrats placed at random.')); run();
+    }],
+    ['Living together', box => G.choose(box, 'po-i', 'Relationship', [['inter', 'Interspecific competition'], ['intra', 'Intraspecific competition'], ['excl', 'Competitive exclusion'], ['part', 'Resource partitioning'], ['mut', 'Mutualism'], ['com', 'Commensalism'], ['par', 'Parasitism'], ['pred', 'Predator and prey'], ['cull', 'Culling']], k => p({
+      inter: 'Between different species, such as lions and hyenas competing for meat.', intra: 'Within one species, such as two male impala competing for mates.', excl: 'Two species needing exactly the same things cannot both stay: one wins.', part: 'Species share by using different parts, such as birds feeding high and low in one tree.',
+      mut: 'Both gain: a bee gets nectar and the flower is pollinated.', com: 'One gains and the other is not affected: a bird nesting in a tree.', par: 'One gains and the other is harmed: a tick on a cow.', pred: 'Prey numbers rise, predators follow; then prey fall and predators follow them down, in cycles.', cull: 'Culling is killing some animals on purpose to protect the habitat. For: stops damage and starvation. Against: kills healthy animals and breaks up families; other methods include moving animals or birth control.' }[k]))],
+    ['Bare ground to bush', box => G.steps(box, [['Pioneers', 'Lichens and mosses are the pioneer community on bare rock. They start to make soil.'], ['Grasses', 'With more soil, grasses grow.'], ['Shrubs', 'Shrubs shade out some grasses.'], ['Climax', 'A stable climax community, such as woodland, remains until something disturbs it. From bare rock this is primary succession; after a fire or ploughed field, secondary succession.']])],
+    ['Earth’s spheres and life', box => box.append(table(['Sphere', 'What it is'], [['Lithosphere', 'rock and soil'], ['Hydrosphere', 'water'], ['Atmosphere', 'air'], ['Biosphere', 'all the places where life is found']]), p('Seven life processes: movement, breathing and respiration, sensing, growth, reproduction, excretion and feeding.'))],
+  ], 'Populations and living together'));
 })();
