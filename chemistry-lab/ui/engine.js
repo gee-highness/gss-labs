@@ -84,6 +84,7 @@
 
   // ---------- one lab on screen ----------
   CL.values = (d, raw) => Object.fromEntries(d.in.map(([k, , def]) => [k, raw && k in raw ? raw[k] : Array.isArray(def) ? def[0] : def]));
+  const GHS = ['', 'Explosive', 'Flammable', 'Oxidiser', 'Gas under pressure', 'Corrosive', 'Toxic', 'Harmful or irritant', 'Health hazard', 'Harms water life'];
   function build(d, body) {
     const { h, field, num, val, table, out, C } = root.GLH, box = out(), id = k => 'in-' + d.id + '-' + k;
     const fields = d.in.map(([k, label, def, min, max, step]) => Array.isArray(def) ? field(id(k), label, 'select', def[0], { options: def.map(v => [v, v]) }) : typeof def === 'string' ? field(id(k), label, 'text', def, { size: 24 }) : field(id(k), label, 'number', def, { min, max, step: step || 1 }));
@@ -99,7 +100,7 @@
         if (r.table) box.append(h('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Table of values' }, table(r.table.head, r.table.rows)));
       } catch (e) { box.append(h('div', { class: 'err', text: e.message })); }
     };
-    body.append(h('p', { text: d.about }), ...(d.safety ? [h('p', { class: 'note', text: 'Safety: ' + d.safety })] : []), h('form', { class: 'row', novalidate: true, onsubmit: e => { e.preventDefault(); go(); } }, ...fields, h('button', { type: 'submit', class: 'primary', text: 'Run' })), box, ...(d.leaves ? [h('div', { class: 'note' }, h('small', { text: 'This model leaves out:' }), h('ul', {}, d.leaves.split('; ').map(t => h('li', {}, h('small', { text: t + '.' })))))] : []));
+    body.append(h('p', { text: d.about }), ...(d.safety ? [h('div', { class: 'note' }, h('p', { text: 'Safety: ' + d.safety }), ...(d.haz || []).map(n => h('p', {}, h('b', { text: n[0].toUpperCase() + n.slice(1) + ': ' }), ...(root.CL_DATA.haz[n] || []).map(c => h('span', { class: 'ghs', text: GHS[c] + ' (GHS0' + c + ')' })))), d.haz ? h('p', {}, h('small', { text: 'Hazard signs are for the pure or concentrated substance. A dilute school solution is less hazardous, but still needs eye protection.' })) : null)] : []), h('form', { class: 'row', novalidate: true, onsubmit: e => { e.preventDefault(); go(); } }, ...fields, h('button', { type: 'submit', class: 'primary', text: 'Run' })), box, ...(d.leaves ? [h('div', { class: 'note' }, h('small', { text: 'This model leaves out:' }), h('ul', {}, d.leaves.split('; ').map(t => h('li', {}, h('small', { text: t + '.' })))))] : []));
     // d.only = { field: [choices] }: show a field only when the lab's first choice list is on one of them
     if (d.only) { const pick = fields[0].querySelector('select'), show = () => d.in.forEach(([k], i) => { if (d.only[k]) fields[i].hidden = !d.only[k].includes(pick.value); }); pick.addEventListener('change', () => { show(); go(); }); show(); }
     go();

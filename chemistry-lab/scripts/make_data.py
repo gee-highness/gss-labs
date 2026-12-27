@@ -23,8 +23,11 @@ for z in sorted(mass):
     sym, name, A = mass[z]; r = pc.get(z, {}); en = wen.get(sym)
     if r and num(r, 'Electronegativity') is not None and en is not None and abs(num(r, 'Electronegativity') - en) > 0.05: diff.append((sym, en, num(r, 'Electronegativity')))
     rows.append([z, sym, name, A, en, num(r, 'IonizationEnergy'), num(r, 'AtomicRadius'), r.get('StandardState') or None, num(r, 'MeltingPoint'), num(r, 'BoilingPoint')])
+CODE = {'Explosive': 1, 'Flammable': 2, 'Oxidizer': 3, 'Compressed Gas': 4, 'Corrosive': 5, 'Acute Toxic': 6, 'Irritant': 7, 'Health Hazard': 8, 'Environmental Hazard': 9}
+haz = {n: sorted(CODE[x] for x in v[1]) for n, v in json.load(open(d + '/ghs.json')).items() if v}
+pts = {n: [v.get('bp'), v.get('mp')] for n, v in json.load(open(d + '/nist.json')).items() if v}
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ui', 'data.js')
 open(out, 'w').write('// Made by scripts/make_data.py; sources are listed there and in docs/SOURCES.md (read 27 December 2026). Never edit by hand.\n'
   '// [Z, symbol, name, abridged standard atomic weight, Pauling electronegativity, ionisation energy eV, radius pm, state, melting K, boiling K]\n'
-  '(function (root) { root.CL_DATA = { el: ' + json.dumps(rows, separators=(',', ':')) + ' }; })(typeof window !== "undefined" ? window : globalThis);\n')
+  '(function (root) { root.CL_DATA = { el: ' + json.dumps(rows, separators=(',', ':')) + ', haz: ' + json.dumps(haz, separators=(',', ':')) + ', pts: ' + json.dumps(pts, separators=(',', ':')) + ' }; })(typeof window !== "undefined" ? window : globalThis);\n')
 print(len(rows), 'elements,', len(wen), 'electronegativities, PubChem', len(pc), 'disagreements', diff)
