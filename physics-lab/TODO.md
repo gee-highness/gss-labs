@@ -20,7 +20,7 @@ No teacher has checked anything here.
 - [ ] Lab drawings are simple; no dragging on drawings. Tech Sciences is not in the course picker (the shared picker has no Technical Sciences choice).
 - [ ] IGCSE papers do not split Core from Extended. Papers repeat some questions between versions.
 - [ ] Typed answers are marked only for numbers, simple algebra and short words.
-- [ ] Questions are short and more recall than the real exams; long structured questions are few.
+- [~] Longer structured questions: 16 added (Grades 10 to 12, EGCSE, IGCSE); still fewer than the real exams
 - [ ] Installers: GitHub built Windows, Linux and Android on 27 December 2026. macOS was not built (no runner was free): re-run the "Physics Lab release" workflow. None has been run on a device.
 
 ## Built labs

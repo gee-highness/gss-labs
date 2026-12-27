@@ -1,5 +1,8 @@
 # Changelog
 
+## Physics and Chemistry Labs (unreleased)
+- 24 more structured exam questions.
+
 ## Math Lab (unreleased)
 - CAPS Mathematical Literacy, Grades 10 to 12: 10 new labs and its own syllabus choice. Not checked by a teacher.
 - CAPS Technical Mathematics, Grades 10 to 12: 3 new labs, with questions shared from CAPS Mathematics. Not checked by a teacher.
@@ -27,6 +30,9 @@
 - Corrected wording about antibiotic courses and about which cells carry the same DNA.
 - Web app: Variant to Fix works for all three examples, Evolutionary Trees builds offline from built-in genes, and controls that need the desktop app are hidden.
 - Fixed the chicken cytochrome c sequence, which placed chicken further from humans than a fruit fly.
+
+## Physics and Chemistry Labs (unreleased)
+- 24 more structured exam questions.
 
 ## Math Lab (unreleased)
 

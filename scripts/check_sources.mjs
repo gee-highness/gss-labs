@@ -22,6 +22,8 @@ else {
     for (const q of l.q) items.add(`q:${l.id}:${hash(q.q + '|' + q.a)}`);
     for (const c of l.cp) items.add(`cp:${l.id}:${hash(JSON.stringify(c))}`);
   }
+  // parts of the long practice-paper questions
+  for (const x of (CL || ML || PL).extra || []) for (const p of x.parts) items.add(`paper:${x.id}:${hash(p.q + '|' + p.g.join(';'))}`);
 }
 const head = '# id\tstatus\turl\tquote\turl\tquote\n';
 const rows = existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('\t')) : [];
