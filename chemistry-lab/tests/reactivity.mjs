@@ -1,0 +1,2 @@
+export default { cases: [[{}, 'Very fast'], [{ m: 'copper', into: 'dilute acid' }, 'below hydrogen'], [{ m: 'zinc', into: 'copper(II) salt solution' }, 'pushes copper out'], [{ m: 'copper', into: 'zinc salt solution' }, 'nothing is displaced'], [{ m: 'iron', into: 'silver nitrate solution' }, 'pushes silver out']],
+  a: [{ s: 'iron' }, { s: 'sodium' }, { s: 'below' }, { s: 'hydrogen' }, { s: 'a brown coat of copper' }, { s: 'magnesium oxide' }], cp: [null, null] };
