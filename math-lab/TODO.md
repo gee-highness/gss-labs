@@ -11,3 +11,4 @@ No teacher has checked anything here.
 - [x] integers: Negative numbers (6 exam questions)
 - [x] fractions: Understanding fractions (9 exam questions)
 - [x] fracops: Calculating with fractions (9 exam questions)
+- [x] decimals: Decimals (10 exam questions)
