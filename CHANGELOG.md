@@ -4,7 +4,7 @@
 
 - New app in `math-lab/`: 58 labs for CAPS and IEB, EGCSE 6880 and IGCSE 0580, with lessons, exam questions, practice papers, the Family tab and offline use. Not checked by a teacher.
 
-## Unreleased
+## 0.0.2 (2026-12-27)
 - New detailed drawings in the biology labs and exam papers: organs, cells, plants, mitosis, enzymes, food web, skulls, life cycles and more. Parts light up as you step through.
 - Labels on wide drawings are bigger on phones, and each drawing widens itself so no label is cut off in any font.
 - Fixed controls that read the wrong box (food web, reproduction, skeleton, photosynthesis, immunity and history of life labs).

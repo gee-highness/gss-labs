@@ -1047,7 +1047,7 @@ dependencies = [
 
 [[package]]
 name = "genome-api"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "genome-core",
  "serde",
@@ -1056,14 +1056,14 @@ dependencies = [
 
 [[package]]
 name = "genome-core"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "genome-data"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "flate2",
  "genome-core",
@@ -1075,7 +1075,7 @@ dependencies = [
 
 [[package]]
 name = "genome-lab-desktop"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "genome-api",
  "genome-core",
