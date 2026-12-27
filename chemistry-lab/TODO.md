@@ -49,3 +49,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] corrosion: Rust and how to stop it (6 exam questions)
 - [x] fuels: Fuels (6 exam questions)
 - [x] air: Air and pollution (6 exam questions)
+- [x] fuelcell: Fuel cells and solar cells (6 exam questions)
