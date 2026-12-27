@@ -8,7 +8,7 @@ XLAB('animalsort', 'Sorting animals', '🐾', [
 ['R.reptiles', 'Reptiles', '🦎', [
   ['1', 'Which one is a reptile?', 'Say: never touch a snake. Move away and tell a grown-up.', '🔍', ['🐊 Crocodile*', '🐦 Bird', '🐄 Cow'], 'Crocodiles, snakes and lizards are reptiles.'],
   ['2', 'What covers a lizard?', 'Feel something with bumps and talk about scales.', '🦎', ['\uE003 Scales*', '🪶 Feathers', '🧶 Wool'], 'Reptiles have scales. Most lay eggs. They warm up in the sun.'],
-  ['3', 'A tortoise is a reptile too', 'Watch a tortoise if you see one. Leave it where it is.', '🐢', ['🏠 It has a shell*', '🪽 It has wings'], 'Its shell is part of its body.'],
+  ['3', 'What does a tortoise have?', 'Watch a tortoise if you see one. Leave it where it is.', '🐢', ['🏠 It has a shell*', '🪽 It has wings'], 'Its shell is part of its body.'],
 ]],
 ['R.wild-animals', 'Wild animals', '🦁', [
   ['1', 'Which animal is wild?', 'Explain: wild animals find their own food and home.', '🔍', ['🦁 Lion*', '🐕 Pet dog', '🐄 Cow'], 'Wild animals look after themselves.'],

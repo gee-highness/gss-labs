@@ -38,3 +38,11 @@ Other pages were found by web search and checked from the search summary only, u
 - Days, shapes, books, picture maps, transport, road rules: P CAPS.
 - Traffic keeps left in South Africa, so look right, left, right: P https://arrivealive.co.za/Pedestrian-Safety ; https://www.rtmc.co.za
 - Children in the back in a child seat; helmet: P https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries ; https://arrivealive.co.za
+
+## helpers
+- Family, school, community, manners, communication, rights, safety topics: P CAPS.
+- 112 from a cellphone in South Africa: P https://www.westerncape.gov.za/service/calling-help-emergency ; https://www.gov.za/documents/telecommunications-act-112-emergency-calls-simless-phones
+- Childline South Africa, 116: P https://www.vukuzenzele.gov.za/children-can-call-116-help (government paper) ; https://findahelpline.com/organizations/childline-south-africa
+- Flag (six colours) and anthem (five languages): P https://www.gov.za/about-sa/national-symbols/national-flag and /national-anthem
+- Children's rights: P https://www.gov.za/documents/constitution (section 28, 29) ; https://www.unicef.org/child-rights-convention
+- Safe and unsafe touch, secrets, telling: P https://www.nspcc.org.uk/keeping-children-safe/support-for-parents/pants-underwear-rule/ ; CAPS

@@ -23,7 +23,7 @@ XLAB('daysmaps', 'Days, maps and roads', '🗺️', [
   ['5', 'Where can we find books?', 'Visit a library if there is one near you.', '🔍', ['🏛️ Library*', '🚿 Shower'], 'Libraries, schools and homes have books.'],
 ]],
 ['1.picture-maps', 'Picture maps', '🗺️', [
-  ['1', 'Where is the school on the map?', 'Draw a picture map of your room together.', '🌳 🏠 🛣️ 🏫 🛝', ['🏫 School*', '🏠 Home', '🛝 Park'], 'A picture map shows where things are.'],
+  ['1', 'Touch the school.', 'Point to the school on the map above, then touch its picture. Draw a map of your room together.', '🌳 🏠 🛣️ 🏫 🛝', ['🏫 School*', '🏠 Home', '🛝 Park'], 'A picture map shows where things are.'],
   ['2', 'Walk from home to school', `Act it out: 3 steps along, 4 steps over. Use along, over, under, up and down.`, '🏠 🌉 🏫', ['>🏠 Start at home', '>➡️ Go along the road', '>🌉 Go over the bridge', '>⬆️ Go up the hill', '>🏫 At school'], ''],
   ['2', 'How many steps: 3 and then 4?', 'Take the steps and count aloud.', '👣', [`👣 ${XM.total([3, 4])} steps*`, '👣 2 steps'], '3 steps and 4 steps make 7.'],
   ['3', 'Red Hen drops a shoe by the tree. Where?', 'Make up a short story that moves across your drawn map.', '🏠 🌳 🏫', ['🌳 By the tree*', '🏫 At school', '🏠 At home'], 'Stories happen in places. A map shows them.'],

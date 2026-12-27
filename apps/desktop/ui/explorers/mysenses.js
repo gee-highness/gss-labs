@@ -1,8 +1,8 @@
 XLAB('mysenses', 'Me and my senses', '👀', [
 ['R.my-body', 'My body', '🧒', [
-  ['1', 'Where is your nose?', 'Ask the child to touch their own nose. Then count noses, ears and hands.', '🙂', ['👃 Nose*', '👂 Ear', '👄 Mouth'], 'You have one nose, two ears and two eyes.'],
+  ['1', 'Touch the nose.', 'The child touches the nose picture, then their own nose. Count noses, ears and hands.', '\uE004', ['👃 Nose*', '👂 Ear', '👄 Mouth'], 'You have one nose, two ears and two eyes.'],
   ['2', 'What do we walk with?', 'Ask what hands and feet help us do. Some people use wheels, and that is moving too.', '🚶', ['🦶 Feet*', '👂 Ears', '👃 Nose'], 'Feet help us stand and walk.'],
-  ['3', 'Your body is yours', 'Say: you may always say no. Private parts are what underwear covers. A doctor helps only with a grown-up you trust there.', '🧒', ['🗣️ Say no*', '🤐 Keep quiet', '✅ Let it happen'], 'Say no, move away, and tell a grown-up you trust.'],
+  ['3', 'You do not like a touch. What do you do?', 'Say: you may always say no. Private parts are what underwear covers. A doctor helps only with a grown-up you trust there.', '🧒', ['🗣️ Say no*', '🤐 Keep quiet', '✅ Let it happen'], 'Say no, move away, and tell a grown-up you trust.'],
   ['4', 'What helps your body grow?', 'Talk about food, water, sleep and play in your home.', '🧒', ['🍎 Fruit*', '💧 Water*', '😴 Sleep*', '🗑️ Rubbish'], 'Your body needs food, water, sleep and play.'],
 ]],
 ['R.sound', 'Sounds', '👂', [
@@ -23,7 +23,7 @@ XLAB('mysenses', 'Me and my senses', '👀', [
   ['2 3', 'Which one is cold?', 'Let the child feel cool and warm water that you have tested. Keep hot things away.', '✋', ['🧊 Ice*', '☕ Hot drink', '🔥 Fire'], 'Ice is cold. Hot things burn: do not touch.'],
 ]],
 ['R.taste-and-smell', 'Taste and smell', '👃', [
-  ['1 2', 'What would you taste?', 'Ask about a food they like and one that is new. A tiny taste is enough.', '👅', ['🍌 Banana', '🍋 Lemon', '🥭 Mango'], 'Foods can be sweet, sour or salty.'],
+  ['1 2', 'Which food would you try?', 'Ask about a food they like and one that is new. A tiny taste is enough.', '👅', ['🍌 Banana', '🍋 Lemon', '🥭 Mango'], 'Foods can be sweet, sour or salty.'],
   ['3', 'You find a strange bottle. What now?', 'Say: we never taste or smell something we do not know. Lock cleaners and medicines away.', '🧴', ['🧑 Call a grown-up*', '👅 Taste it', '👃 Sniff it'], 'Do not taste it. Call a grown-up.'],
   ['4 5', 'Which one smells sweet?', 'Walk around and ask where each smell comes from.', '👃', ['🌸 Flower*', '🗑️ Bin', '🧦 Old sock'], 'The smell comes from the flower.'],
 ]],
