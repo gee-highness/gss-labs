@@ -67,6 +67,24 @@
     W('Describe the part played by platelets and fibrin.', ['platelets start clotting', 'fibrinogen becomes fibrin which forms a mesh']),
     T('Name the white cells that engulf germs.', 'Phagocytes'),
     W('State TWO jobs of the lymphatic system.', ['returns tissue fluid to the blood', 'lymph nodes and lymphocytes fight germs'])]);
+  lesson('immunitydeep', 'immunity', 'Defence against disease', { EGCSE: '7.2', IGCSE: '10', CAPS: 'Gr 8 and 11 micro-organisms' },
+    ['Skin, mucus and stomach acid keep germs out.', 'Lymphocytes make antibodies that fit antigens. Memory cells make the next response faster.', 'Passive immunity gives ready-made antibodies, which do not last.'],
+    [['Antigens are found…', 'on the surface of germs', 'inside red cells only', 'in clean water', 'in stomach acid', 'They mark the germ.'], ['Which gives passive immunity?', 'antibodies in breast milk', 'a vaccine', 'having measles', 'washing hands', 'The antibodies are ready made.']],
+    ['Explain why a second infection by the same germ often causes no illness.', 'Memory cells remain after the first infection. They make the right antibodies quickly and in large amounts, so the germ is destroyed before it can cause illness.', ['memory cells', 'faster', 'more antibodies']]);
+  ex('im-ig', 'ig', '10 Diseases and immunity', 'Cholera', 'An outbreak of cholera follows a flood.', [
+    W('Explain how cholera toxin causes diarrhoea.', ['chloride ions move into the gut', 'water potential in the gut falls', 'water moves into the gut by osmosis'], 3),
+    W('Distinguish between active and passive immunity.', ['active: own lymphocytes make antibodies, memory cells', 'passive: antibodies received, no memory']),
+    T('Name a chemical in the stomach that kills germs.', 'Hydrochloric acid')]);
+  ex('im-11', '11', 'Micro-organisms', 'Useful and harmful', 'A table lists rabies, anthrax, athlete’s foot and cheese making.', [
+    W('State which is caused by a virus and which by a fungus.', ['virus: rabies', 'fungus: athlete’s foot']),
+    W('Give TWO ways microbes are useful.', ['beer or wine', 'cheese', 'bread', 'digestion or vitamins in the gut'], 2),
+    W('Bacteria double every 30 minutes. How many come from one after 3 hours?', ['6 doublings', '64'])]);
+  ex('im-8', '8', 'Micro-organisms', 'Clean hands', 'Learners wash their hands and press them on agar plates.', [
+    MC('Why wash hands before eating?', ['to remove germs', 'to warm them', 'to make food taste better', 'to cool them'], 'Germs can pass to food.'),
+    W('Name TWO of the body’s defences against germs.', ['skin', 'mucus', 'stomach acid', 'white blood cells'], 2)]);
+  ex('im-eg', '45', 'Transport, plants and humans', 'Protecting a baby', 'A new baby is breast fed and later vaccinated.', [
+    W('Name the type of immunity from breast milk and from a vaccine.', ['milk: passive', 'vaccine: active']),
+    W('Explain why the vaccine protects for longer.', ['memory cells are made', 'the body can make antibodies again quickly'])]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

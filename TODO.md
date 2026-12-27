@@ -16,7 +16,7 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [x] `digestion` The journey of a meal (new, with `diet`)
 - [x] `nutritionhealth` Diet and health (with `diet`, `healthyfood`)
 - [x] `heartdeep` Heart, blood and lymph (with `heart`)
-- [ ] `immunitydeep` Defence against disease (with `immunity`)
+- [x] `immunitydeep` Defence against disease (with `immunity`)
 - [ ] `breathing` Breathing and gas exchange (with `gasexchange`, `respiration`)
 - [ ] `kidneydeep` Kidney and nephron (with `kidney`)
 - [ ] `nerves` Nerves, synapses and the brain (new, with `control`)

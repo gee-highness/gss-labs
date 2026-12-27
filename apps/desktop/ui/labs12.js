@@ -186,4 +186,43 @@
       bypass: 'In bypass surgery a piece of blood vessel from elsewhere in the body carries blood round the blocked part.',
       valve: 'A valve that leaks or is too stiff can be replaced with a mechanical valve or one made from animal tissue.' }[k]))],
   ], 'Heart, blood and lymph'));
+
+  // immunitydeep
+  const bacteria = (hours, mins) => 2 ** (hours * 60 / mins);
+  window.GL_MODELS.immunity = { bacteria };
+  G.deepen('immunity', body => G.parts(body, 'im-part', [
+    ['How germs spread and are stopped', box => {
+      box.append(p('A transmissible disease is one that passes from one host to another. A germ that causes disease is a pathogen.'),
+        table(['Route', 'Examples'], [['Direct contact', 'touching, blood or other body fluids'], ['Indirect contact', 'infected surfaces, food, water, air, animals']]),
+        h('h4', { text: 'Send a germ into the body' }));
+      G.choose(box, 'im-way', 'Way in', [['skin', 'Through the skin'], ['nose', 'Breathed in'], ['food', 'Swallowed'], ['cut', 'Through a cut']], k => p({
+        skin: 'Unbroken skin is a tough barrier that most germs cannot cross.', nose: 'Hairs in the nose and sticky mucus trap germs. Cilia sweep the mucus up and away from the lungs.',
+        food: 'Acid in the stomach kills many germs that are swallowed.', cut: 'The blood clots to close the cut. White cells that reach the area engulf germs and make antibodies.' }[k]));
+      box.append(list(['Wash hands with soap after the toilet and before touching food.', 'Keep raw meat apart from cooked food. Cook food well and keep it cold.', 'Use clean water and get rid of waste safely.', 'These habits are food hygiene and personal hygiene.']));
+    }],
+    ['Antibodies and memory', box => {
+      box.append(p('An antigen is a marker on the surface of a germ. Lymphocytes make antibodies. Each antibody has a shape that fits one antigen.'));
+      const o = out(), cv = canvas('im-cv', 700, 220, 'Antibody level after a first and a second infection');
+      box.append(field('im-mem', 'Source of protection', 'select', 'active', { options: [['active', 'Active: your own body makes antibodies'], ['passive', 'Passive: ready-made antibodies are given']] }), o, cv);
+      const run = () => { const active = GLH.val('im-mem') === 'active', xs = Array.from({ length: 101 }, (_, i) => i);
+        const up = (d, at, peak, rise, fall) => d < at ? 0 : peak * (1 - Math.exp(-(d - at) / rise)) * Math.exp(-Math.max(0, d - at - 3 * rise) / fall);
+        const ys = xs.map(d => active ? up(d, 3, 30, 5, 18) + up(d, 60, 100, 2, 60) : 70 * Math.exp(-d / 20));
+        lineChart(cv, [{ name: 'antibody level (model)', color: C.blue, xs, ys, width: 2 }], { ymin: 0, ymax: 110, xmax: 100, xlabel: 'days' });
+        o.replaceChildren(p(active ? 'The germ arrives on day 0 and again on day 60. The second response is faster and bigger, because memory cells were left after the first. Vaccination gives active immunity without the illness.' : 'Ready-made antibodies work at once, but they are used up and broken down. No memory cells are made. A baby gets them across the placenta and in breast milk; anti-venom also works this way.')); };
+      box.querySelector('#im-mem').onchange = run; box._show = run; run();
+    }],
+    ['How fast germs multiply', box => {
+      box.append(p('While there is food and space, bacteria can double in a fixed time.'), h('div', { class: 'row' }, field('im-h', 'Hours', 'number', 8, { min: 0, max: 12, step: 1 }), field('im-d', 'Minutes to double', 'number', 20, { min: 15, max: 240, step: 5 })));
+      const o = out(), run = () => { const n = bacteria(num('im-h'), num('im-d')); o.replaceChildren(p('One bacterium becomes about ' + (n < 1e6 ? f(n, 0) : n < 1e9 ? f(n / 1e6, 1) + ' million' : f(n / 1e9, 1) + ' billion') + '.'), p('In real life the growth slows when food runs out and waste builds up. Cold slows germs, which is why a fridge helps.')); };
+      box.append(GLH.button('Work it out', run), o); run();
+    }],
+    ['One disease of each kind', box => {
+      box.append(table(['Disease', 'Cause', 'How it spreads'], [['Rabies', 'virus', 'bite of an infected animal, often a dog'], ['Cholera', 'bacterium', 'dirty water and food'], ['Anthrax', 'bacterium', 'spores from infected animals, skins or wool'], ['Athlete’s foot', 'fungus', 'damp floors and shared towels'], ['Rust on wheat', 'fungus', 'spores carried by wind'], ['Potato late blight', 'a water mould, not a true fungus or a bacterium', 'spores in wet weather'], ['Bacterial blight', 'bacterium', 'rain splash, seed and tools'], ['Malaria', 'protist', 'mosquito bite']]),
+        h('h4', { text: 'Helpful microbes' }), list(['E. coli lives in the gut of healthy people. Most kinds are harmless, but some cause diarrhoea.', 'Yeast ferments sugar to make beer and wine.', 'Bacteria, and for some cheeses moulds, help turn milk into cheese.']));
+    }],
+    ['Cholera and dehydration', box => {
+      G.steps(box, [['Swallowed', 'Cholera bacteria arrive in dirty water or food. Those that pass the stomach acid settle in the small intestine.'], ['Toxin', 'The bacteria release a toxin, which is a poison. It makes cells of the gut wall pump chloride ions into the gut.'], ['Water follows', 'The salt in the gut lowers the water potential there, so water leaves the blood and cells by osmosis.'], ['Dehydration', 'The result is heavy watery diarrhoea. The body loses water and salts fast. This is dehydration.'], ['Treatment', 'Oral rehydration solution puts water and salts back. Cholera can kill quickly, so a sick person needs a clinic at once.']]);
+      box.append(note('For learning only. Antibiotics act against bacteria, not viruses, and only a health worker should decide on them.'));
+    }],
+  ], 'Defence against disease'));
 })();
