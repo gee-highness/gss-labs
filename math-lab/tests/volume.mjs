@@ -1,0 +1,2 @@
+export default { cases: [[{}, 'Volume = 24 cubic'], [{ s: 'sphere', a: 6 }, '904.78'], [{ k: 2 }, '8 times the volume'], [{ s: 'frustum of a cone', a: 1, b: 2 }, 'must be smaller']],
+  a: [2 * 6, 4 * 3 * 2, 5 * 4 * 3, 6 * 16, 3 * 4 / 2 * 10, Math.PI * 90, 2 * Math.PI * 2 * 7, 14 * 25, 4 / 3 * Math.PI * 216, [Math.hypot(6, 8), Math.PI * 60], 81 * 10 / 3, Math.PI * (36 + 2 / 3 * 27)], cp: [24, null] };
