@@ -16,6 +16,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Every plan checked against the app (27 December 2026); `docs/PLANS.md` says which are current and what is next
 - [x] Little Explorers is offered on the opening screen (27 December 2026)
 - [ ] After all labs are built: also package one app for each age band (Little Explorers, primary, high school, adult), beside the subject apps (owner, 27 December 2026)
+- [ ] LAST, only after every lab and every age app is built: redo the website download page as well as it can be done, using the design references the owner forked on GitHub (`.claude/skills/gss-design/references/repos.md`) (owner, 27 December 2026)
 - [~] Little Explorers (Grades R to 3): a tab in Genome Lab (`apps/desktop/ui/explorers/`), plan in `docs/explorers/`; no voices, a parent reads to the child
   - [x] Tab, engine and pictures (Twemoji, CC BY 4.0)
   - [x] CAPS Life Skills points copied word for word (`docs/explorers/CAPS_POINTS.txt`, 306 points)
