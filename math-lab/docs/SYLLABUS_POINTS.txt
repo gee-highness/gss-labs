@@ -140,3 +140,25 @@ igcse|ig|6 Trigonometry|Pythagoras >pyth;right-angled triangles >trigratio;short
 igcse|ig|7 Transformations and vectors|reflect, rotate, enlarge, translate >transform;negative and fractional scale factors >enlarge;column vectors >vector;magnitude >vector;vector geometry, parallel, collinear >vectorgeo
 igcse|ig|8 Probability|probability scale and notation >probsingle;relative and expected frequency >relfreq;combined events >tree;conditional probability >conditional
 igcse|ig|9 Statistics|classify and tabulate >tally;interpret, compare, restrictions on conclusions >bias;averages, quartiles, range, interquartile range >quartiles;grouped mean and modal class >groupmean;bar charts, pie, pictograms, stem-and-leaf >stemleaf;scatter diagrams and line of best fit >scatter;cumulative frequency >ogive;histograms and frequency density >histogram
+# South Africa CAPS Mathematical Literacy, Grades 10-12 (2011), section 3.
+lit|10|Finance|financial documents, income, expenditure and budgets >litdocs;tariff systems >littariff;cost price and selling price >litcost;interest >litinterest;banking, loans and investments >litloan;taxation: VAT >litvat
+lit|11|Finance|financial documents, income, expenditure and budgets >litdocs;tariff systems >littariff;cost price and selling price >litcost;break-even analysis >litbreak;interest >litinterest;banking, loans and investments >litloan;inflation >litinflation;taxation: VAT >litvat;taxation: income tax and deductions >litinctax;exchange rates >litexchange
+lit|12|Finance|financial documents, income, expenditure and budgets >litdocs;tariff systems >littariff;cost price and selling price >litcost;break-even analysis >litbreak;interest >litinterest;banking, loans and investments >litloan;inflation >litinflation;taxation: VAT >litvat;taxation: income tax and deductions >litinctax;exchange rates >litexchange
+lit|10|Numbers and calculations|calculations and rounding >litcalc;ratio and proportion >litratio;rates >litrate;percentages >litpercent
+lit|11|Numbers and calculations|calculations and rounding >litcalc;ratio and proportion >litratio;rates >litrate;percentages >litpercent
+lit|12|Numbers and calculations|calculations and rounding >litcalc;ratio and proportion >litratio;rates >litrate;percentages >litpercent
+lit|10|Patterns, relationships and representations|fixed and linear relationships >litlinear
+lit|11|Patterns, relationships and representations|fixed and linear relationships >litlinear;inverse proportion >litinverse;compound growth >litcompound;two or more relationships >littwo
+lit|12|Patterns, relationships and representations|fixed and linear relationships >litlinear;inverse proportion >litinverse;compound growth >litcompound;two or more relationships >littwo
+lit|10|Measurement|conversions >litconvert;measuring length, weight, volume and temperature >litmeasuring;perimeter >litperimeter;area >litarea;volume >litvolume;time >littime
+lit|11|Measurement|conversions >litconvert;measuring length, weight, volume and temperature >litmeasuring;perimeter >litperimeter;area >litarea;volume >litvolume;time >littime
+lit|12|Measurement|conversions >litconvert;measuring length, weight, volume and temperature >litmeasuring;perimeter >litperimeter;area >litarea;volume >litvolume;time >littime
+lit|10|Maps, plans and other representations|scale >litscale;maps >litmap;plans >litplan;models and packaging >litmodel
+lit|11|Maps, plans and other representations|scale >litscale;maps >litmap;plans >litplan;models and packaging >litmodel
+lit|12|Maps, plans and other representations|scale >litscale;maps >litmap;plans >litplan;models and packaging >litmodel
+lit|10|Data handling|collecting, classifying and organising data >litcollect;summarising data >litsummary;representing data >litrepresent;interpreting and analysing data >litanalyse
+lit|11|Data handling|collecting, classifying and organising data >litcollect;summarising data >litsummary;representing data >litrepresent;interpreting and analysing data >litanalyse
+lit|12|Data handling|collecting, classifying and organising data >litcollect;summarising data >litsummary;representing data >litrepresent;interpreting and analysing data >litanalyse
+lit|10|Probability|expressions of probability >litexpress;prediction >litpredict;representations for possible outcomes >litoutcomes
+lit|11|Probability|expressions of probability >litexpress;prediction >litpredict;representations for possible outcomes >litoutcomes
+lit|12|Probability|expressions of probability >litexpress;prediction >litpredict;representations for possible outcomes >litoutcomes;evaluating expressions involving probability >litevaluate

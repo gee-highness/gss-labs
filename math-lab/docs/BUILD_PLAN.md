@@ -23,7 +23,9 @@ The method is Genome Lab's (`../../docs/BUILD_PLAN.md`). A lab is done when it p
 | Cambridge IGCSE Mathematics | 0580 | 2025-2027 | https://www.cambridgeinternational.org/Images/662466-2025-2027-syllabus.pdf |
 | Cambridge IGCSE Mathematics | 0580 | 2028-2030 (version 2, August 2026: "no significant changes which affect teaching") | https://www.cambridgeinternational.org/Images/745681-2028-2030-syllabus.pdf |
 
-Open: Mathematical Literacy, Additional Mathematics and Technical Mathematics are not covered.
+| CAPS Mathematical Literacy, Grades 10-12 | CAPS | 2011, current | https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICAL%20LITERACY%20_%20GR%2010-12%20_%20Web_DDA9.pdf |
+
+Open: Additional Mathematics and Technical Mathematics are not covered. Mathematical Literacy is built (labs `lit...`), without its own practice papers yet.
 
 ## The labs
 
@@ -374,6 +376,66 @@ Open: Mathematical Literacy, Additional Mathematics and Technical Mathematics ar
 - Model: product of choices; factorials
 - Case: 5 different letters make 120 words
 - Traps: repeated letters divide the count
+
+**`litdocs` Bills, budgets and break-even**
+- Teaches: litdocs litcost littariff litbreak
+- Model: bill = fixed + rate × units; profit = income − expenses; break-even n = fixed costs ÷ (price − cost), rounded up
+- Case: R600 fixed, R4 to make, R10 to sell breaks even at 100 items
+- Traps: no break-even when the price does not beat the cost; mark-up is on cost price; prices are made up
+
+**`litbank` Saving, loans and inflation**
+- Teaches: litinterest litloan litinflation
+- Model: simple A = P(1 + rt); compound and inflation A = P(1 + r)ᵗ, whole years
+- Case: R1 000 at 10 percent for 3 years: simple R1 300, compound R1 331
+- Traps: inflation and break-even are Grades 11 and 12 only; no financial advice
+
+**`littax` VAT, payslips and exchange**
+- Teaches: litvat litinctax litexchange
+- Model: price with VAT = price × 1.15; an invented three-bracket tax table; units = money ÷ rate
+- Case: R200 with 15 percent VAT is R230
+- Traps: never present the invented table as the real one; income tax and exchange are Grades 11 and 12
+
+**`litnumbers` Numbers at home and work**
+- Teaches: litcalc litratio litrate litpercent
+- Model: share by ratio; percentage change; speed = distance ÷ time
+- Case: 600 shared 2 : 3 gives 240 and 360
+- Traps: round to suit the situation
+
+**`litgraphs` Tables and graphs that tell a story**
+- Teaches: litlinear litinverse litcompound littwo
+- Model: linear a + bn; compound a(1 + r)ⁿ; inverse total ÷ n
+- Case: 50 plus 10 a step is 60 after one step
+- Traps: Grade 10 has only fixed and linear relationships
+
+**`litmeasure` Measuring and time**
+- Teaches: litconvert litmeasuring littime
+- Model: metric factors; F = 9C ÷ 5 + 32; clock arithmetic
+- Case: 07:45 plus 95 minutes is 09:20
+- Traps: an hour has 60 minutes, not 100
+
+**`litshape` Perimeter, area and volume jobs**
+- Teaches: litperimeter litarea litvolume
+- Model: rectangle and box formulas; paint = area ÷ cover
+- Case: 5 m by 4 m has perimeter 18 m
+- Traps: round tins and packs up
+
+**`litmaps` Scale, plans and packing**
+- Teaches: litscale litmap litplan litmodel
+- Model: real = plan × scale; boxes = product of whole fits
+- Case: 4 cm at 1 : 50 000 is 2 km
+- Traps: round box fits down; a turned box can change the count
+
+**`litdata` Collect, sum up and show data**
+- Teaches: litcollect litsummary litrepresent litanalyse
+- Model: mean, median, mode, range of a typed list
+- Case: 12 15 11 15 20 17 has mean 15
+- Traps: a one-sided sample misleads
+
+**`litchance` Chance in daily life**
+- Teaches: litexpress litpredict litoutcomes litevaluate
+- Model: wanted ÷ all; expected = tries × chance
+- Case: 1 of 6 is about 0.167
+- Traps: past tosses do not change the next one; no gambling advice
 
 ## Mistakes made while building, and what stops each
 

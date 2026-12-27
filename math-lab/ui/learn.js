@@ -89,7 +89,7 @@
 
   // full papers in the current exam formats, built from original questions
   function practiceCard(box, back) {
-    const c = window.GSS_COURSE && GSS_COURSE.get(), mine = (window.GL_PAPERS || []).filter(p => !c || p.grade === (c.s === 'egcse' ? 'E' : c.s === 'igcse' ? 'I' : c.g)), list = mine.length ? mine : window.GL_PAPERS || [];
+    const c = window.GSS_COURSE && GSS_COURSE.get(), mine = (window.GL_PAPERS || []).filter(p => !c || p.grade === code(c)), list = mine.length ? mine : window.GL_PAPERS || [];
     const pick = h('select', { id: 'practice-paper', 'aria-label': 'Practice paper' });
     const ver = h('select', { id: 'practice-version', 'aria-label': 'Version of the paper' }, ['1', '2', '3'].map(v => h('option', { value: v, text: 'Version ' + v }))); for (const p of list) pick.append(new Option(p.name + ': ' + p.marks + ' marks, ' + p.minutes + ' minutes', p.id));
     return h('div', { class: 'card' }, h('b', { text: 'Practice papers' }), h('br'), pick, ' ', ver, ' ', h('button', { text: 'Start the paper', onclick: () => { const p = list.find(x => x.id === pick.value); const proofs = () => { const set = (window.ML.proofs || []).filter(q => q.grade === p.grade); if (p.n === 2 && /^g1[12]/.test(p.id) && set.length) box.append(ML.proofBox(set, 'Proofs for this paper (practise these too; not in the marks above)')); }; setTimeout(proofs); paperView(box, window.GL_COMPOSE(p, +ver.value), back, p.minutes); } }), h('p', { class: 'hint', text: 'Versions share some questions. Original questions in the marks and time of each paper. Not past papers. Check your own exam timetable and rules.' }));
@@ -107,7 +107,7 @@
       h('p', { class: 'hint', text: 'Results stay on this device. Teachers can collect the exported files from students and join them in a spreadsheet.' }));
   }
 
-  const code = c => c.s === 'egcse' ? 'E' : c.s === 'igcse' ? 'I' : c.g;
+  const code = c => c.s === 'egcse' ? 'E' : c.s === 'igcse' ? 'I' : c.s === 'lit' ? 'L' + c.g : c.g;
   window.setupLearn = function () {
     const pane = $('learn-body'); if (!pane) return;
     const sel = h('select', { id: 'learn-syl', 'aria-label': 'Syllabus' }); for (const [v, t] of SYL) sel.append(new Option(t, v));

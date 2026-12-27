@@ -15,7 +15,7 @@
   ML.u = { gcd, f, frac, need, sup, term, poly, range };
 
   const LEVEL = { a: 'Grades 4 to 6', b: 'Grades 7 to 9', c: 'Grades 10 to 12 and IGCSE' };
-  const rank = g => g === 'E' || g === 'I' ? 10 : +g;
+  const rank = g => g === 'E' || g === 'I' ? 10 : +g.replace('L', '');
   ML.lab = d => {
     ML.labs.push(d); CP[d.id] = d.cp;
     d.q = d.qs.map((line, i) => { const [skill, grades, q, a, steps] = line.split('|'); return { id: d.id + '-' + (i + 1), lab: d.id, skill, grades: grades.split(' '), q, a, steps: steps ? steps.split(';') : [] }; });
@@ -105,8 +105,8 @@
   root.setupLabs = function () {
     const { h, $ } = root.GLH, pick = $('lab-pick'), body = $('lab-body'), syl = $('lab-syl');
     pick.replaceChildren(...ML.labs.map(l => new Option(l.title, l.id)));
-    const NAMES = { caps: 'CAPS and IEB Grade ', egcse: 'EGCSE', igcse: 'IGCSE' };
-    const links = id => Object.entries(root.GSS_TOPICS).map(([s, gs]) => { const g = Object.keys(gs).filter(k => gs[k].some(t => t[2].includes(id))); return g.length ? (s === 'caps' ? NAMES.caps + g.join(', ') : NAMES[s]) : ''; }).filter(Boolean).join('; ');
+    const NAMES = { caps: 'CAPS and IEB Grade ', lit: 'Mathematical Literacy Grade ', egcse: 'EGCSE', igcse: 'IGCSE' };
+    const links = id => Object.entries(root.GSS_TOPICS).map(([s, gs]) => { const g = Object.keys(gs).filter(k => gs[k].some(t => t[2].includes(id))); return g.length ? (s === 'caps' || s === 'lit' ? NAMES[s] + g.join(', ') : NAMES[s]) : ''; }).filter(Boolean).join('; ');
     const open = id => { const l = ML.labs.find(x => x.id === id) || ML.labs[0]; body.replaceChildren(); syl.textContent = 'Syllabus links: ' + links(l.id) + '. Check your own syllabus.'; try { build(l, body); } catch (e) { body.append(h('div', { class: 'err', text: String(e) })); } };
     pick.onchange = () => open(pick.value);
     root.openLab = id => { root.showTab('labs'); pick.value = id; open(id); };

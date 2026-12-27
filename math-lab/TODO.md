@@ -10,7 +10,9 @@ No teacher has checked anything here.
 
 - [ ] A subject teacher checks each grade, including the marking guides.
 - [ ] IEB: compare with the IEB's own assessment guideline (not obtained).
-- [ ] Not included yet: Mathematical Literacy, Grades R to 3, Additional Mathematics 0606, Technical Mathematics. A plan was written on 27 December 2026 (35 labs); Mathematical Literacy comes first. The owner decides when it starts.
+- [ ] Not included yet: Grades R to 3, Additional Mathematics 0606, Technical Mathematics.
+- [x] CAPS Mathematical Literacy Grades 10-12: 10 labs, every section of the seven topics has a question
+- [ ] Mathematical Literacy practice papers; sources for its items; a teacher check
 - [ ] Release: merge to main publishes the website; a tag `math-v*` publishes the offline copy.
 
 ## Open: could be built
