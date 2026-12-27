@@ -4,6 +4,10 @@ The working checklist for the full build. `main` gets this branch only when ever
 need the owner's accounts is ticked and verified (tests, CI, and a real run of the app).
 Legend: [x] done and verified · [ ] to do · [owner] needs the owner's accounts or devices.
 
+## Content checks (27 December 2026)
+- [x] check_taught, check_labs, check_syllabus and check_plan pass; all UI tests pass on Linux
+- [ ] A teacher has checked the content [owner]
+
 ## Platform and plumbing
 - [x] HTTP client that works through proxies (ureq 3, system certificates, HTTPS_PROXY); live tests pass
 - [x] Three modes: Discover (children), Explore, Lab (scientists), switchable at any time

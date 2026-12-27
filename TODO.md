@@ -94,6 +94,7 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [ ] Long introductions on phones; "reset this lab"; first-use guide; one way of updating; wide table; sliders
 
 ## Audit summary (what exists today)
+Update 27 December 2026: web app has no dead ends; 1527 of 1527 topic points taught; 81 labs pass check_labs; Math Lab has 24 proofs. The older lines below are from before that.
 - Rust workspace: genome-core (22 teaching modules), genome-data (7 live sources, offline cache and bundled snapshot, Evidence pack), genome-api (JSON gateway), genome-wasm, genome-cli. Tests, clippy and fmt pass locally.
 - Desktop app (Tauri v2): Gene lab, Learn (26 lessons, 75 questions, 11 NSC-style exam questions, syllabus picker incl. South Africa), Inheritance (Cross lab), Labs (18), Evolution, Cancer, Medicine (variants, drugs, trials explorer), Data (offline, evidence pack, export).
 - Offline: disk cache + bundled snapshot (333 files, 2.6 MB), Tree-lab sequences bundled, Evidence pack 2026.12.4 (49 PubMed refs for 25 lessons, trials for 13 conditions). Verified in the real app with the network cut.
