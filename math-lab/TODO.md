@@ -14,3 +14,4 @@ No teacher has checked anything here.
 - [x] decimals: Decimals (10 exam questions)
 - [x] percent: Percentages (8 exam questions)
 - [x] ratio: Ratio, rate and proportion (9 exam questions)
+- [x] money: Money, tax and exchange (10 exam questions)
