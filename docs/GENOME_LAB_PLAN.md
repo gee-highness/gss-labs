@@ -1,5 +1,7 @@
 # Genome Lab: Build Plan
 
+> **Status, 27 December 2026:** kept as a record. Built, apart from the phone apps. Current plans: `PLANS.md`.
+
 A scientific sandbox for genomes. Load real genomes, change them or their world, run the simulation, and watch what happens: from one DNA letter, through proteins and cells, up to whole populations evolving over thousands of generations.
 
 Think "world simulator", but the world is the genome.

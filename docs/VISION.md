@@ -1,5 +1,7 @@
 # Genome to Organism
 
+> **Status, 27 December 2026:** the first idea, kept as a record. Current plans: `PLANS.md`.
+
 **One line:** an interactive atlas that takes every sequenced species and shows it at every scale, from DNA letters up to the living creature.
 
 ## The idea

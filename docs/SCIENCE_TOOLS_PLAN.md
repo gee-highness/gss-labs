@@ -1,5 +1,7 @@
 # Plan: what the new scientific connectors unlock
 
+> **Status, 27 December 2026:** kept as a record. A to D and F are built. E (papers on each gene page) and G (one-page research report) are not built. H (preprints) is dropped. Current plans: `PLANS.md`.
+
 Standing rule for everything below (from the owner): **offline first, on every device.** Everything ships inside the app and works with no network. Online is only for (a) updating data, (b) downloading optional extras, never for the app to function.
 
 ## 1. What was found (probed this session)

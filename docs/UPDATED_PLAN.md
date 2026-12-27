@@ -1,5 +1,7 @@
 # Genome Lab: updated plan (December 2026)
 
+> **Status, 27 December 2026:** kept as a record. Most items marked [new] below are now built, and `build/full` was merged to `main` on 13 December. New languages are not planned. Current plans: `PLANS.md`.
+
 This plan covers genetics and evolution teaching in **every major syllabus worldwide** and every kind of school and institution. Eswatini goes first as the pilot market (sections 2 to 3), then the region, then the world (sections 9 to 11). Each item has a status:
 **[done]** built and verified on `build/full` · **[partial]** works, with gaps · **[new]** to build · **[owner]** needs the owner's accounts, devices or contacts.
 Nothing merges to `main` until every non-owner item is done and checked in the real app. `docs/BUILD_STATUS.md` is the short checklist; this file is the full plan.

@@ -12,6 +12,10 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Tasks 2 to 4: no dead ends on the web; chicken CYCS fixed.
 - [ ] Check the other bundled orthologues for broken predictions like the chicken CYCS one (crocodile CYCS looks broken too).
 
+## Plans
+- [x] Every plan checked against the app (27 December 2026); `docs/PLANS.md` says which are current and what is next
+- [ ] Small children (Grades R to 3): planned, not started; needs recorded voices
+
 ## Now: teach every official learning point (CAPS, IEB, EGCSE, IGCSE)
 How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. What each lab still owes: `docs/PLAN_POINTS.md`. Update this section whenever an item starts, finishes or appears.
 
@@ -138,7 +142,7 @@ Update 27 December 2026: web app has no dead ends; 1527 of 1527 topic points tau
 - [x] D6 Teacher tools: assignments by file (lesson set + due date), merge student result files into one gradebook CSV
 - [x] D7 Printable worksheets and teacher guides (HTML to PDF) per lesson
 - [x] D8 xAPI statements and SCORM 1.2 package builder (scripts/make_scorm.py; tested with a mock LMS API, not yet with a real LMS)
-- [ ] D9 Translations: Learn and Labs strings in es/fr/pt; Afrikaans/isiZulu/isiXhosa/Sesotho/Setswana as community and native-speaker work [owner]
+- Not planned (English only for now): D9 Translations: Learn and Labs strings in es/fr/pt; Afrikaans/isiZulu/isiXhosa/Sesotho/Setswana as community and native-speaker work [owner]
 - [~] D10 siSwati and SA-language glossary template written (docs/glossary-template.csv, 38 terms, empty on purpose); [owner] native-speaker translation and review
 
 ## E. Reach and quality
@@ -164,8 +168,8 @@ Update 27 December 2026: web app has no dead ends; 1527 of 1527 topic points tau
 - [x] H3 Learner view "My progress": weekly goal, streak, badges, next steps, what is recorded
 - [x] H4 Parent view: status, week and 14-day charts, per-lab table, marks, ways to help, goal, PIN
 - [x] H5 Family report file (export/import, several children), print/PDF and CSV
-- [ ] H6 Translations of Family mode strings (es/fr/pt; African languages [owner])
-- [ ] H7 School-linked classes and LMS sync, parent e-mail digests [blocked: needs a server and a POPIA/GDPR review]
+- Not planned (English only for now): H6 Translations of Family mode strings (es/fr/pt; African languages [owner])
+- Not planned (needs accounts and a server): H7 School-linked classes and LMS sync, parent e-mail digests [blocked: needs a server and a POPIA/GDPR review]
 
 ## Owner-only
 - [owner] Tag `v0.0.1` from your machine (tag pushes are blocked here)
@@ -173,7 +177,6 @@ Update 27 December 2026: web app has no dead ends; 1527 of 1527 topic points tau
 - [owner] iOS build and signing, store listings, code-signing certificates
 - [owner] siSwati and other language reviewers; South African teacher/subject adviser review
 - [owner] MoET contact and pilot schools; Zenodo DOI account
-- [owner] Official CAPS documents (Gr 4 to 12) to unblock D1
 - [x] Z-extra: 13 bundled genes (TYR, F8, OPN1LW added; ABO rejected by the UniProt check), snapshot rebuilt, all tests pass
 
 ## G. Comprehensive expansion (see docs/COMPREHENSIVE_PLAN.md)
