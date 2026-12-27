@@ -2,7 +2,7 @@
 // Pictures: Twemoji 15 by Twitter and others, CC BY 4.0 (https://github.com/jdecked/twemoji).
 // Use: npm pack @twemoji/svg@15.0.0 && tar xzf *.tgz && node scripts/make_explorer_pics.mjs <that>/package
 import fs from 'fs';
-const dir = process.argv[2], here = new URL('../apps/desktop/ui/explorers/', import.meta.url).pathname, seg = new Intl.Segmenter();
+const dir = process.argv[2], here = new URL('../' + (process.argv[3] || 'apps/desktop/ui/explorers') + '/', import.meta.url).pathname, seg = new Intl.Segmenter();
 const used = new Set(), pics = {}, missing = [];
 for (const f of fs.readdirSync(here).filter(f => !['pics.js', 'own.js'].includes(f) && f.endsWith('.js')))
   for (const g of seg.segment(fs.readFileSync(here + f, 'utf8'))) if (/\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u.test(g.segment)) used.add(g.segment.replace(/\uFE0F/g, ''));

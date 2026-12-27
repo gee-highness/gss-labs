@@ -10,10 +10,12 @@ No teacher has checked anything here.
 
 - [ ] A subject teacher checks each grade, including the marking guides.
 - [ ] IEB: compare with the IEB's own assessment guideline (not obtained).
-- [ ] Not included yet: Grades R to 3.
+- [ ] Included since 27 December 2026: ages 5 to 9.
 - [x] CAPS Mathematical Literacy Grades 10-12: 10 labs, every section of the seven topics has a question
 - [x] CAPS Technical Mathematics Grades 10-12: reused questions plus 3 labs
 - [x] Cambridge Additional Mathematics 0606: reused questions plus 4 labs
+- [x] Ages 5 to 9 (CAPS Grades R to 3): every topic has a screen; 5 screens have two sources
+- [ ] Adults level
 - [ ] Mathematical Literacy practice papers; sources for its items; a teacher check
 - [ ] Release: merge to main publishes the website; a tag `math-v*` publishes the offline copy.
 

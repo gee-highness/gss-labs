@@ -7,6 +7,7 @@
 - CAPS Mathematical Literacy, Grades 10 to 12: 10 new labs and its own syllabus choice. Not checked by a teacher.
 - CAPS Technical Mathematics, Grades 10 to 12: 3 new labs, with questions shared from CAPS Mathematics. Not checked by a teacher.
 - Cambridge Additional Mathematics 0606: 4 new labs, with shared questions. Not checked by a teacher.
+- An ages 5 to 9 level, read aloud by a grown-up, with pictures and no scores.
 
 ## Little Explorers (unreleased)
 - Little Explorers (ages 5 to 9) is offered on the opening screen.

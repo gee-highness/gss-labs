@@ -1256,3 +1256,33 @@ q:volume:b75a043bf0	unconfirmed
 q:volume:c5e14a7764	unconfirmed
 q:volume:d0e304e719	unconfirmed
 q:volume:d4ac38fed2	unconfirmed
+x:data.sort:490e8b4603	unconfirmed
+x:data.sort:f8a5a3ec47	unconfirmed
+x:measure.size:784a5de91b	unconfirmed
+x:measure.size:8711b9e634	unconfirmed
+x:measure.size:d554454a56	unconfirmed
+x:measure.time:09c75a05d5	unconfirmed
+x:measure.time:300e68063a	unconfirmed
+x:measure.time:554fd75c3c	unconfirmed
+x:numbers.add:28c3cf5d74	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20MATHS%20%20ENGLISH%20GR%201-3%20FS.pdf	Count concrete objects	https://en.wikipedia.org/wiki/Addition	results in the total or sum of those values combined
+x:numbers.add:2a3435f98a	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20MATHS%20%20ENGLISH%20GR%201-3%20FS.pdf	halves	https://en.wikipedia.org/wiki/One_half	an irreducible fraction with a numerator of 1 and a denominator of 2
+x:numbers.add:2f837a88d0	unconfirmed
+x:numbers.add:30d6fffd35	unconfirmed
+x:numbers.add:c4c0117c2e	unconfirmed
+x:numbers.add:f4a8a72720	unconfirmed
+x:numbers.count:0e0452b93e	unconfirmed
+x:numbers.count:2073bd2c65	unconfirmed
+x:numbers.count:2db2c7d4d2	unconfirmed
+x:numbers.count:5644506d22	unconfirmed
+x:numbers.count:85238e4cc5	unconfirmed
+x:numbers.money:8a66ce1b92	unconfirmed
+x:numbers.money:8c1306c8bc	unconfirmed
+x:patterns.patterns:22c221d898	unconfirmed
+x:patterns.patterns:3890dc39ab	unconfirmed
+x:patterns.patterns:81e47a7de9	unconfirmed
+x:shapes.shapes:5275fbdc3d	unconfirmed
+x:shapes.shapes:55c6f0195f	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20MATHS%20%20ENGLISH%20GR%201-3%20FS.pdf	3-D objects	https://en.wikipedia.org/wiki/Sphere	the set of points that are all at the same distance
+x:shapes.shapes:c271428087	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20MATHS%20%20ENGLISH%20GR%201-3%20FS.pdf	Symmetry	https://en.wikipedia.org/wiki/Symmetry	reflectional symmetry (line or mirror symmetry)
+x:shapes.shapes:ef7a887f5c	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20MATHS%20%20ENGLISH%20GR%201-3%20FS.pdf	2-D shapes	https://en.wikipedia.org/wiki/Triangle	a polygon consisting of three sides connected at three corners
+x:shapes.where:43ec19a426	unconfirmed
+x:shapes.where:9282a7040c	unconfirmed
