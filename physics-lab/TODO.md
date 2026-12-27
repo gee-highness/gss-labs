@@ -58,3 +58,4 @@ No teacher has checked anything here.
 - [x] diffraction: Diffraction (4 exam questions)
 - [x] charge: Static charge (7 exam questions)
 - [x] coulomb: Coulomb’s law and electric fields (6 exam questions)
+- [x] energyforms: Kinds of energy (6 exam questions)

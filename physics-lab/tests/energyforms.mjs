@@ -1,0 +1,1 @@
+export default { cases: [[{}, '90 J'], [{ useful: 200 }, 'cannot get out more'], [{ thing: 'drum' }, 'sound']], a: [{ s: 'the Sun' }, { s: 'Sun, grass, cow' }, { s: 'light' }, { s: 'wood' }, { s: 'movement energy' }, { s: 'electricity' }], cp: [null, null] };
