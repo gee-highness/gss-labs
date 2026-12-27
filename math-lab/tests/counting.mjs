@@ -1,0 +1,2 @@
+const perm = s => s.length <= 1 ? [s] : [...new Set([...s].flatMap((c, i) => perm(s.slice(0, i) + s.slice(i + 1)).map(r => c + r)))];
+export default { cases: [[{}, '125 codes'], [{}, '120 different ways'], [{ n: 2, k: 5 }, 'Without repeats: 0'], [{ word: '123' }, 'Type a word']], a: [26 ** 2 * 10 ** 3, perm('BANANA').length, perm('1234567').filter(p => p.includes('12') || p.includes('21')).length, 1 / 10], cp: [24, null] };

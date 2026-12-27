@@ -61,3 +61,4 @@ No teacher has checked anything here.
 - [x] scatter: Scatter plots and regression (6 exam questions)
 - [x] probability: Probability (10 exam questions)
 - [x] combined: Combined events (9 exam questions)
+- [x] counting: Counting principle (4 exam questions)
