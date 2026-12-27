@@ -178,3 +178,7 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [~] R1 Import own FASTA/VCF done (Your own sequences lab: ORFs, library matching, VCF summary and gene hits); R2 `genome-cli batch` (JSON lines) done; R3 done: Protein changes lab (BLOSUM62, size, charge, hydropathy and conservation scoring, offline) plus an optional online ESMFold step that compares contact maps of the original and changed protein (tested live on HBB, node tests in scripts/test_protein.mjs); R4 plugins done as declarative content packs (never run code)
 - [x] Content-pack update check (optional, off by default, https only, checksum verified; `pack-index.json` is built with the web app and read from the website, tested with a mock server)
 - [ ] Mobile app, signed installers [owner]
+
+## Math Lab
+
+See `math-lab/TODO.md`.

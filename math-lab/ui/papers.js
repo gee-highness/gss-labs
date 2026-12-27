@@ -11,7 +11,7 @@
   X('10', 'Statistics', 'Test marks', 'Ten marks are 12, 15, 15, 18, 20, 22, 25, 27, 30 and 36.', 'Find the mean.|22|Add the marks to get 220;Divide by 10', 'Find the median.|21|The middle values are 20 and 22;Halfway between them', 'Find the interquartile range.|12|Lower quartile 15;Upper quartile 27');
   X('10', 'Analytical geometry', 'Triangle on a grid', 'A(1 ; 1), B(7 ; 1) and C(4 ; 5).', 'Find the length of AC.|5|AC² = 3² + 4²;Take the square root', 'Find the gradient of BC.|−4/3|(5 − 1) ÷ (4 − 7);4 ÷ (−3)', 'Find the mid-point of BC.|(5.5 ; 3)|Average the x values;Average the y values');
   X('10', 'Trigonometry', 'A point on a grid', 'P(5 ; 12) makes an angle θ with the positive x-axis.', 'Find r = OP.|13|r² = 25 + 144;r = √169', 'Find sin θ + cos θ as a fraction.|17/13|sin θ = 12/13;cos θ = 5/13', 'Find θ, to 1 decimal.|67.4°|tan θ = 12/5;θ = tan⁻¹(2.4)', 'Find 13 cos θ − 5.|0|cos θ = 5/13;13 × 5/13 = 5');
-  X('10', 'Trigonometry', 'A tower', 'From 30 m away the angle of elevation of the top of a tower is 50°.', 'Find the height, to 2 decimals.|35.75 m|tan 50° = h ÷ 30;h = 30 tan 50°', 'Find the distance from your eye to the top, to 2 decimals.|46.67 m|cos 50° = 30 ÷ d;d = 30 ÷ cos 50°');
+  X('10', 'Trigonometry', 'A tower', 'From 30 m away the angle of elevation of the top of a tower is 50°.', 'Find the height, to 2 decimals.|35.75 m|tan 50° = h ÷ 30;h = 30 tan 50°', 'Find the straight distance from that point to the top, to 2 decimals.|46.67 m|cos 50° = 30 ÷ d;d = 30 ÷ cos 50°');
   X('10', 'Euclidean geometry and measurement', 'A parallelogram', 'ABCD is a parallelogram with angle A = 3x + 10 and angle B = 2x + 20, in degrees.', 'Find x.|30|Angles A and B are co-interior;(3x + 10) + (2x + 20) = 180;5x = 150', 'Find angle C.|100°|Opposite angles are equal;3 × 30 + 10');
 
   X('11', 'Algebra', 'A rectangle', 'A rectangle is x metres wide and x + 7 metres long. Its area is 60 m².', 'Find x.|5|x(x + 7) = 60;x² + 7x − 60 = 0;(x + 12)(x − 5) = 0;A width is positive', 'For which positive x is the area less than 60?|0 < x < 5|x² + 7x − 60 < 0;−12 < x < 5;The width is positive');
@@ -67,7 +67,9 @@
     for (const [n, tier, marks, minutes] of list) GL_PAPERS.push({ id: g + n, grade: g, tier, n, name: code + ' Paper ' + n + ' (' + tier + ')', marks, minutes });
   // skills that only the Extended tier examines
   const EXT = new Set(('reverse surds indexfrac fraceq quadineq simulquad square algfrac inverse deriv optimise linprog region sinecos trig3d trigraph trigeq trigquad trigspecial conditional vectorgeo ogive histogram combined venn3 avggrad speedtime hyperbola cubic mattransform inverse2 decay recurring perp distance lineeq2 scalefx expeq nthquad solidsym').split(' '));
-  const marksOf = p => p.m, skillOf = src => { const [lab, i] = src.split(/-(?=\d+$)/); const l = ML.labs.find(x => x.id === lab); return l && l.q[i - 1].skill; };
+  // the split is by skill, so it is close but not exact for every question
+  for (const s of ['circle', 'tangent', 'quadratic']) EXT.add(s);
+  const skillOf = src => { const [lab, i] = src.split(/-(?=\d+$)/); const l = ML.labs.find(x => x.id === lab); return l && l.q[i - 1].skill; };
   // pick parts that add up to the target exactly (or as near below as they can)
   function pick(pool, target) {
     const best = [[]]; pool.forEach(x => { for (let s = target; s >= x.p.m; s--) if (!best[s] && best[s - x.p.m]) best[s] = [...best[s - x.p.m], x]; });

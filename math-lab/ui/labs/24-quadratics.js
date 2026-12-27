@@ -20,6 +20,6 @@ ML.lab({ id: 'quadratics', area: 'alg', title: 'Quadratic equations and inequali
     'quadratic|E|Two numbers differ by 3 and multiply to 70. Find the positive pair.|7 and 10|x(x + 3) = 70;x² + 3x − 70 = 0;(x + 10)(x − 7) = 0',
     'nature|11|Find k if x² − 6x + k = 0 has equal roots.|k = 9|36 − 4k = 0',
     'nature|11|Describe the roots of x² + x + 1 = 0.|non-real|b² − 4ac = 1 − 4 = −3',
-    'nature|11|Are the roots of 2x² − 5x − 3 = 0 rational? Give the discriminant.|49|25 + 24 = 49;49 is a perfect square, so yes',
+    'nature|11|Are the roots of 2x² − 5x − 3 = 0 rational? Give the discriminant.|49, so rational|25 + 24 = 49;49 is a perfect square, so yes',
     'quadineq|11|Solve x² − x − 12 ≤ 0.|−3 ≤ x ≤ 4|(x − 4)(x + 3) ≤ 0;The graph is below the axis between the roots',
     'quadineq|11|Solve x² > 25.|x < −5 or x > 5|(x − 5)(x + 5) > 0;Outside the roots'] });

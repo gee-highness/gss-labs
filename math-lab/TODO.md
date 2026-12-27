@@ -2,6 +2,21 @@
 
 No teacher has checked anything here.
 
+## Open: needs the owner or a teacher
+
+- [ ] A subject teacher checks each grade, including the marking guides.
+- [ ] IEB: compare with the IEB's own assessment guideline (not obtained).
+- [ ] Decide on Mathematical Literacy, Additional Mathematics and Technical Mathematics (not included).
+- [ ] Release: merge to main publishes the website; a tag `math-v*` publishes the offline copy.
+
+## Open: could be built
+
+- [ ] Windows, macOS, Linux and Android installers (only the web app and offline zip exist).
+- [ ] Core and Extended are split by skill in EGCSE and IGCSE papers, not question by question.
+- [ ] Practice papers draw from a small bank: the same paper is the same every time.
+- [ ] Learners answer on paper and mark themselves; typed answers are not marked.
+- [ ] No drag-on-drawing interaction and no drawing of constructions; labs use number fields and choices.
+
 ## Built labs
 
 - [x] places: Place value and rounding (12 exam questions)

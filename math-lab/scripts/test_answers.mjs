@@ -21,7 +21,7 @@ function check(id, answer, want) {
   if (want === null) { n.hand++; return; }
   n.calc++;
   if (want === undefined) return fail(id + ': no check written');
-  if (want.s !== undefined) { if (answer !== want.s) fail(`${id}: "${answer}" should be "${want.s}"`); return; }
+  if (want.s !== undefined) { n.calc--; n.hand++; if (answer !== want.s) fail(`${id}: "${answer}" should be "${want.s}"`); return; }
   if (want.e !== undefined) { try { const f = toJS(answer), g = new Function('x', 'y', 'a', 'b', 'return ' + want.e); for (const p of [[1.3, 2.7, 0.7, 1.9], [3.1, 4.4, 2.2, 0.6], [5.7, 1.1, 3.3, 2.9]]) if (!(Math.abs(f(...p) - g(...p)) < 1e-7 * (1 + Math.abs(g(...p))))) return fail(`${id}: "${answer}" is not ${want.e}`); } catch (e) { fail(`${id}: cannot read "${answer}": ${e.message}`); } return; }
   const got = numbers(answer), list = [].concat(want);
   if (got.length !== list.length || !got.every((x, i) => Math.abs(x.v - list[i]) <= (x.dp && x.dp < 9 ? 0.5000001 * 10 ** -x.dp : 1e-9 * Math.max(1, Math.abs(list[i]))))) fail(`${id}: answer "${answer}" but the check gives ${list.join(', ')}`);
@@ -53,5 +53,5 @@ const used = {};
 for (const p of window.GL_PAPERS) { const qs = window.GL_COMPOSE(p), parts = qs.flatMap(q => q.parts), m = parts.reduce((a, x) => a + x.m, 0); if (m !== p.marks) fail(`${p.id}: ${m} marks, should be ${p.marks}`); if (new Set(parts.map(x => x.src)).size !== parts.length) fail(p.id + ': a part appears twice');
   if (p.tier) { const k = p.grade + p.tier; if (used[k]?.some(x => parts.some(y => y.src === x))) fail(p.id + ': repeats the other paper'); used[k] = parts.map(x => x.src); }
 }
-console.log(bad ? bad + ' problem(s)' : `answers OK: ${n.calc} re-worked by a second calculation, ${n.hand} checked by hand, ${n.cases} worked cases, ${ML.labs.length} labs`);
+console.log(bad ? bad + ' problem(s)' : `answers OK: ${n.calc} re-worked by a second calculation, ${n.hand} in words, checked by hand, ${n.cases} worked cases, ${ML.labs.length} labs`);
 process.exit(bad ? 1 : 0);

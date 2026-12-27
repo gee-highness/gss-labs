@@ -374,3 +374,18 @@ Open: Mathematical Literacy, Additional Mathematics and Technical Mathematics ar
 - Model: product of choices; factorials
 - Case: 5 different letters make 120 words
 - Traps: repeated letters divide the count
+
+## Mistakes made while building, and what stops each
+
+| What went wrong | Rule |
+|---|---|
+| A depreciation, a cosine-rule and a correlation answer were wrong by hand | Every answer is re-worked in `tests/` and the build fails if they differ |
+| A pattern question had no whole-number answer and its guide said so | The check finds n by searching whole numbers |
+| Number boxes out of range were silently blocked by the browser's own form check | Forms use `novalidate`; the UI test types out-of-range values |
+| Drawings vanished in dark mode: light ink on the light plate | Ink on a plate is dark in both themes; look at dark screenshots |
+
+## Audit, December 2026
+
+Every question, marking guide, lesson line and checkpoint was reread after the tests passed. That reading found no wrong
+answer; it did find a box-plot question missing its quartiles and loose wording, now fixed. It was done by the same author
+who wrote the content, so it is not an independent review. A teacher's check is still needed.
