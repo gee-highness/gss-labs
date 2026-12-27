@@ -23,3 +23,4 @@ No teacher has checked anything here.
 - [x] ohm: Current, voltage and resistance (11 exam questions)
 - [x] circuits: Series and parallel circuits (9 exam questions)
 - [x] homepower: Electricity at home (10 exam questions)
+- [x] waves: Waves: length, frequency and speed (10 exam questions)
