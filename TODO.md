@@ -17,7 +17,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [~] Little Explorers (Grades R to 3): a tab in Genome Lab (`apps/desktop/ui/explorers/`), plan in `docs/explorers/`; no voices, a parent reads to the child
   - [x] Tab, engine and pictures (Twemoji, CC BY 4.0)
   - [x] CAPS Life Skills points copied word for word (`docs/explorers/CAPS_POINTS.txt`, 306 points)
-  - [x] `mysenses`  [x] `growfood`  [x] `weather`  [x] `animalsort`  [ ] `animalhomes`  [ ] `daysmaps`
+  - [x] `mysenses`  [x] `growfood`  [x] `weather`  [x] `animalsort`  [x] `animalhomes`  [ ] `daysmaps`
   - [ ] `helpers`  [ ] `fromfarm`  [ ] `nightday`  [ ] `dinos`  [ ] `waste`  [ ] `watersoil`  [ ] `longago`
   - [owner] Try paper or phone pictures with five children aged 5 to 7 (the plan asked for this before code; not done)
   - [owner] A Grade R teacher reads the screens; Eswatini primary syllabuses not obtained
