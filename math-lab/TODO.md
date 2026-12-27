@@ -34,3 +34,4 @@ No teacher has checked anything here.
 - [x] travel: Travel and speed graphs (9 exam questions)
 - [x] functions: Functions, inverses and logarithms (9 exam questions)
 - [x] curves: Graphs of curves (10 exam questions)
+- [x] cubics: Cubic polynomials (6 exam questions)
