@@ -35,3 +35,4 @@ No teacher has checked anything here.
 - [x] functions: Functions, inverses and logarithms (9 exam questions)
 - [x] curves: Graphs of curves (10 exam questions)
 - [x] cubics: Cubic polynomials (6 exam questions)
+- [x] calculus: Differential calculus (10 exam questions)
