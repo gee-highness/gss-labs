@@ -36,3 +36,4 @@ No teacher has checked anything here.
 - [x] curves: Graphs of curves (10 exam questions)
 - [x] cubics: Cubic polynomials (6 exam questions)
 - [x] calculus: Differential calculus (10 exam questions)
+- [x] matrices: Matrices (9 exam questions)
