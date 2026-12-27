@@ -18,3 +18,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] rate: Speed of reactions (7 exam questions)
 - [x] equilibrium: Reversible reactions (7 exam questions)
 - [x] kc: The equilibrium constant (6 exam questions)
+- [x] ph: The pH scale (7 exam questions)
