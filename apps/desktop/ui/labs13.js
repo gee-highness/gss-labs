@@ -165,4 +165,20 @@
     ['Plant groups', box => box.append(table(['Group', 'Leaves and roots', 'Makes', 'Examples'], [['Bryophytes (mosses)', 'no true leaves or roots', 'spores', 'moss'], ['Pteridophytes (ferns)', 'true leaves and roots', 'spores', 'ferns'], ['Gymnosperms', 'true leaves and roots', 'seeds in cones, not in fruit', 'pine, cycad, yellowwood'], ['Angiosperms (flowering plants)', 'true leaves and roots', 'flowers, and seeds inside fruit', 'maize, protea']]),
       p('An endemic species lives in only one area and nowhere else. Many fynbos plants are endemic to South Africa.'))],
   ], 'Flowers, seeds and groups'));
+
+  // tropismdeep
+  G.deepen('tropism', body => G.parts(body, 'tr-part', [
+    ['Klinostat', box => {
+      const root = svg('path', { d: '', stroke: '#8a5a2b', 'stroke-width': 7, fill: 'none' }), shoot = svg('path', { d: '', stroke: '#1a7f37', 'stroke-width': 7, fill: 'none' });
+      box.append(art('A seedling held on its side, still or slowly turning', 260, 200, root, shoot, shape('circle', { cx: 130, cy: 100, r: 14, fill: '#d9b98a' }), txt(10, 190, 'gravity ↓')));
+      G.choose(box, 'tr-k', 'The klinostat is', [['off', 'switched off'], ['on', 'slowly turning']], k => { root.setAttribute('d', k === 'off' ? 'M118 104 Q75 108 62 175' : 'M118 100 H30'); shoot.setAttribute('d', k === 'off' ? 'M142 96 Q185 92 198 25' : 'M142 100 H230');
+        return p(k === 'off' ? 'Gravity acts from one side all the time. Auxin gathers on the lower side. The shoot bends up and the root bends down.' : 'Each side is down for the same time, so auxin stays even. Root and shoot grow straight. A klinostat removes the one-sided effect of gravity.'); });
+      box.append(p('This response to gravity is gravitropism, which CAPS calls geotropism.'));
+    }],
+    ['Auxin and the tip', box => G.choose(box, 'tr-t', 'Treatment of the shoot tip', [['whole', 'Whole tip, light from one side'], ['cut', 'Tip cut off'], ['cap', 'Tip covered with foil'], ['bud', 'Top bud of a plant pinched off']], k => p({
+      whole: 'Auxin from the tip moves to the shaded side. Cells there grow longer, so the shoot bends to the light.', cut: 'No tip, so no auxin from it. The shoot grows very little and does not bend.', cap: 'The tip cannot sense the light, so the shoot grows straight.',
+      bud: 'The top bud makes auxin that holds back the side buds: apical dominance. Without it, side branches grow and the plant gets bushy.' }[k]))],
+    ['Hormones in farming', box => box.append(table(['Use', 'How'], [['Weed killer (weed control)', 'a synthetic auxin makes broad-leaved weeds grow out of control and die, while grass crops such as maize are less affected'], ['Rooting powder', 'auxin helps cuttings grow roots'], ['Ripening fruit', 'ethene gas ripens bananas and tomatoes after transport'], ['Seedless fruit', 'hormones make fruit grow without fertilisation']]), p('Using hormones in food production saves waste and money. Some people worry about their effect on health and wildlife, so their use is controlled by law.'))],
+    ['Defences', box => box.append(table(['Defence', 'Example'], [['Thorns and spines', 'acacia thorns, aloe spines stop animals eating them'], ['Chemicals', 'bitter or poisonous substances such as tannins'], ['Hairs and waxy layers', 'make it hard for insects to feed']]))],
+  ], 'Plant responses'));
 })();

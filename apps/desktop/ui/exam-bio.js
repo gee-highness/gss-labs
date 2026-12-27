@@ -328,6 +328,18 @@
     W('Which have true leaves and roots?', ['fern, pine, protea']),
     W('Distinguish between gymnosperms and angiosperms.', ['gymnosperms: seeds in cones', 'angiosperms: flowers and fruit']),
     T('What is a species found in only one area called?', 'Endemic')]);
+  lesson('tropismdeep', 'tropism', 'Testing plant responses', { EGCSE: '11.4', CAPS: 'Gr 12 plant responses' },
+    ['A turning klinostat removes the one-sided pull of gravity.', 'The shoot tip makes auxin. It holds back side buds.', 'Some weed killers are artificial hormones.'],
+    [['On a turning klinostat a root grows…', 'straight', 'upwards', 'in circles', 'downwards', 'Gravity acts evenly.'], ['Pinching off the top bud gives…', 'more side branches', 'a taller stem', 'no roots', 'no leaves', 'Apical dominance ends.']],
+    ['Explain how a synthetic auxin can control weeds.', 'It makes broad-leaved weeds grow in an uncontrolled way, so they die. Grass crops are less affected.', ['uncontrolled growth', 'weeds die, grass crops less affected']]);
+  ex('tr-12', '12', 'Plant responses', 'A klinostat', 'Seedlings grow on a still and a turning klinostat.', [
+    W('State the result on each.', ['still: root down, shoot up', 'turning: straight']),
+    W('Explain apical dominance.', ['auxin from the top bud', 'stops side buds growing']),
+    W('Name TWO plant defences.', ['thorns', 'chemicals', 'hairs'], 2)]);
+  ex('tr-eg', '45', 'Hormones, tropisms, nerves, homeostasis, drugs', 'Hormones on farms', 'A farmer sprays a maize field.', [
+    T('What kind of substance is a hormone weed killer?', 'Synthetic auxin'),
+    W('Give ONE benefit and ONE concern of hormones in food production.', ['less waste or better yield', 'effect on health or wildlife']),
+    MC('Which gas ripens fruit?', ['ethene', 'oxygen', 'nitrogen', 'helium'], 'Ethene.')]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

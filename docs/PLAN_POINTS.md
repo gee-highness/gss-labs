@@ -81,8 +81,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `tropismdeep` Plant responses (with `tropism`)
 
-- EG Hormones, tropisms, nerves, homeostasis, drugs: hormones in food production; weed killers
-- C12 Plant responses: weed control; apical dominance; klinostat; thorns
+- Nothing left: every point is in the app.
 
 ## `foodwebdeep` Food webs, pyramids and cycles (with `foodweb`, `foodchain`, `ecosystem`)
 

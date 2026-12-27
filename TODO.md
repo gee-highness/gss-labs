@@ -34,7 +34,7 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [x] `photodeep` Photosynthesis experiments (with `photosynthesis`)
 - [x] `plantdeep` Plant transport, support and tissues (with `transpiration`, `tissues`)
 - [x] `flowers` Flowers, seeds and plant groups (with `plantrepro`)
-- [ ] `tropismdeep` Plant responses (with `tropism`)
+- [x] `tropismdeep` Plant responses (with `tropism`)
 
 ### Wave 3: ecology and human impact
 - [ ] `foodwebdeep` Food webs, pyramids and cycles (with `foodweb`, `foodchain`, `ecosystem`)
