@@ -1,20 +1,20 @@
 # Little Explorers: sources
 
 "P" is the primary source. `CAPS` is the Life Skills document named at the top of `CAPS_POINTS.txt`, read in full for these topics.
-Other pages were found by web search and checked from the search summary only, unless marked "read".
+**Most links here have not been checked.** `CAPS` was read. A link marked (s) came up in a web search and was judged from the search summary only, not opened. A link with no mark was written from memory: it was neither searched nor opened, and may be wrong or dead. Every fact needs a person to open two sources before it counts as confirmed.
 
 ## mysenses
-- Five senses; body parts; never look into the Sun; be inclusive of children who do not hear or see well: P CAPS; https://kidshealth.org/en/parents/solar-eclipse-safety.html
-- Keep loud sound down: P https://www.who.int/activities/making-listening-safe ; https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss
+- Five senses; body parts; never look into the Sun; be inclusive of children who do not hear or see well: P CAPS; https://kidshealth.org/en/parents/solar-eclipse-safety.html (s)
+- Keep loud sound down: P https://www.who.int/activities/making-listening-safe (s) ; https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss (s)
 - Nothing inside the ear: not confirmed by the WHO pages found. To check: WHO ear and hearing care resource.
-- Private parts are what underwear covers; say no; tell a trusted adult: P https://www.nspcc.org.uk/keeping-children-safe/support-for-parents/pants-underwear-rule/ ; CAPS (keeping my body safe)
+- Private parts are what underwear covers; say no; tell a trusted adult: P https://www.nspcc.org.uk/keeping-children-safe/support-for-parents/pants-underwear-rule/ (s) ; CAPS (keeping my body safe)
 
 ## growfood
 - Food groups, hygiene, what plants and people need, clean and safe water: P CAPS (healthy eating, healthy living, what we need to live).
 - A seed needs water and air to start; the young plant needs light: P CAPS (plants and seeds); second source still to find.
-- Nosebleed: lean forward, pinch the soft part 10 to 15 minutes: P https://www.nhs.uk/conditions/Nosebleed/ ; https://www.sja.org.uk/get-advice/first-aid-advice/unresponsive-casualty/nosebleeds/
-- Burn: cool water for 20 minutes, no butter or cream: P https://www.nhs.uk/conditions/burns-and-scalds/treatment/ ; https://www.nbt.nhs.uk/our-services/a-z-services/burns/first-aid-burns (the 20 minutes was not in the search summaries: to check)
-- Bite: wash with soap and water at least 15 minutes, get medical care (rabies): P https://www.who.int/news-room/fact-sheets/detail/rabies ; https://www.who.int/docs/default-source/ntds/rabies/rabies-clinicians-faqs-20sep2018.pdf
+- Nosebleed: lean forward, pinch the soft part 10 to 15 minutes: P https://www.nhs.uk/conditions/Nosebleed/ (s) ; https://www.sja.org.uk/get-advice/first-aid-advice/unresponsive-casualty/nosebleeds/ (s)
+- Burn: cool water for 20 minutes, no butter or cream: P https://www.nhs.uk/conditions/burns-and-scalds/treatment/ (s) ; https://www.nbt.nhs.uk/our-services/a-z-services/burns/first-aid-burns (s) (the 20 minutes was not in the search summaries: to check)
+- Bite: wash with soap and water at least 15 minutes, get medical care (rabies): P https://www.who.int/news-room/fact-sheets/detail/rabies (s) ; https://www.who.int/docs/default-source/ntds/rabies/rabies-clinicians-faqs-20sep2018.pdf (s)
 
 ## weather
 - Seasons of South Africa by month, winter rain in the south-west, summer rain elsewhere: P https://www.weathersa.co.za ; https://en.wikipedia.org/wiki/Climate_of_South_Africa
@@ -41,11 +41,11 @@ Other pages were found by web search and checked from the search summary only, u
 
 ## helpers
 - Family, school, community, manners, communication, rights, safety topics: P CAPS.
-- 112 from a cellphone in South Africa: P https://www.westerncape.gov.za/service/calling-help-emergency ; https://www.gov.za/documents/telecommunications-act-112-emergency-calls-simless-phones
-- Childline South Africa, 116: P https://www.vukuzenzele.gov.za/children-can-call-116-help (government paper) ; https://findahelpline.com/organizations/childline-south-africa
+- 112 from a cellphone in South Africa: P https://www.westerncape.gov.za/service/calling-help-emergency (s) ; https://www.gov.za/documents/telecommunications-act-112-emergency-calls-simless-phones (s)
+- Childline South Africa, 116: P https://www.vukuzenzele.gov.za/children-can-call-116-help (s) (government paper) ; https://findahelpline.com/organizations/childline-south-africa (s)
 - Flag (six colours) and anthem (five languages): P https://www.gov.za/about-sa/national-symbols/national-flag and /national-anthem
 - Children's rights: P https://www.gov.za/documents/constitution (section 28, 29) ; https://www.unicef.org/child-rights-convention
-- Safe and unsafe touch, secrets, telling: P https://www.nspcc.org.uk/keeping-children-safe/support-for-parents/pants-underwear-rule/ ; CAPS
+- Safe and unsafe touch, secrets, telling: P https://www.nspcc.org.uk/keeping-children-safe/support-for-parents/pants-underwear-rule/ (s) ; CAPS
 
 ## fromfarm
 - Dairy, butter, wool, sugar cane, clay brick: P CAPS; https://sasa.org.za (sugar cane, KwaZulu-Natal) ; https://www.capewools.co.za (wool).
@@ -57,7 +57,7 @@ Other pages were found by web search and checked from the search summary only, u
 - Telescopes at Sutherland: P https://www.saao.ac.za ; https://www.salt.ac.za
 
 ## dinos
-- Massospondylus: southern Africa, eggs with embryos at Golden Gate, adult about 5 m: P https://www.wits.ac.za/news/latest-news/research-news/2020/2020-04/dinosaur-easter-eggs-reveal-their-contents-in-3d.html ; https://embryo.asu.edu/pages/study-fossilized-massospondylus-dinosaur-embryos-south-africa-1978-2012
+- Massospondylus: southern Africa, eggs with embryos at Golden Gate, adult about 5 m: P https://www.wits.ac.za/news/latest-news/research-news/2020/2020-04/dinosaur-easter-eggs-reveal-their-contents-in-3d.html (s) ; https://embryo.asu.edu/pages/study-fossilized-massospondylus-dinosaur-embryos-south-africa-1978-2012 (s)
 - Non-bird dinosaurs died out about 66 million years ago; birds are dinosaurs: P https://www.nhm.ac.uk/discover/dino-directory.html ; https://www.usgs.gov/faqs/did-people-and-dinosaurs-live-same-time
 - The Evolutionary Studies Institute has not been asked to check these screens.
 

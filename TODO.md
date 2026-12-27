@@ -20,7 +20,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
   - [x] `mysenses`  [x] `growfood`  [x] `weather`  [x] `animalsort`  [x] `animalhomes`  [x] `daysmaps`
   - [x] `helpers`  [x] `fromfarm`  [x] `nightday`  [x] `dinos`  [x] `waste`  [x] `watersoil`  [x] `longago`
   - [x] All 306 CAPS points have a screen (tested in `scripts/test_ui.cjs`); "covered" means a screen touches the point, not that a teacher judged it well taught
-  - [ ] Second sources still to read in full (`docs/explorers/SOURCES.md`): most were checked from search summaries; burn cooling time and "nothing in the ear" not confirmed
+  - [ ] Facts are not confirmed: open two sources for each (`docs/explorers/SOURCES.md`); most links were written from memory, a few judged from search summaries; burn cooling time and "nothing in the ear" not confirmed
   - [ ] "Little Explorers" is under More; decide whether it needs a front-page button for parents
   - [owner] Try paper or phone pictures with five children aged 5 to 7 (the plan asked for this before code; not done)
   - [owner] A Grade R teacher reads the screens; Eswatini primary syllabuses not obtained
