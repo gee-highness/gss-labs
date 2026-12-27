@@ -1,0 +1,2 @@
+export default { cases: [[{}, '19.5°'], [{}, '41.8°'], [{ way: 'from the material into air', i: 45 }, 'Total internal reflection'], [{ i: 0 }, '0°']],
+  a: [Math.asin(0.5 / 1.5) * 180 / Math.PI, { s: 'its speed changes' }, 3 / 2, Math.asin(1 / 1.5) * 180 / Math.PI, { s: 'optical fibres' }, { s: 'light goes from a denser to a less dense medium at more than the critical angle' }, { s: 'a spectrum of colours' }, { s: 'violet' }, { s: 'dispersion' }], cp: [null, null] };

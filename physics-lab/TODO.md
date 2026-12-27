@@ -32,3 +32,4 @@ No teacher has checked anything here.
 - [x] motorgen: Motors and generators (9 exam questions)
 - [x] photo: The photoelectric effect (5 exam questions)
 - [x] spectra: Emission and absorption spectra (4 exam questions)
+- [x] refract: Refraction and total internal reflection (9 exam questions)
