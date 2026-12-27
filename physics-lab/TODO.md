@@ -9,6 +9,8 @@ No teacher has checked anything here.
 
 ## Open: needs the owner or a teacher
 - [ ] A physics teacher checks every grade, the marking guides and the models. A second person has not reviewed any fact or answer.
+- [ ] Check each fact and teaching value against two sources, one primary (see docs/SOURCES.md: not yet done).
+- [ ] EGCSE uses g = 10 m/s²; only the weight lab offers it.
 - [ ] IEB: compare with the IEB's own assessment guideline (needs an IEB sign-in).
 - [ ] CAPS Natural Sciences Grades 4-9: Circular S19 of 2025 says a new teaching directive is coming; CAPS 2011 is used until then.
 - [ ] Try real circuits for the `conductors` results, and check this year's electricity tariffs (learners type their own).
