@@ -56,3 +56,4 @@ No teacher has checked anything here.
 - [x] trigfunctions: Trigonometric graphs and equations (12 exam questions)
 - [x] trigrules: Sine, cosine and area rules (4 exam questions)
 - [x] trigidentities: Identities and compound angles (6 exam questions)
+- [x] datacharts: Collecting data and charts (18 exam questions)
