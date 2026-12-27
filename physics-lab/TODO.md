@@ -63,3 +63,4 @@ No teacher has checked anything here.
 - [x] conductors: Conductors and insulators (4 exam questions)
 - [x] cells: Making a cell (4 exam questions)
 - [x] machines: Simple machines (4 exam questions)
+- [x] engines: Heat engines and fridges (4 exam questions)
