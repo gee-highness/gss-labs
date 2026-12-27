@@ -65,6 +65,24 @@ test('course: every syllabus and grade shows rated topics; progress by topic in 
     assert.ok(r.n >= 3 && r.good === r.n && r.labs, s + g + JSON.stringify(r)); assert.match(await p.innerText('.course summary'), new RegExp(r.n + ' of ' + r.n + ' topics here')); }
   await open(p, 'measure'); await tab(p, 'family'); assert.match(await p.innerText('.bytopic'), /Labs tried/i);
 });
+test('ages 5 to 9: every screen on a small phone: big buttons, every picture, no sideways scroll, every topic has a screen', async p => {
+  await tab(p, 'explore');
+  const bad = await p.evaluate(() => { const out = [], seg = new Intl.Segmenter(), root = document.getElementById('explore-body'), before = Object.keys(localStorage);
+    const check = where => { if (document.documentElement.scrollWidth > innerWidth) out.push(where + ' scrolls sideways'); for (const b of root.querySelectorAll('button')) { const r = b.getBoundingClientRect(); if (r.height < 56 || r.width < 56) out.push(where + ' small button ' + b.textContent); } };
+    XEXPLORE.home(); check('home');
+    for (const l of XEXPLORE.labs) for (const [i, set] of l.sets.entries()) for (const [n, sc] of set[3].entries()) {
+      XEXPLORE.open(l.id, i, n); const where = l.id + ' ' + set[0] + ' ' + (n + 1); check(where);
+      const [, words, adult, pic, choices = []] = sc; if (!words || !adult) out.push(where + ' no words');
+      for (const s of [pic || '', ...choices.map(c => c.replace(/^[>+]/, '').split(' ')[0])]) for (const g of seg.segment(s.replace(/ /g, ''))) if (!XPICS[g.segment.replace(/\uFE0F/g, '')]) out.push(where + ' no drawing for ' + g.segment);
+      for (const b of root.querySelectorAll('.xrow button, .xstep')) b.click(); check(where + ' after touch');
+    }
+    const extra = Object.keys(localStorage).filter(k => !before.includes(k) && k !== 'pl-explorers'); if (extra.length) out.push('saved ' + extra);
+    return out; });
+  assert.deepEqual(bad, []);
+  const want = fs.readFileSync(path.join(__dirname, '../docs/explorers/CAPS_POINTS.txt'), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')[0]);
+  const got = await p.evaluate(() => XEXPLORE.labs.flatMap(l => l.sets.flatMap(([, , , sc]) => sc.flatMap(s => s[0].split(' ')))));
+  assert.deepEqual(want.filter(w => !got.includes(w)), [], 'topics without a screen'); assert.deepEqual(got.filter(g => !want.includes(g)), [], 'unknown topic');
+}, { width: 320, height: 640 });
 test('family: goal, PIN, report file out and in, CSV, print, delete', async p => {
   p.on('dialog', d => d.accept()); await p.evaluate(() => { window.print = () => { window.__printed = 1; }; }); await open(p, 'measure'); await tab(p, 'family'); const F = p.locator('#pane-family'), btn = t => F.locator('button', { hasText: t }).first();
   const j = JSON.parse((await saved(p, () => btn(/Save a report file/).click())).text); assert.equal(j.format, 'pl-family'); assert.equal(j.report.labs.length, await p.evaluate(() => PL.labs.length));

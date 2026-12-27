@@ -1,6 +1,7 @@
 # Changelog
 
 ## Physics and Chemistry Labs (unreleased)
+- An ages 5 to 9 level in each, read aloud by a grown-up.
 - 24 more structured exam questions.
 
 ## Math Lab (unreleased)
@@ -33,6 +34,7 @@
 - Fixed the chicken cytochrome c sequence, which placed chicken further from humans than a fruit fly.
 
 ## Physics and Chemistry Labs (unreleased)
+- An ages 5 to 9 level in each, read aloud by a grown-up.
 - 24 more structured exam questions.
 
 ## Math Lab (unreleased)

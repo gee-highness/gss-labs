@@ -39,7 +39,8 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Orthologue predictions: broken crocodile CYCS removed; 59 far-off matches labelled unconfirmed
 - [x] Record file and CI check for Genome and Geography
 - [ ] Geography, then Genome: the checks themselves
-- [ ] Stage 2: missing content (Math courses, long exam questions, drawings, all age levels)
+- [~] Stage 2: Math courses, long exam questions, drawings and ages 5 to 9 (Math, Physics, Chemistry) done
+- [ ] Stage 2 left: Adults level in all five labs, ages 5 to 9 for Geography, Junior gaps
 
 ## Now: teach every official learning point (CAPS, IEB, EGCSE, IGCSE)
 How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. What each lab still owes: `docs/PLAN_POINTS.md`. Update this section whenever an item starts, finishes or appears.

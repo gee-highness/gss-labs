@@ -599,3 +599,12 @@ safety:states:3c5d811624	confirmed	https://www.nhs.uk/conditions/burns-and-scald
 safety:structures:365b621c3e	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/807/JSON?heading=GHS+Classification	H332	https://en.wikipedia.org/wiki/Iodine	H332
 safety:titration:1a42679614	unconfirmed
 safety:water:b53221a492	confirmed	https://www.who.int/news-room/fact-sheets/detail/drinking-water	Microbiologically contaminated drinking water can transmit diseases	https://en.wikipedia.org/wiki/Drinking_water	pathogens
+x:kitchen.mix:01d196dd39	unconfirmed
+x:kitchen.mix:9a5a7a5644	unconfirmed
+x:kitchen.mix:ebc0e30b8a	unconfirmed
+x:kitchen.solids:14dc38f80c	unconfirmed
+x:kitchen.solids:6f25a0ad05	unconfirmed
+x:kitchen.solids:fec85acfb3	unconfirmed
+x:kitchen.water:4e112f87de	unconfirmed
+x:kitchen.water:4f6404c123	unconfirmed
+x:kitchen.water:af28af5138	unconfirmed

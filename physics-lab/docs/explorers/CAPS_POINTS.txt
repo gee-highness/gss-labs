@@ -1,0 +1,7 @@
+# CAPS Life Skills Grades R-3 points used, plus one topic from the owner outline (push and pull, not in CAPS R-3).
+# https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf
+R.sound.1|Sounds we hear
+R.sound.2|What makes the sounds we hear
+R.sight.2|Light, dark and shadows
+R.water.1|Objects that float and sink
+own.push|Push and pull (owner outline)

@@ -669,3 +669,15 @@ safety:spectrum:da5284fede	confirmed	https://www.who.int/news-room/fact-sheets/d
 safety:statechange:5334fa11fb	confirmed	https://www.nhs.uk/conditions/burns-and-scalds/	Scalds are caused by hot liquids or steam	https://en.wikipedia.org/wiki/Scalding	Hot liquids, steam
 safety:temperature:1d46447c25	confirmed	https://www.nhs.uk/conditions/burns-and-scalds/	Scalds are caused by hot liquids or steam	https://en.wikipedia.org/wiki/Scalding	Hot liquids, steam
 safety:transformer:b950c51743	confirmed	https://www.hse.gov.uk/electricity/information/overhead.htm	voltages lower than 230 volts can kill and injure people	https://en.wikipedia.org/wiki/Overhead_power_line	dangerous contact with the line
+x:lightsound.light:444daf57ff	unconfirmed
+x:lightsound.light:72d8825b5a	unconfirmed
+x:lightsound.light:80725c83d3	unconfirmed
+x:lightsound.sounds:53f3204ac7	unconfirmed
+x:lightsound.sounds:aaaaf29197	unconfirmed
+x:lightsound.sounds:f9d4f53bfd	unconfirmed
+x:move.float:602d9aa544	unconfirmed
+x:move.float:c086674f83	unconfirmed
+x:move.float:f068b69876	unconfirmed
+x:move.push:3bc4bf4004	unconfirmed
+x:move.push:8e0e888a6c	unconfirmed
+x:move.push:b32abb8e8e	unconfirmed
