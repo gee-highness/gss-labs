@@ -49,7 +49,7 @@ const near = (got, want) => Math.abs(got - +want) <= (want.includes('.') ? 0.55 
 for (const l of plan()) for (const { expr, want } of sums(l.Check || '')) { n.sums = (n.sums || 0) + 1; const got = Function('const {sin,cos,asin,sqrt,hypot,PI}=Math; return +(' + expr + ')')(); if (!near(got, want)) fail(`plan ${l.id}: ${expr} is ${got}, not ${want}`); }
 for (const l of PL.labs) { const T = (await import(pathToFileURL(join(root, 'tests', l.id + '.mjs')))).default, p = plan().find(x => x.id === l.id), need = sums(p.Check || '');
   const shown = T.cases.map(([inp]) => { try { return flat(l.run(PL.values(l, inp))); } catch (e) { return String(e.message); } }).join(' ');
-  const nums = numbers(shown.replace(/(\d) (?=\d{3}(?!\d))/g, '$1')).map(x => x.v);
+  const nums = numbers(shown.replace(/(\d) (?=\d{3}(?!\d))/g, '$1')).map(x => x.v).concat((shown.replace(/(\d) (?=\d{3}(?!\d))/g, '$1').match(/-?\d+(\.\d+)?/g) || []).map(Number)); // also the number in front of a power of ten
   for (const { want } of need) if (!nums.some(v => near(v, want))) fail(`${l.id}: no worked case shows the plan's answer ${want}`); }
 if (PL.extra) { const PT = (await import(pathToFileURL(join(root, 'tests/papers.mjs')))).default;
 if (PT.length !== PL.extra.length) fail(`papers: ${PL.extra.length} long questions but ${PT.length} checks`);

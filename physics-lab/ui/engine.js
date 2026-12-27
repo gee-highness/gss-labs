@@ -12,6 +12,8 @@
   const term = (c, v, first) => { if (!c) return ''; const a = Math.abs(c), body = (a === 1 && v ? '' : f(a)) + (v || ''); return first ? (c < 0 ? '−' : '') + body : (c < 0 ? ' − ' : ' + ') + body; };
   const poly = (cs, v = 'x') => cs.map((c, i) => [c, cs.length - 1 - i]).filter(t => t[0]).map(([c, p], i) => term(c, p > 1 ? v + sup(p) : p ? v : '', !i)).join('') || '0';
   const range = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+  // NIST CODATA, https://physics.nist.gov/cuu/Constants (read 27 December 2026). School papers round these.
+  PL.K = { c: 299792458, h: 6.62607015e-34, e: 1.602176634e-19, G: 6.67430e-11, mu0: 1.25663706127e-6, eps0: 8.8541878188e-12, g: 9.80665 };
   PL.u = { gcd, f, frac, need, sup, term, poly, range };
 
   const LEVEL = { a: 'Grades 4 to 6', b: 'Grades 7 to 9', c: 'Grades 10 to 12 and IGCSE' };
