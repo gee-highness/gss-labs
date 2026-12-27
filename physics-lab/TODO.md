@@ -35,3 +35,4 @@ No teacher has checked anything here.
 - [x] refract: Refraction and total internal reflection (9 exam questions)
 - [x] lens: Lenses, eye and camera (5 exam questions)
 - [x] reflect: Reflection and mirrors (5 exam questions)
+- [x] spectrum: The electromagnetic spectrum (12 exam questions)
