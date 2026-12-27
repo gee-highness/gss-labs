@@ -31,3 +31,4 @@ No teacher has checked anything here.
 - [x] simultaneous: Simultaneous equations (5 exam questions)
 - [x] inequalities: Inequalities and linear programming (7 exam questions)
 - [x] lines: Straight-line graphs (10 exam questions)
+- [x] travel: Travel and speed graphs (9 exam questions)
