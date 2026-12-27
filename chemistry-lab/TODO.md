@@ -7,3 +7,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] electrons: Electron arrangement (6 exam questions)
 - [x] periodic: The Periodic Table (6 exam questions)
 - [x] formulas: Names and formulas (7 exam questions)
+- [x] balance: Balancing equations (7 exam questions)
