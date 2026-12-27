@@ -85,6 +85,29 @@
   ex('im-eg', '45', 'Transport, plants and humans', 'Protecting a baby', 'A new baby is breast fed and later vaccinated.', [
     W('Name the type of immunity from breast milk and from a vaccine.', ['milk: passive', 'vaccine: active']),
     W('Explain why the vaccine protects for longer.', ['memory cells are made', 'the body can make antibodies again quickly'])]);
+  lesson('breathing', 'respiration', 'Breathing and gas exchange', { EGCSE: '9.0', IGCSE: '11', CAPS: 'Gr 11 gas exchange' },
+    ['Air passes the larynx, trachea, bronchi and bronchioles to the alveoli.', 'Muscles change the chest volume. Pressure changes, and air follows.', 'Small things have more surface for their volume than large things.'],
+    [['When you breathe in, the pressure in the lungs…', 'falls', 'rises', 'stays the same', 'doubles', 'A bigger volume gives lower pressure.'], ['Limewater turns cloudy with…', 'carbon dioxide', 'oxygen', 'nitrogen', 'water', 'It is the test for carbon dioxide.']],
+    ['Explain how smoking harms gas exchange.', 'Tar damages cilia and alveoli walls, so the surface is smaller. Carbon monoxide joins haemoglobin, so less oxygen is carried.', ['smaller surface or damaged alveoli', 'carbon monoxide', 'less oxygen carried']]);
+  ex('br-ig', 'ig', '11 Gas exchange in humans', 'A breath in', 'A model of the chest uses a bell jar and a rubber sheet.', [
+    W('Describe what the intercostal muscles and diaphragm do when we breathe in.', ['outer intercostals contract and lift the ribs', 'diaphragm contracts and flattens']),
+    W('Explain why air then enters the lungs.', ['volume increases', 'pressure falls below outside pressure']),
+    T('Name the cells that make mucus in the airways.', 'Goblet cells')]);
+  ex('br-11', '11', 'Gas exchange', 'Surface and size', 'Two cubes have sides of 1 cm and 3 cm.', [
+    W('Calculate the surface area to volume ratio of each cube.', ['1 cm: 6 : 1', '3 cm: 2 : 1']),
+    W('Explain why a large animal needs lungs or gills.', ['small surface for its volume', 'diffusion through skin too slow']),
+    W('Name TWO lung diseases linked to smoking.', ['emphysema', 'chronic bronchitis', 'lung cancer'], 2)]);
+  ex('br-11r', '11', 'Respiration', 'Releasing energy', 'A muscle cell uses glucose.', [
+    T('Name the stage that happens in the cytoplasm.', 'Glycolysis'),
+    T('Where does the Krebs cycle take place?', 'Mitochondrion (matrix)'),
+    W('Explain why aerobic respiration gives more ATP than anaerobic.', ['glucose is fully broken down', 'oxidative phosphorylation uses oxygen'])]);
+  ex('br-eg', '45', 'Respiration and gas exchange', 'Bread and breath', 'A baker adds yeast to dough.', [
+    W('Explain why the dough rises.', ['yeast respires', 'carbon dioxide gas is trapped']),
+    MC('Breathed-out air turns hydrogencarbonate indicator…', ['yellow', 'purple', 'blue-black', 'white'], 'More carbon dioxide.'),
+    W('State the effect of carbon monoxide on the blood.', ['joins haemoglobin', 'less oxygen is carried'])]);
+  ex('br-8', '8', 'Photosynthesis and respiration', 'Testing air', 'Lerato blows through a straw into limewater.', [
+    MC('What happens to the limewater?', ['it turns milky', 'it turns blue', 'it boils', 'nothing'], 'Breath holds more carbon dioxide.'),
+    T('Name the gas this shows.', 'Carbon dioxide')]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

@@ -17,7 +17,7 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [x] `nutritionhealth` Diet and health (with `diet`, `healthyfood`)
 - [x] `heartdeep` Heart, blood and lymph (with `heart`)
 - [x] `immunitydeep` Defence against disease (with `immunity`)
-- [ ] `breathing` Breathing and gas exchange (with `gasexchange`, `respiration`)
+- [x] `breathing` Breathing and gas exchange (with `gasexchange`, `respiration`)
 - [ ] `kidneydeep` Kidney and nephron (with `kidney`)
 - [ ] `nerves` Nerves, synapses and the brain (new, with `control`)
 - [ ] `eyeear` The eye and the ear (new, with `senses`)

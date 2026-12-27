@@ -21,11 +21,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `breathing` Breathing and gas exchange (with `gasexchange`, `respiration`)
 
-- IG 11 Gas exchange in humans: larynx; bronchi; bronchioles; intercostal muscles; pressure and volume changes; limewater; goblet cells
-- EG Respiration and gas exchange: brewing and bread; bronchi; bronchioles; intercostal muscles; limewater; hydrogencarbonate indicator; tar, nicotine and carbon monoxide; emphysema; chronic bronchitis; lung cancer
-- C8 Photosynthesis and respiration: limewater test
-- C11 Respiration: glycolysis; Krebs cycle; oxidative phosphorylation; beer and bread
-- C11 Gas exchange: surface area to volume ratio; epiglottis; bronchi; bronchioles; intercostal muscles; asthma; hay fever; bronchitis; emphysema; lung cancer; smoking laws; artificial respiration; altitude
+- Nothing left: every point is in the app.
 
 ## `kidneydeep` Kidney and nephron (with `kidney`)
 
@@ -70,14 +66,14 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `bodysystems` Body systems at a glance (new, Grade 9)
 
-- C9 Body systems: digestive system; respiratory system; reproductive system; ulcers; asthma; lung cancer; bronchitis; arthritis; osteoporosis; kidney stones; infertility; foetal alcohol syndrome
+- C9 Body systems: digestive system; respiratory system; reproductive system; ulcers; arthritis; osteoporosis; kidney stones; infertility; foetal alcohol syndrome
 
 ## `enzymedeep` Enzymes and useful microbes (with `enzyme`, `biotech`)
 
 - IG 5 Enzymes: catalyst; complementary shape; enzyme-substrate complex; specificity; kinetic energy; effective collisions
 - IG 21 Biotechnology and genetic modification: biological washing powder; mycoprotein; sticky ends; insect-resistant crops; better nutrition: golden rice
 - EG Enzymes: biological catalysts
-- EG Biotechnology and genetic engineering: biological washing products; brewing
+- EG Biotechnology and genetic engineering: biological washing products
 - C10 Chemistry of life: washing powders
 
 ## `chemdeep` Food chemistry and tests (with `chemlife`)
@@ -90,7 +86,6 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 - IG 17 Inheritance: stem cells
 - EG Cell structure: liver cell; light and electron microscope
-- EG Levels of organisation: goblet cell
 - C9 Cells: stem cells
 - C10 Cells: history of the microscope; cell theory; nucleolus; endoplasmic reticulum; Golgi body; lysosome; plastids; centrioles
 - C10 Mitosis: centromere; cytokinesis; cancer treatments; radiotherapy
@@ -102,7 +97,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `photodeep` Photosynthesis experiments (with `photosynthesis`)
 
-- IG 6 Plant nutrition: nectar; hydrogencarbonate indicator
+- IG 6 Plant nutrition: nectar
 - C11 Photosynthesis: light and dark phases
 
 ## `plantdeep` Plant transport, support and tissues (with `transpiration`, `tissues`)
@@ -141,7 +136,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `biomes` Biomes and conditions for life (new)
 
-- C10 Biosphere to ecosystems: hydrosphere, lithosphere, atmosphere; Karoo; aspect, slope, altitude; soil pH, humus, texture; light and day length; ecotourism
+- C10 Biosphere to ecosystems: hydrosphere, lithosphere, atmosphere; Karoo; soil pH, humus, texture; light and day length; ecotourism
 
 ## `impact` Human impact and conservation (with `pollution`)
 

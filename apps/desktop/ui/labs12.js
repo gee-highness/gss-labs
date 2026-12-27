@@ -225,4 +225,48 @@
       box.append(note('For learning only. Antibiotics act against bacteria, not viruses, and only a health worker should decide on them.'));
     }],
   ], 'Defence against disease'));
+
+  // breathing
+  const airPerMin = (litres, rate) => litres * rate, saToV = side => 6 / side;
+  window.GL_MODELS.breathing = { airPerMin, saToV };
+  G.deepen('respiration', body => G.parts(body, 'br-part', [
+    ['The airways', box => {
+      box.append(art('Air passes the larynx, trachea, two bronchi and many bronchioles to the alveoli in each lung', 340, 260,
+        shape('path', { d: 'M150 60 Q70 70 55 170 Q55 230 150 215 Z', fill: '#f6dfe0' }), shape('path', { d: 'M190 60 Q270 70 285 170 Q285 230 190 215 Z', fill: '#f6dfe0' }),
+        shape('rect', { x: 156, y: 18, width: 28, height: 24, rx: 6 }), shape('rect', { x: 162, y: 42, width: 16, height: 56 }),
+        svg('path', { d: 'M170 96 L125 135 M170 96 L215 135 M125 135 L95 165 M125 135 L128 180 M215 135 L245 165 M215 135 L212 180', stroke: G.INK, 'stroke-width': 4, fill: 'none' }),
+        ...[[92, 174], [128, 188], [248, 174], [212, 188]].map(([x, y]) => shape('circle', { cx: x, cy: y, r: 10, fill: G.ON })),
+        svg('path', { d: 'M40 235 Q170 205 300 235', stroke: '#a0522d', 'stroke-width': 6, fill: 'none' }),
+        txt(192, 26, 'larynx'), txt(186, 62, 'trachea'), txt(8, 112, 'bronchus'), line(62, 112, 138, 122), txt(8, 140, 'bronchiole'), line(70, 140, 108, 150), txt(250, 112, 'alveoli'), line(262, 116, 250, 166), txt(180, 252, 'diaphragm'), line(178, 246, 160, 224)));
+      box.append(list(['The epiglottis is a flap that covers the airway when you swallow.', 'The larynx is the voice box. Rings of cartilage hold the trachea open.', 'Goblet cells make mucus that traps dust and germs. Cilia sweep the mucus up to the throat.', 'Alveoli are many, thin, moist and covered in capillaries, so gases diffuse fast.']));
+    }],
+    ['Breathing in and out', box => {
+      box.append(p('Choose a breath. Muscles move first, then volume changes, then pressure, then air.'));
+      G.choose(box, 'br-b', 'Breath', [['in', 'Breathing in'], ['out', 'Breathing out at rest'], ['hard', 'Breathing out hard']], k => table(['What happens', 'Result'], {
+        in: [['Outer intercostal muscles', 'contract: ribs move up and out'], ['Diaphragm', 'contracts and flattens'], ['Chest volume', 'gets bigger'], ['Pressure in lungs', 'falls below the air outside'], ['Air', 'flows in']],
+        out: [['Intercostal muscles', 'outer ones relax: ribs move down and in'], ['Diaphragm', 'relaxes and domes up'], ['Chest volume', 'gets smaller'], ['Pressure in lungs', 'rises above the air outside'], ['Air', 'flows out']],
+        hard: [['Inner intercostal muscles', 'contract and pull the ribs down'], ['Belly muscles', 'contract and push the diaphragm up'], ['Chest volume', 'gets much smaller'], ['Pressure in lungs', 'rises more'], ['Air', 'is forced out']] }[k]));
+      box.append(h('div', { class: 'row' }, field('br-d', 'Air in one breath (litres)', 'number', 0.5, { min: 0, max: 5, step: 0.1 }), field('br-r', 'Breaths a minute', 'number', 12, { min: 0, max: 60, step: 1 })));
+      const o = out(), run = () => o.replaceChildren(p('Air breathed each minute: ' + f(airPerMin(num('br-d'), num('br-r')), 1) + ' litres (depth × rate).' + (num('br-r') === 0 || num('br-d') === 0 ? ' With no breathing, a person needs rescue breaths at once.' : '')));
+      box.append(GLH.button('Work it out', run), o); run();
+      box.append(h('h4', { text: 'Air in and out' }), table(['Gas', 'Breathed in', 'Breathed out'], [['Oxygen', 'about 21%', 'about 16%'], ['Carbon dioxide', 'about 0.04%', 'about 4%'], ['Nitrogen', 'about 78%', 'about 78%'], ['Water vapour', 'varies', 'more']]));
+    }],
+    ['Test the breath', box => G.choose(box, 'br-t', 'Air bubbled through the tube', [['out', 'Breathed-out air'], ['in', 'Room air'], ['plant', 'Air near a plant in bright light']], k => table(['Indicator', 'What you see'], [
+      ['Limewater', k === 'out' ? 'turns cloudy (milky) quickly' : k === 'in' ? 'stays clear for a long time' : 'stays clear'], ['Hydrogencarbonate indicator', k === 'out' ? 'turns yellow: more carbon dioxide' : k === 'in' ? 'stays red' : 'turns purple: less carbon dioxide']]))],
+    ['Size and surface', box => {
+      box.append(p('A living thing takes in oxygen through its surface, but uses it all through its volume. For a cube, surface area divided by volume is 6 divided by the side.'), field('br-s', 'Side of the cube (cm)', 'number', 1, { min: 0.5, max: 100, step: 0.5 }));
+      const o = out(), run = () => { const s = num('br-s'); o.replaceChildren(table(['Surface area', 'Volume', 'Surface to volume'], [[f(6 * s * s, 1) + ' cm²', f(s ** 3, 1) + ' cm³', f(saToV(s), 2) + ' : 1']]), p(saToV(s) >= 3 ? 'Small bodies have a lot of surface for their size, so diffusion through the skin can be enough.' : 'Big bodies have little surface for their size. They need gills or lungs and a transport system.')); };
+      box.append(GLH.button('Compare', run), o); run();
+    }],
+    ['Stages of respiration', box => {
+      G.steps(box, [['Glycolysis', 'In the cytoplasm one glucose is split into two pyruvate molecules. A net 2 ATP are made. No oxygen is needed.'], ['Krebs cycle', 'With oxygen, pyruvate enters the mitochondria. The Krebs cycle in the matrix releases carbon dioxide and collects hydrogen.'], ['Oxidative phosphorylation', 'On the folded inner membrane the hydrogen is used to make most of the ATP. Oxygen takes the hydrogen at the end and forms water.'], ['Without oxygen', 'Muscles turn pyruvate into lactic acid. Yeast turns it into alcohol and carbon dioxide. Only 2 ATP are made from each glucose.']]);
+      box.append(p('ATP is the molecule that carries energy to where the cell uses it.'), list(['Bread: yeast makes carbon dioxide, which makes the dough rise. The alcohol boils off in the oven.', 'Beer and brewing: yeast ferments sugar from grain into alcohol.']));
+    }],
+    ['Lungs in trouble', box => G.choose(box, 'br-x', 'Show', [['tar', 'Tar'], ['nic', 'Nicotine'], ['co', 'Carbon monoxide'], ['emp', 'Emphysema'], ['br', 'Bronchitis'], ['ca', 'Lung cancer'], ['as', 'Asthma'], ['hay', 'Hay fever'], ['law', 'Smoking laws'], ['alt', 'High altitude'], ['aid', 'Artificial respiration']], k => p({
+      tar: 'Tar in smoke coats the lungs, stops cilia and contains chemicals that cause cancer.', nic: 'Nicotine is addictive. It raises heart rate and blood pressure.', co: 'Carbon monoxide joins haemoglobin more strongly than oxygen does, so the blood carries less oxygen.',
+      emp: 'In emphysema the walls of the alveoli break down. The surface gets much smaller, so a person is short of breath.', br: 'Bronchitis is swelling of the bronchi with a lot of mucus and a cough. Chronic bronchitis lasts a long time and is often caused by smoking.',
+      ca: 'Cells in the lung divide out of control and form a tumour. Smoking is the biggest cause; some people who never smoked also get it.', as: 'In asthma the bronchioles narrow and fill with mucus, often set off by dust, pollen, smoke or cold air. It is treated with medicine from a health worker.',
+      hay: 'Hay fever is an allergy to pollen or dust. The nose runs and itches and the eyes water.', law: 'In South Africa the law bans smoking in enclosed public places and selling tobacco to people under 18. Laws like this protect people from other people’s smoke.',
+      alt: 'High up, the air pressure is lower, so each breath holds less oxygen. You breathe faster. After some weeks the body makes more red blood cells.', aid: 'Rescue breathing blows air into the lungs of a person who is not breathing. Learn it on a first aid course, and call for emergency help.' }[k]))],
+  ], 'Breathing and gas exchange'));
 })();
