@@ -33,8 +33,8 @@
       if (editing || (!c && !read())) { box.replaceChildren(picker(() => { open = !!get(); draw(); const f = box.querySelector('summary,button'); if (f) f.focus(); })); return; }
       if (!c) { box.replaceChildren(el('p', {}, el('button', { type: 'button', text: 'Choose my syllabus and grade', onclick: () => { editing = true; draw(); box.querySelector('select').focus(); } }))); return; }
       const list = topics(c), d = el('details', { class: 'course' }, el('summary', { text: 'My topics, ' + name(c) + ': ' + summary(list) }), el('p', { class: 'hint', text: honest(c) }),
-        el('ul', { class: 'courselist' }, list.map(([t, r, ids]) => { const labs = ids.map(i => o.labs.find(l => l.id === i)).filter(Boolean), tried = labs.filter(l => o.done.has(l.id)).length;
-          return el('li', {}, el('b', { text: t }), el('span', { class: 'hint', text: WORD[r] + (labs.length ? '. ' + tried + ' of ' + labs.length + ' labs tried' : '') }), labs.length ? el('span', { class: 'row' }, labs.map(l => el('button', { type: 'button', text: l.title, onclick: () => o.open(l.id) }))) : null); })),
+        el('ul', { class: 'courselist' }, list.map(([t, r, ids]) => { const labs = ids.map(i => i === 'inherit' && window.showTab ? { id: i, title: 'Inheritance tab' } : o.labs.find(l => l.id === i)).filter(Boolean), tried = labs.filter(l => o.done.has(l.id)).length;
+          return el('li', {}, el('b', { text: t }), el('span', { class: 'hint', text: WORD[r] + (labs.length ? '. ' + tried + ' of ' + labs.length + ' labs tried' : '') }), labs.length ? el('span', { class: 'row' }, labs.map(l => el('button', { type: 'button', text: l.title, onclick: () => l.id === 'inherit' ? window.showTab('inherit') : o.open(l.id) }))) : null); })),
         el('p', {}, el('button', { type: 'button', text: 'Change syllabus or grade', onclick: () => { editing = true; draw(); box.querySelector('select').focus(); } })));
       d.open = open; d.addEventListener('toggle', () => { open = d.open; }); box.replaceChildren(d);
     };

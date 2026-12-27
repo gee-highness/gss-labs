@@ -431,7 +431,7 @@
     const pick = $('lab-pick'), body = $('lab-body'), syl = $('lab-syl');
     LABS.push(...(window.GL_EXTRA_LABS || []).filter(x => !LABS.some(y => y.id === x.id)));
     pick.replaceChildren(...LABS.map(l => new Option(l.title, l.id)));
-    const open = id => { const l = LABS.find(x => x.id === id) || LABS[0]; body.replaceChildren(); syl.textContent = 'Syllabus links: ' + l.syl + ' (topic level; check your own syllabus).'; try { l.build(body); for (const f of (window.GL_DEEP || {})[l.id] || []) f(body); } catch (e) { body.append(h('div', { class: 'err', text: String(e) })); } try { localStorage.setItem('gl-lab', l.id); } catch (e) { } };
+    const open = id => { const l = LABS.find(x => x.id === id) || LABS[0]; body.replaceChildren(); syl.textContent = 'Syllabus links: ' + l.syl + ' (topic level; check your own syllabus).'; try { l.build(body); for (const f of (window.GL_DEEP || {})[l.id] || []) f(body); const kw = (window.GL_KEYWORDS || {})[l.id]; if (kw) body.append(h('h3', { text: 'Key words' }), ...(window.GL_KEYDRAW && window.GL_KEYDRAW[l.id] ? [window.GL_KEYDRAW[l.id]()] : []), h('ul', { class: 'keywords' }, kw.map(t => h('li', { text: t })))); } catch (e) { body.append(h('div', { class: 'err', text: String(e) })); } try { localStorage.setItem('gl-lab', l.id); } catch (e) { } };
     pick.onchange = () => open(pick.value);
     let first = LABS[0].id; try { first = localStorage.getItem('gl-lab') || first; } catch (e) { }
     pick.value = LABS.some(l => l.id === first) ? first : LABS[0].id; // the catalogue comes first, so nothing is opened yet

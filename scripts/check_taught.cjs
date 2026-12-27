@@ -44,10 +44,10 @@ srv.listen(0, async () => {
   let own = 0, total = 0;
   for (const { key, pts } of points()) {
     const [syl, g, name] = key.split('|'), row = ((topics[syl] || {})[g] || []).find(r => r[0] === name), mine = (row ? row[2] : []).map(id => where.get(id) || '').join(' ');
-    for (const [pt, re] of pts) { total++; if (re.test(mine)) own++; else left.push([re.test(all) ? 'other' : 'untaught', key, pt]); }
+    for (const [pt, re] of pts) { total++; if (re.test(mine)) own++; else left.push([re.test(all) ? 'other' : 'untaught', key, pt, [...where].filter(([, t]) => re.test(t)).map(x => x[0]).join(' ')]); }
   }
   await b.close(); srv.close();
-  if (has('--missing')) for (const [s, key, pt] of left) console.log(`${s}\t${key}\t${pt}`);
+  if (has('--missing')) for (const x of left) console.log(x.join('\t'));
   const n = s => left.filter(x => x[0] === s).length, distinct = s => new Set(left.filter(x => x[0] === s).map(x => x[2])).size;
   console.log(`taught: ${own} of ${total} points own; ${n('other')} taught only elsewhere (${distinct('other')} different); ${n('untaught')} untaught (${distinct('untaught')} different)`);
   process.exit(left.length && !has('--report') ? 1 : 0);
