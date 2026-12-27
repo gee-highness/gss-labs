@@ -53,5 +53,9 @@ const used = {};
 for (const p of window.GL_PAPERS) { const qs = window.GL_COMPOSE(p), parts = qs.flatMap(q => q.parts), m = parts.reduce((a, x) => a + x.m, 0); if (m !== p.marks) fail(`${p.id}: ${m} marks, should be ${p.marks}`); if (new Set(parts.map(x => x.src)).size !== parts.length) fail(p.id + ': a part appears twice');
   if (p.tier) { const k = p.grade + p.tier; if (used[k]?.some(x => parts.some(y => y.src === x))) fail(p.id + ': repeats the other paper'); used[k] = parts.map(x => x.src); }
 }
+// typed answers: each model answer must be accepted as typed, and a wrong one must not be
+const all = [...ML.labs.flatMap(l => l.q.map(q => [q.id, q.a])), ...ML.extra.flatMap(q => q.parts.map(p => [q.id, p.g.at(-1).slice(8)]))];
+for (const [id, a] of all) { if (ML.match(a, a) !== true) fail(`${id}: typed answer "${a}" is not accepted`); if (ML.match('987654', a) === true || ML.match('', a) === true) fail(`${id}: a wrong typed answer is accepted for "${a}"`); }
+for (const [t, a, want] of [['4 020', '4 020', true], ['4020', '4 020', true], ['x=10', 'x = 10', true], ['0.5', '1/2', true], ['12', '13', false], ['2,500', '2 500', false], ['5a+7a^2', '7a² + 5a', true], ['5a^2-3a+2a^2+8a', '7a² + 5a', null], ['7a^2+5a', '7a² + 5a', true], ['(x+3)(x+2)', '(x + 2)(x + 3)', true], ['x^2+5x+6', '(x + 2)(x + 3)', null], ['process.exit()', '5x', null], ['3.56 x 10^6', '3.56 × 10⁶', true], ['17 cm', '17 cm', true], ['17', '17 cm', true], ['yes', 'no', false], ['hexagon', 'heptagon', null]]) { const got = ML.match(t, a); if (got !== want) fail(`match("${t}", "${a}") gave ${got}, wanted ${want}`); }
 console.log(bad ? bad + ' problem(s)' : `answers OK: ${n.calc} re-worked by a second calculation, ${n.hand} in words, checked by hand, ${n.cases} worked cases, ${ML.labs.length} labs`);
 process.exit(bad ? 1 : 0);

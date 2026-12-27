@@ -47,6 +47,10 @@ test('learn: every lesson and exam question opens with its marking guide; scores
   const n = await p.locator('#learn-body button:text-is("Practise")').count(); assert.equal(n, bad.exams);
   for (const i of [0, 60, n - 1]) { await p.locator('#learn-body button:text-is("Practise")').nth(i).click(); const show = p.locator('#learn-body button:has-text("Show marking guideline")'); assert.ok(await show.count() > 0); await show.first().click(); await p.locator('#learn-body fieldset input[type=checkbox]').first().check(); assert.match(await p.innerText('#learn-body'), /Marks so far: 1 of/); assert.doesNotMatch(await p.innerText('#learn-body'), BROKEN); await p.click('#learn-body button:has-text("All exam questions")'); }
 }, { long: true });
+test('typed answers: right, wrong and blank are told apart and marked', async p => {
+  await tab(p, 'learn'); await p.uncheck('#learn-mine').catch(() => { }); await p.locator('#learn-body button:text-is("Practise")').first().click(); const f = p.locator('#learn-body fieldset').first(), check = f.locator('button:has-text("Check my answer")');
+  await check.click(); assert.match(await f.innerText(), /Type an answer first/); await f.locator('textarea').fill('1, 2, 3'); await check.click(); assert.match(await f.innerText(), /Not the same/); await f.locator('textarea').fill('2400, 2450, 2500'); await check.click(); assert.match(await f.innerText(), /Correct/); assert.match(await p.innerText('#learn-body'), /Marks so far: 2 of/);
+});
 test('practice papers: every paper opens with its marks and time', async p => {
   await tab(p, 'learn'); const papers = await p.evaluate(() => GL_PAPERS.map(x => [x.id, x.marks, x.minutes])); assert.equal(papers.length, 14);
   for (const [id, marks, min] of papers) { await p.selectOption('#practice-paper', id); await p.click('button:has-text("Start the paper")'); const t = await p.innerText('#learn-body'); assert.match(t, new RegExp(marks + ' marks'), id); assert.match(t, new RegExp('Time left: ' + min + ':00'), id); assert.doesNotMatch(t, /NaN|undefined/, id); await p.click('button:has-text("Stop and go back")'); }

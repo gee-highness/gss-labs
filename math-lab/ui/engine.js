@@ -28,6 +28,28 @@
   };
   ML.part = (x, n) => { const g = [...x.steps, 'Answer: ' + x.a]; return { n: '' + n, t: 'w', q: x.q, m: g.length, g, src: x.id }; };
 
+  // ---------- checking a typed answer ----------
+  // Numbers must all match; algebra is compared by value at sample points; words must match. null means "we cannot tell".
+  const SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  const clean = s => { let t = String(s).replace(/−/g, '-').replace(/,(?=\d{3}(?!\d))/g, ', '), was; do { was = t; t = t.replace(/(\d) (?=\d{3}(?!\d))/g, '$1'); } while (t !== was); return t; };
+  const nums = s => (clean(s).replace(/\s*[×x*]\s*10\s*\^?\s*(⁻|-)?([⁰¹²³⁴⁵⁶⁷⁸⁹\d]+)/g, (_, m, d) => 'e' + (m ? '-' : '') + [...d].map(c => SUPS.includes(c) ? SUPS.indexOf(c) : c).join('')).replace(/(-?)(\d+) (\d+)\/(\d+)/g, (_, m, w, a, b) => ' ' + (m ? -1 : 1) * (+w + a / b)).replace(/(-?[\d.]+)\/(\d+)/g, (_, a, b) => ' ' + a / b).match(/-?\d+(\.\d+)?(e-?\d+)?/g) || []).map(Number);
+  const words = s => clean(s).toLowerCase().replace(/[^a-z0-9√π<>≤≥=²³]+/g, ' ').trim().replace(/^(a|an|the) /, '');
+  const algebra = s => { let t = clean(s).toLowerCase().replace(/^\s*[a-z](\(x\))?\s*=\s*/, '').replace(/×/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3').replace(/\s+/g, ''), was; if (!t || t.length > 60 || !/^[\dxyab+\-*/^().]+$/.test(t) || !/[xyab]/.test(t) || (t.match(/\^/g) || []).length > 4) return null;
+    do { was = t; t = t.replace(/([\dxyab)])(?=[xyab(])/g, '$1*'); } while (t !== was);
+    try { const g = new Function('x', 'y', 'a', 'b', 'return ' + t.replace(/\^/g, '**').replace(/(^|[(+\-*/])-([\dxyab.]+)\*\*/g, '$1-1*$2**')); g(1, 1, 1, 1); return g; } catch (e) { return null; } };
+  const POINTS = [[1.3, 2.7, 0.7, 1.9], [3.1, 4.4, 2.2, 0.6], [5.7, 1.1, 3.3, 2.9]];
+  const terms = s => clean(s).replace(/^.*=/, '').replace(/\s+/g, '').split(/(?<=[\dxyab)²³])[+-]/).length;
+  ML.match = (typed, answer) => {
+    if (!String(typed).trim()) return null;
+    const A = algebra(answer), T = algebra(typed);
+    // factorise and expand questions must keep the form asked for, so a different form is left to the learner
+    if (A) return T && POINTS.every(p => Math.abs(A(...p) - T(...p)) < 1e-7 * (1 + Math.abs(A(...p)))) && String(typed).includes('(') === String(answer).includes('(') && terms(typed) <= terms(answer) ? true : null;
+    if (words(typed) === words(answer)) return true;
+    const a = nums(answer), t = nums(typed), prose = words(answer).replace(/\b(x|y|k|r|cm|km|mm|m|s|h|g|kg|ml|l|and|or|r\d*|min)\b/g, '').match(/[a-z]{3,}|[<>≤≥√π]/);
+    if (!a.length || prose) return prose && words(typed) !== words(answer) ? null : false;
+    return a.length === t.length && a.every((v, i) => Math.abs(v - t[i]) <= 1e-9 * Math.max(1, Math.abs(v)));
+  };
+
   // ---------- drawing ----------
   ML.svg = (s, label) => {
     const [x0, y0, x1, y1] = s.box, W = 520, k = W / (x1 - x0), ky = s.tall ? s.tall / (y1 - y0) : k, H = Math.max(40, (y1 - y0) * ky), X = x => +((x - x0) * k).toFixed(1), Y = y => +((y1 - y) * ky).toFixed(1), svg = root.GLH.svg;

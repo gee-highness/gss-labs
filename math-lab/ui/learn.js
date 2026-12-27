@@ -51,14 +51,17 @@
         p.o.forEach((o, i) => card.append(h('button', { class: 'opt', text: 'ABCD'[i] + '. ' + o, onclick: ev => { if (got[p.n] != null) return; got[p.n] = i === p.a ? 1 : 0; ev.target.classList.add(i === p.a ? 'ok' : 'bad'); fb.textContent = (i === p.a ? 'Correct. ' : 'Not quite: the answer is ' + 'ABCD'[p.a] + '. ') + p.g[0]; upd(); } })));
       } else {
         const ta = h('textarea', { rows: p.t === 'term' ? 1 : 3, placeholder: 'Your answer', 'aria-label': 'Your answer to ' + p.n });
-        const guide = h('div'); card.append(ta, h('button', { text: 'Show marking guideline', onclick: ev => {
+        const guide = h('div'), verdict = h('p', { class: 'hint', role: 'status' }), ans = String(p.g[p.g.length - 1]).replace(/^Answer: /, '');
+        card.append(ta, h('button', { text: 'Check my answer', onclick: () => { const ok = window.ML.match(ta.value, ans);
+          verdict.textContent = !ta.value.trim() ? 'Type an answer first.' : ok ? 'Correct.' : ok === false ? 'Not the same as ours. Look at your working, then open the marking guideline.' : 'We cannot mark this one for you. Open the marking guideline and compare.';
+          if (ok) { got[p.n] = p.m; upd(); } } }), ' ', h('button', { text: 'Show marking guideline', onclick: ev => {
           ev.target.disabled = true; guide.append(h('b', { text: p.t === 'term' ? 'Answer: ' + p.g[0] : 'Marking guideline (tick each point you made' + (p.m < p.g.length ? '; any ' + p.m + ' score' : '') + '):' }));
           const boxes = [];
           const recount = () => { got[p.n] = Math.min(p.m, boxes.filter(b => b.checked).length); upd(); };
           if (p.t === 'term') { const b = h('input', { type: 'checkbox', 'aria-label': 'I got this right', onchange: recount }); boxes.push(b); guide.append(h('label', { class: 'chk' }, b, ' I got this right')); }
           else { const ul = h('ul'); for (const g of p.g) { const b = h('input', { type: 'checkbox', onchange: recount }); boxes.push(b); ul.append(h('li', {}, h('label', { class: 'chk' }, b, ' ' + g))); } guide.append(ul); }
           got[p.n] = 0; upd();
-        } }), guide);
+        } }), verdict, guide);
       }
       card.append(fb); box.append(card);
     }
