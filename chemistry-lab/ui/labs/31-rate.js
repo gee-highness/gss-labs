@@ -5,7 +5,7 @@ CL.lab({ id: 'rate', area: 'react', title: 'Speed of reactions',
   in: [['T', 'Temperature in °C', 20, 10, 60, 5], ['c', 'Acid concentration in mol/dm³', 1, 0.5, 2, 0.5], ['size', 'Metal pieces', ['ribbon', 'powder', 'lumps']], ['cat', 'Catalyst', ['no', 'yes']], ['V', 'Final gas volume in cm³', 60, 10, 200, 10], ['t', 'Read the curve at this time in s', 30, 1, 600, 1]],
   run: v => { const { f, range } = CL.u, k = 0.046 * 2 ** ((v.T - 20) / 10) * v.c * { ribbon: 1, powder: 3, lumps: 0.4 }[v.size] * (v.cat === 'yes' ? 2 : 1);
     // the first 30 s of the default run collect the whole volume
-    const vol = t => v.V * Math.min(1, t * k / 1.38), end = 1.38 / k, xs = range(0, Math.max(end * 1.5, v.t), 60), at = vol(v.t);
+    const end = 1.38 / k, vol = t => v.V * (t < end ? 1 - (1 - t / end) ** 2 : 1), xs = range(0, Math.max(end * 1.5, v.t), 60), at = vol(v.t);
     return { say: ['Average rate in the first ' + f(v.t) + ' s = change ÷ time = (' + f(at, 1) + ' − 0) ÷ ' + f(v.t) + ' = ' + f(at / v.t, 2) + ' cm³/s.', 'The reaction stops at about ' + f(end, 0) + ' s with ' + f(v.V) + ' cm³ of gas. The same amounts give the same final volume.'],
       line: { series: [{ name: 'Gas in cm³', xs, ys: xs.map(vol) }], o: { xlabel: 'Time in s', label: 'Gas collected against time', ymin: 0 } } };
   },
