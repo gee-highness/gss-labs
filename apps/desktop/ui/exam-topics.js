@@ -11,7 +11,7 @@
   }
   function topic(grade, name, lines) {
     for (const line of lines) { const [title, intro, ...parts] = line.split('|'), key = grade + name; count[key] = (count[key] || 0) + 1;
-      N.push({ id: 't' + grade + '-' + name.replace(/\W/g, '').toLowerCase() + count[key], grade, topic: name, title, intro, parts: parts.map(part) }); }
+      const [told, fig] = intro.split('#'); N.push({ id: 't' + grade + '-' + name.replace(/\W/g, '').toLowerCase() + count[key], grade, topic: name, title, intro: told, fig, parts: parts.map(part) }); }
   }
   topic('ig', '1 Characteristics and classification', [
     'Signs of life|A robot moves and uses fuel.|Name TWO processes living things do that the robot does not.=growth;reproduction;respiration;excretion{2}|Define excretion.=removal of waste made by metabolism;removal of substances in excess|What releases energy in living cells?=Respiration',
@@ -296,9 +296,11 @@
   // questions that add up to exactly the paper's marks, the longer and later ones first
   // every way to reach a number of marks from a list of questions, up to the limit
   const sums = (pool, limit) => { const reach = new Map([[0, []]]); for (const q of pool) for (const [sum, qs] of [...reach]) { const s = sum + total(q); if (s <= limit && !reach.has(s)) reach.set(s, [...qs, q]); } return reach; };
+  const withFigures = (pool, limit) => { const figs = []; let at = 0; for (const q of pool) if (q.fig && at + total(q) <= limit) { figs.push(q); at += total(q); }
+    return new Map([...sums(pool.filter(q => !q.fig).sort((a, b) => total(b) - total(a)), limit - at)].map(([s, qs]) => [s + at, [...figs, ...qs]])); };
   // CAPS papers: each topic as near its official marks as possible, the whole paper exactly right
   const split = paper => { const used = new Set(paper.id === 'g12p2' ? split(window.GL_PAPERS.find(p => p.id === 'g12p1')).map(q => q.id) : []); let best = new Map([[0, { off: 0, qs: [] }]]);
-    for (let k = 0; k < paper.split.length; k += 2) { const name = paper.split[k], want = paper.split[k + 1], opts = sums(N.filter(q => q.grade === paper.grade && !used.has(q.id) && (q.topic === name || (name === 'Natural selection' && q.topic === 'Evolution'))).sort((a, b) => total(b) - total(a)), want + 12), next = new Map();
+    for (let k = 0; k < paper.split.length; k += 2) { const name = paper.split[k], want = paper.split[k + 1], opts = withFigures(N.filter(q => q.grade === paper.grade && !used.has(q.id) && (q.topic === name || (name === 'Natural selection' && q.topic === 'Evolution'))), want + 12), next = new Map();
       for (const [sum, b] of best) for (const [m, qs] of opts) { const s = sum + m, off = b.off + Math.abs(m - want); if (s <= paper.marks && (!next.has(s) || off < next.get(s).off)) next.set(s, { off, qs: [...b.qs, ...qs] }); }
       best = next; }
     return best.get(Math.max(...best.keys())).qs; };
@@ -306,7 +308,7 @@
     if (paper.split) return split(paper);
     if (!paper.pick) { const parts = []; for (const q of N) if (q.grade === paper.grade) for (const x of q.parts) if (x.t === 'mc' && parts.length < paper.marks) parts.push(Object.assign({}, x, { n: String(parts.length + 1) }));
       return [{ id: paper.id, grade: paper.grade, topic: 'Multiple choice', title: paper.name, intro: 'Choose one answer for each question.', parts }]; }
-    const reach = sums(N.filter(paper.pick).sort((a, b) => total(b) - total(a)), paper.marks);
+    const reach = withFigures(N.filter(paper.pick), paper.marks);
     return reach.get(Math.max(...reach.keys()));
   };
 
@@ -365,6 +367,22 @@
   topic('11', 'Animal diversity', ['Heads|Animals with and without heads.|What is the gathering of sense organs in a head called?=Cephalisation|Name ONE phylum without a head.=sponges or cnidarians']);
   topic('11', 'Human impact', ['Rhino|Rhino numbers are watched.|Why is poaching a threat?=kills animals faster than they breed|Give TWO ways to protect rhino.=anti-poaching patrols;protected reserves;captive breeding;education{2}', 'Soil|A farm loses topsoil.|What holds soil in place?=plant roots|Name ONE farming cause of loss.=overgrazing or ploughing bare land|What happens to rivers that receive the soil?=fill with silt', 'Landfill|A city buries its waste.|Which gas forms as waste rots?=Methane|Why line the site?=to protect groundwater']);
   topic('12', 'Human evolution', ['Tools|Stone tools are found in a cave.|Why are dates needed?=to put finds in order|Name ONE South African scientist who studied early humans.=Dart, Broom, Tobias or Berger|What does a smaller canine suggest?=a change in diet or behaviour|Name ONE view on origins that is not a scientific theory.=creationism']);
+  const HEART = 'Heart|The diagram shows a mammal heart.#heart|Name the chambers labelled A and B.=A: right atrium;B: left ventricle|Name the vessel labelled C and say where it takes blood.=pulmonary artery;to the lungs|Name the structure labelled D and give its job.=atrioventricular (bicuspid) valve;stops backflow into the atrium';
+  const NEPHRON = 'Nephron|The diagram shows one nephron.#nephron|Name the parts labelled A and B.=A: Bowman’s capsule;B: proximal tubule|Name part C and part D.=C: loop of Henle;D: collecting duct|Which hormone acts on D?=ADH';
+  const FLOWER = 'Flower parts|The diagram shows a flower cut in half.#flower|Name the parts labelled A and B.=A: anther;B: stigma|Name part C and part D.=C: ovary;D: ovule|What does D become after fertilisation?=Seed';
+  const CELL = 'Label a cell|The diagram shows a plant cell.#cell|Name the parts labelled A and B.=A: cell wall;B: nucleus|Name part C and give its job.=chloroplast;photosynthesis|Name part D.=Vacuole';
+  const EYE = 'The eye|The diagram shows a section through an eye.#eye|Name the parts labelled A and B.=A: cornea;B: iris|Name part C and say what it does for near objects.=lens;becomes fatter|Name part D.=Optic nerve';
+  const GUT = 'The gut|The diagram shows part of the digestive system.#gut|Name the organs labelled A and B.=A: liver;B: stomach|Name organ C and one enzyme it makes.=pancreas;amylase, trypsin or lipase|Name part D.=colon';
+  const REFLEX = 'Reflex path|The diagram shows a reflex arc.#reflex|Name neurones A, B and C.=A: sensory;B: relay;C: motor|Give TWO features of a reflex.=fast;automatic;protective{2}';
+  const PEDIGREE = 'Family tree|The diagram shows a condition in one family. Parents 1 and 2 do not have it.#pedigree|Is the condition dominant or recessive?=Recessive|Explain how you know.=unaffected parents have affected children|Using a and A, give the genotypes of parent 1 and child 3.=1: Aa;3: aa|What is the chance that another child of 1 and 2 has it?=25%';
+  const GROWTH = 'Growth curve|The graph shows a population over time.#growth|Name the phases labelled A, B and C.=A: lag;B: exponential;C: stationary|Explain the shape at C.=resources limit growth;births equal deaths';
+  const ENZ = 'Enzyme graph|The graph shows the rate of an enzyme reaction.#enzyme|Explain the rise at X.=more kinetic energy;more collisions|What is the temperature at Y called?=Optimum temperature|Explain the fall at Z.=enzyme denatured;substrate no longer fits';
+  const POTO = 'Potometer|The diagram shows apparatus with a shoot.#potometer|Name the apparatus.=Potometer|What do A and B show?=A: the leafy shoot;B: the air bubble|What does the movement of B measure?=rate of water uptake|State TWO ways to make the shoot take up water faster.=more wind;more light;warmer air;drier air{2}';
+  topic('10', 'Cells', [CELL]); topic('10', 'Transport in mammals', [HEART]);
+  topic('11', 'Excretion', [NEPHRON]); topic('11', 'Animal nutrition', [GUT]); topic('11', 'Population ecology', [GROWTH]); topic('11', 'Plant diversity and reproduction', [FLOWER]);
+  topic('12', 'Nervous system and senses', [EYE, REFLEX]); topic('12', 'Genetics and inheritance', [PEDIGREE]);
+  topic('ig', '7 Human nutrition', [GUT]); topic('ig', '9 Transport in animals', [HEART]); topic('ig', '5 Enzymes', [ENZ]); topic('ig', '16 Reproduction', [FLOWER]); topic('ig', 'Investigations (skills)', [POTO]);
+  topic('45', 'Excretion', [NEPHRON]); topic('45', 'Reproduction, birth control, HIV and STIs', [FLOWER]); topic('45', 'Cell structure', [CELL]); topic('45', 'Investigations (skills)', [POTO]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

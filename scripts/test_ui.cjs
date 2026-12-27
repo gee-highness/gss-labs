@@ -84,6 +84,8 @@ if (!GEO) test('practice papers: every paper has its exact marks and opens with 
   await p.selectOption('#practice-paper', 'g12p1'); await p.locator('#pane-learn .card button', { hasText: 'Start the paper' }).click();
   const t = await p.innerText('#pane-learn'); assert.match(t, /150 marks/); assert.match(t, /Time left: 15?0?:?\d*/); assert.doesNotMatch(t, /undefined|NaN/);
   assert.ok(await p.locator('#pane-learn .card').count() > 10, 'questions shown');
+  assert.ok(await p.locator('#pane-learn svg[aria-label^=Diagram]').count() >= 2, 'the paper carries diagrams');
+  assert.deepEqual(await p.evaluate(() => window.GL_NSC.filter(q => q.fig && !window.GL_FIGS[q.fig]).map(q => q.id)), [], 'every diagram exists');
 });
 if (!GEO) test('younger grades: a lab starts with their own parts and offers the rest', async p => {
   const open = async g => { await p.evaluate(g => { GSS_COURSE.set({ s: 'caps', g }); openLab('lifecycle'); openLab('classify'); }, g); await p.waitForTimeout(150); return p.locator('#lab-body select[id$="-part"] option').allInnerTexts(); };

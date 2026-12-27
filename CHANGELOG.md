@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Diagram questions in the practice papers.
+- Exam questions with labelled diagrams; every practice paper carries some.
 - Each lab's own calculation is now tested against the plan's worked answers.
 - Grades 4 to 9 see their own parts of a lab first, with a button for the rest.
 - Fact check: brain sizes, Taung child dates and the smoking law corrected; sources recorded.

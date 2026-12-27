@@ -52,6 +52,7 @@
     const upd = () => { const sc = Object.values(got).reduce((a, b) => a + b, 0); tick.textContent = 'Marks so far: ' + sc + ' of ' + total; const p = load(); p['nsc:' + q.id] = { right: sc, of: total, when: new Date().toISOString().slice(0, 10) }; save(p); };
     box.append(h('button', { text: '← All exam questions', onclick: back }), h('h3', { text: q.title + ' (' + total + ' marks)' }), h('p', { class: 'hint', text: q.topic + '. Original practice question in NSC style; not a past paper.' }));
     for (const line of q.intro.split('\n')) box.append(h('p', { text: line }));
+    if (q.fig && window.GL_FIGS) box.append(window.GL_FIGS[q.fig]());
     for (const p of q.parts) {
       const card = h('fieldset', { class: 'card' }, h('legend', { text: p.n + '  (' + p.m + (p.m === 1 ? ' mark)' : ' marks)') }), h('p', { text: p.q })), fb = h('div', { class: 'hint', role: 'status' });
       if (p.t === 'mc') {
