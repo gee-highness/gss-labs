@@ -8,3 +8,4 @@ No teacher has checked anything here.
 - [x] operations: The four operations (17 exam questions)
 - [x] factors: Factors, multiples and primes (7 exam questions)
 - [x] realnums: Kinds of numbers (6 exam questions)
+- [x] integers: Negative numbers (6 exam questions)
