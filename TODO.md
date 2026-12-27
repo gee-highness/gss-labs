@@ -29,7 +29,8 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Record file and CI check for Math, Physics and Chemistry (`scripts/check_sources.mjs`)
 - [~] Safety lines checked: Chemistry 23 of 41, Physics 17 of 31; the rest are house advice or no primary page could be opened. Chemistry hazard signs all checked. All lessons and questions unconfirmed
 - [ ] Chemistry, Physics, Math: the other safety lines, then lessons and questions
-- [ ] Geography, then Genome: record file, CI check, checks; orthologue predictions (crocodile CYCS)
+- [x] Orthologue predictions: broken crocodile CYCS removed; 59 far-off matches labelled unconfirmed
+- [ ] Geography, then Genome: record file, CI check, checks
 - [ ] Stage 2: missing content (Math courses, long exam questions, drawings, all age levels)
 
 ## Now: teach every official learning point (CAPS, IEB, EGCSE, IGCSE)

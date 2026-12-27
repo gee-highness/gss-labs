@@ -29,6 +29,20 @@ def align(src_seq,src_cig,tgt_seq,tgt_cig):
         if tres: t=tgt_seq[ti]; ti+=1
         if sres: si+=1; out.append(t if t else '-')
     return ''.join(out)
+# Predictions seen to be broken: left out. (Crocodile cytochrome c matches human 54%; other reptiles and birds about 90%.)
+DROP={('CYCS','crocodylus_porosus')}
+def mark(pack):
+    """Flag matches far below both the gene's usual match and its animal group's: they may be faulty predictions."""
+    import statistics
+    inv={k for k,v in pack['species'].items() if v['group']=='Invertebrates'}
+    for sym,g in pack['genes'].items():
+        g['orth']=[r for r in g['orth'] if (sym,r['sp']) not in DROP]
+        vert=[r for r in g['orth'] if r['sp'] not in inv]
+        for r in vert:
+            m=statistics.median_high([o['pid'] for o in vert])
+            kin=[o['pid'] for o in vert if o is not r and pack['species'][o['sp']]['group']==pack['species'][r['sp']]['group']]
+            r.pop('u',None)
+            if r['pid']<m-25 and r['pid']<(statistics.median_high(kin) if kin else m)-15: r['u']=1
 genes={}; used=set()
 for f in sorted(glob.glob(os.path.join(sys.argv[1],'*.json'))):
     d=json.load(open(f)); hs=d['human']['seq']
@@ -49,5 +63,6 @@ for f in sorted(glob.glob(os.path.join(sys.argv[1],'*.json'))):
     if len(best)<10: print('dropped',d['symbol'],len(best),'species'); continue
     used.update(best); genes[d['symbol']]={'human':hs,'human_id':d['human']['protein_id'],'orth':list(best.values())}
 pack={'format':1,'source':'Ensembl Compara orthologues (rest.ensembl.org), protein alignments to the human sequence; haemoglobin beta (HBB) from reviewed UniProt records','licence':'Ensembl: open, free to use with attribution; UniProt: CC BY 4.0','species':{k:{'common':SP[k][0],'group':SP[k][1]} for k in sorted(used)},'genes':genes}
+mark(pack)
 out=os.path.join(os.path.dirname(__file__),'..','apps/desktop/ui/orthologs.json'); json.dump(pack,open(out,'w'),separators=(',',':'))
 print(len(genes),'genes',len(used),'species',os.path.getsize(out),'bytes')
