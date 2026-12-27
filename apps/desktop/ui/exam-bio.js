@@ -140,6 +140,22 @@
     T('Name the gap between two neurones.', 'Synapse'),
     W('Distinguish between a voluntary and an involuntary action.', ['voluntary: chosen, involves the brain', 'involuntary: automatic']),
     W('Give TWO reasons a reflex is useful.', ['fast', 'automatic', 'prevents injury'], 2)]);
+  lesson('eyeear', 'eyeear', 'The eye and the ear', { EGCSE: '11', IGCSE: '14', CAPS: 'Gr 12 senses' },
+    ['The cornea and lens focus light on the retina.', 'For near things the ciliary muscles contract and the lens gets fatter.', 'Sound makes the eardrum and ossicles vibrate. Hair cells in the cochlea start impulses.'],
+    [['Which lens corrects short sight?', 'concave', 'convex', 'flat glass', 'no lens can', 'It spreads the rays.'], ['Which part senses turning of the head?', 'semicircular canals', 'cochlea', 'eardrum', 'ossicles', 'They hold fluid that moves.']],
+    ['Describe how the eye changes to look at a near object.', 'The ciliary muscles contract. The suspensory ligaments slacken. The lens becomes fatter and bends light more.', ['ciliary muscles contract', 'ligaments slacken', 'lens fatter']]);
+  ex('ey-ig', 'ig', '14 Coordination and response', 'Reading a book', 'A learner looks up from a book to a far tree.', [
+    W('Describe the changes in the eye.', ['ciliary muscles relax', 'ligaments tighten', 'lens gets thinner']),
+    W('State the difference between rods and cones.', ['rods: dim light, no colour', 'cones: colour, bright light']),
+    T('Name the point on the retina with no light-sensitive cells.', 'Blind spot')]);
+  ex('ey-12', '12', 'Nervous system and senses', 'Sound and balance', 'A diagram shows a human ear.', [
+    W('Describe the path of vibrations from eardrum to nerve.', ['ossicles', 'oval window', 'fluid in cochlea moves hair cells'], 3),
+    W('Explain what grommets do.', ['tubes in the eardrum', 'drain fluid / equalise pressure']),
+    MC('Which sense the position of the head?', ['maculae', 'cochlea', 'ossicles', 'pinna'], 'The maculae.')]);
+  ex('ey-eg', '45', 'Hormones, tropisms, nerves, homeostasis, drugs', 'Bright light', 'A learner walks from a dark room into sunshine.', [
+    W('Describe and explain the pupil reflex.', ['circular muscles contract / pupil gets smaller', 'protects the retina']),
+    W('Suggest why it is difficult to see colour at dusk.', ['cones need bright light', 'rods do not see colour']),
+    T('Name the part of the eye that controls how much light enters.', 'Iris')]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

@@ -81,6 +81,7 @@
   Object.assign(Q, {
     digestion: [['Which of these does the food not pass through?', ['the pancreas', 'the oesophagus', 'the duodenum', 'the colon']], ['Bile helps digestion by…', ['breaking fat into small drops', 'digesting protein', 'making amylase', 'absorbing glucose']]],
     nerves: [['The central nervous system is the…', ['brain and spinal cord', 'nerves in the arms', 'heart and lungs', 'eyes and ears']], ['At a synapse the signal crosses the gap as a…', ['chemical', 'spark of electricity', 'sound wave', 'muscle pull']]],
+    eyeear: [['For a near object the lens becomes…', ['fatter', 'thinner', 'flat', 'cloudy']], ['The ossicles are in the…', ['middle ear', 'outer ear', 'inner ear', 'brain']]],
   });
   root.GL_CHECKPOINTS = Q; if (typeof module !== 'undefined') module.exports = Q;
 })(typeof window !== 'undefined' ? window : globalThis);

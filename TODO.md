@@ -20,7 +20,7 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [x] `breathing` Breathing and gas exchange (with `gasexchange`, `respiration`)
 - [x] `kidneydeep` Kidney and nephron (with `kidney`)
 - [x] `nerves` Nerves, synapses and the brain (new, with `control`)
-- [ ] `eyeear` The eye and the ear (new, with `senses`)
+- [x] `eyeear` The eye and the ear (new, with `senses`)
 - [ ] `hormonesdeep` Hormones, balance and drugs (with `control`)
 - [ ] `humanrepro` Human reproduction in full (with `reproduction`, `vertrepro`)
 - [ ] `skeletondeep` Skeleton, joints and movement (with `skeleton`, `bones`)

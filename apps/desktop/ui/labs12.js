@@ -342,4 +342,52 @@
         drug: 'Dagga, heroin, ecstasy and tik (methamphetamine) change how signals cross synapses. They can cause addiction, harm memory and mood, and some can kill. They are illegal to deal in. For help, speak to a trusted adult, a counsellor or a clinic.' }[k]))],
     ]);
   });
+
+  // eyeear: a simple eye 17 mm deep; power in dioptres = 1/object distance + 1/image distance, in metres
+  const eyePower = objM => 1 / 0.017 + (objM === Infinity ? 0 : 1 / objM);
+  window.GL_MODELS.eye = { eyePower };
+  lab('eyeear', 'The eye and the ear', 'EGCSE 11; IGCSE 14; CAPS Gr 12', body => {
+    body.append(p('Focus on near and far things, change the light, correct poor sight, and follow sound into the ear.'));
+    G.parts(body, 'ey-part', [
+      ['Parts of the eye', box => {
+        box.append(art('The eye cut through from the side: cornea, iris, pupil, lens, ciliary muscle, suspensory ligaments, retina, fovea, blind spot and optic nerve', 340, 230,
+          shape('circle', { cx: 185, cy: 115, r: 90, fill: '#fff' }), svg('path', { d: 'M110 65 Q62 115 110 165', fill: 'none', stroke: G.INK, 'stroke-width': 3 }),
+          svg('path', { d: 'M210 30 A90 90 0 0 1 210 200', fill: 'none', stroke: '#c0392b', 'stroke-width': 5 }), shape('rect', { x: 104, y: 62, width: 8, height: 38, fill: '#7a5230' }), shape('rect', { x: 104, y: 130, width: 8, height: 38, fill: '#7a5230' }),
+          shape('ellipse', { cx: 132, cy: 115, rx: 12, ry: 32 }), line(126, 66, 132, 83), line(126, 164, 132, 147), shape('circle', { cx: 122, cy: 60, r: 8, fill: '#e99a9a' }), shape('circle', { cx: 122, cy: 170, r: 8, fill: '#e99a9a' }),
+          shape('circle', { cx: 273, cy: 115, r: 5, fill: '#e08a00' }), shape('rect', { x: 268, y: 138, width: 50, height: 16 }),
+          txt(10, 118, 'cornea'), line(56, 114, 86, 115), txt(30, 52, 'iris'), line(52, 52, 106, 70), txt(72, 118, 'pupil'), txt(145, 119, 'lens'), txt(50, 208, 'ciliary muscle'), line(100, 196, 120, 175), txt(140, 215, 'ligaments'), line(150, 202, 131, 160), txt(230, 22, 'retina'), line(232, 26, 225, 34), txt(232, 100, 'fovea'), txt(286, 178, 'optic nerve'), line(300, 164, 296, 154), txt(222, 148, 'blind spot'), line(262, 144, 272, 142)));
+        box.append(table(['Part', 'Job'], [['Cornea', 'does most of the bending of light'], ['Iris', 'coloured muscle ring that sets the size of the pupil'], ['Lens', 'fine focus'], ['Retina', 'has light-sensitive cells'], ['Rods', 'see dim light, not colour'], ['Cones', 'see colour in bright light'], ['Fovea', 'spot packed with cones: sharpest sight'], ['Blind spot', 'where the optic nerve leaves; no rods or cones'], ['Optic nerve', 'carries impulses to the brain']]),
+          p('Two eyes see slightly different views. The brain joins them to judge distance: binocular vision.'));
+      }],
+      ['Near and far', box => {
+        box.append(field('ey-m', 'Distance to the object (metres)', 'number', 0.25, { min: 0.1, max: 100, step: 0.05 }));
+        const o = out(), run = () => { const d = num('ey-m'), extra = 1 / d, near = d < 6;
+          o.replaceChildren(table(['', 'Now'], [['Ciliary muscles', near ? 'contracted' : 'relaxed'], ['Suspensory ligaments', near ? 'slack' : 'tight'], ['Lens', near ? 'fatter, more rounded' : 'thinner, flatter'], ['Power needed', f(eyePower(d), 1) + ' dioptres']]), p('The eye adds ' + f(extra, 1) + ' dioptres to the ' + f(eyePower(Infinity), 1) + ' used for far things. This change is accommodation.')); };
+        box.append(GLH.button('Focus the eye', run), o, note('A simple model of an eye 17 mm from lens to retina.')); run();
+        G.choose(box, 'ey-l', 'Light', [['bright', 'Bright light'], ['dim', 'Dim light']], k => p(k === 'bright' ? 'Pupil reflex: circular muscles of the iris contract, radial muscles relax, the pupil gets small. Less light protects the retina.' : 'Pupil reflex: radial muscles contract, circular muscles relax, the pupil gets wide. More light reaches the rods.'));
+      }],
+      ['Poor sight', box => {
+        const rays = svg('path', { d: '', fill: 'none', stroke: '#b3261e', 'stroke-width': 2 }), lens = txt(10, 20, '');
+        box.append(art('Rays from a far object meet in front of, on, or behind the retina', 340, 150, shape('ellipse', { cx: 210, cy: 80, rx: 80, ry: 58, fill: '#fff' }), svg('path', { d: 'M265 40 A80 58 0 0 1 265 120', fill: 'none', stroke: '#c0392b', 'stroke-width': 5 }), rays, lens, txt(292, 84, 'retina')));
+        G.choose(box, 'ey-s', 'Eye', [['ok', 'Normal'], ['short', 'Short-sighted'], ['shortfix', 'Short-sighted with a concave lens'], ['long', 'Long-sighted'], ['longfix', 'Long-sighted with a convex lens'], ['ast', 'Astigmatism'], ['cat', 'Cataract']], k => {
+          const at = { short: 240, long: 330 }[k] || 290; rays.setAttribute('d', 'M20 45 L140 55 L' + at + ' ' + (80 + (at > 290 ? -8 : 0)) + ' M20 115 L140 105 L' + at + ' ' + (80 + (at > 290 ? 8 : 0)) + (at < 290 ? ' M' + at + ' 80 l30 14 M' + at + ' 80 l30 -14' : '') + (k === 'shortfix' ? ' M90 35 q20 45 0 90 h18 q-20 -45 0 -90 Z' : k === 'longfix' ? ' M100 35 q-22 45 0 90 q22 -45 0 -90 Z' : ''));
+          lens.textContent = k === 'shortfix' ? 'concave lens' : k === 'longfix' ? 'convex lens' : '';
+          return p({ ok: 'Light from a far object meets exactly on the retina.', short: 'Short sight: far things are blurred. The eyeball is too long or bends light too much, so rays meet in front of the retina.', shortfix: 'A concave (diverging) lens spreads the rays a little first, so they meet on the retina.', long: 'Long sight: near things are blurred. The eyeball is too short or bends light too little, so rays would meet behind the retina.', longfix: 'A convex (converging) lens bends the rays inward, so they meet on the retina.', ast: 'Astigmatism: the cornea is not evenly curved, so parts of the picture are blurred. Special glasses or contact lenses correct it.', cat: 'A cataract is a cloudy lens. Sight becomes misty. An operation can replace the lens with a clear artificial one.' }[k]); });
+      }],
+      ['The ear', box => {
+        const o = {}, put = (k, el) => (o[k] = el);
+        box.append(art('The ear: pinna and ear canal, eardrum, three ossicles, cochlea, semicircular canals, auditory nerve and Eustachian tube', 340, 210,
+          put('out', shape('path', { d: 'M20 50 Q0 120 50 165 Q60 120 45 100 L140 100 V125 L45 125 Q70 45 20 50 Z' })), put('drum', shape('rect', { x: 140, y: 88, width: 7, height: 50 })),
+          put('oss', shape('path', { d: 'M148 110 l18 -14 l12 14 l14 -6 v14 l-18 4 l-12 -12 l-10 12 Z' })), put('coc', shape('path', { d: 'M196 112 a26 26 0 1 1 26 28 a18 18 0 1 1 8 -34 a10 10 0 1 1 -8 18', 'stroke-width': 2 })),
+          put('semi', svg('path', { d: 'M196 92 q-8 -40 14 -36 q18 4 2 36 M208 90 q14 -40 32 -24 q12 16 -20 30', fill: 'none', stroke: G.INK, 'stroke-width': 7 })), put('nerve', shape('rect', { x: 248, y: 108, width: 60, height: 10 })), put('tube', shape('path', { d: 'M160 126 L200 196 L212 190 L174 122 Z' })),
+          txt(6, 185, 'outer ear'), txt(112, 78, 'eardrum'), txt(150, 150, 'ossicles'), line(166, 138, 166, 118), txt(226, 162, 'cochlea'), line(240, 150, 232, 134), txt(214, 38, 'semicircular canals'), txt(258, 102, 'nerve'), txt(214, 198, 'Eustachian tube')));
+        G.steps(box, [['Outer ear', 'The pinna collects sound, which travels down the ear canal.', 'out'], ['Eardrum', 'Sound waves make the eardrum vibrate.', 'drum'], ['Middle ear', 'Three small bones, the ossicles (hammer, anvil and stirrup), make the vibrations stronger and pass them to the oval window.', 'oss'], ['Inner ear', 'Fluid in the cochlea moves and bends hair cells.', 'coc'], ['To the brain', 'The hair cells start impulses in the auditory nerve. The brain hears them as sound.', 'nerve'], ['Balance', 'The semicircular canals sense turning of the head. The maculae, patches of hair cells beside them, sense its position.', 'semi'], ['Pressure', 'The Eustachian tube joins the middle ear to the throat and keeps the pressure equal on both sides of the eardrum.', 'tube']],
+          (i, s) => { for (const k in o) o[k].setAttribute(k === 'semi' ? 'stroke' : 'fill', k === s[2] ? (k === 'semi' ? '#e08a00' : G.ON) : (k === 'semi' ? G.INK : G.OFF)); });
+      }],
+      ['Hearing trouble', box => G.choose(box, 'ey-h', 'Show', [['inf', 'Middle ear infection'], ['grom', 'Grommets'], ['deaf', 'Deafness']], k => p({
+        inf: 'Germs from the throat reach the middle ear through the Eustachian tube. Fluid collects, it hurts and hearing is dull. It is common in young children. A health worker should check it.',
+        grom: 'Grommets are tiny tubes put in the eardrum. They let air in and fluid drain out. They usually fall out on their own after some months.',
+        deaf: 'Deafness can come from wax, a damaged eardrum, stiff ossicles, or damaged hair cells or nerve. Loud noise damages hair cells for good, so protect your ears. Hearing aids, implants and sign language all help people communicate.' }[k]))],
+    ]);
+  });
 })();

@@ -33,10 +33,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `eyeear` The eye and the ear (new, with `senses`)
 
-- IG 14 Coordination and response: cornea; iris; optic nerve; blind spot; pupil reflex; accommodation; rods and cones; fovea
-- EG Hormones, tropisms, nerves, homeostasis, drugs: parts of the eye; rods and cones; accommodation; pupil reflex
-- C9 Body systems: deafness; short-sightedness
-- C12 Nervous system and senses: cornea; binocular vision; accommodation; pupil reflex; short-sightedness; long-sightedness; astigmatism; cataracts; ossicles; semicircular canals; maculae; middle ear infection; grommets; deafness
+- Nothing left: every point is in the app.
 
 ## `hormonesdeep` Hormones, balance and drugs (with `control`)
 

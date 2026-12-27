@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- New lab: the eye and the ear.
 - Kidney and nephron detail; new lab on nerves, synapses and the brain.
 - Breathing: airways, muscles and pressure, gas tests, surface to volume, stages of respiration, lung disease.
 - Defence against disease: routes and barriers, active and passive immunity, bacterial growth, diseases, cholera.
