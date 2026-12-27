@@ -50,3 +50,8 @@ Other pages were found by web search and checked from the search summary only, u
 ## fromfarm
 - Dairy, butter, wool, sugar cane, clay brick: P CAPS; https://sasa.org.za (sugar cane, KwaZulu-Natal) ; https://www.capewools.co.za (wool).
 - Raw milk can carry germs: P https://www.who.int/news-room/fact-sheets/detail/food-safety ; https://www.cdc.gov/food-safety/foods/raw-milk.html
+
+## nightday
+- The Earth's turning makes day and night; Sun is a star; eight planets; satellites: P https://science.nasa.gov/solar-system/ ; CAPS.
+- The Moon can be seen by day; phases take about a month: P https://science.nasa.gov/moon/moon-phases/ ; CAPS note.
+- Telescopes at Sutherland: P https://www.saao.ac.za ; https://www.salt.ac.za
