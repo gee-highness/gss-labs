@@ -69,6 +69,8 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [x] Reading level: every lab, lesson and page checked against its youngest grade, hard sentences rewritten, check runs on every push (`scripts/check_reading.cjs`)
 
 ### Every user
+- [x] Detailed drawings for the biology labs and exam papers, with a test for every view
+- [ ] A biology teacher checks the new drawings [owner]
 - [ ] Real learners, parents and teachers; a screen reader; slow phones [owner]
 - [ ] A biology and a geography teacher check the content and ratings [owner]
 - [ ] Check IEB assessment guidelines beyond CAPS: needs the owner or a teacher to download the SAGs (IEB sign-in) [owner]

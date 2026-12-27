@@ -23,16 +23,13 @@
   lab('karyotype', 'Karyotype: counting chromosomes', 'EGCSE 2.2-2.3; IGCSE 17; IB D3.1; AP 5; CAPS Gr 12; nursing and genetics courses', body => {
     body.append(h('p', {}, 'A karyotype is a picture of all the chromosomes in one cell, sorted by size. Count them: a typical person has 46 (23 pairs). Too many or too few copies usually come from nondisjunction, when chromosomes fail to separate during meiosis (see the Cell division lab). Sizes are approximate; these are teaching pictures, not real patient data.'),
       h('div', { class: 'row' }, field('k-pick', 'Karyotype', 'select', 'f', { options: Object.entries(KARY).map(([k, v]) => [k, v.name]) }), button('Show', draw)));
-    const cv = canvas('k-chart', 700, 330, 'Chromosomes sorted by size'); const o = out(); body.append(cv, o);
+    const cv = h('div'); const o = out(); body.append(cv, o);
     function draw() {
-      const k = KARY[val('k-pick')]; const x = GLH.prep(cv); const items = [];
-      MB.forEach((mb, i) => { const n = k.extra[i + 1] || 2; for (let c = 0; c < n; c++) items.push({ lab: String(i + 1), mb, col: n === 3 && c === 2 ? '#d4493f' : '#0053d6' }); });
-      for (const s of k.sex) items.push({ lab: s, mb: s === 'X' ? X_MB : Y_MB, col: '#1a9850' });
-      const W = cv.width - 20, step = W / items.length; const scale = 200 / 248;
-      items.forEach((c, i) => { const px = 10 + i * step + step / 2, hgt = c.mb * scale; x.fillStyle = c.col; x.fillRect(px - 3, 20, 6, hgt); x.fillStyle = '#444'; x.font = '9px sans-serif'; x.textAlign = 'center'; const n = items.filter(q => q.lab === c.lab).length; if (i === 0 || items[i - 1].lab !== c.lab) x.fillText(c.lab, px + (n - 1) * step / 2, 20 + hgt + 12); });
-      x.fillStyle = '#222'; x.font = '14px sans-serif'; x.textAlign = 'left'; x.fillText(items.length + ' chromosomes (' + k.code + ')', 12, cv.height - 14);
-      cv.setAttribute('aria-label', 'Karyotype ' + k.code + ' with ' + items.length + ' chromosomes. ' + k.txt);
-      o.replaceChildren(); say(o, k.name + ': ' + k.code + '. ' + items.length + ' chromosomes. ' + k.txt); o.append(note('Red marks the extra chromosome. Numbers are approximate and vary between studies. Genome Lab gives information, not diagnosis.'));
+      const k = KARY[val('k-pick')]; const n = s => [...k.sex].filter(c => c === s).length;
+      const sets = MB.map((mb, i) => [String(i + 1), k.extra[i + 1] || 2, mb / MB[0]]).concat([['X', n('X'), X_MB / MB[0], 'x']], n('Y') ? [['Y', n('Y'), Y_MB / MB[0], 'y']] : []);
+      const items = { length: sets.reduce((a, s) => a + s[1], 0) };
+      cv.replaceChildren(GLART('karyotype', { sets, normal: MB.map(() => 2).concat(n('Y') ? [1, 1] : [2]), label: 'Karyotype ' + k.code + ' with ' + items.length + ' chromosomes. ' + k.txt }), h('p', {}, h('b', { text: items.length + ' chromosomes (' + k.code + ')' })));
+      o.replaceChildren(); say(o, k.name + ': ' + k.code + '. ' + items.length + ' chromosomes. ' + k.txt); o.append(note('A yellow box marks chromosomes that are extra or missing. Numbers are approximate and vary between studies. Genome Lab gives information, not diagnosis.'));
     }
     $('k-pick').onchange = draw; draw();
   });

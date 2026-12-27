@@ -28,11 +28,9 @@
 
   lab('plantneeds', 'What does a plant need?', 'CAPS Gr 4', body => {
     body.append(p('Choose what the plant gets, then wait two weeks.'), h('div', { class: 'row' }, ...[['pn-w', 'Water'], ['pn-l', 'Light'], ['pn-a', 'Air'], ['pn-t', 'Warmth']].map(([i, l]) => field(i, l, 'check', true))));
-    const o = out(), cv = canvas('pn-cv', 320, 200, 'The plant after two weeks');
+    const o = out(), cv = h('div');
     const run = () => { const has = k => val('pn-' + k), miss = [['w', 'water'], ['l', 'light'], ['a', 'air'], ['t', 'warmth']].filter(x => !has(x[0])).map(x => x[1]);
-      const x = prep(cv), dead = !has('w') || !has('a'), pale = !has('l'), tall = dead ? 50 : !has('t') ? 60 : pale ? 150 : 110, col = dead ? '#8a6d3b' : pale ? '#c9c34a' : C.green;
-      x.fillStyle = '#8a6d3b'; x.fillRect(110, 180, 100, 20); x.strokeStyle = col; x.fillStyle = col; x.lineWidth = pale ? 3 : 7; x.beginPath(); x.moveTo(160, 180); x.lineTo(160, 180 - tall); x.stroke();
-      for (const d of [-1, 1]) { x.beginPath(); x.ellipse(160 + d * 22, 180 - tall * 0.7 + (dead ? 12 : 0), 22, pale ? 5 : 10, dead ? d * 0.9 : -d * 0.4, 0, 7); x.fill(); }
+      const dead = !has('w') || !has('a'), pale = !has('l'); cv.replaceChildren(GLART('potted', { dead, pale: pale && !dead, size: dead ? .5 : !has('t') ? .5 : pale ? 1.2 : 1, sun: has('l') ? 1 : 0 }));
       o.textContent = !miss.length ? 'With water, light, air and warmth the plant is green and strong.' : 'Without ' + miss.join(' and ') + ': ' + (dead ? 'the plant wilts and dies.' : pale ? 'the plant grows thin and yellow.' : 'the plant grows very slowly.'); };
     body.append(button('Run two weeks', run), o, cv, note('For a fair test in real life, change only one thing at a time.')); run();
   });
@@ -46,9 +44,9 @@
   lab('lifecycle', 'Life cycles', 'CAPS Gr 5', body => {
     const S = { 'Butterfly': ['egg', 'caterpillar (larva)', 'pupa', 'adult butterfly'], 'Frog': ['eggs', 'tadpole', 'froglet with legs', 'adult frog'], 'Chicken': ['egg', 'chick', 'young hen or rooster', 'adult'], 'Bean plant': ['seed', 'seedling', 'adult plant with flowers', 'pods with new seeds'] };
     body.append(p('A life cycle goes round: the adult makes the start of the next one.'), field('lc-a', 'Living thing', 'select', 'Butterfly', { options: Object.keys(S).map(k => [k, k]) }));
-    const o = out(), s = body.querySelector('#lc-a'); let i = 0;
-    const show = () => { const c = S[s.value]; o.replaceChildren(p('Stage ' + (i + 1) + ' of 4: ' + c[i] + (i === 3 ? '. Then it starts again at ' + c[0] + '.' : '.'))); };
-    s.onchange = () => { i = 0; show(); }; body.append(o, button('Show the next stage', () => { i = (i + 1) % 4; show(); })); show();
+    const o = out(), s = body.querySelector('#lc-a'), pic = h('div'); let i = 0;
+    const show = () => { const c = S[s.value], d = GLART('lifecycle', { v: s.value }); d.focus(['s' + i]); pic.replaceChildren(d); o.replaceChildren(p('Stage ' + (i + 1) + ' of 4: ' + c[i] + (i === 3 ? '. Then it starts again at ' + c[0] + '.' : '.'))); };
+    s.onchange = () => { i = 0; show(); }; body.append(pic, o, button('Show the next stage', () => { i = (i + 1) % 4; show(); })); show();
   });
 
   lab('foodprocess', 'Keeping and processing food', 'CAPS Gr 6', body => {

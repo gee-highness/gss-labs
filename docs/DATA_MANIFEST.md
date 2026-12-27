@@ -93,3 +93,7 @@ Not checked one by one: everyday textbook statements such as what each organ, or
 | CAPS Life Sciences Grades 10 to 12 | DBE Curriculum and Assessment Policy Statement, section 4.5 | two papers of 150 marks and 2½ hours a grade; topics and marks in each paper |
 | Cambridge IGCSE Biology 0610 | Syllabus for 2026, 2027 and 2028 | Paper 2: 45 min, 40 marks; Paper 4: 1 h 15, 80 marks; Paper 6: 1 h, 40 marks |
 | EGCSE Biology 6884 | ECESWA syllabus, 2024 to 2026 | Paper 1: 1 h, 40 marks; Paper 2: 1 h 15, 80 marks; Paper 4: 1 h, 40 marks |
+
+## Drawings
+
+All drawings in `labs-art*.js` are original and made in code. They are simplified teaching pictures, not to scale. A subject teacher has not checked them.

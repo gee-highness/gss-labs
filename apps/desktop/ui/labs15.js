@@ -1,6 +1,6 @@
 // Wave 4: diversity, genes and evolution.
 (function () {
-  const { h, svg, field, num, canvas, lineChart, table, note, out, C } = GLH, G = window.GLD, { p, list, art, txt, shape, line, arrow, paint } = G;
+  const { h, svg, field, num, canvas, lineChart, table, note, out, C } = GLH, G = window.GLD, GLART = window.GLART, { p, list, art, txt, shape, line, arrow, paint } = G;
   const f = (v, d) => (+v.toFixed(d)).toLocaleString('en');
   const M = window.GL_MODELS = window.GL_MODELS || {};
   const L = window.GL_EXTRA_LABS = window.GL_EXTRA_LABS || [];
@@ -25,9 +25,9 @@
   const age = (share, half) => half * Math.log2(1 / share);
   M.lifehistory = { age };
   G.deepen('lifehistory', body => G.parts(body, 'lh-part', [
-    ['The eras', box => G.choose(box, 'lhd-e', 'Era', [['pre', 'Before the Palaeozoic'], ['pal', 'Palaeozoic'], ['mes', 'Mesozoic'], ['cen', 'Cenozoic']], k => {
-      const d = { pre: ['about 4600 to 539 million years ago', 'first cells, then simple many-celled life'], pal: ['539 to 252 million years ago', 'shells and fish, then land plants, insects and amphibians; ends with the largest mass extinction'], mes: ['252 to 66 million years ago', 'dinosaurs, first mammals, birds and flowering plants; ends with a mass extinction'], cen: ['66 million years ago to now', 'mammals and birds spread; humans appear late'] }[k];
-      return [table(['When', 'Life'], [d]), note('CAPS prints 250 and 65 million years ago. Present measurements give 252 and 66.')]; })],
+    ['The eras', box => { const d = GLART('eras'); box.append(d); G.choose(box, 'lhd-e', 'Era', [['pre', 'Before the Palaeozoic'], ['pal', 'Palaeozoic'], ['mes', 'Mesozoic'], ['cen', 'Cenozoic']], k => { d.focus([k]);
+      const t = { pre: ['about 4600 to 539 million years ago', 'first cells, then simple many-celled life'], pal: ['539 to 252 million years ago', 'shells and fish, then land plants, insects and amphibians; ends with the largest mass extinction'], mes: ['252 to 66 million years ago', 'dinosaurs, first mammals, birds and flowering plants; ends with a mass extinction'], cen: ['66 million years ago to now', 'mammals and birds spread; humans appear late'] }[k];
+      return [table(['When', 'Life'], [t]), note('CAPS prints 250 and 65 million years ago. Present measurements give 252 and 66.')]; }); }],
     ['Dating', box => {
       box.append(table(['Method', 'How'], [['Relative dating', 'lower rock layers are older than the ones above'], ['Radiometric dating', 'measure how much of a radioactive element has decayed']]), p('Carbon-14 has a half-life of 5730 years. It only dates things that were alive, up to about 50,000 years. Dinosaur ages come from other elements in volcanic rock.'), field('lh-s', 'Carbon-14 left (%)', 'number', 25, { min: 0.2, max: 100, step: 0.1 }));
       const o = out(), run = () => { const a = age(num('lh-s') / 100, 5730); o.replaceChildren(p(a > 50000 ? 'So little is left that the age is beyond what carbon-14 can measure.' : 'Age: about ' + f(a, 0) + ' years.')); }; box.append(GLH.button('Date the sample', run), o); run();
@@ -43,8 +43,8 @@
   // humanevodeep
   G.deepen('humanevo', body => G.parts(body, 'he2-part', [
     ['Skulls compared', box => G.choose(box, 'he2-s', 'Skull', [['ape', 'Chimpanzee (a living ape)'], ['aus', 'Australopithecus'], ['homo', 'Homo sapiens']], k => {
-      const d = { ape: ['about 275 to 500 cm³', 'jaws stick far out', 'heavy brow ridge, large canines', 'towards the back', 'M60 120 Q70 60 140 62 Q180 66 195 95 L250 120 L235 150 L150 150 Z'], aus: ['about 400 to 550 cm³', 'jaws stick out', 'smaller canines', 'further forward: walked upright', 'M60 120 Q65 45 140 48 Q190 52 200 95 L232 125 L220 152 L140 150 Z'], homo: ['about 1300 cm³', 'flat face', 'small brow, has a chin', 'under the middle: head balanced', 'M55 110 Q50 10 140 12 Q210 18 205 100 L212 140 L195 155 L130 148 Z'] }[k];
-      return [art('A side view of a skull, face to the right', 280, 180, shape('path', { d: d[4], fill: '#efe6d0' }), shape('circle', { cx: 180, cy: 100, r: 11, fill: '#fff' }), txt(140, 132, 'eye socket'), txt(200, 172, 'jaw'), line(208, 160, 200, 140)), table(['Brain size', 'Face', 'Brow and teeth', 'Hole for the spinal cord'], [d.slice(0, 4)]), note('Simple outlines, not to scale. Jaws that stick out show prognathism. Humans did not come from chimpanzees; both share an ancestor.')];
+      const d = { ape: ['about 275 to 500 cm³', 'jaws stick far out', 'heavy brow ridge, large canines', 'towards the back'], aus: ['about 400 to 550 cm³', 'jaws stick out', 'smaller canines', 'further forward: walked upright'], homo: ['about 1300 cm³', 'flat face', 'small brow, has a chin', 'under the middle: head balanced'] }[k];
+      return [GLART('skull', { v: k }), table(['Brain size', 'Face', 'Brow and teeth', 'Hole for the spinal cord'], [d]), note('Drawings of typical shapes, not to scale. Jaws that stick out show prognathism. Humans did not come from chimpanzees; both share an ancestor.')];
     })],
     ['Fossils of southern Africa', box => box.append(table(['Site', 'Find and finder', 'About when'], [["Taung", "Taung child, Australopithecus africanus. Found 1924; described by Raymond Dart, 1925", "2 to 3 million years"], ["Sterkfontein", "“Mrs Ples” (A. africanus). Robert Broom and John Robinson, 1947", "about 2 to 3.5 million years"], ["Sterkfontein", "“Little Foot”, a nearly whole skeleton. Ron Clarke, 1990s", "about 3.67 million years (debated)"], ["Kromdraai", "First Paranthropus robustus. Broom, 1938", "about 2 million years"], ["Swartkrans", "Paranthropus and early Homo. Broom and others", "1 to 2 million years"], ["Malapa", "Australopithecus sediba. Lee Berger’s team, 2008", "about 2 million years"], ["Rising Star cave", "Homo naledi. Lee Berger’s team, 2013", "335,000 to 236,000 years"], ["Border Cave and Blombos", "Homo sapiens tools, beads and marked ochre", "within 200,000 years"]]),
       p('Phillip Tobias, also of South Africa, helped to name Homo habilis in 1964. Part of this area is the Cradle of Humankind.'))],
@@ -66,15 +66,14 @@
   M.dna = { mixes };
   G.deepen('dna', body => G.parts(body, 'dn-part', [
     ['Build a nucleotide', box => {
-      const label = txt(200, 70, '');
-      box.append(art('A nucleotide: a phosphate joined to a sugar, joined to a base', 300, 115, shape('circle', { cx: 35, cy: 40, r: 22 }), txt(8, 90, 'phosphate'), line(56, 45, 100, 60), shape('path', { d: 'M100 60 L130 30 L165 55 L150 92 L112 92 Z' }), txt(112, 108, 'sugar'), line(165, 58, 185, 62), shape('rect', { x: 185, y: 45, width: 90, height: 40, rx: 6 }), label));
-      G.choose(box, 'dn-b', 'Base', [['A', 'Adenine'], ['T', 'Thymine'], ['G', 'Guanine'], ['C', 'Cytosine']], k => { label.textContent = 'base ' + k; return p('In double-stranded DNA, ' + k + ' pairs with ' + { A: 'T', T: 'A', G: 'C', C: 'G' }[k] + '.'); });
+      const pic = h('div');
+      box.append(pic);
+      G.choose(box, 'dn-b', 'Base', [['A', 'Adenine'], ['T', 'Thymine'], ['G', 'Guanine'], ['C', 'Cytosine']], k => { pic.replaceChildren(GLART('nucleotide', { v: k })); return p('In double-stranded DNA, ' + k + ' pairs with ' + { A: 'T', T: 'A', G: 'C', C: 'G' }[k] + '.'); });
       box.append(p('Much of our DNA does not code for proteins. This non-coding DNA includes switches that control genes, so it is not useless.'));
     }],
     ['Who found the shape', box => G.steps(box, [['Franklin', 'Rosalind Franklin took sharp X-ray pictures of DNA in London. They showed a helix.'], ['Wilkins', 'Maurice Wilkins worked in the same laboratory. He showed one of her pictures to Watson without her knowing.'], ['Watson and Crick', 'James Watson and Francis Crick built the double helix model in 1953, using this and other data.'], ['The prize', 'Watson, Crick and Wilkins shared a Nobel Prize in 1962. Franklin had died in 1958, and the prize is not given after death. Her part is now widely credited.']])],
     ['Paternity testing', box => {
-      const g = svg('g', {}); box.append(art('DNA bands of a mother, a child and two men', 320, 170, ...['mother', 'child', 'man 1', 'man 2'].map((t, i) => txt(20 + i * 80, 18, t)), g));
-      [[35, 80, 110], [35, 65, 125], [65, 95, 125], [50, 100, 145]].forEach((ys, i) => ys.forEach(y => g.append(shape('rect', { x: 20 + i * 80, y: y + 10, width: 44, height: 7, fill: i === 1 ? '#e08a00' : '#3a5a8c' }))));
+      box.append(GLART('gel'));
       box.append(p('Every band of a child comes from the mother or the father. This family is invented.'));
       G.choose(box, 'dn-f', 'Check', [['1', 'Man 1'], ['2', 'Man 2']], k => p(k === '1' ? 'Two bands of the child do not come from the mother. Man 1 has both, so he could be the father.' : 'Man 2 has neither of those bands, so he is not the father.'));
     }],

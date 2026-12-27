@@ -76,9 +76,9 @@
   lab('tropism', 'Plant responses: growing towards light', 'EGCSE 11.4; IGCSE 14; CAPS Gr 12', body => {
     body.append(h('p', {}, 'Auxin is made in the shoot tip. It gathers on the shaded side, those cells grow longer, and the shoot bends towards the light.'),
       h('div', { class: 'row' }, pick('tp-s', 'Light comes from', [['r', 'the right'], ['l', 'the left'], ['t', 'above'], ['n', 'nowhere (dark)']]), pick('tp-c', 'Shoot tip', [['on', 'left on'], ['cap', 'covered with foil'], ['off', 'cut off']]), field('tp-h', 'Hours', 'number', 24, { min: 0, max: 72, step: 1 })));
-    const o = out(), cv = canvas('tp-cv', 320, 220, 'A shoot bending');
+    const o = out(), cv = h('div');
     const run = () => { const s = val('tp-s'), c = val('tp-c'), hr = num('tp-h'), dir = s === 'r' ? 1 : s === 'l' ? -1 : 0, a = c === 'on' ? dir * 60 * (1 - Math.exp(-hr / 18)) : 0;
-      const x = prep(cv), len = c === 'off' ? 90 : 90 + hr * (s === 'n' ? 1.1 : 0.7), end = a * Math.PI / 180; let px = 160, py = 210; x.fillStyle = '#8a6d3b'; x.fillRect(110, 208, 100, 12); x.strokeStyle = s === 'n' ? '#c9c34a' : C.green; x.lineWidth = 8; x.beginPath(); x.moveTo(px, py); for (let i = 1; i <= 20; i++) { px += Math.sin(end * i / 20) * len / 20; py -= Math.cos(end * i / 20) * len / 20; x.lineTo(px, py); } x.stroke();
+      cv.replaceChildren(GLART('potted', { bud: true, tip: c === 'cap' ? 'foil' : c === 'off' ? 'cut' : '', pale: s === 'n', size: c === 'off' ? .6 : Math.min(1.2, .6 + hr * (s === 'n' ? .012 : .007)), lean: a / 60, sun: dir }));
       o.textContent = c === 'off' ? 'No tip, no auxin: the shoot barely grows or bends.' : c === 'cap' ? 'The covered tip cannot detect light, so the shoot grows straight.' : s === 'n' ? 'In the dark it grows tall, thin and yellow, searching for light.' : dir ? 'The shoot has bent ' + f(Math.abs(a), 0) + '° towards the light: positive phototropism.' : 'Light from above: auxin is even, so it grows straight.'; };
     body.append(button('Test the shoot', run), o, cv, note('A teaching model: real shoots bend by different amounts.'), h('p', { text: 'Roots grow downwards with gravity (positive gravitropism); shoots grow upwards. Gardeners use plant hormones to help cuttings root and to kill weeds.' }));
     for (const id of ['tp-s', 'tp-c']) body.querySelector('#' + id).onchange = run; run();

@@ -67,6 +67,7 @@ Flat. Only menus have a shadow. Space and thin rules separate sections.
 
 - **Buttons.** One primary per section, the one that does the experiment. The kit picks it by its verb.
 - **Number fields** (`KIT.num`). Empty or out-of-range values are replaced by the nearest allowed one, and the field says so.
+- **Drawings** (`GLART(name, options)`, files `labs-art*.js`). One library for labs and exam papers. `svg.focus([parts])` lights parts; `letters` swaps names for exam letters. Check a new one with `node scripts/test_ui.cjs drawings`.
 - **Charts** (`KIT.lineChart`, `KIT.bars`). Round axis numbers, legend above the plot, no colliding labels, negative bars below zero. Use `KIT.ctx` when a drawing can lay itself out from the width; use `KIT.fit` for fixed scenes. A canvas stays hidden until something is drawn.
 - **Answers.** The question stays on screen, the right answer is marked, and the next step is a button.
 - **Errors.** Say what is wrong and what to do about it. Never show raw engine text.

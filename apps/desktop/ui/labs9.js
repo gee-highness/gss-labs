@@ -20,17 +20,9 @@
 
   lab('mitosis', 'Mitosis and the cell cycle', 'CAPS Gr 10', body => {
     body.append(p('Mitosis gives two cells with the same chromosomes as the parent, for growth and repair. This cell has two pairs.'));
-    const cv = canvas('mi-cv', 320, 200, 'Chromosomes at this stage');
+    const cv = h('div');
     const S = { 'Interphase': 'The cell grows and copies its DNA. Chromosomes are long, thin threads.', 'Prophase': 'Chromosomes shorten and can be seen as two joined chromatids. The nuclear membrane breaks down.', 'Metaphase': 'Chromosomes line up across the middle, attached to spindle fibres.', 'Anaphase': 'Chromatids are pulled apart to opposite ends.', 'Telophase': 'Two nuclei form, then the cytoplasm divides.' };
-    const draw = k => { const x = prep(cv), blob = (cx, cy, r) => { x.strokeStyle = '#888'; x.lineWidth = 2; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke(); };
-      const chr = (cx, cy, len, col, both) => { x.strokeStyle = col; x.lineWidth = 5; for (const d of both ? [-4, 4] : [0]) { x.beginPath(); x.moveTo(cx + d, cy - len / 2); x.lineTo(cx - d, cy + len / 2); x.stroke(); } };
-      const four = (pts, both) => [[40, C.blue], [40, C.red], [24, C.blue], [24, C.red]].forEach(([len, col], i) => chr(pts[i][0], pts[i][1], len, col, both));
-      if (k === 'Telophase') { blob(90, 100, 70); blob(230, 100, 70); four([[75, 80], [105, 85], [80, 130], [105, 125]]); four([[215, 80], [245, 85], [220, 130], [245, 125]]); return; }
-      blob(160, 100, 90);
-      if (k === 'Interphase') { blob(160, 100, 45); x.strokeStyle = C.purple; x.lineWidth = 2; for (const [a, b, c] of [[-28, -12, 14], [-22, 14, -16], [-6, -26, 12], [2, 20, -14]]) { x.beginPath(); x.moveTo(160 + a, 100 + b); x.bezierCurveTo(160 + a + 10, 100 + b + c, 160 + a + 20, 100 + b - c, 160 + a + 30, 100 + b); x.stroke(); } }
-      else if (k === 'Prophase') four([[130, 80], [190, 75], [135, 135], [185, 130]], true);
-      else if (k === 'Metaphase') four([[115, 100], [150, 100], [180, 100], [210, 100]], true);
-      else { four([[105, 70], [140, 65], [175, 68], [210, 70]]); four([[105, 135], [140, 140], [175, 137], [210, 135]]); } };
+    const draw = k => cv.replaceChildren(GLART('mitosis', { v: Object.keys(S).indexOf(k) }));
     chooser(body, 'mi-s', 'Stage', S, (t, k) => { draw(k); return p(t); }); body.querySelector('#mi-s').parentNode.after(cv);
     body.append(head('Mitotic index'), h('div', { class: 'row' }, field('mi-d', 'Cells seen dividing', 'number', 12, { min: 0, max: 10000, step: 1 }), field('mi-n', 'All cells counted', 'number', 100, { min: 1, max: 10000, step: 1 })));
     const o = out(), run = () => { const d = num('mi-d'), n = num('mi-n'); o.textContent = d > n ? 'Dividing cells cannot be more than all the cells counted.' : 'Mitotic index: ' + f(d / n * 100, 1) + ' %. A high value means fast growth, as at a root tip or in a tumour.'; };

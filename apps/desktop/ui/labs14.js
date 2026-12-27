@@ -1,6 +1,6 @@
 // Wave 3: ecology and human impact.
 (function () {
-  const { h, svg, field, num, canvas, lineChart, table, note, out, C } = GLH, G = window.GLD, { p, list, art, txt, shape, line, arrow, paint } = G;
+  const { h, svg, field, num, canvas, lineChart, table, note, out, C } = GLH, G = window.GLD, GLART = window.GLART, { p, list, art, txt, shape, line, arrow, paint } = G;
   const f = (v, d) => (+v.toFixed(d)).toLocaleString('en');
   const M = window.GL_MODELS = window.GL_MODELS || {};
   const L = window.GL_EXTRA_LABS = window.GL_EXTRA_LABS || [];
@@ -11,11 +11,9 @@
   M.foodweb = { energyAt };
   G.deepen('foodweb', body => G.parts(body, 'fw-part', [
     ['Take a species away', box => {
-      const o = {}, node = (k, x, y, t) => [(o[k] = shape('rect', { x, y, width: 96, height: 30, rx: 8 })), txt(x + 8, y + 20, t)];
-      box.append(art('A savanna food web: grass and acacia, grasshopper and impala, lizard, hawk and lion. Arrows point to the eater', 340, 230,
-        ...node('gra', 30, 190, 'grass'), ...node('aca', 214, 190, 'acacia'), ...node('hop', 30, 118, 'grasshopper'), ...node('imp', 214, 118, 'impala'), ...node('liz', 30, 60, 'lizard'), ...node('haw', 30, 6, 'hawk'), ...node('lio', 214, 40, 'lion'),
-        arrow(78, 188, 78, 150), arrow(122, 190, 232, 150), arrow(262, 188, 262, 150), arrow(78, 116, 78, 92), arrow(78, 58, 78, 38), arrow(262, 116, 262, 72)));
-      G.choose(box, 'fw-r', 'Remove', [['none', 'nothing'], ['gra', 'grass'], ['hop', 'grasshopper'], ['liz', 'lizard'], ['imp', 'impala'], ['lio', 'lion']], k => { for (const j in o) o[j].setAttribute('fill', j === k ? '#f5b7b1' : G.OFF);
+      const d = GLART('foodweb'), NODES = { gra: 1, aca: 1, hop: 1, imp: 1, liz: 1, haw: 1, lio: 1 };
+      box.append(d);
+      G.choose(box, 'fw-r', 'Remove', [['none', 'nothing'], ['gra', 'grass'], ['hop', 'grasshopper'], ['liz', 'lizard'], ['imp', 'impala'], ['lio', 'lion']], k => { d.focus(k === 'none' ? [] : Object.keys(NODES).filter(j => j !== k));
         return p({ none: 'Each arrow shows energy moving from the food to the eater.', gra: 'Grasshoppers have no food and fall, so lizards and hawks fall too. Impala still have acacia but there is less for them.', hop: 'Lizards lose their food, so hawks fall too. Grass grows more.', liz: 'Grasshoppers increase and eat more grass. Hawks lose food.', imp: 'Lions lose food. Grass and acacia grow more.', lio: 'Impala increase and overgraze grass and acacia. Later they may starve.' }[k]); });
       box.append(table(['Word', 'Meaning'], [['Herbivore', 'eats plants'], ['Carnivore', 'eats animals'], ['Omnivore', 'eats plants and animals'], ['Insectivore', 'eats insects'], ['Scavenger', 'eats animals already dead, such as vultures'], ['Trophic level', 'a feeding step: producers are level 1'], ['Food web', 'many food chains joined']]));
     }],
@@ -23,8 +21,8 @@
       box.append(field('fw-pe', 'Energy in the plants (kJ)', 'number', 10000, { min: 0, max: 1000000, step: 1000 }));
       const o = out(), run = () => { const e = num('fw-pe'); o.replaceChildren(table(['Level', 'Energy (kJ)'], ['producers', 'herbivores', 'first carnivores', 'second carnivores'].map((n, i) => [n, f(energyAt(e, i), 1)])), p('Much energy is lost as heat from respiration, in waste and in parts not eaten. So food chains are short.')); };
       box.append(GLH.button('Work it out', run), o, note('A tenth is an average, not a law.')); run();
-      G.choose(box, 'fw-pp', 'Pyramid', [['n', 'Pyramid of numbers'], ['b', 'Pyramid of biomass'], ['e', 'Pyramid of energy']], k => { const w = { n: [30, 220, 90], b: [240, 110, 45], e: [260, 90, 30] }[k];
-        return [art('Three bars, one for each trophic level', 390, 130, ...w.map((v, i) => shape('rect', { x: 140 - v / 2, y: 90 - i * 40, width: v, height: 36 })), ...['producers', 'herbivores', 'carnivores'].map((t, i) => txt(284, 113 - i * 40, t))), p({ n: 'Counts the organisms. It can be narrow at the bottom: one big tree feeds many insects.', b: 'The dry mass at each level. It usually narrows upwards.', e: 'The energy passed through each level in a year. It can never be upside down.' }[k])]; });
+      G.choose(box, 'fw-pp', 'Pyramid', [['n', 'Pyramid of numbers'], ['b', 'Pyramid of biomass'], ['e', 'Pyramid of energy']], k => { 
+        return [GLART('pyramid', { v: k }), p({ n: 'Counts the organisms. It can be narrow at the bottom: one big tree feeds many insects.', b: 'The dry mass at each level. It usually narrows upwards.', e: 'The energy passed through each level in a year. It can never be upside down.' }[k])]; });
       box.append(p('These are also called food pyramids in ecology.'));
     }],
     ['Cycles', box => G.choose(box, 'fw-c', 'Cycle', [['w', 'Water'], ['c', 'Carbon'], ['n', 'Nutrients']], k => G.list({ w: ['Water evaporates from seas, rivers and soil, and plants transpire.', 'Vapour cools and condenses into clouds.', 'It falls as rain or snow: precipitation.', 'It runs into rivers or soaks into the ground.'], c: ['Photosynthesis takes carbon dioxide out of the air.', 'Eating passes carbon along the food chain.', 'Respiration puts it back.', 'Dead things may become fossil fuels. Burning fossil fuels releases the carbon again.'], n: ['Decomposers break down dead matter.', 'Nutrients return to the soil.', 'Plant roots take them up again.', 'Matter cycles round. Energy does not.'] }[k], 'ol'))],
@@ -66,9 +64,7 @@
         const d = { sav: ['summer rain, warm', 'grass with scattered trees; the largest biome'], gra: ['summer rain, cold dry winters with frost', 'grasses; few trees'], fyn: ['winter rain, dry summers', 'proteas, ericas, restios; fires are part of its life'], nk: ['little rain, mostly summer; hot and cold', 'low shrubs and grass'], sk: ['little rain, mostly winter', 'many succulents that store water'], for: ['high rainfall all year', 'tall trees with a closed canopy; the smallest biome'], des: ['very little rain', 'few plants, adapted to drought'], thi: ['moderate rain', 'dense shrubs and spekboom'], coa: ['warm, humid, summer rain', 'grassland and forest patches along the east coast'] }[k];
         return table(['Climate', 'Plants'], [d]); })],
       ['Slope and height', box => {
-        const sun = shape('circle', { cx: 40, cy: 35, r: 18, fill: '#f4d03f' }), n = txt(70, 180, ''), s = txt(230, 180, '');
-        box.append(art('A hill in the southern hemisphere: the north-facing slope gets more direct sun', 340, 200, sun, shape('path', { d: 'M30 165 L170 60 L310 165 Z', fill: '#c9d8a6' }), arrow(58, 45, 108, 95), txt(44, 160, 'north side'), txt(232, 160, 'south side'), n, s));
-        n.textContent = 'warmer, drier'; s.textContent = 'cooler, wetter';
+        box.append(GLART('hill'));
         box.append(p('In the southern hemisphere the sun is mostly in the north. So north-facing slopes are warmer and drier. This is aspect.'), table(['Factor', 'Effect'], [['Aspect', 'which way a slope faces'], ['Slope', 'steep ground loses water and soil faster'], ['Altitude', 'higher places are cooler']]));
         box.append(field('bm-a', 'Height above the sea (m)', 'number', 1000, { min: 0, max: 3500, step: 100 }));
         const o = out(), run = () => o.replaceChildren(p('About ' + f(22 - 6.5 * num('bm-a') / 1000, 1) + ' °C, if it is 22 °C at sea level. Air cools about 6.5 °C for each 1000 m.')); box.append(GLH.button('Work it out', run), o); run();

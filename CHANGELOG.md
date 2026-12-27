@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- New detailed drawings in the biology labs and exam papers: organs, cells, plants, mitosis, enzymes, food web, skulls, life cycles and more. Parts light up as you step through.
+- Labels on wide drawings are bigger on phones.
 - Fixed controls that read the wrong box (food web, reproduction, skeleton, photosynthesis, immunity and history of life labs).
 - Strict reread of the new text: unclear and faulty sentences fixed.
 - Diagram questions in the practice papers.

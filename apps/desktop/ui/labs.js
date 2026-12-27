@@ -336,7 +336,7 @@
   lab('enzyme', 'Enzymes: lock and key, temperature and pH', 'EGCSE 5.0; IGCSE 5; IB B1.2; AP 3; drug-target teaching', body => {
     body.append(h('p', {}, 'An enzyme’s active site fits its substrate like a lock fits a key. Heat or the wrong pH changes the enzyme’s shape so the substrate no longer fits (denaturation). This is a teaching model with adjustable optimums.'),
       h('div', { class: 'row' }, field('z-t', 'Temperature (°C)', 'number', 37, { min: 0, max: 90 }), field('z-ph', 'pH', 'number', 7, { min: 1, max: 13, step: 0.5 }), field('z-to', 'Enzyme’s best temperature', 'number', 37, { min: 10, max: 80, class: 'lab-only' }), field('z-po', 'Enzyme’s best pH', 'number', 7, { min: 1, max: 13, step: 0.5, class: 'lab-only' }), field('z-sub', 'Substrate shape', 'select', '0', { options: [['0', 'matching key'], ['1', 'wrong key (a different shape)']] }), button('Update', run)));
-    const cv = canvas('z-c1', 700, 200, 'Lock and key picture'), c2 = canvas('z-c2', 340, 200, 'Activity against temperature'), c3 = canvas('z-c3', 340, 200, 'Activity against pH'); const o = out(); body.append(cv, h('div', { class: 'row' }, c2, c3), o);
+    const cv = h('div'), c2 = canvas('z-c2', 340, 200, 'Activity against temperature'), c3 = canvas('z-c3', 340, 200, 'Activity against pH'); const o = out(); body.append(cv, h('div', { class: 'row' }, c2, c3), o);
     const sig = (t, m) => 1 / (1 + Math.exp((t - m) / 2));
     const aT = (T, To) => { const sp = Math.pow(2, (T - To) / 10); return Math.min(1.6, sp) * sig(T, To + 8) / 1.0; };
     const aP = (P, Po) => Math.exp(-Math.pow((P - Po) / 1.6, 2));
@@ -344,12 +344,7 @@
       const T = num('z-t'), P = num('z-ph'), To = num('z-to'), Po = num('z-po');
       const norm = Math.max(...Array.from({ length: 91 }, (_, i) => aT(i, To))); const act = Math.min(1, aT(T, To) / norm) * aP(P, Po);
       const shape = sig(T, To + 8) * aP(P, Po); const warp = (1 - shape) * 26; const wrong = val('z-sub') === '1';
-      const x = GLH.prep(cv); x.lineWidth = 2; x.strokeStyle = '#333'; x.fillStyle = '#d9e6ff';
-      x.beginPath(); x.moveTo(60, 40); x.lineTo(300, 40); x.lineTo(300, 90); x.lineTo(240 + warp, 90); x.lineTo(240 + warp, 120 - warp / 2); x.lineTo(160 - warp, 120 - warp / 2); x.lineTo(160 - warp, 90); x.lineTo(60, 90); x.closePath(); x.fill(); x.stroke();
-      x.fillStyle = '#222'; x.fillText('enzyme (active site is the notch)', 70, 30);
-      const fits = !wrong && warp < 8; const ky = fits ? 78 : 40; x.fillStyle = wrong ? C.orange : C.green; x.beginPath();
-      if (wrong) { x.moveTo(190, ky); x.lineTo(225, ky); x.lineTo(207, ky + 36); x.closePath(); } else { x.rect(168, ky, 64, 42); } x.fill(); x.stroke();
-      x.fillStyle = '#222'; x.fillText(fits ? 'substrate fits: reaction happens' : (wrong ? 'wrong shape: does not fit' : 'site changed shape: substrate cannot fit'), 60, 150);
+      const fits = !wrong && warp < 8; cv.replaceChildren(GLART('enzyme', { v: wrong ? 'wrong' : fits ? 2 : 'hot' }), h('p', { text: fits ? 'Substrate fits: the reaction happens.' : wrong ? 'Wrong shape: it does not fit.' : 'The active site changed shape: the substrate cannot fit.' }));
       const gc = (c, f, v, xl) => { const g = GLH.prep(c); g.strokeStyle = '#999'; g.strokeRect(34, 10, c.width - 44, c.height - 40); g.strokeStyle = C.blue; g.lineWidth = 2; g.beginPath(); for (let i = 0; i <= 100; i++) { const xv = xl[0] + (xl[1] - xl[0]) * i / 100, yy = 10 + (c.height - 40) * (1 - Math.min(1, f(xv))); const X = 34 + (c.width - 44) * i / 100; i ? g.lineTo(X, yy) : g.moveTo(X, yy); } g.stroke(); const vx = 34 + (c.width - 44) * (v - xl[0]) / (xl[1] - xl[0]); g.strokeStyle = C.red; g.beginPath(); g.moveTo(vx, 10); g.lineTo(vx, c.height - 30); g.stroke(); g.fillStyle = '#444'; g.fillText(xl[0] + '', 34, c.height - 16); g.fillText(xl[1] + '', c.width - 30, c.height - 16); g.fillText('activity', 4, 24); };
       gc(c2, t => aT(t, To) / norm, T, [0, 90]); gc(c3, p => aP(p, Po), P, [1, 13]);
       o.replaceChildren(h('div', { text: `Activity now: ${pct(act, 0)} of the best possible.` }), h('div', { text: fits ? 'The key fits the lock.' : 'No fit means no reaction, however much substrate there is.' }), note('Drugs often work the same way: a molecule shaped to fit an enzyme’s or receptor’s pocket and block it. Real drug design needs laboratory proof; this app does not design drugs.'));
@@ -364,12 +359,7 @@
     const box = h('div', { style: 'overflow-x:auto', tabindex: '0', role: 'group', 'aria-label': 'Lac operon diagram and explanation' }); body.append(box);
     function run() {
       const lac = val('l-lac'), glu = val('l-glu'); const repOn = !lac, cap = !glu; const level = repOn ? 'none (repressor blocks the operator)' : cap ? 'HIGH' : 'low (no help from CAP, as glucose is present)'; const lvl = repOn ? 0 : cap ? 1 : 0.15;
-      const s = svg('svg', { viewBox: '0 0 640 150', role: 'img', 'aria-label': 'Lac operon diagram: ' + level, width: '100%', style: 'min-width:520px' });
-      const rect = (x, w, c, t) => [svg('rect', { x, y: 70, width: w, height: 34, fill: c, stroke: '#333' }), svg('text', { x: x + 4, y: 92, 'font-size': 12 }, t)];
-      s.append(...rect(20, 70, '#e6e6e6', 'CAP site'), ...rect(95, 70, '#cfe3ff', 'promoter'), ...rect(170, 70, repOn ? '#f4a6a0' : '#d6efd8', 'operator'), ...rect(245, 100, '#ffe9b8', 'lacZ'), ...rect(350, 100, '#ffe9b8', 'lacY'), ...rect(455, 100, '#ffe9b8', 'lacA'));
-      if (repOn) s.append(svg('ellipse', { cx: 205, cy: 50, rx: 40, ry: 16, fill: '#d4493f' }), svg('text', { x: 172, y: 54, fill: '#fff', 'font-size': 12 }, 'repressor'));
-      if (cap) s.append(svg('ellipse', { cx: 55, cy: 50, rx: 34, ry: 16, fill: '#1a9850' }), svg('text', { x: 28, y: 54, fill: '#fff', 'font-size': 11 }, 'CAP+cAMP'));
-      s.append(svg('rect', { x: 20, y: 120, width: 600 * lvl, height: 12, fill: '#0053d6' }), svg('rect', { x: 20, y: 120, width: 600, height: 12, fill: 'none', stroke: '#999' }), svg('text', { x: 20, y: 146, 'font-size': 12 }, 'mRNA made: ' + level));
+      const s = GLART('operon', { cap, rep: repOn, pol: !repOn, rna: lvl, label: 'Lac operon diagram: ' + level, text: 'mRNA made: ' + level }); s.style.minWidth = '520px';
       box.replaceChildren(s, h('ul', {}, h('li', { text: lac ? 'Lactose is turned into allolactose, which binds the repressor and releases it from the operator.' : 'No lactose: the repressor sits on the operator and blocks RNA polymerase.' }), h('li', { text: glu ? 'Glucose is present: little cAMP, so CAP is not active and the promoter works weakly.' : 'No glucose: cAMP is high, CAP binds and helps RNA polymerase start strongly.' })));
     }
     ['l-lac', 'l-glu'].forEach(i => $(i).onchange = run); run();

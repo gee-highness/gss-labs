@@ -1,6 +1,6 @@
 // Wave 2: cells, chemistry and plants.
 (function () {
-  const { h, svg, field, num, canvas, lineChart, table, note, out, C } = GLH, G = window.GLD, { p, list, art, txt, shape, line, arrow, paint } = G;
+  const { h, svg, field, num, canvas, lineChart, table, note, out, C } = GLH, G = window.GLD, GLART = window.GLART, { p, list, art, txt, shape, line, arrow, paint } = G;
   const f = (v, d) => (+v.toFixed(d)).toLocaleString('en');
   const M = window.GL_MODELS = window.GL_MODELS || {};
 
@@ -10,16 +10,16 @@
   G.deepen('enzyme', body => G.parts(body, 'ez-part', [
     ['Collisions and shape', box => {
       box.append(p('An enzyme is a protein that works as a biological catalyst. A catalyst speeds up a reaction and is not used up.'));
-      G.steps(box, [['Moving', 'Enzyme and substrate molecules move about. Warmer molecules have more kinetic energy.'], ['Collision', 'They must collide. An effective collision brings the substrate into the active site.'], ['Fit', 'The active site has a complementary shape to the substrate. Together they form an enzyme-substrate complex.'], ['Product', 'The reaction happens and the products leave. The enzyme is free to work again.']]);
+      const pic = h('div'); box.append(pic); G.steps(box, [['Moving', 'Enzyme and substrate molecules move about. Warmer molecules have more kinetic energy.'], ['Collision', 'They must collide. An effective collision brings the substrate into the active site.'], ['Fit', 'The active site has a complementary shape to the substrate. Together they form an enzyme-substrate complex.'], ['Product', 'The reaction happens and the products leave. The enzyme is free to work again.']], i => pic.replaceChildren(GLART('enzyme', { v: i })));
       box.append(p('This is specificity: each enzyme acts on only one substrate, or a few very similar ones.'));
     }],
     ['Temperature', box => {
       box.append(field('ez-t', 'Temperature (°C)', 'number', 37, { min: 0, max: 80, step: 1 }));
-      const o = out(), cv = canvas('ez-cv', 700, 220, 'Model reaction rate against temperature');
+      const o = out(), pic = h('div'), cv = canvas('ez-cv', 700, 220, 'Model reaction rate against temperature');
       const run = () => { const t = num('ez-t'), r = rate(t, 2) / rate(37, 2), xs = Array.from({ length: 81 }, (_, i) => i);
         o.replaceChildren(p(f(100 * r, 0) + '% of the rate at 37 °C. ' + (t < 30 ? 'Cold: slow movement and few collisions. The enzyme is not harmed.' : t <= 42 ? 'Warm: many effective collisions.' : 'Hot: the active site changes shape. The enzyme is denatured, and the substrate no longer fits.')));
-        lineChart(cv, [{ name: 'rate (% of rate at 37 °C)', color: C.red, xs, ys: xs.map(x => 100 * rate(x, 2) / rate(37, 2)), width: 2 }], { ymin: 0, xmax: 80, xlabel: '°C' }); };
-      box.append(GLH.button('Run the reaction', run), o, cv, note('A model of a human enzyme. Some enzymes work best at much higher temperatures.')); box._show = run; run();
+        pic.replaceChildren(GLART('enzyme', { v: t > 42 ? 'hot' : t < 30 ? 1 : 2 })); lineChart(cv, [{ name: 'rate (% of rate at 37 °C)', color: C.red, xs, ys: xs.map(x => 100 * rate(x, 2) / rate(37, 2)), width: 2 }], { ymin: 0, xmax: 80, xlabel: '°C' }); };
+      box.append(GLH.button('Run the reaction', run), o, pic, cv, note('A model of a human enzyme. Some enzymes work best at much higher temperatures.')); box._show = run; run();
     }],
     ['Washing powder', box => {
       box.append(p('A biological washing powder contains enzymes that digest stains. Proteases digest protein, lipases digest fat and amylases digest starch.'));
@@ -44,12 +44,12 @@
     ['Fats and minerals', box => box.append(table(['Fat', 'Bonds', 'Usually', 'Examples'], [['Saturated', 'no double bonds between carbon atoms', 'solid at room temperature', 'butter, meat fat'], ['Unsaturated', 'one or more double bonds', 'liquid at room temperature', 'sunflower oil, fish oil']]),
       h('h4', { text: 'Minerals' }), table(['Kind', 'Needed in', 'Examples'], [['Macro elements', 'larger amounts', 'calcium, phosphorus, magnesium, potassium, sodium'], ['Micro elements (trace elements)', 'very small amounts', 'iron, iodine, zinc, fluorine']]))],
     ['Five food tests', box => {
-      const tube = shape('path', { d: 'M40 10 V110 a20 20 0 0 0 40 0 V10 Z' });
-      box.append(art('A test tube that shows the colour of the test result', 120, 140, tube));
+      const tube = GLART('tube', { label: 'A test tube that shows the colour of the test result' }), liq = tube.piece('liq').firstChild;
+      box.append(tube);
       box.append(h('div', { class: 'row' }, field('ch-t', 'Test', 'select', 'i', { options: [['i', 'Iodine (starch)'], ['b', 'Benedict’s (reducing sugar)'], ['u', 'Biuret (protein)'], ['e', 'Ethanol emulsion (fat)'], ['d', 'DCPIP (vitamin C)']] }), field('ch-y', 'The food contains it', 'check', true)));
       const o = out(), run = () => { const k = GLH.val('ch-t'), y = GLH.val('ch-y');
         const d = { i: ['Add iodine solution. No heat.', 'blue-black', '#1f1b4d', 'orange-brown', '#c98a2b'], b: ['Add Benedict’s solution and heat.', 'green, orange or brick red', '#b4532a', 'stays blue', '#3f8fd2'], u: ['Add biuret solution. No heat.', 'purple', '#7d3c98', 'stays blue', '#3f8fd2'], e: ['Shake with ethanol, then pour into water.', 'milky white emulsion', '#f4f4f4', 'stays clear', '#dbeef7'], d: ['Add the food juice drop by drop to blue DCPIP.', 'DCPIP turns colourless', '#f7f3e3', 'stays blue', '#1f4fd2'] }[k];
-        tube.setAttribute('fill', y ? d[2] : d[4]); o.replaceChildren(p(d[0]), p('Result: ' + (y ? d[1] : d[3]) + '.')); };
+        liq.setAttribute('fill', y ? d[2] : d[4]); o.replaceChildren(p(d[0]), p('Result: ' + (y ? d[1] : d[3]) + '.')); };
       box.querySelectorAll('select,input').forEach(e => e.onchange = run); box.append(o); run();
       box.append(p('Sucrose gives no colour change with Benedict’s solution. Wear eye protection and heat in a water bath.'));
     }],
@@ -60,16 +60,12 @@
   M.cell = { magnification };
   G.deepen('cellbasics', body => G.parts(body, 'ce-part', [
     ['Under two microscopes', box => {
-      const o = {}, put = (k, el) => (o[k] = el);
-      box.append(art('A plant and animal cell drawing with organelles that show or hide with the type of microscope', 340, 220,
-        shape('rect', { x: 10, y: 10, width: 320, height: 200, rx: 14, fill: '#eef6e6' }), put('nuc', shape('circle', { cx: 90, cy: 80, r: 34 })), put('nul', shape('circle', { cx: 90, cy: 80, r: 10, fill: '#8aa6cc' })),
-        put('vac', shape('ellipse', { cx: 215, cy: 120, rx: 70, ry: 45, fill: '#dff1fb' })), put('chl', shape('ellipse', { cx: 280, cy: 45, rx: 24, ry: 13, fill: '#8cc56b' })), put('mit', shape('ellipse', { cx: 55, cy: 165, rx: 22, ry: 11, fill: '#f0b27a' })),
-        put('er', svg('path', { d: 'M130 60 q20 -18 40 0 t40 0 M132 74 q20 -18 40 0 t40 0', fill: 'none', stroke: '#7d3c98', 'stroke-width': 3 })), put('gol', svg('path', { d: 'M120 180 q25 -14 50 0 M124 189 q21 -12 42 0 M128 198 q17 -10 34 0', fill: 'none', stroke: '#b03a2e', 'stroke-width': 4 })),
-        put('rib', svg('path', { d: 'M180 50 h.1 M192 56 h.1 M145 90 h.1 M160 92 h.1 M110 140 h.1', stroke: G.INK, 'stroke-width': 4, 'stroke-linecap': 'round' })), put('lys', shape('circle', { cx: 300, cy: 180, r: 11, fill: '#f5b7b1' })), put('cen', svg('path', { d: 'M45 110 h18 M54 101 v18', stroke: G.INK, 'stroke-width': 5 })), txt(70, 36, 'nucleus'), txt(185, 124, 'vacuole'), txt(248, 76, 'chloroplast'), put('t-mit', txt(24, 196, 'mitochondrion')), put('t-er', txt(150, 40, 'ER')), put('t-gol', txt(178, 196, 'Golgi body')), put('t-rib', txt(150, 108, 'ribosomes')), put('t-lys', txt(266, 204, 'lysosome')), put('t-cen', txt(20, 134, 'centrioles'))));
-      G.choose(box, 'ce-m', 'Microscope', [['light', 'Light microscope'], ['em', 'Electron microscope']], k => { for (const j of ['er', 'gol', 'rib', 'lys', 'cen', 'mit']) for (const e of [o[j], o['t-' + j]]) e.style.visibility = k === 'em' ? 'visible' : 'hidden';
+      const look = c => pic.replaceChildren(GLART(c || GLH.val('ce-a'), { v: box.querySelector('#ce-m') ? GLH.val('ce-m') : 'light' }));
+      const pic = h('div'); box.append(pic); G.choose(box, 'ce-a', 'Cell', [['animalcell', 'Animal cell'], ['plantcell', 'Plant cell']], k => { look(k); return ''; });
+      G.choose(box, 'ce-m', 'Microscope', [['light', 'Light microscope'], ['em', 'Electron microscope']], k => { look();
         return p(k === 'light' ? 'Uses light and magnifies up to about 1500 times. It shows the nucleus, vacuole and chloroplasts. Living cells can be seen.' : 'Uses a beam of electrons and magnifies hundreds of thousands of times. Shows ribosomes and membranes. The specimen must be dead.'); });
       box.append(table(['Organelle', 'Job'], [['Nucleus', 'holds DNA'], ['Nucleolus', 'makes ribosomes'], ['Mitochondria', 'aerobic respiration, in plant and animal cells'], ['Endoplasmic reticulum', 'membranes that move substances; rough ER carries ribosomes'], ['Ribosomes', 'make proteins'], ['Golgi body', 'packages and sends proteins'], ['Lysosome', 'digests worn-out parts'], ['Plastids', 'in plants: chloroplasts, chromoplasts (colour), leucoplasts (stores)'], ['Vacuole', 'large in plants, holds cell sap'], ['Centrioles', 'in animal cells; help in cell division']]),
-        note('A drawing with parts of both plant and animal cells, not to scale.'));
+        note('Drawings are not to scale.'));
     }],
     ['Magnification', box => {
       box.append(p('Magnification = image size ÷ real size. Use the same unit for both.'), h('div', { class: 'row' }, field('ce-i', 'Image size (mm)', 'number', 40, { min: 1, max: 500, step: 1 }), field('ce-r', 'Real size (mm)', 'number', 0.05, { min: 0.001, max: 100, step: 0.001 })));
@@ -90,9 +86,9 @@
   G.deepen('osmosis', body => G.parts(body, 'mv-part', [
     ['Particles and heat', box => {
       box.append(h('div', { class: 'row' }, field('mv-l', 'Particles on the left', 'number', 20, { min: 0, max: 40, step: 1 }), field('mv-r', 'Particles on the right', 'number', 5, { min: 0, max: 40, step: 1 }), field('mv-t', 'Temperature (°C)', 'number', 20, { min: 0, max: 60, step: 5 })));
-      const g = svg('g', {}), o = out(); box.append(art('Particles on two sides of a membrane', 320, 160, shape('rect', { x: 5, y: 5, width: 310, height: 150, fill: '#fff' }), line(160, 5, 160, 155, { 'stroke-dasharray': '8 6' }), g));
-      const run = () => { const l = num('mv-l'), r = num('mv-r'), t = num('mv-t'), dot = (i, x0) => svg('circle', { cx: x0 + (i * 47 % 140), cy: 15 + (i * 31 % 130), r: 5, fill: '#e08a00' });
-        g.replaceChildren(...Array.from({ length: l }, (_, i) => dot(i, 12)), ...Array.from({ length: r }, (_, i) => dot(i, 168)));
+      const pic = h('div'), o = out(); box.append(pic);
+      const run = () => { const l = num('mv-l'), r = num('mv-r'), t = num('mv-t');
+        pic.replaceChildren(GLART('bilayer', { l, r }));
         const n = netMove(l, r); o.replaceChildren(p((n === 0 ? 'No net movement. Particles still move both ways in equal numbers.' : 'Net diffusion to the ' + (n > 0 ? 'right' : 'left') + ', from higher to lower concentration.')), p('At ' + t + ' °C diffusion is ' + (t > 30 ? 'faster: particles have more kinetic energy.' : t < 10 ? 'slower: particles have less kinetic energy.' : 'at an ordinary speed.'))); };
       box.append(GLH.button('Check the movement', run), o, p('Diffusion needs no energy from respiration.')); run();
     }],
@@ -109,13 +105,13 @@
   M.photosynthesis = { gas };
   G.deepen('photosynthesis', body => G.parts(body, 'ph-part', [
     ['Pondweed in an indicator', box => {
-      const tube = shape('path', { d: 'M40 10 V120 a25 25 0 0 0 50 0 V10 Z' });
-      box.append(art('A tube of hydrogencarbonate indicator with pondweed', 130, 160, tube, svg('path', { d: 'M65 140 q-12 -25 0 -45 q12 -20 0 -45 M65 120 l-14 -8 M65 95 l15 -8 M65 70 l-13 -8', stroke: '#1a7f37', 'stroke-width': 4, fill: 'none' })), field('phd-l', 'Light (0 dark to 10 bright)', 'number', 10, { min: 0, max: 10, step: 1 }));
-      const o = out(), run = () => { const l = num('phd-l'), g = gas(l); tube.setAttribute('fill', g > 0.3 ? '#d7bde2' : g < -0.3 ? '#f9e79f' : '#f5b7b1');
+      const tube = GLART('tube', { weed: true, label: 'A tube of hydrogencarbonate indicator with pondweed' }), liq = tube.piece('liq').firstChild;
+      box.append(tube, field('phd-l', 'Light (0 dark to 10 bright)', 'number', 10, { min: 0, max: 10, step: 1 }));
+      const o = out(), run = () => { const l = num('phd-l'), g = gas(l); liq.setAttribute('fill', g > 0.3 ? '#d7bde2' : g < -0.3 ? '#f9e79f' : '#f5b7b1');
         o.replaceChildren(p(g > 0.3 ? 'Purple: photosynthesis takes in more carbon dioxide than respiration gives out.' : g < -0.3 ? 'Yellow: respiration gives out more carbon dioxide than photosynthesis takes in.' : 'Red: the two are in balance.'), p('The plant respires all the time, in light and in dark.')); };
       box.append(GLH.button('Check the tube', run), o, note('Start with red indicator. A model: real tubes take time to change.')); run();
     }],
-    ['Two stages', box => box.append(table(['Stage', 'Where', 'What happens'], [['Light phase (light-dependent)', 'membranes (grana) of the chloroplast', 'light energy splits water, oxygen is given off, ATP and hydrogen carriers are made'], ['Dark phase (light-independent)', 'stroma of the chloroplast', 'carbon dioxide is built into glucose using that ATP and hydrogen']]), p('The dark phase does not need darkness. It just does not use light directly.'), p('Some of the sugar is used to make nectar, which attracts pollinators.'))],
+    ['Two stages', box => box.append(GLART('leaf'), table(['Stage', 'Where', 'What happens'], [['Light phase (light-dependent)', 'membranes (grana) of the chloroplast', 'light energy splits water, oxygen is given off, ATP and hydrogen carriers are made'], ['Dark phase (light-independent)', 'stroma of the chloroplast', 'carbon dioxide is built into glucose using that ATP and hydrogen']]), p('The dark phase does not need darkness. It just does not use light directly.'), p('Some of the sugar is used to make nectar, which attracts pollinators.'))],
     ['Testing a leaf for starch', box => G.steps(box, [['Destarch', 'Keep the plant in the dark for two days so its starch is used up.'], ['Light', 'Put it in light for several hours.'], ['Boil', 'Boil a leaf in water to stop reactions.'], ['Remove green', 'Warm the leaf in ethanol in a water bath, with no flame near.'], ['Rinse and test', 'Rinse in warm water and add iodine. Blue-black shows starch.']])],
   ], 'Experiments'));
 
@@ -128,28 +124,23 @@
       box.append(table(['Force', 'Size of effect'], [['Transpiration pull', 'does most of the lifting'], ['Root pressure', 'small: the root pushes water up a little'], ['Capillarity', 'small: water creeps up narrow tubes']]), p('Xylem walls are strengthened with lignin, so the tubes do not collapse.'), p('Guttation is drops of liquid water pushed out at leaf edges, often on cool humid mornings. Transpiration loses water vapour.'));
     }],
     ['Potometer', box => {
-      box.append(p('A potometer measures how fast a shoot takes up water, from the movement of an air bubble.'), h('div', { class: 'row' }, field('pl-b', 'Width inside the tube (mm)', 'number', 1, { min: 0.2, max: 5, step: 0.1 }), field('pl-d', 'Distance the bubble moved (mm)', 'number', 50, { min: 0, max: 500, step: 1 }), field('pl-m', 'Minutes', 'number', 5, { min: 1, max: 60, step: 1 })));
+      box.append(GLART('potometer'), p('A potometer measures how fast a shoot takes up water, from the movement of an air bubble.'), h('div', { class: 'row' }, field('pl-b', 'Width inside the tube (mm)', 'number', 1, { min: 0.2, max: 5, step: 0.1 }), field('pl-d', 'Distance the bubble moved (mm)', 'number', 50, { min: 0, max: 500, step: 1 }), field('pl-m', 'Minutes', 'number', 5, { min: 1, max: 60, step: 1 })));
       const o = out(), run = () => { const v = water(num('pl-b'), num('pl-d')); o.replaceChildren(p('Water taken up: ' + f(v, 1) + ' mm³, or ' + f(v / num('pl-m'), 1) + ' mm³ a minute. Volume = π × radius² × distance.')); };
       box.append(GLH.button('Work it out', run), o, note('Uptake is close to the water lost, but not the same: some is kept by the plant.')); run();
     }],
     ['Source to sink', box => G.choose(box, 'pl-s', 'Season', [['sum', 'Summer'], ['spr', 'Spring']], k => [p(k === 'sum' ? 'Leaves are the source: they make sugar. Sugar travels in the phloem to the sinks, such as roots, fruits and growing tips.' : 'Stores in roots or stems are now the source. Sugar travels up in the phloem to the buds and young leaves, which are the sinks.'), p('This movement is translocation. A systemic pesticide is taken into the plant and carried in its tubes, so insects that feed on it are poisoned.')])],
-    ['Wood and support', box => box.append(art('A cut tree stem with annual rings', 200, 200, ...[90, 72, 56, 42, 28, 14].map((r, i) => shape('circle', { cx: 100, cy: 100, r, fill: i % 2 ? '#e8c999' : '#c99a5b' }))), p('Secondary thickening is growth in width. A layer of dividing cells, the cambium, adds new xylem inside and new phloem outside.'), p('Wide pale wood grows in a wet season and narrow dark wood in a dry one. Each pair is one annual ring, so rings tell the age and the good and bad years.'), p('Young stems are held up mainly by turgid cells. Woody stems are held up by lignified xylem.'))],
+    ['Wood and support', box => box.append(GLART('trunk'), p('Secondary thickening is growth in width. A layer of dividing cells, the cambium, adds new xylem inside and new phloem outside.'), p('Wide pale wood grows in a wet season and narrow dark wood in a dry one. Each pair is one annual ring, so rings tell the age and the good and bad years.'), p('Young stems are held up mainly by turgid cells. Woody stems are held up by lignified xylem.'))],
   ], 'Transport and support'));
   G.deepen('tissues', body => G.parts(body, 'ti-part', [
-    ['Plant and animal tissues', box => box.append(table(['Plant tissue', 'Job'], [['Parenchyma', 'thin-walled cells for storage and filling'], ['Collenchyma', 'living support with thicker corners'], ['Sclerenchyma', 'dead, thick walls for strength'], ['Meristem', 'cells that divide, at tips and in the cambium']]), table(['Animal tissue', 'Job'], [['Epithelium', 'covers and lines'], ['Connective', 'joins and supports; blood, bone, cartilage'], ['Muscle', 'contracts'], ['Nerve', 'carries impulses']]))],
+    ['Plant and animal tissues', box => box.append(GLART('leaf'), p('This slice of a leaf shows several tissues working together.'), table(['Plant tissue', 'Job'], [['Parenchyma', 'thin-walled cells for storage and filling'], ['Collenchyma', 'living support with thicker corners'], ['Sclerenchyma', 'dead, thick walls for strength'], ['Meristem', 'cells that divide, at tips and in the cambium']]), table(['Animal tissue', 'Job'], [['Epithelium', 'covers and lines'], ['Connective', 'joins and supports; blood, bone, cartilage'], ['Muscle', 'contracts'], ['Nerve', 'carries impulses']]))],
     ['Tissues in use', box => box.append(table(['Use', 'What happens', 'Points to discuss'], [['Stem cell research', 'cells that can become many tissues are studied to repair damage', 'use of embryos; most treatments are still research'], ['IVF', 'egg and sperm join in a laboratory', 'cost, extra embryos'], ['Blood transfusion', 'blood or blood parts from a donor are given', 'blood must match and be tested for infections'], ['Traditional healers', 'many people use plant and animal materials with their knowledge', 'respect this knowledge; safety and doses need testing, and some species are over-collected']]), note('For learning only. No claim is made that any remedy cures.'))],
   ], 'More on tissues'));
 
   // flowers
   G.deepen('plantrepro', body => G.parts(body, 'fl-part', [
     ['Take a flower apart', box => {
-      const o = {}, put = (k, el) => (o[k] = el);
-      box.append(art('A flower: petals, sepals, stamens with anther and filament, and a carpel with stigma, style, ovary and ovule', 320, 250,
-        put('pet', shape('path', { d: 'M160 190 Q30 160 45 60 Q120 75 160 190 Q200 75 275 60 Q290 160 160 190 Z', fill: '#f5b7b1' })), put('sep', shape('path', { d: 'M160 205 Q105 215 90 175 Q135 172 160 195 Q185 172 230 175 Q215 215 160 205 Z', fill: '#8cc56b' })),
-        put('sta', svg('path', { d: 'M145 185 L105 75 M175 185 L215 75', stroke: G.INK, 'stroke-width': 4, fill: 'none' })), shape('ellipse', { cx: 103, cy: 68, rx: 11, ry: 15, fill: '#f4d03f' }), shape('ellipse', { cx: 217, cy: 68, rx: 11, ry: 15, fill: '#f4d03f' }),
-        put('car', shape('path', { d: 'M150 60 h20 l-6 8 v80 q22 14 20 36 q-24 16 -48 0 q-2 -22 20 -36 v-80 Z', fill: '#a9d18e' })), put('ovu', shape('circle', { cx: 160, cy: 172, r: 8, fill: '#fff' })),
-        txt(8, 40, 'petal'), line(36, 44, 62, 70), txt(10, 215, 'sepal'), line(46, 210, 100, 190), txt(58, 30, 'anther'), line(82, 34, 100, 56), txt(60, 130, 'filament'), line(108, 126, 124, 128), txt(182, 46, 'stigma'), line(182, 48, 168, 62), txt(128, 18, 'style'), line(146, 22, 159, 96), txt(230, 190, 'ovary'), line(228, 186, 184, 178), txt(222, 235, 'ovule'), line(222, 228, 165, 175)));
-      G.choose(box, 'fl-p', 'Part', [['pet', 'Petals'], ['sep', 'Sepals'], ['sta', 'Stamens'], ['car', 'Carpel'], ['ovu', 'Ovule']], k => p({ pet: 'Petals attract pollinators with colour, scent and nectar.', sep: 'Sepals protect the flower bud.', sta: 'Stamens are the male parts. The anther makes pollen; the filament holds it up.', car: 'The carpel is the female part: stigma catches pollen, the style joins it to the ovary.', ovu: 'The ovule holds the female gamete. After fertilisation it becomes a seed, and the ovary becomes the fruit.' }[k]));
+      const d = GLART('flower'); box.append(d);
+      G.choose(box, 'fl-p', 'Part', [['pet', 'Petals'], ['sep', 'Sepals'], ['sta', 'Stamens'], ['car', 'Carpel'], ['ovu', 'Ovule']], k => { d.focus({ sta: ['sta', 'ant'], car: ['sti', 'sty', 'ova'] }[k] || [k]); return p({ pet: 'Petals attract pollinators with colour, scent and nectar.', sep: 'Sepals protect the flower bud.', sta: 'Stamens are the male parts. The anther makes pollen; the filament holds it up.', car: 'The carpel is the female part: stigma catches pollen, the style joins it to the ovary.', ovu: 'The ovule holds the female gamete. After fertilisation it becomes a seed, and the ovary becomes the fruit.' }[k]); });
     }],
     ['Pollination', box => {
       box.append(table(['', 'Wind-pollinated', 'Insect-pollinated', 'Bird-pollinated'], [['Petals', 'small, dull or none', 'large, coloured, scented', 'strong tubes, often red or orange'], ['Pollen', 'much, light, smooth', 'less, sticky or spiky', 'sticky'], ['Stigma', 'feathery, hangs out', 'inside, sticky', 'inside, firm'], ['Nectar', 'none', 'yes', 'a lot'], ['Example', 'maize, grasses', 'sunflower', 'aloe, protea (sunbirds)']]),
@@ -158,7 +149,7 @@
     }],
     ['From pollen to seed', box => {
       G.steps(box, [['Pollination', 'Pollen lands on the stigma.'], ['Pollen tube', 'A tube grows down the style to the ovule.'], ['Fertilisation', 'The male nucleus travels down the tube and joins the female nucleus.'], ['Seed and fruit', 'The ovule becomes the seed and the ovary becomes the fruit.']]);
-      box.append(table(['Seed part', 'Job'], [['Testa (seed coat)', 'protects'], ['Radicle', 'becomes the root'], ['Plumule', 'becomes the shoot'], ['Cotyledons', 'food store'], ['Endosperm', 'a food store in seeds such as maize']]));
+      box.append(GLART('seed'), table(['Seed part', 'Job'], [['Testa (seed coat)', 'protects'], ['Radicle', 'becomes the root'], ['Plumule', 'becomes the shoot'], ['Cotyledons', 'food store'], ['Endosperm', 'a food store in seeds such as maize']]));
     }],
     ['Plant groups', box => box.append(table(['Group', 'Leaves and roots', 'Makes', 'Examples'], [['Bryophytes (mosses)', 'no true leaves or roots', 'spores', 'moss'], ['Pteridophytes (ferns)', 'true leaves and roots', 'spores', 'ferns'], ['Gymnosperms', 'true leaves and roots', 'seeds in cones, not in fruit', 'pine, cycad, yellowwood'], ['Angiosperms (flowering plants)', 'true leaves and roots', 'flowers, and seeds inside fruit', 'maize, protea']]),
       p('An endemic species lives in only one area and nowhere else. Many fynbos plants are endemic to South Africa.'))],
@@ -167,9 +158,9 @@
   // tropismdeep
   G.deepen('tropism', body => G.parts(body, 'tr-part', [
     ['Klinostat', box => {
-      const root = svg('path', { d: '', stroke: '#8a5a2b', 'stroke-width': 7, fill: 'none' }), shoot = svg('path', { d: '', stroke: '#1a7f37', 'stroke-width': 7, fill: 'none' });
-      box.append(art('A seedling held on its side, still or slowly turning', 260, 200, root, shoot, shape('circle', { cx: 130, cy: 100, r: 14, fill: '#d9b98a' }), txt(10, 190, 'gravity ↓')));
-      G.choose(box, 'tr-k', 'The klinostat is', [['off', 'switched off'], ['on', 'slowly turning']], k => { root.setAttribute('d', k === 'off' ? 'M118 104 Q75 108 62 175' : 'M118 100 H30'); shoot.setAttribute('d', k === 'off' ? 'M142 96 Q185 92 198 25' : 'M142 100 H230');
+      const pic = h('div');
+      box.append(pic);
+      G.choose(box, 'tr-k', 'The klinostat is', [['off', 'switched off'], ['on', 'slowly turning']], k => { pic.replaceChildren(GLART('seedling', { v: k }));
         return p(k === 'off' ? 'Gravity acts from one side all the time. Auxin gathers on the lower side. The shoot bends up and the root bends down.' : 'Each side is down for the same time, so auxin stays even. Root and shoot grow straight. A klinostat removes the one-sided effect of gravity.'); });
       box.append(p('This response to gravity is gravitropism, which CAPS calls geotropism.'));
     }],

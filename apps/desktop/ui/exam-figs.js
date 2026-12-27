@@ -1,30 +1,24 @@
-// Diagrams for exam-style questions. Parts are marked with letters, as in exam papers. Original drawings.
+// Diagrams for exam-style questions. Parts are marked with letters, as in exam papers. Original drawings, shared with the labs (labs-art*.js).
 (function () {
   const { art, txt, shape, line, arrow } = GLD, { svg } = GLH, ink = GLD.INK;
   const tag = (l, x, y, tx, ty) => [line(x, y, tx, ty), txt(x - 5, y + 5, l, { 'font-weight': 700, 'font-size': 15, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' })];
   const path = (d, o) => svg('path', Object.assign({ d, fill: 'none', stroke: ink, 'stroke-width': 3 }, o || {}));
   const fig = (label, w, h, ...k) => () => art('Diagram: ' + label, w, h, ...k.flat());
   const axes = (x, y) => [line(40, 10, 40, 160), line(40, 160, 300, 160), txt(46, 18, y), txt(210, 180, x)];
+  // a lab drawing with its names swapped for letters
+  const real = (name, letters, o) => () => GLART(name, Object.assign({ letters }, o));
   window.GL_FIGS = {
-    heart: fig('a section of a mammal heart with parts A to D', 300, 260, shape('rect', { x: 60, y: 60, width: 80, height: 55, rx: 14 }), shape('rect', { x: 160, y: 60, width: 80, height: 55, rx: 14 }), shape('path', { d: 'M60 130 H140 V235 Q75 215 60 130 Z' }), shape('path', { d: 'M160 130 H240 Q232 225 160 242 Z' }), shape('rect', { x: 144, y: 60, width: 12, height: 180, fill: '#b98a8a' }), path('M72 120 l26 10 l26 -10 M176 120 l26 10 l26 -10'), arrow(120, 55, 116, 15), arrow(185, 55, 192, 15),
-      tag('A', 20, 90, 70, 90), tag('B', 280, 200, 215, 190), tag('C', 70, 25, 116, 30), tag('D', 280, 130, 215, 124)),
-    nephron: fig('a nephron with parts A to D', 340, 230, shape('path', { d: 'M30 30 a30 30 0 1 0 30 52 L48 60 L62 38 a30 30 0 0 0 -32 -8 Z' }), shape('circle', { cx: 38, cy: 55, r: 14, fill: '#e99a9a' }), path('M60 55 q20 -35 35 0 t35 0 V180 q18 30 36 0 V70 q18 -40 36 -10 t40 -5 h30 V215', { stroke: '#5b7db1', 'stroke-width': 9 }),
-      tag('A', 25, 130, 36, 70), tag('B', 95, 14, 97, 40), tag('C', 210, 190, 160, 185), tag('D', 320, 150, 278, 150)),
-    flower: fig('a flower cut in half with parts A to D', 320, 240, shape('path', { d: 'M160 190 Q30 160 45 60 Q120 75 160 190 Q200 75 275 60 Q290 160 160 190 Z', fill: '#f5b7b1' }), path('M145 185 L105 75 M175 185 L215 75'), shape('ellipse', { cx: 103, cy: 68, rx: 11, ry: 15, fill: '#f4d03f' }), shape('ellipse', { cx: 217, cy: 68, rx: 11, ry: 15, fill: '#f4d03f' }), shape('path', { d: 'M150 60 h20 l-6 8 v80 q22 14 20 36 q-24 16 -48 0 q-2 -22 20 -36 v-80 Z', fill: '#a9d18e' }), shape('circle', { cx: 160, cy: 172, r: 8, fill: '#fff' }),
-      tag('A', 50, 30, 100, 58), tag('B', 215, 25, 168, 62), tag('C', 280, 190, 178, 184), tag('D', 40, 215, 156, 174)),
-    cell: fig('a plant cell with parts A to D', 320, 220, shape('rect', { x: 50, y: 30, width: 220, height: 160, rx: 8, fill: '#d5e8c2', 'stroke-width': 7 }), shape('ellipse', { cx: 185, cy: 120, rx: 62, ry: 45, fill: '#dff1fb' }), shape('circle', { cx: 95, cy: 80, r: 24 }), shape('ellipse', { cx: 225, cy: 55, rx: 22, ry: 12, fill: '#6aa84f' }),
-      tag('A', 20, 130, 50, 130), tag('B', 95, 14, 95, 66), tag('C', 300, 40, 240, 52), tag('D', 300, 160, 215, 130)),
-    eye: fig('a section of an eye with parts A to D', 320, 220, shape('circle', { cx: 170, cy: 110, r: 85, fill: '#fff' }), path('M100 62 Q55 110 100 158'), path('M195 29 A85 85 0 0 1 195 191', { stroke: '#c0392b', 'stroke-width': 5 }), shape('rect', { x: 94, y: 60, width: 8, height: 34, fill: '#7a5230' }), shape('rect', { x: 94, y: 126, width: 8, height: 34, fill: '#7a5230' }), shape('ellipse', { cx: 120, cy: 110, rx: 12, ry: 30 }), shape('rect', { x: 250, y: 132, width: 45, height: 14 }),
-      tag('A', 30, 110, 78, 110), tag('B', 45, 45, 96, 70), tag('C', 170, 110, 128, 110), tag('D', 300, 185, 284, 146)),
-    gut: fig('the human gut and organs beside it, with parts A to D', 300, 260, shape('rect', { x: 142, y: 10, width: 14, height: 60 }), shape('path', { d: 'M70 76 L138 76 L128 108 L80 122 Z' }), shape('path', { d: 'M142 70 h28 q52 6 36 48 q-14 30 -56 18 l2 -18 q30 6 34 -12 q4 -18 -28 -16 Z' }), shape('rect', { x: 155, y: 142, width: 60, height: 14, rx: 7 }), shape('path', { d: 'M80 240 V165 H230 V240 H208 V187 H102 V240 Z' }), shape('path', { d: 'M115 192 h80 v14 h-64 v12 h64 v14 h-80 Z' }),
-      tag('A', 40, 70, 90, 96), tag('B', 270, 80, 208, 100), tag('C', 270, 150, 215, 149), tag('D', 270, 225, 195, 226)),
-    reflex: fig('a reflex arc with neurones A, B and C', 340, 190, shape('rect', { x: 10, y: 20, width: 90, height: 36, rx: 8 }), txt(24, 43, 'receptor'), shape('rect', { x: 10, y: 130, width: 90, height: 36, rx: 8 }), txt(28, 153, 'muscle'), shape('ellipse', { cx: 285, cy: 93, rx: 48, ry: 70, fill: '#f6dfe0' }), txt(250, 182, 'spinal cord'), arrow(102, 38, 262, 68), arrow(272, 75, 272, 112), arrow(262, 120, 102, 150),
-      tag('A', 170, 20, 180, 50), tag('B', 315, 93, 274, 93), tag('C', 170, 175, 180, 137)),
+    heart: real('heart', { ra: 'A', lv: 'B', pa: 'C', lav: 'D' }),
+    nephron: real('nephron', { cap: 'A', pct: 'B', loop: 'C', duct: 'D' }),
+    flower: real('flower', { ant: 'A', sti: 'B', ova: 'C', ovu: 'D' }),
+    cell: real('plantcell', { wall: 'A', nuc: 'B', chl: 'C', vac: 'D' }, { v: 'light' }),
+    eye: real('eye', { cor: 'A', iris: 'B', lens: 'C', nerve: 'D' }),
+    gut: real('gut', { liv: 'A', sto: 'B', pan: 'C', col: 'D' }),
+    reflex: real('reflex', { s: 'A', c: 'B', m: 'C', r: 'receptor', e: 'muscle', cord: 'spinal cord' }),
     pedigree: fig('a family tree. Shaded people have the condition. 1 and 2 are parents of 3, 4 and 5', 320, 200, shape('rect', { x: 90, y: 30, width: 30, height: 30, fill: '#fff' }), shape('circle', { cx: 215, cy: 45, r: 15, fill: '#fff' }), line(120, 45, 200, 45), line(160, 45, 160, 100), line(70, 100, 250, 100), line(70, 100, 70, 125), line(160, 100, 160, 125), line(250, 100, 250, 125), shape('rect', { x: 55, y: 125, width: 30, height: 30, fill: ink }), shape('circle', { cx: 160, cy: 140, r: 15, fill: '#fff' }), shape('circle', { cx: 250, cy: 140, r: 15, fill: ink }),
       txt(101, 22, '1'), txt(211, 22, '2'), txt(66, 175, '3'), txt(156, 175, '4'), txt(246, 175, '5'), txt(8, 195, 'square: male; circle: female')),
     growth: fig('a graph of a population over time, with parts A to C', 320, 190, axes('time', 'number'), path('M40 150 C110 148 130 140 160 90 S215 32 300 30', { stroke: '#0053d6' }), tag('A', 80, 120, 80, 148), tag('B', 130, 70, 158, 92), tag('C', 260, 60, 265, 33)),
     enzyme: fig('a graph of reaction rate against temperature, with points X, Y and Z', 320, 190, axes('temperature (°C)', 'rate'), path('M40 150 Q130 130 175 40 Q200 20 215 155', { stroke: '#c0392b' }), txt(40, 176, '0'), txt(112, 176, '20'), txt(178, 176, '40'), tag('X', 80, 110, 90, 137), tag('Y', 185, 14, 183, 34), tag('Z', 250, 110, 209, 112)),
-    potometer: fig('a leafy shoot in a potometer: a tube of water with a bubble and a scale', 320, 200, path('M60 150 V60 M60 100 l-28 -22 M60 80 l28 -22', { stroke: '#2e7d32' }), ...[[30, 75], [90, 55], [60, 52]].map(([x, y]) => shape('ellipse', { cx: x, cy: y, rx: 18, ry: 10, fill: '#8cc56b' })), shape('path', { d: 'M48 125 h24 v35 h230 v14 h-254 Z', fill: '#dff1fb' }), shape('circle', { cx: 190, cy: 167, r: 6, fill: '#fff' }), ...Array.from({ length: 12 }, (_, i) => line(100 + i * 16, 176, 100 + i * 16, 184)),
-      tag('A', 130, 90, 68, 90), tag('B', 215, 135, 192, 163), txt(150, 198, 'scale in mm'))
+    potometer: real('potometer', { sho: 'A', bub: 'B', sca: 'scale in mm' })
   };
 })();
