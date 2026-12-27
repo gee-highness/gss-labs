@@ -1,0 +1,1 @@
+export default { cases: [[{}, '2.7 g/cm³'], [{}, 'sinks'], [{ liq: 'mercury' }, 'floats'], [{ v2: 50 }, 'must rise'], [{ m: 20 }, 'neither']], a: [54 / 20, 800 * 0.5, 65 - 40, { s: 'oil' }, { s: 'yes' }, { s: 'mass per unit volume' }], cp: [null, null] };

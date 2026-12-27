@@ -41,3 +41,4 @@ No teacher has checked anything here.
 - [x] emfield: The field around a current (5 exam questions)
 - [x] nucleus: Inside the atom and radiation (7 exam questions)
 - [x] halflife: Half-life (5 exam questions)
+- [x] density: Density, floating and sinking (6 exam questions)
