@@ -69,8 +69,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `photodeep` Photosynthesis experiments (with `photosynthesis`)
 
-- IG 6 Plant nutrition: nectar
-- C11 Photosynthesis: light and dark phases
+- Nothing left: every point is in the app.
 
 ## `plantdeep` Plant transport, support and tissues (with `transpiration`, `tissues`)
 

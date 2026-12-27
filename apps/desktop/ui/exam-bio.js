@@ -280,6 +280,18 @@
     W('State and explain the colour change inside the bag.', ['turns blue-black', 'iodine is small and diffuses in']),
     W('Explain why the outside stays orange-brown.', ['starch molecules too large to pass out']),
     W('Describe how a carrier protein moves ions into a root hair.', ['ion joins protein', 'protein changes shape using energy'])]);
+  lesson('photodeep', 'photosynthesis', 'Photosynthesis experiments', { IGCSE: '6', CAPS: 'Gr 11 photosynthesis' },
+    ['Hydrogencarbonate indicator shows the carbon dioxide balance.', 'The light phase makes ATP. The dark phase builds glucose.', 'A leaf must be destarched before a fair starch test.'],
+    [['In the dark the indicator goes…', 'yellow', 'purple', 'blue-black', 'colourless', 'Only respiration happens.'], ['Where is the dark phase?', 'stroma', 'cell wall', 'vacuole', 'nucleus', 'In the chloroplast.']],
+    ['Explain why the indicator turns purple in bright light.', 'Photosynthesis is faster than respiration, so the plant takes carbon dioxide out of the water.', ['photosynthesis faster than respiration', 'carbon dioxide removed']]);
+  ex('ph-11', '11', 'Photosynthesis', 'Pondweed', 'Three tubes of indicator with pondweed are left in bright light, dim light and dark.', [
+    W('State the colour expected in the dark and in bright light.', ['dark: yellow', 'bright: purple']),
+    W('Explain the need for a tube with no pondweed.', ['control', 'shows the plant causes the change']),
+    W('Name the products of the light phase used in the dark phase.', ['ATP', 'hydrogen carriers'])]);
+  ex('ph-ig', 'ig', '6 Plant nutrition', 'Starch test', 'A leaf is tested for starch.', [
+    W('Explain why the leaf is boiled and then warmed in ethanol.', ['boiling stops reactions / breaks membranes', 'ethanol removes chlorophyll']),
+    T('Which gas is taken in by photosynthesis?', 'Carbon dioxide'),
+    MC('Which is made to attract insects?', ['nectar', 'cellulose', 'starch', 'nitrate'], 'Nectar is a sugar solution.')]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

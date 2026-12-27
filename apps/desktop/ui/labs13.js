@@ -103,4 +103,19 @@
       box.append(p('Root hair cells take in mineral ions this way. The gut takes in glucose this way.'));
     }],
   ], 'Movement in more detail'));
+
+  // photodeep: light 0 to 10. Gas balance = photosynthesis (rises with light, levels off) minus respiration.
+  const gas = light => 3 * light / (light + 2) - 1;
+  M.photosynthesis = { gas };
+  G.deepen('photosynthesis', body => G.parts(body, 'ph-part', [
+    ['Pondweed in an indicator', box => {
+      const tube = shape('path', { d: 'M40 10 V120 a25 25 0 0 0 50 0 V10 Z' });
+      box.append(art('A tube of hydrogencarbonate indicator with pondweed', 130, 160, tube, svg('path', { d: 'M65 140 q-12 -25 0 -45 q12 -20 0 -45 M65 120 l-14 -8 M65 95 l15 -8 M65 70 l-13 -8', stroke: '#1a7f37', 'stroke-width': 4, fill: 'none' })), field('ph-l', 'Light (0 dark to 10 bright)', 'number', 10, { min: 0, max: 10, step: 1 }));
+      const o = out(), run = () => { const l = num('ph-l'), g = gas(l); tube.setAttribute('fill', g > 0.3 ? '#d7bde2' : g < -0.3 ? '#f9e79f' : '#f5b7b1');
+        o.replaceChildren(p(g > 0.3 ? 'Purple: photosynthesis takes in more carbon dioxide than respiration gives out.' : g < -0.3 ? 'Yellow: respiration gives out more carbon dioxide than photosynthesis takes in.' : 'Red: the two are in balance.'), p('The plant respires all the time, in light and in dark.')); };
+      box.append(GLH.button('Check the tube', run), o, note('Start with red indicator. A model: real tubes take time to change.')); run();
+    }],
+    ['Two stages', box => box.append(table(['Stage', 'Where', 'What happens'], [['Light phase (light-dependent)', 'membranes (grana) of the chloroplast', 'light energy splits water, oxygen is given off, ATP and hydrogen carriers are made'], ['Dark phase (light-independent)', 'stroma of the chloroplast', 'carbon dioxide is built into glucose using that ATP and hydrogen']]), p('The dark phase does not need darkness. It just does not use light directly.'), p('Some of the sugar is used to make nectar, which attracts pollinators.'))],
+    ['Testing a leaf for starch', box => G.steps(box, [['Destarch', 'Keep the plant in the dark for two days so its starch is used up.'], ['Light', 'Put it in light for several hours.'], ['Boil', 'Boil a leaf in water to stop reactions.'], ['Remove green', 'Warm the leaf in ethanol in a water bath, with no flame near.'], ['Rinse and test', 'Rinse in warm water and add iodine. Blue-black shows starch.']])],
+  ], 'Experiments'));
 })();
