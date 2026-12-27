@@ -55,3 +55,4 @@ No teacher has checked anything here.
 - [x] trigright: Right-angled trigonometry (12 exam questions)
 - [x] trigfunctions: Trigonometric graphs and equations (12 exam questions)
 - [x] trigrules: Sine, cosine and area rules (4 exam questions)
+- [x] trigidentities: Identities and compound angles (6 exam questions)
