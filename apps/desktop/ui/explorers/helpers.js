@@ -23,6 +23,11 @@ XLAB('helpers', 'Home and people', '🏠', [
   ['2 3', 'Two want one crayon. What now?', 'Act it out with one toy.', '🖍️', ['🤝 Take turns*', '✊ Grab it'], 'Sharing and turns help us work together.'],
   ['4 5', 'You feel shy. What can you do?', 'Show how to say: I feel shy, or I need help.', '😳', ['🗣️ Tell the teacher how I feel*', '🤐 Hide it always'], 'It helps to say how you feel.'],
 ]],
+['1.homes', 'Homes', '🛖', [
+  ['1', 'What kind of home do you see?', 'All kinds of home are good homes. Talk about yours.', '🏘️', ['🏢 A flat', '🏠 A house', '🛖 A traditional home', '🏚️ A shack'], 'A home gives shelter.'],
+  ['2', 'It rains a lot. What helps a home?', 'Look at your roof and talk about rain, sun, wind and cold.', '🌧️ 🏠', ['☂️ A roof that keeps rain out*', '🪟 A hole in the roof'], 'Homes suit the weather: shade when hot, warm walls when cold.'],
+  ['3', 'Touch a thing a wall can be made of', 'Walk round and name wood, mud, brick, tin, stone, board and plastic.', '🏗️', ['🧱 Brick*', '🪵 Wood*', '🪨 Stone*', '🍞 Bread'], 'Also mud, tin, hardboard and plastic.'],
+]],
 ['R.home', 'At home', '🛋️', [
   ['1', 'Who lives with you?', 'Every home is different. Name the people in yours.', '🏠', ['👵 Granny or grandpa', '👩 Mum or caregiver', '👨 Dad or caregiver', '🧒 Children'], 'Every home is different.'],
   ['2 4', 'Which job can you do?', 'Give a safe job: set spoons or fold socks.', '🏠', ['🧦 Sort socks*', '🔪 Cut with a sharp knife', '🔥 Use the stove'], 'Children can help with safe jobs.'],

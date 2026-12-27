@@ -95,3 +95,7 @@ Write for the youngest grade that uses the lab. `node scripts/check_reading.cjs 
 | Beyond school | 28 words | 12 |
 
 One idea in a sentence. Full stops, not semicolons. Use the syllabus term, and explain it in easy words the first time. A formula says what each sign means. The score cannot tell whether an idea is clear: read it aloud too.
+
+## Little Explorers (ages 5 to 9)
+
+One picture, one question, one touch. The question says what to do ("Touch the nose"), and each screen with choices says "Touch a picture to answer". Every screen has a line for the grown-up. Buttons at least 56px. No sound, timers, scores or stars. Pictures sit on a light plate in both themes. Check that a child could name each picture.

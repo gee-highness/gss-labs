@@ -5,6 +5,8 @@ Every dataset used or planned, with version, licence and the credit to show. Upd
 ## In use now
 | Dataset | What we use it for | Version / date | Licence | Credit text | Where |
 |---|---|---|---|---|---|
+| Twemoji (pictures) | Little Explorers pictures; a few drawings of our own are in `explorers/own.js` | 15.0.0 (npm `@twemoji/svg`) | CC BY 4.0 | "Pictures: Twemoji, CC BY 4.0" | `apps/desktop/ui/explorers/pics.js`, `scripts/make_explorer_pics.mjs` |
+| CAPS Life Skills Grades R-3 | The points Little Explorers covers | 2011, fetched 2026-12-27 | Department of Basic Education document, quoted | "Department of Basic Education" | `docs/explorers/CAPS_POINTS.txt` |
 | AlphaFold Protein Structure Database (EMBL-EBI and Google DeepMind) | Predicted 3D structures and per-residue confidence (pLDDT), fetched live | model v6 (HBB entry, checked 2026-12-04) | CC BY 4.0 | "AlphaFold Protein Structure Database (EMBL-EBI and Google DeepMind), CC BY 4.0" | `crates/genome-data/src/alphafold.rs` |
 | Ensembl REST (GRCh38) | Coding sequences (CDS) of canonical transcripts for the bundled genes (HBB, INS, TP53, HBA1, KRAS, CFTR, BRCA1, MB, GCG, PTEN, TYR, F8, OPN1LW) | fetched 2026-12-04, see `genes.json` `fetched` | Ensembl data is freely available; see https://www.ensembl.org/info/about/legal/ | "Ensembl (GRCh38)" | `crates/genome-data/data/genes.json`, `scripts/fetch_genes.py` |
 | UniProt | Protein sequences used to verify every bundled CDS translates exactly; accession numbers | fetched 2026-12-04 | CC BY 4.0 | "UniProt" | same |
