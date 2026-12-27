@@ -5,7 +5,7 @@ XLAB('growfood', 'Grow and eat', '🌱', [
   ['5', 'How often did we water?', 'Count on fingers: 14 days, water every 2nd day.', '🗓️ 💧', [`🤚 ${XM.waterings(14, 2)} times*`, '☝️ 1 time'], '14 days, every 2nd day, is 7 times.'],
   ['2', 'Which part drinks from the soil?', 'Pull a weed gently and look at the roots, stem, leaves and flowers.', '🌻', ['🥕 Root*', '🌸 Flower', '🍃 Leaf'], 'Roots drink water. A carrot is a root.'],
   ['1', 'What do plants give us?', 'Find something at home that came from a plant.', '🌳', ['🍎 Food*', '⛱️ Shade*', '🐦 Animal homes*', '🧊 Ice'], 'Plants give food, shade and shelter.'],
-  ['3', 'Are all plants the same?', 'Compare two plants: size, leaves, colour.', '🌵 🌻 🌳', ['🌵 Cactus', '🌻 Sunflower', '🌳 Tree'], 'They have roots and stems, but they look different.'],
+  ['3', 'Which plant do you like?', 'Compare two plants: size, leaves, colour.', '🌵 🌻 🌳', ['🌵 Cactus', '🌻 Sunflower', '🌳 Tree'], 'They have roots and stems, but they look different.'],
 ]],
 ['R.fruit', 'Fruit', '🍎', [
   ['1 4', 'Which one is a fruit?', 'Name the colour and shape of each fruit you have.', '🧺', ['🍌 Banana*', '🧀 Cheese', '🍞 Bread'], 'A banana is long and yellow.'],

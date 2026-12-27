@@ -33,6 +33,7 @@
     if (n === screens.length - 1) { const s = seen(); if (!s.includes(key)) { try { localStorage.setItem(KEY, JSON.stringify([...s, key])); } catch (e) { } } }
     const nodes = [button('Back to ' + l.title, '', () => lab(l), 'xback'), el('p', 'xwhere', title + ' · ' + (n + 1) + ' of ' + screens.length), el('h3', '', words)];
     const g = el('p', 'xadult'); g.append(el('b', '', 'Grown-up: '), adult); nodes.push(g);
+    if (choices.length && !choices[0].startsWith('>')) nodes.push(el('p', 'xdo', 'Touch a picture to answer.'));
     const plate = el('div', 'xplate'), out = el('p', 'xreply'); out.setAttribute('role', 'status'); const row = el('div', 'xrow');
     if ((choices[0] || '').startsWith('>')) {
       const steps = choices.map(c => split(c.slice(1))); let at = 0; const b = el('button', 'xstep'); b.type = 'button';
