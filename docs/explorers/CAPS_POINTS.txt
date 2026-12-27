@@ -1,0 +1,310 @@
+# CAPS Life Skills, Grades R-3 (2011): beginning knowledge and personal and social well-being topics.
+# Copied by scripts/make_caps_points.py from the Department of Basic Education PDF (ISBN 978-1-4315-0422-0):
+# https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf
+# id|grade|topic|point, word for word (a point keeps its sub-list; spaces are tidied).
+R.me.1|R|Me|Personal details - name, age, address, contact number
+R.me.2|R|Me|What makes me special - include name, language/s, gender
+R.me.3|R|Me|Abilities and interests
+R.at-school.1|R|At school|Name of school, teacher, principal
+R.at-school.2|R|At school|Toilets and play areas
+R.at-school.3|R|At school|Rules and routines at school
+R.in-the-classroom.1|R|In the classroom|Where I keep my things in the classroom
+R.in-the-classroom.2|R|In the classroom|Classroom rules
+R.in-the-classroom.3|R|In the classroom|Working together in the classroom
+R.in-the-classroom.4|R|In the classroom|How to show my feelings in the classroom
+R.in-the-classroom.5|R|In the classroom|How to express what I feel
+R.books.1|R|Books|Why we need books
+R.books.2|R|Books|Looking after books
+R.books.3|R|Books|Using books for information
+R.books.4|R|Books|Stories I like
+R.books.5|R|Books|Where I can find books
+R.days-of-the-week.1|R|Days of the week|Days of the week
+R.days-of-the-week.2|R|Days of the week|What we do on different days
+R.days-of-the-week.3|R|Days of the week|Yesterday, today and tomorrow
+R.my-body.1|R|My body|Identify and name body parts - include how many of each
+R.my-body.2|R|My body|Functions of different body parts
+R.my-body.3|R|My body|Who may or may not touch my body
+R.my-body.4|R|My body|What my body needs to keep healthy
+R.healthy-living.1|R|Healthy living|Good basic hygiene practices
+R.healthy-living.2|R|Healthy living|Washing regularly
+R.healthy-living.3|R|Healthy living|Cleaning teeth, hair, nails
+R.healthy-living.4|R|Healthy living|Washing fruit before eating
+R.healthy-living.5|R|Healthy living|Good toilet habits
+R.healthy-living.6|R|Healthy living|Sleep
+R.healthy-living.7|R|Healthy living|Exercise
+R.summer.1|R|Summer|The weather in summer
+R.summer.2|R|Summer|How nature is affected
+R.summer.3|R|Summer|How animals are affected
+R.summer.4|R|Summer|How people are affected - e.g. what we eat, wear, do, games we play
+R.shapes-and-colours-around-us.1|R|Shapes and colours around us|Look at and name different shapes
+R.shapes-and-colours-around-us.2|R|Shapes and colours around us|The shapes that make up different objects
+R.shapes-and-colours-around-us.3|R|Shapes and colours around us|Look at and name the different colours
+R.shapes-and-colours-around-us.4|R|Shapes and colours around us|Shades of colours - e.g. light, dark
+R.home.1|R|Home|Who lives at home
+R.home.2|R|Home|What I do at home
+R.home.3|R|Home|Who works at home
+R.home.4|R|Home|Different jobs we do at home
+R.safety.1|R|Safety|How to be safe at home
+R.safety.2|R|Safety|Safe places to play
+R.safety.3|R|Safety|Unsafe places to play
+R.safety.4|R|Safety|Being safe on the road
+R.my-family.1|R|My family|Who belongs to my family
+R.my-family.2|R|My family|Activities my family do together
+R.my-family.3|R|My family|Activities my family celebrate - e.g. wedding, good news, birthdays
+R.weather.1|R|Weather|What the sky looks like - include colour and clouds
+R.weather.2|R|Weather|Hot days, cold days, sunny days, rainy days, windy days -include what we wear on these days
+R.autumn.1|R|Autumn|The weather in autumn
+R.autumn.2|R|Autumn|How nature is affected
+R.autumn.3|R|Autumn|How animals are affected
+R.autumn.4|R|Autumn|How people are affected - e.g. what we eat, wear, do, games we play
+R.sound.1|R|Sound|Sounds we hear
+R.sound.2|R|Sound|What makes the sounds we hear
+R.sound.3|R|Sound|Music I like
+R.sound.4|R|Sound|How hearing keeps us safe
+R.sound.5|R|Sound|Looking after my ears
+R.sight.1|R|Sight|Things around me
+R.sight.2|R|Sight|Light, dark and shadows
+R.sight.3|R|Sight|How being able to see keeps us safe
+R.sight.4|R|Sight|Looking after my eyes
+R.touch.1|R|Touch|Different things feel different
+R.touch.2|R|Touch|Introduce new words: hard, soft, smooth, rough, cold, hot, warm, cool
+R.touch.3|R|Touch|Experiencing different temperatures and textures
+R.taste-and-smell.1|R|Taste and smell|Tastes and smells I like
+R.taste-and-smell.2|R|Taste and smell|Tastes that are new to me
+R.taste-and-smell.3|R|Taste and smell|Safety when tasting
+R.taste-and-smell.4|R|Taste and smell|Different smells around us
+R.taste-and-smell.5|R|Taste and smell|Where smells come from
+R.winter.1|R|Winter|The weather in winter
+R.winter.2|R|Winter|How nature is affected
+R.winter.3|R|Winter|How animals are affected
+R.winter.4|R|Winter|How people are affected - e.g. what we eat, wear, do, games we play
+R.transport.1|R|Transport|Getting to school
+R.transport.2|R|Transport|Different kinds of transport
+R.transport.3|R|Transport|Transport long ago
+R.jobs-people-do.1|R|Jobs people do|Work relating to:
+R.jobs-people-do.2|R|Jobs people do|Transport e.g. train, truck and taxi drivers; traffic officers; pilots and crew
+R.jobs-people-do.3|R|Jobs people do|Health e.g. doctor, dentist, ambulance driver
+R.jobs-people-do.4|R|Jobs people do|Food e.g. shop keepers, waiters, baker, farmer
+R.jobs-people-do.5|R|Jobs people do|Services e.g. builder, plumber, electrician, painter
+R.water.1|R|Water|Objects that float and sink
+R.water.2|R|Water|Things that live in the water
+R.water.3|R|Water|Mixing different things in water to change what it looks like
+R.water.4|R|Water|Pouring and measuring water
+R.water.5|R|Water|Saving water
+R.fruit.1|R|Fruit|Different types of fruit
+R.fruit.2|R|Fruit|Tastes and textures of fruit
+R.fruit.3|R|Fruit|Where fruit comes from
+R.fruit.4|R|Fruit|Colours and shapes of fruit
+R.vegetables.1|R|Vegetables|Different types of vegetables
+R.vegetables.2|R|Vegetables|Tastes and textures of vegetables
+R.vegetables.3|R|Vegetables|Where vegetables come from
+R.vegetables.4|R|Vegetables|Colours and shapes of vegetables
+R.dairy-farming.1|R|Dairy farming|Dairy products and the animals they come from
+R.dairy-farming.2|R|Dairy farming|How we get butter
+R.wool-farming.1|R|Wool farming|A sheep farm
+R.wool-farming.2|R|Wool farming|Where wool comes from
+R.wool-farming.3|R|Wool farming|Uses of wool
+R.healthy-environment.1|R|Healthy environment|The importance of a clean environment
+R.healthy-environment.2|R|Healthy environment|Ways in which people pollute the environment
+R.healthy-environment.3|R|Healthy environment|The importance of recycling
+R.spring.1|R|Spring|The weather in spring
+R.spring.2|R|Spring|How nature is affected
+R.spring.3|R|Spring|How animals are affected
+R.spring.4|R|Spring|How people are affected - e.g. what we eat, wear, do, games we play
+R.birds.1|R|Birds|Different types of birds
+R.birds.2|R|Birds|General characteristics of a bird - feathers, two legs, beak, lays eggs
+R.birds.3|R|Birds|Birds that cannot fly - ostrich, penguin
+R.birds.4|R|Birds|Nests
+R.reptiles.1|R|Reptiles|Different reptiles - e.g. crocodile, snake, lizard
+R.reptiles.2|R|Reptiles|Characteristics of reptiles - cold-blooded, scaly body, lays eggs
+R.reptiles.3|R|Reptiles|Find out more about at least one reptile
+R.dinosaurs.1|R|Dinosaurs|Different dinosaurs
+R.dinosaurs.2|R|Dinosaurs|How dinosaurs lived
+R.dinosaurs.3|R|Dinosaurs|How we know about dinosaurs today
+R.wild-animals.1|R|Wild animals|What is a wild animal?
+R.wild-animals.2|R|Wild animals|Types of wild animals
+R.wild-animals.3|R|Wild animals|Where we find wild animals
+R.wild-animals.4|R|Wild animals|How wild animals live
+R.finding-out-about-one-wild-animal.1|R|Finding out about one wild animal|Choose one wild animal to study - What the animal looks like - Where it lives - What it eats - Babies and where they are born - An additional interesting fact
+R.sport.1|R|Sport|Sport I like
+R.sport.2|R|Sport|Why we have rules in sport
+R.sport.3|R|Sport|Why playing sport is good for me
+1.me.1|1|Me|Personal details - such as name, address, telephone numbers and age
+1.me.2|1|Me|We are special and unique
+1.me.3|1|Me|Things I can do
+1.me.4|1|Me|How I am the same as my friends
+1.me.5|1|Me|How I am different from my friends
+1.at-school.1|1|At school|Name of school, teacher and principal
+1.at-school.2|1|At school|Where to find different places in the school - include toilet, office, play areas
+1.at-school.3|1|At school|Classroom routines and rules
+1.at-school.4|1|At school|How I get to school
+1.healthy-habits.1|1|Healthy habits|Sleep
+1.healthy-habits.2|1|Healthy habits|Eating healthy food
+1.healthy-habits.3|1|Healthy habits|Proper use of toilet
+1.healthy-habits.4|1|Healthy habits|Washing hands
+1.healthy-habits.5|1|Healthy habits|Keeping clean - Hair, teeth and nails - Washing regularly
+1.healthy-habits.6|1|Healthy habits|Regular exercise and play
+1.healthy-habits.7|1|Healthy habits|Limited television
+1.the-weather.1|1|The weather|A daily weather chart - Regular observation of weather conditions - Hot, cold, windy, cloudy, sunny, misty, rainy - Symbols to describe conditions on weather chart
+1.the-weather.2|1|The weather|The weather and us - include clothes, food, activities
+1.my-family.1|1|My family|What a family is
+1.my-family.2|1|My family|Members of my family - immediate and extended
+1.my-family.3|1|My family|Caring for each other at home
+1.safety-in-the-home.1|1|Safety in the home|Dangers at home - When cooking - When washing - Lighting and electricity - Outside areas - Medicines - Poisonous substances - types and recognising warning symbols
+1.safety-in-the-home.2|1|Safety in the home|Keeping safe when home alone
+1.safety-in-the-home.3|1|Safety in the home|Emergency number card
+1.my-body.1|1|My body|Different parts of my body
+1.my-body.2|1|My body|Different parts of my body which move
+1.my-body.3|1|My body|Parts of my body that I cannot see - include lungs, heart, stomach, brain, skeleton
+1.my-body.4|1|My body|The five senses and their uses - touch, smell, sound, sight and taste
+1.keeping-my-body-safe.1|1|Keeping my body safe|Safe and unsafe situations and places - such as waiting for transport, alone in shopping areas
+1.keeping-my-body-safe.2|1|Keeping my body safe|‘Yes’ and ‘No’ feelings
+1.keeping-my-body-safe.3|1|Keeping my body safe|Practising saying ‘No’
+1.keeping-my-body-safe.4|1|Keeping my body safe|Protecting our bodies from illness - Covering mouth and nose when sneezing or coughing - Never touching another person’s blood - Washing fruit and vegetables before eating - Making water safe to drink
+1.my-community.1|1|My community|Places in my community - include buildings and places where we meet
+1.my-community.2|1|My community|People in my community - people who help me; people who sell things; other people I know
+1.my-community.3|1|My community|Looking after facilities in my community - such as public telephones, public transport and public toilets
+1.my-community.4|1|My community|Keeping places clean - include using bins and not littering
+1.pets.1|1|Pets|Animals we can keep as pets
+1.pets.2|1|Pets|How to look after pets at home - include shelters, food, water, animal cleanliness
+1.pets.3|1|Pets|Treating animals appropriately - such as giving exercise, not teasing, not locking in a car
+1.manners-and-responsibilities.1|1|Manners and responsibilities|Greeting people we know and greeting strangers
+1.manners-and-responsibilities.2|1|Manners and responsibilities|Waiting my turn
+1.manners-and-responsibilities.3|1|Manners and responsibilities|Listening to others
+1.manners-and-responsibilities.4|1|Manners and responsibilities|Sharing
+1.manners-and-responsibilities.5|1|Manners and responsibilities|Showing kindness
+1.manners-and-responsibilities.6|1|Manners and responsibilities|Being honest
+1.manners-and-responsibilities.7|1|Manners and responsibilities|Respecting other people and what belongs to them
+1.plants-and-seeds.1|1|Plants and seeds|Why we need plants - include food, shade, shelter for animals
+1.plants-and-seeds.2|1|Plants and seeds|What plants look like - roots, stem, leaves, flowers
+1.plants-and-seeds.3|1|Plants and seeds|Different plants - similarities and differences
+1.plants-and-seeds.4|1|Plants and seeds|Seeds and where they come from
+1.plants-and-seeds.5|1|Plants and seeds|What plants need to grow
+1.plants-and-seeds.6|1|Plants and seeds|Growing a plant from a seed - such as a bean or a lentil
+1.food.1|1|Food|Foods we eat
+1.food.2|1|Food|Where different foods come from: fruit; vegetables; dairy; meat
+1.food.3|1|Food|Healthy eating - Healthy and unhealthy foods - Healthy choices and the right amount of food
+1.food.4|1|Food|Storing food - fresh, tinned, dried, frozen
+1.homes.1|1|Homes|Types of homes - include flats, houses, shacks, traditional homes
+1.homes.2|1|Homes|Homes to suit different weather conditions
+1.homes.3|1|Homes|What different homes are made of - include wood, mud, bricks, tin, stone, hardboard, plastic
+1.picture-maps.1|1|Picture maps|Finding places and things on a picture map
+1.picture-maps.2|1|Picture maps|Finding the way from one place to another (use words such as: along, over, under, up, down)
+1.picture-maps.3|1|Picture maps|Finding where on a picture map events in a story happened
+1.water.1|1|Water|Uses of water - home and school
+1.water.2|1|Water|Ways water is wasted
+1.water.3|1|Water|Ways of saving water
+1.water.4|1|Water|Safe and unsafe drinking water
+1.water.5|1|Water|Storing clean water
+1.the-sky-at-night.1|1|The sky at night|Changing from day to night
+1.the-sky-at-night.2|1|The sky at night|What the night sky looks like
+1.the-sky-at-night.3|1|The sky at night|The moon - What the moon looks like - When we can see the moon - How the moon seems to change shape
+1.the-sky-at-night.4|1|The sky at night|Stars - A star burns like the sun (the sun is a star)
+2.what-we-need-to-live.1|2|What we need to live|Different types of food - for growth, energy, health
+2.what-we-need-to-live.2|2|What we need to live|Water - why we need water, sources of water
+2.what-we-need-to-live.3|2|What we need to live|Air - clean air
+2.what-we-need-to-live.4|2|What we need to live|Sunlight - include protection from the sun
+2.everyone-is-special.1|2|Everyone is special|People are similar and people are different
+2.everyone-is-special.2|2|Everyone is special|Things that help people - such as reading glasses, walking frames, guide dogs, hearing aids
+2.everyone-is-special.3|2|Everyone is special|Caring for people with disabilities
+2.everyone-is-special.4|2|Everyone is special|I can be a hero
+2.healthy-living.1|2|Healthy living|Protecting food we eat - include protection from flies, keeping food cool
+2.healthy-living.2|2|Healthy living|Simple ways of purifying water
+2.healthy-living.3|2|Healthy living|Things that harm us - smoking, alcohol, drugs
+2.healthy-living.4|2|Healthy living|Good habits - such as regular exercise, limited television
+2.seasons.1|2|Seasons|The four seasons
+2.seasons.2|2|Seasons|How seasons affect us - clothes, food, activities
+2.seasons.3|2|Seasons|How seasons affect growing things - sowing, growing and harvesting
+2.seasons.4|2|Seasons|How seasons affect animals - include farming e.g. sheep shearing, animal dipping; birds e.g. migration and nesting
+2.animals.1|2|Animals|Farm animals - Types - Uses - such as food and clothing
+2.animals.2|2|Animals|Wild animals - Types - Camouflage
+2.animals-and-creatures-that-live-in-water.1|2|Animals and creatures that live in water|Fresh water - River - e.g. fish, crocodile - Ponds and dams - e.g. frog, dragonfly
+2.animals-and-creatures-that-live-in-water.2|2|Animals and creatures that live in water|Salt water - Sea - e.g. shark, crayfish - Rock pools - e.g. starfish, crab
+2.animal-homes.1|2|Animal homes|Animals and creatures that make their homes - such as birds, some bees, ants
+2.animal-homes.2|2|Animal homes|Animals and creatures that find a home - such as baboons, snakes, squirrels
+2.animal-homes.3|2|Animal homes|Animals and creatures that carry their homes - such as snails, tortoises
+2.soil.1|2|Soil|Different soils - colours and textures
+2.soil.2|2|Soil|Creatures that live in the soil - such as earthworms, moles
+2.soil.3|2|Soil|Soil for the growth of plants; the value of growing vegetables
+2.transport.1|2|Transport|What transport is
+2.transport.2|2|Transport|Road transport
+2.transport.3|2|Transport|Rail transport
+2.transport.4|2|Transport|Air transport
+2.transport.5|2|Transport|Water transport
+2.transport.6|2|Transport|Uses of different kinds of transport
+2.road-safety.1|2|Road safety|Road safety rules - Pedestrians - Cyclists - Passengers
+2.road-safety.2|2|Road safety|Road signs for pedestrians and cyclists
+2.road-safety.3|2|Road safety|Scholar patrol
+2.road-safety.4|2|Road safety|How traffic officers help us
+2.people-who-help-us.1|2|People who help us|People who help us in our community - such as clinic nurse, after-care teacher, librarian
+2.people-who-help-us.2|2|People who help us|How different people help me
+2.people-who-help-us.3|2|People who help us|How I ask for information and assistance - Good manners
+2.people-who-help-us.4|2|People who help us|How I ask for help in an emergency - Who to contact - What information to give
+2.our-country.1|2|Our country|A map of South Africa - Name and location of own province - Where we live
+2.our-country.2|2|Our country|South African flag - include recognising the flag and places where we can see it flying
+2.our-country.3|2|Our country|South African anthem - listening and singing
+2.ways-we-communicate.1|2|Ways we communicate|Speaking - include explaining, conversation, poetry and song
+2.ways-we-communicate.2|2|Ways we communicate|Writing - include writing a letter or card and posting it
+2.ways-we-communicate.3|2|Ways we communicate|Reading - include instructions and advertisements
+2.ways-we-communicate.4|2|Ways we communicate|Listening - include radio and stories
+2.ways-we-communicate.5|2|Ways we communicate|Looking - include lip reading, signing and gestures
+2.life-at-night.1|2|Life at night|Things I do at night - get ready for bed, read and tell stories, sleep and dream
+2.life-at-night.2|2|Life at night|People who work at night - such as security officers, doctors, pilots, truck drivers
+2.life-at-night.3|2|Life at night|Night animals - such as owls, hamsters, porcupines, leopards, jackal
+3.about-me.1|3|About me|What a timeline is
+3.about-me.2|3|About me|Timeline of own life - include date of birth, starting school, at least one interesting fact
+3.about-me.3|3|About me|An interesting object from my past
+3.feelings.1|3|Feelings|Things that make me happy and things that make me sad
+3.feelings.2|3|Feelings|Recognising feelings - such as anger, fear, worry, loneliness
+3.feelings.3|3|Feelings|Good ways to express what we feel
+3.feelings.4|3|Feelings|Apologies - how to say sorry
+3.health-protection.1|3|Health protection|Basic first aid practices in situations such as nose bleeds, animal bites, cuts and burns
+3.health-protection.2|3|Health protection|Basic health and hygiene - include not touching other people’s blood
+3.keeping-my-body-safe.1|3|Keeping my body safe|We are not safe with everyone
+3.keeping-my-body-safe.2|3|Keeping my body safe|Rules to keep my body safe
+3.keeping-my-body-safe.3|3|Keeping my body safe|Trusting ‘Yes’ and ‘No’ feelings
+3.keeping-my-body-safe.4|3|Keeping my body safe|How to say ‘No’ to any form of abuse
+3.keeping-my-body-safe.5|3|Keeping my body safe|How to report abuse
+3.rights-and-responsibilities.1|3|Rights and responsibilities|Learners’ rights and responsibilities
+3.rights-and-responsibilities.2|3|Rights and responsibilities|Rights and responsibilities of others - At home - At school - In our community - In the environment
+3.healthy-eating.1|3|Healthy eating|Food groups - Vitamins - fruit and vegetables - Carbohydrates - bread, maize/mielie meal - Proteins - eggs, beans, meat, nuts - Dairy - milk, cheese, yoghurt
+3.healthy-eating.2|3|Healthy eating|A balanced diet
+3.insects.1|3|Insects|Characteristics of an insect
+3.insects.2|3|Insects|Different insects - such as fly, mosquito, ant, beetle
+3.insects.3|3|Insects|Observing and drawing an insect
+3.insects.4|3|Insects|How insects help us
+3.insects.5|3|Insects|How some insects harm us
+3.life-cycles.1|3|Life cycles|What a life cycle is
+3.life-cycles.2|3|Life cycles|Lifecycle of a: - Mammal (e.g. dog) - Insect (e.g. butterfly) - Amphibian - (e.g. frog) - Bird - (e.g. chicken)
+3.recycling.1|3|Recycling|What happens to our waste
+3.recycling.2|3|Recycling|Re-using (things that can be used again)
+3.recycling.3|3|Recycling|Recycling (used things that can be made into something new)
+3.recycling.4|3|Recycling|Reducing (using less)
+3.recycling.5|3|Recycling|What cannot be recycled
+3.recycling.6|3|Recycling|Recycling at home and at school
+3.recycling.7|3|Recycling|Making compost out of things that rot
+3.recycling.8|3|Recycling|Re-using water
+3.public-safety.1|3|Public Safety|Dangerous places to play - include rubbish dumps, train tracks, roads, construction sites
+3.public-safety.2|3|Public Safety|Riding trains and taxis safely
+3.public-safety.3|3|Public Safety|Dangers of electricity
+3.public-safety.4|3|Public Safety|Poisonous and inflammable substances
+3.public-safety.5|3|Public Safety|Signs that warn us of danger
+3.pollution.1|3|Pollution|What pollution is
+3.pollution.2|3|Pollution|Different types of pollution - water, land, air, noise
+3.pollution.3|3|Pollution|Effects of pollution on people
+3.pollution.4|3|Pollution|Effects of pollution on the environment
+3.how-people-lived-long-ago.1|3|How people lived long ago|Stories and experiences of older family and community members - include food, clothes and transport
+3.how-people-lived-long-ago.2|3|How people lived long ago|Objects used by older family and community members - such as tools, toys, cooking utensils
+3.how-people-lived-long-ago.3|3|How people lived long ago|Selections of old pictures and photographs from family albums and books
+3.how-people-lived-long-ago.4|3|How people lived long ago|How people lived then and now (change and continuity)
+3.space.1|3|Space|Earth from space - what it looks like (land, sea, clouds)
+3.space.2|3|Space|Stars and planets - what they are
+3.space.3|3|Space|Names of the planetsTelescopes
+3.space.4|3|Space|Space travel
+3.space.5|3|Space|Satellites and information we get
+3.products-and-processes.1|3|Products and processes|Plants - What we get from plants - Process - from sugar cane to sugar
+3.products-and-processes.2|3|Products and processes|The earth - What we get from the earth - Process - from clay to brick
+3.disasters-and-what-we-should-do.1|3|Disasters and what we should do|Types of disaster - Floods - Fire
+3.disasters-and-what-we-should-do.2|3|Disasters and what we should do|Other phenomena - Lightening - Earthquakes - Storms and strong winds
+3.animals-and-creatures-that-help-us.1|3|Animals and creatures that help us|Animals that give us food and/or clothes - Bees - Chickens - Cows - Sheep
+3.animals-and-creatures-that-help-us.2|3|Animals and creatures that help us|Animals that work for us - Dogs - guide dogs, watch dogs, sniffer dogs - Donkeys and horses

@@ -22,13 +22,24 @@ table.punnett td,table.punnett th{min-width:90px;text-align:center;padding:10px;
 .dnamol{display:inline-flex;flex-direction:column;gap:2px;margin:3px;width:46px}.dnamol i{display:block;height:7px;border-radius:3px;border:1px solid var(--accent)}.dnamol .old{background:var(--accent)}.dnamol .new{background:var(--soft)}
 .tube{position:relative;height:110px;width:min(260px,45vw);border:2px solid var(--edge);border-radius:0 0 30px 30px;background:var(--surface);margin:6px 0}.tube .band{position:absolute;left:6px;right:6px;background:var(--accent);border-radius:3px}.tube .band span{position:absolute;left:105%;white-space:nowrap;font-size:.85rem;color:var(--ink);top:-4px;padding-left:4px}
 .timeline .tl{display:flex;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.timeline .tl>b{flex:0 0 170px}.timeline .tl>div{flex:1 1 260px}
+#pane-explore button{min-height:56px;min-width:56px}
+.xgrid,.xrow{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.xbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:1 1 130px;max-width:220px;padding:12px;font-size:1.15rem}
+.xbtn small{font-size:.9rem}.xbtn.ok{background:var(--good-bg);color:var(--good)}.xbtn.bad{background:var(--bad-bg);color:var(--bad)}
+.xbtn .xp{background:var(--plate);border-radius:8px;padding:4px}
+.xp{display:inline-flex;gap:6px;justify-content:center;flex-wrap:wrap}.xp svg{width:56px;height:56px}
+.xbig svg{width:clamp(72px,22vw,128px);height:clamp(72px,22vw,128px)}
+.xplate{background:var(--plate);color:#13212d;border-radius:8px;padding:16px;text-align:center;max-width:720px}
+.xstep{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;background:var(--plate);color:#13212d;font-size:1.3rem}
+#pane-explore h3{font-size:clamp(1.5rem,6vw,2.1rem);margin:.4em 0}.xwhere{color:var(--muted);margin:.8em 0 0}
+.xnav .xp svg{width:32px;height:32px}.xreply{font-size:1.3rem;min-height:1.6em}.xnav{display:flex;gap:12px;max-width:460px}
 .align{overflow-x:auto;background:var(--surface);border:1px solid var(--line);padding:10px;border-radius:8px}
 </style>
 </head>
 <body>
 <header class="bar"><div class="bar-in"><h1 id="title">Genome Lab</h1>
 <nav aria-label="Main"><div role="tablist" id="tabs" aria-label="Sections">
-<button role="tab" data-tab="lab" data-t="tab-lab"></button><button role="tab" data-tab="learn" data-t="tab-learn"></button><button role="tab" data-tab="inherit" data-t="tab-inh"></button><button role="tab" data-tab="labs" class="explore-up" data-t="tab-labs"></button><button role="tab" data-tab="evo" class="explore-up" data-t="tab-evo"></button><button role="tab" data-tab="cancer" class="explore-up" data-t="tab-cancer"></button><button role="tab" data-tab="med" class="explore-up" data-t="tab-med"></button><button role="tab" data-tab="data" class="lab-only" data-t="tab-data"></button>
+<button role="tab" data-tab="lab" data-t="tab-lab"></button><button role="tab" data-tab="learn" data-t="tab-learn"></button><button role="tab" data-tab="inherit" data-t="tab-inh"></button><button role="tab" data-tab="labs" class="explore-up" data-t="tab-labs"></button><button role="tab" data-tab="evo" class="explore-up" data-t="tab-evo"></button><button role="tab" data-tab="cancer" class="explore-up" data-t="tab-cancer"></button><button role="tab" data-tab="med" class="explore-up" data-t="tab-med"></button><button role="tab" data-tab="data" class="lab-only" data-t="tab-data"></button><button role="tab" data-tab="explore">Little Explorers</button>
 </div><details class="more" id="more"><summary>More</summary><div class="pop"><div role="tablist" id="tabs2" aria-label="More tools" aria-orientation="vertical"></div></div></details></nav>
 <details class="prefs"><summary>Settings</summary><div class="pop top"><label><span data-t="mode"></span><br><select id="mode"><option value="discover" data-t="m-discover"></option><option value="explore" data-t="m-explore"></option><option value="lab" data-t="m-lab"></option></select><span id="modeinfo"><small></small></span></label>
 <label id="lang-wrap"><span>Language</span><br><select id="lang"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option></select></label></div></details></div></header>
@@ -151,6 +162,11 @@ table.punnett td,table.punnett th{min-width:90px;text-align:center;padding:10px;
 <h2 data-t="h-learn"></h2>
 <div id="learn-body"></div>
 </section>
+<section id="pane-explore" role="tabpanel" data-pane="explore" hidden>
+<h2>Little Explorers</h2>
+<div id="explore-body"></div>
+<p><small>Pictures: Twemoji, CC BY 4.0. A learning game, not medical or safety advice. No teacher has checked it yet.</small></p>
+</section>
 <section id="pane-labs" role="tabpanel" data-pane="labs" hidden>
 <div class="row"><label><span data-t="lab-choose"></span><br><select id="lab-pick"></select></label></div>
 <p><small id="lab-syl"></small></p>
@@ -259,6 +275,10 @@ table.punnett td,table.punnett th{min-width:90px;text-align:center;padding:10px;
 <script src="teacher.js"></script>
 <script src="display.js"></script>
 <script src="trials.js"></script>
+<script src="explorers/engine.js"></script>
+<script src="explorers/mysenses.js"></script>
+<script src="explorers/pics.js"></script>
+<script src="explorers/own.js"></script>
 <script src="inherit.js"></script>
 <script src="extra.js"></script>
 <script>
@@ -416,6 +436,7 @@ async function init() {
   if (window.GL_WEB) webOnly();
   setupExtra();
   if (window.setupInherit) setupInherit();
+  if (window.setupExplorers) setupExplorers();
   if (window.setupLabs) setupLabs();
   if (window.setupLearn) setupLearn(); if (window.setupTeacher) setupTeacher(); if (window.setupDisplay) setupDisplay();
   window.KIT_CFG = { key: 'gl', strip: 'dna', nav: ['labs', 'lab', 'learn', 'family'], find: 'Try “cancer” or “family tree”', start: 'Each lab you try adds the partner of one more letter of the HBB gene.',
