@@ -9,3 +9,4 @@ No teacher has checked anything here.
 - [x] factors: Factors, multiples and primes (7 exam questions)
 - [x] realnums: Kinds of numbers (6 exam questions)
 - [x] integers: Negative numbers (6 exam questions)
+- [x] fractions: Understanding fractions (9 exam questions)
