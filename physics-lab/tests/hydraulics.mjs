@@ -1,0 +1,1 @@
+export default { cases: [[{ what: 'dive in a dam' }, '98 000 Pa'], [{ what: 'hydraulic jack' }, '5 000 N'], [{}, '10 000 Pa'], [{ what: 'thick and thin liquids', liq: 'honey' }, '10 Pa·s']], a: [1000 * 9.8 * 10, 100 / 0.01 * 0.5, 600 / 0.03, { s: 'the resistance of a fluid to flow' }, { s: 'it decreases' }], cp: [null, null] };
