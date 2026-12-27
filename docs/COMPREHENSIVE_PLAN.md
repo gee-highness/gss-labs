@@ -1,5 +1,7 @@
 # Comprehensive plan: from 13 genes to a full biology sandbox
 
+> **Status, 27 December 2026:** kept as a record. Phases 1 to 4 are built (376 genes, 81 labs). New languages and narration are not planned. Current plans: `PLANS.md`.
+
 Vision (from the start): load real genomes, change a letter, a gene or the environment, and follow the effect from DNA to protein to cell to body to population; playable by a 5-year-old, useful to a lab scientist; every platform; offline first; open source.
 
 ## Where we are

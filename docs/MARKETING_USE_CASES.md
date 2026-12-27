@@ -1,5 +1,7 @@
 # Genome Lab: use cases and marketing brief
 
+> **Status, 27 December 2026:** written early. Many things marked [planned] now exist and some are dropped. Check the app before you use a line from here. Current plans: `PLANS.md`.
+
 **One line:** a free, open-source sandbox where anyone can change DNA and watch what happens, from a child poking at a spelling mistake to a researcher exploring a cancer variant.
 
 **Honesty rule for all marketing:** say "teaching and exploration tool". Never say it diagnoses, predicts a person's health, designs drugs that "will work", or builds a body from DNA. Every result in the app carries an evidence label and a "predictions need wet-lab validation" note. Claims below are tagged **[today]** (works now) or **[planned]** (on the roadmap, not built or not finished).

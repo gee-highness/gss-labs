@@ -1,5 +1,7 @@
 # Human: Build Plan
 
+> **Status, 27 December 2026:** partly built, as the zoom journey and organ views. The full 3D body is not started and not planned now. Current plans: `PLANS.md`.
+
 The first full species for Genome to Organism. One continuous journey from a single DNA letter to a whole human body, using real data at every level.
 
 ---

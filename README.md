@@ -11,10 +11,11 @@ An open-source sandbox for genomes. Load real genomes, change a letter, a gene o
 - **Offline first:** a bundled snapshot (333 files) and a disk cache make everything work without a network; online is for updates and extra downloads
 - English, Spanish, French and Portuguese tab labels; command-line tool and WebAssembly build
 
-## Planned platforms
-Windows, macOS, Linux, Android, iOS and web (one shared Rust core, Tauri shell).
+## Platforms
+Web, Windows, macOS and Linux (one shared Rust core, Tauri shell). Android and iOS are planned; neither has been run on a phone.
 
 ## Docs
+- [Which plan is current](docs/PLANS.md)
 - [Genome Lab plan](docs/GENOME_LAB_PLAN.md): features, engine, UI/UX, platforms, safety
 - [Cancer Lab plan](docs/CANCER_PLAN.md)
 - [Human build plan](docs/HUMAN_PLAN.md)
