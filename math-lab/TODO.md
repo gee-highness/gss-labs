@@ -46,3 +46,4 @@ No teacher has checked anything here.
 - [x] circlegeom: Equations of circles (4 exam questions)
 - [x] transforms: Transformations and symmetry (13 exam questions)
 - [x] position: Grid references and directions (3 exam questions)
+- [x] vectors: Vectors (6 exam questions)
