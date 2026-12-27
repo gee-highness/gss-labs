@@ -1,0 +1,1 @@
+export default { cases: [[{}, '= 1 cm'], [{ t: 0 }, 'towards each other'], [{ t: 8 }, 'unchanged']], a: [3 - 2, { s: 'constructive interference' }, { s: 'the displacement is the sum of the displacements of the pulses' }, { s: 'a pulse where the particles move at right angles to the direction of travel' }], cp: [null, null] };
