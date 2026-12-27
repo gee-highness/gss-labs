@@ -60,3 +60,4 @@ No teacher has checked anything here.
 - [x] coulomb: Coulomb’s law and electric fields (6 exam questions)
 - [x] energyforms: Kinds of energy (6 exam questions)
 - [x] fuelpower: Where electricity comes from (9 exam questions)
+- [x] conductors: Conductors and insulators (4 exam questions)
