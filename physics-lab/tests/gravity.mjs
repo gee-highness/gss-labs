@@ -1,0 +1,1 @@
+export default { cases: [[{}, '9.81'], [{ what: 'your own', m1: 0 }, '= 0 N'], [{ what: 'Earth and the Moon' }, 'e+20']], a: [6.67e-11 * 5.97e24 / 6.371e6 ** 2, 36 / 9, 2 * 2, { s: 'the force is proportional to the product of the masses and inversely proportional to the square of the distance between them' }], cp: [null, null] };
