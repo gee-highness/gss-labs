@@ -91,12 +91,12 @@
         const r = d.run(v);
         for (const s of r.say || []) box.append(h('p', { text: s }));
         if (r.svg) box.append(PL.svg(r.svg, (r.say || [])[0]));
-        if (r.line) { const c = root.GLH.canvas('pl-line', 520, 260, r.line.o.label); box.append(c); root.KIT.lineChart(c, r.line.series.map((s, i) => Object.assign({ color: [C.purple, C.teal, C.orange][i % 3] }, s)), r.line.o); }
+        (r.lines || (r.line ? [r.line] : [])).forEach((L, n) => { const c = root.GLH.canvas('pl-line' + (n || ''), 520, 260, L.o.label); box.append(c); root.KIT.lineChart(c, L.series.map((s, i) => Object.assign({ color: [C.purple, C.teal, C.orange][(i + n) % 3] }, s)), L.o); });
         if (r.bars) { const c = root.GLH.canvas('pl-bars', 520, 240, r.bars.label); box.append(c); root.KIT.bars(c, r.bars.cats, r.bars.series.map((s, i) => Object.assign({ color: [C.purple, C.teal][i % 2] }, s)), { label: r.bars.label }); }
         if (r.table) box.append(h('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Table of values' }, table(r.table.head, r.table.rows)));
       } catch (e) { box.append(h('div', { class: 'err', text: e.message })); }
     };
-    body.append(h('p', { text: d.about }), ...(d.safety ? [h('p', { class: 'note', text: 'Safety: ' + d.safety })] : []), h('form', { class: 'row', novalidate: true, onsubmit: e => { e.preventDefault(); go(); } }, ...fields, h('button', { type: 'submit', class: 'primary', text: 'Run' })), box, ...(d.leaves ? [h('p', { class: 'note' }, h('small', { text: 'This model leaves out ' + d.leaves + '.' }))] : []));
+    body.append(h('p', { text: d.about }), ...(d.safety ? [h('p', { class: 'note', text: 'Safety: ' + d.safety })] : []), h('form', { class: 'row', novalidate: true, onsubmit: e => { e.preventDefault(); go(); } }, ...fields, h('button', { type: 'submit', class: 'primary', text: 'Run' })), box, ...(d.leaves ? [h('div', { class: 'note' }, h('small', { text: 'This model leaves out:' }), h('ul', {}, d.leaves.split('; ').map(t => h('li', {}, h('small', { text: t + '.' })))))] : []));
     // d.only = { field: [choices] }: show a field only when the lab's first choice list is on one of them
     if (d.only) { const pick = fields[0].querySelector('select'), show = () => d.in.forEach(([k], i) => { if (d.only[k]) fields[i].hidden = !d.only[k].includes(pick.value); }); pick.addEventListener('change', () => { show(); go(); }); show(); }
     go();
