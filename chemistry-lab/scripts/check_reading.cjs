@@ -18,7 +18,7 @@ const grade = (ss, g) => { const w = ss.flatMap(words); return w.length < 30 ? 0
   await new Promise(r => srv.listen(0, r)); const b = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {}), url = 'http://localhost:' + srv.address().port + '/', opt = { reducedMotion: 'reduce', serviceWorkers: 'block' };
   const first = await (await b.newContext(opt)).newPage(); await first.goto(url); await first.waitForFunction(() => typeof openLab === 'function' && document.querySelector('.lablist button'));
   const { ids, T, L } = await first.evaluate(() => ({ ids: [...document.querySelectorAll('#lab-pick option')].map(o => o.value).filter(Boolean), T: window.GSS_TOPICS, L: (window.GL_LESSONS || window.GEO_LESSONS).map(l => ({ id: l.id, lab: l.lab, text: [...(l.steps || l.notes), ...(l.qs || l.quiz).flatMap(q => Array.isArray(q) ? [q[0]] : [q.q, q.why, q.model])].filter(x => typeof x === 'string') })) }));
-  const young = {}; for (const g of Object.values(T)) for (const [k, rows] of Object.entries(g)) for (const [, , labs] of rows) for (const l of labs) young[l] = Math.min(young[l] || 99, +k <= 12 ? +k : 10);
+  const young = {}; for (const g of Object.values(T)) for (const [k, rows] of Object.entries(g)) for (const [, , labs] of rows) for (const l of labs) young[l] = Math.min(young[l] || 99, +k <= 12 ? +k : k === 'adult' ? 13 : 10);
   young['#page'] = 7; young['#exam'] = 10; const got = {};
   await Promise.all([0, 1, 2, 3].map(async n => { const p = await (await b.newContext(opt)).newPage(); await p.goto(url); await p.waitForFunction(() => typeof openLab === 'function');
     for (let i = n; i < ids.length; i += 4) { await p.evaluate(id => openLab(id), ids[i]); await p.waitForTimeout(350);

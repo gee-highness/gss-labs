@@ -98,3 +98,9 @@ caps|12|Endocrine system|hypothalamus;ADH;TSH~\btsh;FSH and LH~\bfsh;prolactin;g
 caps|12|Homeostasis|internal environment;negative feedback;glucose;carbon dioxide control~carbon dioxide.{0,80}(brain|breathing)|medulla;water and ADH~\badh;salts and aldosterone~aldosterone;thermoregulation~thermoregul;sweating~sweat;vasodilation~vasodilat;vasoconstriction~vasoconstrict;skin structure~sweat gland
 caps|12|Plant responses|auxins~auxin;gibberellins~gibberellin;abscisic acid~abscisic;weed control~weed.?killer|weedkiller|control weeds;phototropism~phototropi;geotropism~geotropi|gravitropi;apical dominance;klinostat~klinostat|clinostat;chemical defences~defen[cs]e;thorns~thorn
 caps|12|Human impact (taught in Gr 11)|greenhouse effect~greenhouse;deforestation;ozone;desertification~desertif;water availability~\bdams?\b|wetland;water quality~eutroph;food security;monoculture;overgrazing;loss of biodiversity~biodiversity;alien plants~alien;poaching~poach;indigenous plants used sustainably~rooibos|hoodia|devil.?s.?claw;solid waste~landfill|dumpsite;nuclear waste~nuclear
+# Adults: inherited conditions, reading health news, first-year biology. See docs/ADULT.md.
+adult|adult|Inherited conditions|carrier;recessive;dominant;chromosome;genetic test~test
+adult|adult|Reading health news|relative risk;absolute risk;screening;clinical trial~trial;control
+adult|adult|First year: cells and energy|organelle;mitosis;active site;mitochondr;chloroplast
+adult|adult|First year: genes and biotechnology|mRNA;translation;operon;PCR;Hardy–Weinberg~Hardy
+adult|adult|First year: evolution and ecology|natural selection;common ancestor~ancestor;population;carrying capacity;trophic

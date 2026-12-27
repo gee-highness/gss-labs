@@ -65,6 +65,8 @@ cp:genetree:02b63bc07a	unconfirmed
 cp:genetree:06721f4193	unconfirmed
 cp:habitats:a268b6cb04	unconfirmed
 cp:habitats:b74f7ea0a7	unconfirmed
+cp:healthnews:60be6ee328	unconfirmed
+cp:healthnews:b84f195e69	unconfirmed
 cp:healthyfood:7d201fd0ca	unconfirmed
 cp:healthyfood:be2a4c229b	unconfirmed
 cp:heart:d4afec1501	unconfirmed
@@ -262,6 +264,7 @@ lesson:l-cellmodel:5542763682	unconfirmed
 lesson:l-conservation:817796d81b	unconfirmed
 lesson:l-drift:69b6832362	unconfirmed
 lesson:l-fix:a758cd5234	unconfirmed
+lesson:l-healthnews:2b6cbc73b7	unconfirmed
 lesson:l-karyotype:bcd2530a81	unconfirmed
 lesson:l-lac:a661c8c962	unconfirmed
 lesson:l-medconcepts:9bfc4337c2	unconfirmed

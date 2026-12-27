@@ -70,6 +70,7 @@
     habitats: [['A frog’s eggs need…', ['water', 'sand', 'snow', 'a nest in a tree']], ['Which is a desert animal?', ['gemsbok', 'frog', 'fish', 'monkey']]],
     lifecycle: [['A young frog with a tail and no legs is a…', ['tadpole', 'pupa', 'larva of a fly', 'chick']], ['What comes after a caterpillar?', ['pupa', 'egg', 'adult', 'seed']]],
     foodprocess: [['Why does a fridge help?', ['cold slows germs', 'cold adds water', 'it adds salt', 'it cooks food']], ['Which keeps food by removing water?', ['drying', 'boiling', 'washing', 'chopping']]],
+    healthnews: [['A risk doubles from 1 in 1000. The new risk is', ['2 in 1000', '50 in 100', '2 in 100', '1 in 500000']], ['A link between two things shows', ['they happen together', 'one causes the other', 'nothing can be studied', 'the study is wrong']]],
     lifehistory: [['Which came first on Earth?', ['bacteria', 'dinosaurs', 'mammals', 'land plants']], ['After two half-lives, how much is left?', ['25 percent', '50 percent', '75 percent', 'none']]],
     gasexchange: [['Insects take air to their cells through…', ['tracheae', 'gills', 'lungs', 'skin only']], ['Countercurrent flow means blood and water…', ['move in opposite directions', 'move together', 'stand still', 'mix']]],
     bones: [['The ribs protect the…', ['heart and lungs', 'brain', 'feet', 'eyes']], ['A crab has its skeleton…', ['outside', 'inside', 'in its head', 'nowhere']]],
