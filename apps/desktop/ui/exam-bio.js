@@ -108,6 +108,38 @@
   ex('br-8', '8', 'Photosynthesis and respiration', 'Testing air', 'Lerato blows through a straw into limewater.', [
     MC('What happens to the limewater?', ['it turns milky', 'it turns blue', 'it boils', 'nothing'], 'Breath holds more carbon dioxide.'),
     T('Name the gas this shows.', 'Carbon dioxide')]);
+  lesson('kidneydeep', 'kidney', 'Inside the nephron', { EGCSE: '10', IGCSE: '13', CAPS: 'Gr 11 excretion' },
+    ['Filtration happens at Bowman’s capsule under high pressure.', 'Glucose is all taken back. Water and salts are taken back as the body needs them.', 'ADH controls water; aldosterone controls salt.'],
+    [['Which is not normally filtered out of the blood?', 'large proteins', 'glucose', 'urea', 'water', 'They are too big.'], ['ADH makes the collecting duct…', 'take back more water', 'take back more protein', 'make urea', 'filter faster', 'It saves water.']],
+    ['Explain why there is normally no glucose in urine.', 'Glucose is filtered into the capsule. In the proximal tubule all of it is taken back by active transport.', ['filtered', 'all taken back', 'proximal tubule or active transport']]);
+  ex('kd-11', '11', 'Excretion', 'A nephron', 'A diagram shows a nephron with parts labelled.', [
+    W('Explain how filtration happens at Bowman’s capsule.', ['high blood pressure in glomerulus', 'small molecules pass, large ones stay']),
+    W('125 mL is filtered a minute and 1.5 L of urine is made a day. Calculate the percentage taken back.', ['180 L filtered', '99.2%']),
+    W('Name TWO causes of kidney damage.', ['high blood pressure', 'diabetes', 'kidney stones', 'overuse of painkillers', 'bilharzia'], 2)]);
+  ex('kd-ig', 'ig', '13 Excretion in humans', 'Urea', 'A person eats a meal rich in protein.', [
+    T('Name the organ where urea is made.', 'Liver'),
+    W('Describe deamination.', ['nitrogen containing part removed from amino acids', 'urea formed']),
+    W('Suggest why the urea in the urine rises after this meal.', ['more excess amino acids', 'more deamination'])]);
+  ex('kd-eg', '45', 'Excretion', 'A hot day', 'A runner drinks very little on a hot day.', [
+    W('Describe and explain the change in the urine.', ['less and darker', 'more ADH so more water reabsorbed']),
+    MC('Which part is deepest in the medulla?', ['loop of Henle', 'Bowman’s capsule', 'ureter', 'hilum'], 'The loop of Henle dips into the medulla.'),
+    W('Give ONE advantage and ONE disadvantage of a kidney transplant.', ['advantage: no regular dialysis', 'disadvantage: rejection or few donors'])]);
+  lesson('nerves', 'nerves', 'Nerves and synapses', { EGCSE: '11', IGCSE: '14', CAPS: 'Gr 12 nervous system' },
+    ['The brain and spinal cord make up the central nervous system.', 'A reflex goes receptor, sensory neurone, relay neurone, motor neurone, effector.', 'At a synapse a chemical carries the signal across the gap, one way only.'],
+    [['Which part of the brain controls balance?', 'cerebellum', 'cerebrum', 'medulla oblongata', 'corpus callosum', 'The cerebellum.'], ['Neurotransmitter is stored in…', 'vesicles', 'the myelin sheath', 'the nucleus', 'the skull', 'Small sacs at the neurone end.']],
+    ['Explain why an impulse crosses a synapse in one direction only.', 'Only the first neurone has vesicles with neurotransmitter, and only the next neurone has receptors for it.', ['vesicles only on one side', 'receptors only on the other']]);
+  ex('nv-12', '12', 'Nervous system and senses', 'A hot plate', 'A learner touches a hot plate and pulls the hand away.', [
+    W('List in order the neurones that carry the impulse.', ['sensory neurone', 'relay neurone', 'motor neurone']),
+    W('Describe how the impulse crosses a synapse.', ['neurotransmitter released from vesicles', 'diffuses across the gap', 'joins receptors and starts a new impulse']),
+    W('State TWO ways the brain and spinal cord are protected.', ['skull and vertebrae', 'meninges', 'cerebrospinal fluid'], 2)]);
+  ex('nv-ig', 'ig', '14 Coordination and response', 'Catching a ruler', 'A ruler falls 20 cm before a learner catches it.', [
+    W('Calculate the reaction time.', ['√(2 × 0.20 ÷ 9.81)', '0.20 s']),
+    W('Name the TWO parts of the central nervous system.', ['brain', 'spinal cord']),
+    MC('Which is a voluntary action?', ['writing your name', 'the pupil closing in light', 'a knee jerk', 'the heartbeat'], 'You choose to do it.')]);
+  ex('nv-eg', '45', 'Hormones, tropisms, nerves, homeostasis, drugs', 'Signals', 'Two neurones meet at a synapse.', [
+    T('Name the gap between two neurones.', 'Synapse'),
+    W('Distinguish between a voluntary and an involuntary action.', ['voluntary: chosen, involves the brain', 'involuntary: automatic']),
+    W('Give TWO reasons a reflex is useful.', ['fast', 'automatic', 'prevents injury'], 2)]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

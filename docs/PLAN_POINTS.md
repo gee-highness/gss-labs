@@ -25,14 +25,11 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `kidneydeep` Kidney and nephron (with `kidney`)
 
-- EG Excretion: renal capsule; loop of Henle
-- C11 Excretion: kidney capsule, cortex, medulla, pelvis, hilum; Bowman's capsule; loop of Henle; tubular excretion; kidney stones; painkillers and kidney failure; bilharzia
+- Nothing left: every point is in the app.
 
 ## `nerves` Nerves, synapses and the brain (new, with `control`)
 
-- IG 14 Coordination and response: central nervous system; peripheral nervous system; synapse; neurotransmitter; vesicles
-- EG Hormones, tropisms, nerves, homeostasis, drugs: synapse; voluntary and involuntary
-- C12 Nervous system and senses: meninges; corpus callosum; peripheral nervous system; autonomic nervous system; sympathetic and parasympathetic; axon and dendrite; synapse; Alzheimer's disease; multiple sclerosis; brain and spinal injury; dagga, heroin, ecstasy, tik
+- Nothing left: every point is in the app.
 
 ## `eyeear` The eye and the ear (new, with `senses`)
 
@@ -45,7 +42,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 - IG 14 Coordination and response: set point; Type 1 diabetes; hair erector muscles; vasodilation and vasoconstriction; arterioles
 - IG 15 Drugs: drug definition; MRSA
-- EG Hormones, tropisms, nerves, homeostasis, drugs: target organ; vasoconstriction; Type 1 and Type 2 diabetes; drug definition; paracetamol; cannabis (dagga); solvents and glue; heroin; performance-enhancing drugs
+- EG Hormones, tropisms, nerves, homeostasis, drugs: target organ; vasoconstriction; Type 1 and Type 2 diabetes; drug definition; paracetamol; solvents and glue; performance-enhancing drugs
 - C12 Endocrine system: prolactin; gigantism and dwarfism; hyperthyroidism
 - C12 Homeostasis: internal environment; thermoregulation; vasoconstriction
 
@@ -66,7 +63,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `bodysystems` Body systems at a glance (new, Grade 9)
 
-- C9 Body systems: digestive system; respiratory system; reproductive system; ulcers; arthritis; osteoporosis; kidney stones; infertility; foetal alcohol syndrome
+- C9 Body systems: digestive system; respiratory system; reproductive system; ulcers; arthritis; osteoporosis; infertility; foetal alcohol syndrome
 
 ## `enzymedeep` Enzymes and useful microbes (with `enzyme`, `biotech`)
 
@@ -84,12 +81,9 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `celldeep` Inside the cell (with `cellbasics`, `mitosis`)
 
-- IG 17 Inheritance: stem cells
 - EG Cell structure: liver cell; light and electron microscope
-- C9 Cells: stem cells
 - C10 Cells: history of the microscope; cell theory; nucleolus; endoplasmic reticulum; Golgi body; lysosome; plastids; centrioles
 - C10 Mitosis: centromere; cytokinesis; cancer treatments; radiotherapy
-- C12 Genetics and inheritance: stem cells
 
 ## `movementdeep` Into and out of cells (with `osmosis`)
 
@@ -104,7 +98,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 - IG 8 Transport in plants: lignin; root cortex; transpiration pull; source and sink
 - EG Transport, plants and humans: cohesion and transpiration pull
-- C10 Plant and animal tissues: parenchyma; stem cell research; IVF; traditional healers; blood transfusion
+- C10 Plant and animal tissues: parenchyma; IVF; traditional healers; blood transfusion
 - C10 Support and transport in plants: secondary thickening; annual rings; guttation; capillarity; root pressure; transpiration pull
 
 ## `flowers` Flowers, seeds and plant groups (with `plantrepro`)

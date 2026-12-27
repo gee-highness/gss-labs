@@ -269,4 +269,77 @@
       hay: 'Hay fever is an allergy to pollen or dust. The nose runs and itches and the eyes water.', law: 'In South Africa the law bans smoking in enclosed public places and selling tobacco to people under 18. Laws like this protect people from other people’s smoke.',
       alt: 'High up, the air pressure is lower, so each breath holds less oxygen. You breathe faster. After some weeks the body makes more red blood cells.', aid: 'Rescue breathing blows air into the lungs of a person who is not breathing. Learn it on a first aid course, and call for emergency help.' }[k]))],
   ], 'Breathing and gas exchange'));
+
+  // kidneydeep
+  const filtrate = (mLmin, hours) => mLmin * 60 * hours / 1000, takenBack = (filtered, urine) => 100 * (1 - urine / filtered);
+  window.GL_MODELS.kidney = { filtrate, takenBack };
+  G.deepen('kidney', body => G.parts(body, 'kd-part', [
+    ['Kidney and nephron', box => {
+      box.append(art('A kidney cut open: outer cortex, inner medulla and the pelvis leading to the ureter, with the hilum where vessels enter', 320, 220,
+        shape('path', { d: 'M150 15 C270 15 280 205 150 205 C90 205 75 160 105 135 Q125 110 105 85 C75 60 90 15 150 15 Z', fill: '#d9a19a' }),
+        shape('path', { d: 'M150 45 C232 48 240 172 150 175 C125 172 120 145 130 130 Q145 110 130 90 C120 70 128 48 150 45 Z', fill: '#c47b74' }),
+        shape('path', { d: 'M150 85 C185 90 185 130 150 138 Q130 140 118 118 L70 190 L60 182 L108 105 Q130 82 150 85 Z', fill: '#f3e2a9' }),
+        txt(236, 30, 'capsule'), line(234, 28, 210, 32), txt(248, 70, 'cortex'), line(246, 68, 222, 66), txt(250, 120, 'medulla'), line(248, 118, 208, 118), txt(246, 170, 'pelvis'), line(244, 166, 165, 125), txt(10, 80, 'hilum'), line(46, 78, 108, 104), txt(8, 205, 'ureter')));
+      box.append(p('A nephron is one tiny filter. Each kidney has about a million.'));
+      const o = {}, put = (k, el) => (o[k] = el), tube = d => svg('path', { d, fill: 'none', stroke: G.OFF, 'stroke-width': 12 });
+      box.append(art('A nephron: Bowman’s capsule, proximal tubule, loop of Henle, distal tubule and collecting duct', 340, 240,
+        put('cap', shape('path', { d: 'M30 30 a30 30 0 1 0 30 52 L48 60 L62 38 a30 30 0 0 0 -32 -8 Z' })), shape('circle', { cx: 38, cy: 55, r: 14, fill: '#e99a9a' }),
+        put('pct', tube('M60 55 q20 -35 35 0 t35 0')), put('loop', tube('M130 55 V190 q18 30 36 0 V70')), put('dct', tube('M166 70 q18 -40 36 -10 t40 -5')), put('duct', tube('M242 55 h30 V225')),
+        txt(6, 108, 'Bowman’s capsule'), txt(6, 122, '(renal capsule)'), txt(62, 22, 'proximal tubule'), txt(100, 232, 'loop of Henle'), txt(178, 22, 'distal tubule'), txt(214, 205, 'collecting'), txt(226, 220, 'duct')));
+      G.steps(box, [['Filtration', 'High pressure in a knot of capillaries, the glomerulus, pushes water, glucose, urea and salts into Bowman’s capsule. Blood cells and large proteins stay in the blood.', 'cap'], ['Proximal tubule', 'All the glucose, and much of the water and salt, is taken back into the blood. Glucose is moved by active transport.', 'pct'], ['Loop of Henle', 'The loop makes the medulla salty, which helps the kidney save water.', 'loop'], ['Distal tubule', 'Salts and pH are fine-tuned. The hormone aldosterone makes it take back more salt. Some substances are added to the fluid from the blood: this is tubular excretion.', 'dct'], ['Collecting duct', 'The hormone ADH makes the duct let more water back into the blood. What is left is urine, which goes to the pelvis, ureter and bladder.', 'duct']],
+        (i, s) => { for (const k in o) o[k].setAttribute(o[k].tagName === 'path' && k !== 'cap' ? 'stroke' : 'fill', k === s[2] ? '#e08a00' : G.OFF); });
+    }],
+    ['How much is filtered', box => {
+      box.append(h('div', { class: 'row' }, field('kd-g', 'Filtration rate (mL a minute)', 'number', 125, { min: 0, max: 200, step: 5 }), field('kd-u', 'Urine in a day (litres)', 'number', 1.5, { min: 0.1, max: 20, step: 0.1 })));
+      const o = out(), run = () => { const a = filtrate(num('kd-g'), 24), u = num('kd-u'); o.replaceChildren(a <= u ? p('Urine cannot be more than the fluid filtered. ' + (a === 0 ? 'With no filtering the kidneys have failed.' : 'Raise the filtration rate or lower the urine.')) : p('Filtered in a day: ' + f(a, 0) + ' litres. Taken back into the blood: ' + f(a - u, 1) + ' litres, which is ' + f(takenBack(a, u), 1) + '% of what was filtered.')); };
+      box.append(GLH.button('Work it out', run), o); run();
+      G.choose(box, 'kd-s', 'What happened today?', [['dry', 'Little to drink'], ['wet', 'A lot to drink'], ['salt', 'Very salty food']], k => p({
+        dry: 'The pituitary gland releases more ADH. More water is taken back, so there is little, dark urine.', wet: 'Less ADH is released. Less water is taken back, so there is a lot of pale urine.', salt: 'Less aldosterone is released, so more salt leaves in the urine. You feel thirsty, and ADH saves water.' }[k]));
+    }],
+    ['Kidney failure', box => {
+      box.append(table(['', 'Dialysis', 'Transplant'], [['What it is', 'a machine or fluid in the belly cleans the blood through a partly permeable membrane', 'a kidney from a donor is put into the body'], ['Good points', 'does not need a donor', 'more freedom, works all the time'], ['Problems', 'many hours every week, diet limits', 'donors are few; the body may reject it, so drugs are needed']]),
+        h('h4', { text: 'What can harm kidneys' }), list(['High blood pressure and diabetes over many years.', 'Kidney stones: hard lumps of salts that form in the kidney and can block the flow of urine.', 'Overusing some painkillers can lead to kidney failure.', 'Bilharzia (schistosomiasis): a worm caught in fresh water with snails. One kind damages the bladder and can harm the kidneys. Blood in the urine is a sign.']),
+        note('For learning only. See a health worker about any of these.'));
+    }],
+    ['Where urea comes from', box => box.append(p('Proteins are digested to amino acids. The body cannot store extra amino acids. In the liver, deamination removes the nitrogen part, which becomes urea. The blood carries urea to the kidneys.'))],
+  ], 'Kidney and nephron'));
+
+  // nerves
+  const dropTime = cm => Math.sqrt(2 * (cm / 100) / 9.81);
+  window.GL_MODELS.nerves = { dropTime };
+  lab('nerves', 'Nerves, synapses and the brain', 'EGCSE 11; IGCSE 14; CAPS Gr 12', body => {
+    body.append(p('Send a signal along a reflex arc, cross a synapse, look inside the brain and time your reaction.'));
+    G.parts(body, 'nv-part', [
+      ['A reflex arc', box => {
+        const o = {}, put = (k, el) => (o[k] = el), node = (k, x, y, a, b) => [put(k, shape('rect', { x, y, width: 100, height: 40, rx: 8 })), txt(x + 8, y + 17, a), txt(x + 8, y + 32, b || '')];
+        box.append(art('Reflex arc: receptor, sensory neurone, relay neurone in the spinal cord, motor neurone, effector', 340, 210,
+          ...node('r', 6, 20, 'receptor', 'in the skin'), arrow(108, 40, 126, 40), ...node('s', 128, 20, 'sensory', 'neurone'), arrow(230, 40, 248, 40), ...node('c', 236, 84, 'relay', 'neurone'), arrow(286, 62, 286, 82), arrow(236, 110, 230, 150), ...node('m', 128, 150, 'motor', 'neurone'), arrow(126, 170, 108, 170), ...node('e', 6, 150, 'effector:', 'a muscle')));
+        G.steps(box, [['Stimulus', 'Your finger touches something hot. A receptor in the skin detects it.', 'r'], ['Sensory neurone', 'An electrical impulse travels to the spinal cord.', 's'], ['Relay neurone', 'In the spinal cord the impulse crosses a synapse to a relay neurone, then another to a motor neurone. The brain is told too, but the reflex does not wait for it.', 'c'], ['Motor neurone', 'The impulse travels out to the muscle.', 'm'], ['Response', 'The effector, a muscle in the arm, contracts and pulls the hand away. A gland can also be an effector.', 'e']], (i, s) => { for (const k in o) paint(o[k], k === s[2]); });
+        box.append(table(['Voluntary action', 'Involuntary action'], [['you choose to do it; starts in the brain', 'happens without choosing, such as a reflex or heartbeat']]));
+      }],
+      ['Across a synapse', box => {
+        const dots = [0, 1, 2, 3, 4].map(i => shape('circle', { cx: 80 + i * 45, cy: 52, r: 8, fill: '#e08a00' })), rec = shape('path', { d: 'M40 150 H300 V190 H40 Z' });
+        box.append(art('A synapse: vesicles in the first neurone release neurotransmitter across a gap to receptors on the next neurone', 340, 200,
+          shape('path', { d: 'M40 10 H300 V90 Q170 105 40 90 Z' }), ...dots, rec, txt(46, 26, 'neurone 1'), txt(210, 26, 'vesicles'), txt(140, 128, 'synaptic gap'), txt(46, 172, 'neurone 2 with receptors')));
+        G.steps(box, [['Impulse arrives', 'An electrical impulse reaches the end of the first neurone.', 52, 0], ['Release', 'Vesicles move to the membrane and release a neurotransmitter, a chemical, into the gap.', 100, 0], ['Across the gap', 'The neurotransmitter diffuses across the synapse and joins receptors with a matching shape.', 148, 1], ['New impulse', 'A new impulse starts in the second neurone. The chemical is then broken down or taken back.', 148, 1]],
+          (i, s) => { dots.forEach(d => d.setAttribute('cy', s[2])); rec.setAttribute('fill', s[3] ? G.ON : G.OFF); });
+        box.append(p('Signals pass one way only, because only the first neurone releases the chemical and only the next one has the receptors. Many drugs act at synapses.'));
+      }],
+      ['Parts of the system', box => G.choose(box, 'nv-s', 'Show', [['cns', 'Central and peripheral'], ['cell', 'A neurone and a nerve'], ['brain', 'The brain'], ['cover', 'Protecting the brain'], ['auto', 'Autonomic nervous system']], k => ({
+        cns: () => table(['Part', 'What it is'], [['Central nervous system', 'brain and spinal cord'], ['Peripheral nervous system', 'all the nerves outside them']]),
+        cell: () => table(['Part', 'Job'], [['Neurone', 'one nerve cell'], ['Dendrite', 'carries impulses towards the cell body'], ['Axon', 'carries impulses away from the cell body'], ['Myelin sheath', 'fatty layer that speeds up the impulse'], ['Nerve', 'a bundle of many neurones’ fibres']]),
+        brain: () => table(['Part', 'Job'], [['Cerebrum', 'thinking, memory, senses, choosing to move'], ['Corpus callosum', 'joins the left and right halves of the cerebrum'], ['Cerebellum', 'balance and smooth movement'], ['Medulla oblongata', 'breathing and heart rate'], ['Hypothalamus', 'temperature, thirst, controls the pituitary']]),
+        cover: () => p('The skull, three membranes called meninges, and a cushion of cerebrospinal fluid protect the brain and spinal cord. Infection of the meninges is meningitis.'),
+        auto: () => table(['Organ', 'Sympathetic (“fight or flight”)', 'Parasympathetic (“rest and digest”)'], [['Heart', 'beats faster', 'beats slower'], ['Pupil', 'widens', 'narrows'], ['Gut', 'digestion slows', 'digestion speeds up'], ['Airways', 'widen', 'narrow']]) })[k]())],
+      ['Reaction time', box => {
+        box.append(p('Ask a friend to drop a ruler between your fingers. Catch it, and read how far it fell. Time = the square root of (2 × distance ÷ 9.81), with distance in metres.'), field('nv-cm', 'Distance the ruler fell (cm)', 'number', 20, { min: 0, max: 100, step: 1 }));
+        const o = out(), run = () => { const d = num('nv-cm'); o.replaceChildren(p('Reaction time: ' + f(dropTime(d), 2) + ' seconds.' + (d === 0 ? ' A fall of 0 cm means you were already holding it.' : ''))); };
+        box.append(GLH.button('Work it out', run), o, p('For a fair test, keep the same hand, start height and person dropping, repeat at least five times and take the mean.')); run();
+      }],
+      ['Damage and drugs', box => G.choose(box, 'nv-d', 'Show', [['alz', 'Alzheimer’s disease'], ['ms', 'Multiple sclerosis'], ['inj', 'Brain and spinal injury'], ['drug', 'Drugs that act on the brain']], k => p({
+        alz: 'Alzheimer’s disease slowly damages neurones in the brain. Memory and thinking get worse. There is no cure yet.', ms: 'In multiple sclerosis the body’s own defences attack the myelin sheath, so impulses slow down or stop. Signs differ from person to person.',
+        inj: 'Damaged neurones in the brain and spinal cord repair very poorly. A broken spinal cord can cause loss of feeling and movement below the injury. Stem cell treatments are being researched and are not yet a cure.',
+        drug: 'Dagga, heroin, ecstasy and tik (methamphetamine) change how signals cross synapses. They can cause addiction, harm memory and mood, and some can kill. They are illegal to deal in. For help, speak to a trusted adult, a counsellor or a clinic.' }[k]))],
+    ]);
+  });
 })();
