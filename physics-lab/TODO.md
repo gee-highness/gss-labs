@@ -26,3 +26,4 @@ No teacher has checked anything here.
 - [x] waves: Waves: length, frequency and speed (10 exam questions)
 - [x] momentum: Momentum, impulse and collisions (9 exam questions)
 - [x] projectile: Up and down: vertical projectiles (5 exam questions)
+- [x] doppler: The Doppler effect (5 exam questions)
