@@ -96,7 +96,9 @@
         if (r.table) box.append(h('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Table of values' }, table(r.table.head, r.table.rows)));
       } catch (e) { box.append(h('div', { class: 'err', text: e.message })); }
     };
-    body.append(h('p', { text: d.about }), h('form', { class: 'row', novalidate: true, onsubmit: e => { e.preventDefault(); go(); } }, ...fields, h('button', { type: 'submit', class: 'primary', text: 'Run' })), box);
+    body.append(h('p', { text: d.about }), ...(d.safety ? [h('p', { class: 'note', text: 'Safety: ' + d.safety })] : []), h('form', { class: 'row', novalidate: true, onsubmit: e => { e.preventDefault(); go(); } }, ...fields, h('button', { type: 'submit', class: 'primary', text: 'Run' })), box, ...(d.leaves ? [h('p', { class: 'note' }, h('small', { text: 'This model leaves out ' + d.leaves + '.' }))] : []));
+    // d.only = { field: [choices] }: show a field only when the lab's first choice list is on one of them
+    if (d.only) { const pick = fields[0].querySelector('select'), show = () => d.in.forEach(([k], i) => { if (d.only[k]) fields[i].hidden = !d.only[k].includes(pick.value); }); pick.addEventListener('change', () => { show(); go(); }); show(); }
     go();
     if (d.extra) d.extra(body);
   }

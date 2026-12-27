@@ -203,6 +203,7 @@ The 2020 CAPS amendments and yearly teaching plans can move or drop topics: chec
 **`engines` Heat engines and fridges**
 - Does: runs an engine between hot and cold; reads the work and the waste heat.
 - Teaches: 
+- Teaches: engines.thermo
 - Model: ΔU = Q − W; efficiency = W ÷ Q in.
 - Check: `300/1000*100` = 30
 - Traps: some heat must go to the cold side; a fridge warms the kitchen.
@@ -306,6 +307,7 @@ The 2020 CAPS amendments and yearly teaching plans can move or drop topics: chec
 - Does: tests a nail, coin, pencil lead, plastic and water in a circuit.
 - Teaches: conductors.test
 - Model: lights or does not light.
+- Check: `3/6` = 0.5 (a 3 V cell, a 6 Ω lamp and a metal in the gap, in amperes)
 - Confirm: each result on a real circuit before release.
 - Traps: tap water conducts, so never touch switches with wet hands.
 
