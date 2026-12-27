@@ -224,6 +224,12 @@ if (!GEO) test('explorers: touching the pictures answers, and Next moves on', as
   await E.locator('.xrow button', { hasText: 'Ear' }).click(); assert.match(await E.locator('.xreply').innerText(), /Try another/); await E.locator('.xrow button', { hasText: 'Nose' }).click(); assert.match(await E.locator('.xreply').innerText(), /^Yes: Nose/);
   await E.locator('button', { hasText: 'Next' }).click(); assert.match(await E.innerText(), /What do we walk with/);
 });
+if (!GEO) test('explorers: offered on the opening screen of a small phone', async p => {
+  await p.setViewportSize({ width: 320, height: 640 }); const b = p.locator('#go-explorers');
+  assert.equal(await b.isVisible(), true, 'button shown'); assert.ok((await b.boundingBox()).y < 640, 'without scrolling');
+  await b.click(); assert.equal(await p.locator('#explore-body .xbtn').first().isVisible(), true);
+});
+
 if (!GEO) test('explorers: 13 labs, and every CAPS Life Skills point has a screen', async p => {
   const want = fs.readFileSync(here + '/docs/explorers/CAPS_POINTS.txt', 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')[0]); assert.equal(want.length, 306);
   const r = await p.evaluate(() => ({ labs: XEXPLORE.labs.length, got: XEXPLORE.labs.flatMap(l => l.sets.flatMap(([k, , , sc]) => sc.flatMap(s => s[0].split(' ').map(n => k + '.' + n)))) }));
