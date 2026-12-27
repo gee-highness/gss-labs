@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Labels on the cell, flower, pyramid and skull drawings.
 - Three exam-style questions for every biology topic, and practice papers in the exam formats.
 - Human evolution: different views on origins, kept apart from the evidence.
 - DNA story and parts; keeping food.
