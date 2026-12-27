@@ -1,0 +1,19 @@
+PL.lab({ id: 'nucleus', area: 'atom', title: 'Inside the atom and radiation',
+  about: 'Block alpha, beta and gamma rays. Then balance a decay.',
+  safety: 'Radioactive sources are for trained adults only. Keep your distance, shorten your time and use shielding.',
+  leaves: 'the energies of the rays; real penetration depends on energy',
+  in: [['type', 'Radiation', ['alpha', 'beta', 'gamma']], ['shield', 'Put in the way', ['nothing', 'a sheet of paper', 'a few mm of aluminium', 'thick lead']], ['A', 'Nucleon number of the parent', 238, 1, 300, 1], ['Z', 'Proton number of the parent', 92, 1, 120, 1]],
+  run: v => { const { need } = PL.u, level = { nothing: 0, 'a sheet of paper': 1, 'a few mm of aluminium': 2, 'thick lead': 3 }[v.shield], stop = { alpha: 1, beta: 2, gamma: 3 }[v.type];
+    const A = v.type === 'alpha' ? v.A - 4 : v.A, Z = v.type === 'alpha' ? v.Z - 2 : v.type === 'beta' ? v.Z + 1 : v.Z; need(v.Z <= v.A, 'A nucleus cannot have more protons than nucleons.'); need(A >= 0 && Z >= 0 && Z <= A, 'This nucleus is too small for that decay.');
+    return { say: [level >= stop ? (v.type === 'gamma' ? 'Thick lead cuts gamma rays down a lot, but never to zero.' : 'The ' + v.type + ' radiation is stopped.') : 'The ' + v.type + ' radiation gets through.', { alpha: 'Alpha is a helium nucleus: 2 protons and 2 neutrons. Charge +2. It ionises strongly and travels only a few cm in air.', beta: 'Beta is a fast electron from the nucleus. Charge −1. A neutron has turned into a proton.', gamma: 'Gamma is an electromagnetic wave. No charge, no mass. It ionises weakly and travels furthest.' }[v.type], 'Decay: parent (A = ' + v.A + ', Z = ' + v.Z + ') → daughter (A = ' + A + ', Z = ' + Z + ')' + (v.type === 'alpha' ? ' + alpha (4, 2).' : v.type === 'beta' ? ' + beta (0, −1).' : ' + gamma (0, 0).'), 'In an electric or magnetic field alpha and beta bend opposite ways. Gamma goes straight.'],
+      table: { head: ['Radiation', 'Stopped by', 'Ionising'], rows: [['alpha', 'paper', 'strong'], ['beta', 'thin aluminium', 'medium'], ['gamma', 'thick lead (reduced)', 'weak']] } };
+  },
+  steps: ['An atom has a tiny, heavy, positive nucleus of protons and neutrons, with electrons around it. Alpha scattering by gold foil showed this.', 'Proton number Z counts protons. Nucleon number A counts protons and neutrons. Isotopes have the same Z but different A.', 'Unstable nuclei decay at random and give out alpha, beta or gamma radiation.', 'Alpha: A falls by 4, Z by 2. Beta: A same, Z rises by 1. Gamma: no change in A or Z.', 'Background radiation comes from rocks, radon gas, food and space. A GM tube counts radiation.', 'Protect yourself: less time, more distance, more shielding.'],
+  cp: [['Which radiation is stopped by paper?', ['alpha', 'beta', 'gamma', 'none']], ['In beta decay the proton number', ['rises by 1', 'falls by 1', 'falls by 2', 'stays the same']]],
+  qs: ['nucleus.atom|E I|An atom has Z = 6 and A = 14. How many neutrons does it have?|8|A − Z;14 − 6',
+    'nucleus.atom|E I|What are isotopes?|atoms with the same proton number but different nucleon number|Same number of protons;Different number of neutrons',
+    'nucleus.atom|E I|What did alpha scattering by gold foil show?|the atom has a small heavy positive nucleus|Most went straight through;A few bounced back',
+    'nucleus.radiation|E I|Uranium-238 (Z = 92) gives out an alpha particle. Find the nucleon and proton numbers of the new nucleus.|234 and 90|238 − 4;92 − 2',
+    'nucleus.radiation|E I|Which radiation is a fast electron?|beta|It comes from the nucleus',
+    'nucleus.radiation|E I|Name one source of background radiation.|radon gas|It comes from rocks',
+    'nucleus.radiation|E I|State one safety rule for handling a radioactive source.|hold it with tongs and keep it away from the body|Distance lowers the dose;Never touch it'] });

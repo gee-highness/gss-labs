@@ -1,0 +1,2 @@
+export default { cases: [[{}, 'A = 234, Z = 90'], [{ type: 'beta' }, 'Z = 93'], [{ shield: 'a sheet of paper' }, 'stopped'], [{ A: 2, Z: 2 }, 'too small'], [{ A: 3, Z: 9 }, 'more protons'], [{ A: 234, Z: 90, type: 'gamma' }, 'Z = 90']],
+  a: [14 - 6, { s: 'atoms with the same proton number but different nucleon number' }, { s: 'the atom has a small heavy positive nucleus' }, [238 - 4, 92 - 2], { s: 'beta' }, { s: 'radon gas' }, { s: 'hold it with tongs and keep it away from the body' }], cp: [null, null] };
