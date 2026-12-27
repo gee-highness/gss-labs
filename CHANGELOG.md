@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- Web app: Variant to Fix works for all three examples, Evolutionary Trees builds offline from built-in genes, and controls that need the desktop app are hidden.
+- Fixed the chicken cytochrome c sequence, which placed chicken further from humans than a fruit fly.
+
 ## Math Lab (unreleased)
 
 - New app in `math-lab/`: 58 labs for CAPS and IEB, EGCSE 6880 and IGCSE 0580, with lessons, exam questions, practice papers, the Family tab and offline use. Not checked by a teacher.

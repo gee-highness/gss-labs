@@ -42,4 +42,20 @@ for (const g of J('apps/desktop/ui/small_genomes.json').genomes) {
 const T = J('crates/genome-data/data/evidence/src/trials.json');
 for (const c of T.conditions) { ok(c.studies.length && c.studies.every(s => /^NCT\d{8}$/.test(s.nct) && s.title), c.label + ': trials'); ok(c.recruiting_south_africa <= c.recruiting_total, c.label + ': counts'); }
 if (joined.length) console.log('Joined genes that stop early:', joined);
+// A re-fetch once brought a broken chicken cytochrome c prediction; keep the reviewed record.
+ok(pid('CYCS', 'gallus_gallus') > 80, 'chicken CYCS must be the reviewed UniProt sequence (P67881)');
+// The web app's own copies: hotspot list (same as the Rust table) and the built-in species tree.
+const win = { wasmStub: { loadGenome: async () => ({ call: req => ({ ok: req }) }) } }; new Function('window', 'localStorage', 'fetch', readFileSync(join(root, 'apps/desktop/ui/web-shim.js'), 'utf8').replace("await import('./genome-wasm.js')", 'await window.wasmStub'))(win, { getItem: () => null }, async f => ({ json: async () => J('apps/desktop/ui/' + f) }));
+const inv = win.__TAURI__.core.invoke;
+const hot = await inv('list_hotspots'), rust = [...readFileSync(join(root, 'crates/genome-data/src/hotspots.rs'), 'utf8').matchAll(/gene: "(\w+)", from: '(\w)', position: (\d+), to: '(\w)', note: "([^"]+)"/g)];
+ok(rust.length === 6 && hot.length === 6, 'six hotspots in both tables');
+for (const [, gene, from, n, to, text] of rust) {
+  const h = hot.find(x => x.label === `${gene} ${from}${n}${to}`); ok(h && h.gene === gene && h.note === text, `${gene} ${from}${n}${to}: web and Rust tables differ`);
+  if (h) { const cds = by[gene].cds, p = tr(cds.slice(0, h.pos) + h.base + cds.slice(h.pos + 1)); ok(by[gene].protein[n - 1] === from && p[n - 1] === to && Math.floor(h.pos / 3) === n - 1, h.label + ': the DNA change does not make this protein change'); }
+}
+const tree = s => inv('species_tree', { symbol: s }).then(r => r.tree, e => String(e));
+const cycs = await tree('cycs'); ok(cycs.names[0] === 'Human' && cycs.names.length <= 12 && cycs.names.length >= 8, 'CYCS tree has 8 to 12 species');
+for (const s of ['', 'NOPE', 'constructor']) ok(/Try CYCS, TP53/.test(await tree(s)), `"${s}" should name genes that work`);
+for (const s of Object.keys(O.genes)) { const r = await tree(s); ok(typeof r === 'string' || (r.names.length <= 12 && r.seqs.every(q => !q.includes('-'))), s + ': bad tree request'); }
+
 console.log(bad ? bad + ' problem(s)' : `data OK: ${genes.length} genes, ${Object.keys(O.genes).length} comparisons, ${T.conditions.length} trial topics`); process.exit(bad ? 1 : 0);

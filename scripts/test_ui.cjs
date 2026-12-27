@@ -142,9 +142,26 @@ if (GEO) {
     const vis = () => p.$$eval('[role=tab]', b => b.filter(x => getComputedStyle(x).display !== 'none').length); await setSel(p, '#mode', 'discover'); const d = await vis(); await setSel(p, '#mode', 'lab'); assert.ok(await vis() > d, 'Lab mode shows more tabs');
     const disp = p.locator('.prefs select').last(), vals = await disp.locator('option').evaluateAll(o => o.map(x => x.value)); for (const v of vals) { await p.locator('.prefs summary').click(); await disp.selectOption(v); await p.keyboard.press('Escape'); await setSel(p, '#mode', 'explore'); assert.equal(await p.locator('header.bar').isVisible(), true, v); }
   });
-  test('gene lab: change one letter and read the result', async p => { await tab(p, 'lab'); await p.waitForTimeout(500); await p.fill('#pos', '20'); await p.selectOption('#base', 'T'); await p.click('#go'); await p.waitForTimeout(400); assert.match(await p.innerText('#out'), /missense|E7V|E6V|Glu/i); assert.equal(await p.locator('#hotrow').isVisible(), false, 'empty hotspot list is hidden'); });
+  test('gene lab: change one letter and read the result', async p => { await tab(p, 'lab'); await p.waitForTimeout(500); await p.fill('#pos', '20'); await p.selectOption('#base', 'T'); await p.click('#go'); await p.waitForTimeout(400); assert.match(await p.innerText('#out'), /missense|E7V|E6V|Glu/i); assert.equal(await p.locator('#hot option').count(), 6, 'six hotspots'); await p.selectOption('#hot', '3'); await p.click('#hotgo'); await p.waitForTimeout(400); assert.match(await p.innerText('#out'), /175/);  });
   test('other tools: factor, evolution, population, inheritance', async p => { await setSel(p, '#mode', 'lab'); await tab(p, 'lab'); await p.click('#runf'); await p.waitForTimeout(300); assert.ok((await p.innerText('#fout')).length > 20); await tab(p, 'evo'); await p.click('#evo-run'); await p.waitForTimeout(400); assert.equal(await p.locator('#evo-chart').isVisible(), true); await p.click('#p-run'); await p.waitForTimeout(500); assert.ok((await p.innerText('#p-out')).length > 20); await p.click('#x-run'); await p.waitForTimeout(1500); assert.ok((await p.innerText('#x-out')).length > 10); await tab(p, 'inherit'); await p.click('#i-run'); await p.waitForTimeout(300); assert.ok((await p.innerText('#i-out')).length > 10); });
 }
+if (!GEO) test('web: Variant to Fix shows three protein strips for every example, and Evolutionary Trees works', async p => {
+  await p.evaluate(() => openLab('fix'));
+  for (const v of ['hbb', 'kras', 'tp53']) { await p.selectOption('#f-pick', v); await p.locator('#lab-body button.primary').click(); await p.waitForTimeout(400); assert.equal(await p.locator('#lab-body .strand').count(), 3, v); assert.doesNotMatch(await p.innerText('#lab-body'), /desktop app/i, v); }
+  await p.evaluate(() => openLab('tree'));
+  const build = async g => { await p.fill('#t-sym', g); await p.locator('#lab-body button.primary').click(); await p.waitForTimeout(700); return p.innerText('#lab-body'); };
+  const t = await build('cycs'); assert.match(t, /Newick/);
+  const d = await p.$$eval('#lab-body table tr', rows => rows.map(r => [...r.cells].map(c => c.textContent))), col = n => d[0].indexOf(n), human = d.find(r => r[0] === 'Human');
+  assert.ok(+human[col('Chimpanzee')] < +human[col('Chicken')], 'chimpanzee nearer than chicken: ' + JSON.stringify(human)); assert.ok(d.length - 1 <= 12, 'at most 12 species'); assert.ok(+human[col('Chicken')] < +human[col('Fruit fly')], 'chicken nearer than fruit fly');
+  assert.match(await build('zzz'), /Try CYCS, TP53/); assert.match(await build(''), /Try CYCS, TP53/);
+});
+if (!GEO) test('web: no tab or lab leads to "needs the desktop app"', async p => {
+  const bad = /(needs|comes from) the (Genome Lab )?desktop app|This demo needs/i, check = async where => assert.doesNotMatch(await p.innerText('body'), bad, where);
+  const press = async sel => { for (const b of await p.locator(sel).all()) if (await b.isVisible() && await b.isEnabled()) { await b.click(); await p.waitForTimeout(150); } };
+  for (const n of await p.$$eval('[role=tab][data-tab]', b => b.map(x => x.dataset.tab))) { await tab(p, n); await p.waitForTimeout(150); await check('tab ' + n); if (n !== 'labs' && n !== 'learn') { await press(`[data-pane="${n}"] button.primary, #hotgo`); await check('tab ' + n + ' after its buttons'); } }
+  await tab(p, 'labs');
+  for (const id of await p.$$eval('#lab-pick option', o => o.map(x => x.value))) { await p.evaluate(id => openLab(id), id); await p.waitForTimeout(80); await press('#lab-body button.primary'); await check('lab ' + id); }
+});
 test('offline: loads again with no network', async (p, ctx, base) => { await p.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 8000 }).catch(() => p.reload()); await p.waitForTimeout(1800); await ctx.setOffline(true); await p.reload(); await p.waitForTimeout(900); assert.ok(await p.locator('.lablist button').count() >= 36); assert.ok(await p.evaluate(() => document.fonts.load('16px Atkinson').then(f => f.length)) >= 1, 'fonts offline'); await p.locator('.lablist button').nth(3).click(); await p.waitForTimeout(400); assert.ok((await p.innerText('#lab-body')).length > 100); }, { sw: true, net: true });
 test('course: choose syllabus and grade, see topics, progress by topic in Family', async p => {
   await p.click('.course-pick button:has-text("Show my topics")'); assert.match(await p.innerText('.course-pick'), /Choose a syllabus first/);

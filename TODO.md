@@ -3,6 +3,10 @@
 Last audit: 2026-12-09 (branch `build/full`). This file is the single tracker. Rules: offline first on every device; online only for updates and optional downloads; safety rules in `docs/UPDATED_PLAN.md` section 5; merge to `main` only when section Z is all ticked (owner items aside).
 Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs the owner's accounts, devices or people · [blocked] needs an input I do not have.
 
+## Lab patches (27 December 2026 assessment)
+- [x] Tasks 2 to 4: no dead ends on the web; chicken CYCS fixed.
+- [ ] Check the other bundled orthologues for broken predictions like the chicken CYCS one (crocodile CYCS looks broken too).
+
 ## Now: teach every official learning point (CAPS, IEB, EGCSE, IGCSE)
 How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. What each lab still owes: `docs/PLAN_POINTS.md`. Update this section whenever an item starts, finishes or appears.
 

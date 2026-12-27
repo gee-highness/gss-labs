@@ -252,7 +252,7 @@
 
   // ---------- 11. Tree lab ----------
   lab('tree', 'Evolutionary trees from real proteins', 'IB A4.1; AP 7; NGSS LS4-1; A level; university', body => {
-    body.append(h('p', {}, 'Compare the same protein in several species: the more letters differ, the longer ago their lineages split. Sequences come from Ensembl (saved on this device after the first fetch, so the tree works offline later). Try CYCS (cytochrome c), TP53, INS, MB or HBB.'),
+    body.append(h('p', {}, 'Compare the same protein in several species: the more letters differ, the longer ago their lineages split. ' + (window.GL_WEB ? 'The sequences come from Ensembl and these genes are built into the app, so the tree works offline.' : 'Sequences come from Ensembl (saved on this device after the first fetch, so the tree works offline later).') + ' Try CYCS (cytochrome c), TP53, INS, MB or HBB.'),
       h('div', { class: 'row' }, field('t-sym', 'Gene symbol', 'text', 'CYCS', { size: 10 }), button('Build tree', run)));
     const cv = canvas('t-chart', 700, 340, 'Tree of relatedness between species'); const o = out(); body.append(cv, o);
     function draw(t) {
@@ -268,6 +268,7 @@
       o.replaceChildren(h('div', { text: 'Fetching sequences…' })); try {
         const r = await invoke('species_tree', { symbol: val('t-sym').trim() }); o.replaceChildren(); draw(r.tree.tree);
         say(o, `Based on ${r.tree.names.length} species. Distance = share of letters that differ after aligning (a simple teaching measure).`);
+        if (window.GL_WEB) say(o, 'Each sequence is aligned to the human protein, so letters found only in other species are left out.');
         if (r.missing.length) say(o, 'Not found for this gene: ' + r.missing.join(', ') + '.');
         o.append(table([''].concat(r.tree.names), r.tree.distances.map((row, i) => [r.tree.names[i]].concat(row.map(v => v.toFixed(2))))), h('p', { class: 'mono', text: 'Newick: ' + r.tree.newick }));
       } catch (e) { fail(o, e); }

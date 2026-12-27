@@ -56,7 +56,7 @@
         const strip = p => h('div', { class: 'strand mono' }, ...[...p.slice(Math.max(0, (mut.residue || 1) - 6), (mut.residue || 1) + 5)].map((_, j) => cell(p, Math.max(0, (mut.residue || 1) - 6) + j)));
         o.append(h('p', { text: f.txt }), table(['', 'DNA letter at position ' + (pos + 1), 'Protein change'], [['Reference (typical)', g.cds[pos], 'none'], ['With the change', base, `${mut.kind}: ${mut.from || ''}${mut.residue || ''}${mut.to || ''}`], ['If corrected back', g.cds[pos], fixed.protein_after === g.protein ? 'protein matches the reference again' : 'differs']]),
           h('div', {}, h('b', { text: 'Reference ' }), strip(g.protein)), h('div', {}, h('b', { text: 'With change ' }), strip(mut.protein_after)), h('div', {}, h('b', { text: 'Corrected ' }), strip(fixed.protein_after)),
-          note('Information only, not medical advice. Whether a variant causes disease depends on the whole gene, the person and the environment; see the Medicine tab for ClinVar labels when online.'));
+          note('Information only, not medical advice. Whether a variant causes disease depends on the whole gene, the person and the environment.' + (window.GL_WEB ? '' : ' See the Medicine tab for ClinVar labels when online.')));
       } catch (e) { fail(o, e); }
     }
     run();

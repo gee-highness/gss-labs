@@ -41,10 +41,10 @@ table.punnett td,table.punnett th{min-width:90px;text-align:center;padding:10px;
 <label><span>Search genes</span><br><input id="gsearch" type="search" size="14" placeholder="HBB, insulin, malaria" aria-controls="gene"></label><span id="gcount" aria-live="polite"></span></div>
 <div class="row"><label><span id="l-gene"></span><br><select id="gene"></select></label>
 <span id="geneinfo"></span></div>
-<div class="row"><label><span id="l-sp"></span><br><select id="species"></select></label>
+<div class="row desk-only"><label><span id="l-sp"></span><br><select id="species"></select></label>
 <label><span id="l-sym"></span><br><input id="symbol" size="12" placeholder="TP53"></label>
 <button id="fetchg"></button></div>
-<div id="gout" class="out" aria-live="polite"></div>
+<div id="gout" class="out desk-only" aria-live="polite"></div>
 <div class="lab-only"><label for="cds" id="l-cds"></label>
 <textarea id="cds" rows="3" class="mono"></textarea></div>
 
@@ -68,6 +68,7 @@ table.punnett td,table.punnett th{min-width:90px;text-align:center;padding:10px;
 <div id="fout" class="out" aria-live="polite"></div>
 </div>
 
+<div class="desk-only">
 <h2 id="h-struct"></h2>
 <label><span id="l-acc"></span> <input id="acc" size="10" value="P68871"></label>
 <canvas id="strip" width="600" height="60" role="img"></canvas>
@@ -76,6 +77,7 @@ table.punnett td,table.punnett th{min-width:90px;text-align:center;padding:10px;
 <p><button id="foldbtn"></button> <small id="foldnote"></small></p>
 <div id="fold-out" class="out" aria-live="polite"></div>
 <p id="sinfo" aria-live="polite"></p>
+</div>
 </section>
 
 <section id="pane-evo" role="tabpanel" data-pane="evo" hidden>
@@ -156,19 +158,21 @@ table.punnett td,table.punnett th{min-width:90px;text-align:center;padding:10px;
 </section>
 <section id="pane-cancer" role="tabpanel" data-pane="cancer" hidden>
 <h2 data-t="h-cancer"></h2>
-<p><small data-t="cancer-intro"></small></p>
-<div class="row">
+<div id="c-web" hidden></div>
+<p class="desk-only"><small data-t="cancer-intro"></small></p>
+<div class="row desk-only">
 <label><span data-t="c-type"></span><br><select id="c-study"></select></label>
 <label><span data-t="c-gene"></span><br><input id="c-gene" size="10" value="TP53"></label>
 <button id="c-go" class="primary" data-t="c-go"></button></div>
-<canvas id="c-chart" width="700" height="240" role="img"></canvas>
-<div id="c-out" class="out" aria-live="polite"></div>
+<canvas id="c-chart" class="desk-only" width="700" height="240" role="img"></canvas>
+<div id="c-out" class="out desk-only" aria-live="polite"></div>
 </section>
 
 <section id="pane-med" role="tabpanel" data-pane="med" hidden>
 <h2>Clinical trials: how medicines are tested</h2>
 <p><small>Real trials from the public ClinicalTrials.gov registry, saved on this device (works offline). For learning only: this is not medical advice and not a way to find a trial to join. Ask a health worker or doctor about treatment and trials.</small></p>
 <div id="trials-body" class="out"></div>
+<div class="desk-only">
 <hr>
 <h2 data-t="h-var"></h2>
 <p><small data-t="var-intro"></small></p>
@@ -184,12 +188,13 @@ table.punnett td,table.punnett th{min-width:90px;text-align:center;padding:10px;
 <div class="row"><label><span data-t="d-acc"></span><br><input id="d-acc" size="10" value="P00533"></label>
 <button id="d-go" class="primary" data-t="d-go"></button></div>
 <div id="d-out" class="out" aria-live="polite"></div>
+</div>
 </section>
 
 <section id="pane-data" role="tabpanel" data-pane="data" hidden>
 <h2 data-t="h-export"></h2>
 <p><small data-t="export-intro"></small></p>
-<div class="row"><button id="e-prot" data-t="e-prot"></button><button id="e-cds" data-t="e-cds"></button><button id="e-pdb" data-t="e-pdb"></button><button id="e-pop" data-t="e-pop"></button><button id="e-exp" data-t="e-exp"></button></div>
+<div class="row"><button id="e-prot" data-t="e-prot"></button><button id="e-cds" data-t="e-cds"></button><button id="e-pdb" class="desk-only" data-t="e-pdb"></button><button id="e-pop" data-t="e-pop"></button><button id="e-exp" data-t="e-exp"></button></div>
 <h2 data-t="h-settings"></h2>
 <p><small data-t="settings-intro"></small></p>
 <div class="row"><button id="s-save" data-t="s-save"></button><button id="s-load" data-t="s-load"></button></div>
@@ -203,7 +208,7 @@ table.punnett td,table.punnett th{min-width:90px;text-align:center;padding:10px;
 <h3>Evidence pack</h3>
 <p><small>Papers, trials and drug facts that work with no internet. A newer pack can be added from a file (USB, WhatsApp, school server) or downloaded when you are online.</small></p>
 <div id="ev-out" class="out" aria-live="polite"></div>
-<div class="row"><label><span>Add an evidence pack file</span><br><input type="file" id="ev-file" accept=".json,application/json"></label></div>
+<div class="row desk-only"><label><span>Add an evidence pack file</span><br><input type="file" id="ev-file" accept=".json,application/json"></label></div>
 </section>
 <p><small id="foot"></small></p>
 </main>
@@ -406,17 +411,28 @@ async function init() {
   try { $('species').replaceChildren(...(await invoke('list_species')).map(([id, n]) => new Option(n, id))); } catch (e) {}
   $('fetchg').onclick = fetchGene;
   $('foldbtn').onclick = foldMutant;
+  if (window.GL_WEB) webOnly();
   setupExtra();
   if (window.setupInherit) setupInherit();
   if (window.setupLabs) setupLabs();
   if (window.setupLearn) setupLearn(); if (window.setupTeacher) setupTeacher(); if (window.setupDisplay) setupDisplay();
   window.KIT_CFG = { key: 'gl', strip: 'dna', nav: ['labs', 'lab', 'learn', 'family'], find: 'Try “cancer” or “family tree”', start: 'Each lab you try adds the partner of one more letter of the HBB gene.',
-    needs: Object.assign({ genetree: 'Needs internet', proteinchange: 'Needs internet' }, window.GL_WEB ? { tree: 'Desktop app' } : {}),
+    needs: Object.assign({ genetree: 'Needs internet', proteinchange: 'Needs internet' }, {}),
     topics: [['dna', 'DNA, genes and proteins', ['dna', 'zoom', 'magnify', 'lac', 'browser', 'region', 'smallgenomes', 'whereexpressed', 'proteinchange', 'align']], ['family', 'Families and inheritance', ['dihybrid', 'pedigree', 'cases', 'karyotype', 'variation']], ['cells', 'Cells, enzymes and lab methods', ['cellbasics', 'chemlife', 'mitosis', 'tissues', 'osmosis', 'meiosis', 'cellmodel', 'enzyme', 'gel', 'biotech', 'planner']], ['body', 'Body and plants', ['digestion', 'biomes', 'bodysystems', 'eyeear', 'nerves', 'photosynthesis', 'transpiration', 'tropism', 'diet', 'respiration', 'heart', 'kidney', 'skeleton', 'control', 'senses', 'immunity', 'reproduction']], ['eco', 'Living things and ecology', ['living', 'parts', 'bones', 'foodchain', 'plantfood', 'healthyfood', 'ecosystem', 'gasexchange',  'plantneeds', 'habitats', 'lifecycle', 'foodprocess', 'classify', 'animals', 'plantrepro', 'vertrepro', 'population', 'foodweb', 'pollution']], ['evo', 'Evolution and populations', ['lifehistory', 'humanevo', 'selection', 'drift', 'popscenarios', 'hw', 'breeding', 'timeline', 'conservation', 'tree', 'genetree', 'organisms']], ['health', 'Health and medicine', ['fix', 'course', 'pgx', 'medconcepts']], ['tools', 'Challenges and your own data', ['challenges', 'yourdna', 'packs']]] };
   KIT.nav(); KIT.catalogue();
   if (window.setupTrials) setupTrials();
   $('go').onclick = mutate; $('runf').onclick = runFactor;
   $('evo-run').onclick = () => evolve(0); $('evo-many').onclick = () => evolve(200);
+}
+
+// The web app has no online data services: hide those controls and show the built-in hotspots instead.
+function webOnly() {
+  for (const el of document.querySelectorAll('.desk-only')) el.hidden = true;
+  const box = $('c-web'); box.hidden = false;
+  const p = document.createElement('p'); p.textContent = 'These six DNA changes are often found in cancers. The full chart of changes across cancer studies is in the desktop app.';
+  const ul = document.createElement('ul');
+  for (const h of hotspots) { const li = document.createElement('li'); li.textContent = h.note; ul.append(li); }
+  box.append(p, ul);
 }
 
 async function mutate() {
@@ -504,6 +520,7 @@ async function show3d(s, residue) {
   v.plugin.managers.camera.reset();
 }
 async function showStructure(residue) {
+  if (window.GL_WEB) return;
   const info = $('sinfo'), cv = $('strip'), cx = cv.getContext('2d');
   cx.clearRect(0, 0, cv.width, cv.height);
   try {

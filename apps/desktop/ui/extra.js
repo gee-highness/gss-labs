@@ -19,7 +19,7 @@ const nums = str => String(str).split(/[,\s]+/).filter(Boolean).map(Number);
 function showTab(name) {
   for (const p of document.querySelectorAll('[data-pane]')) p.hidden = p.dataset.pane !== name;
   for (const b of document.querySelectorAll('[role=tab][data-tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === name));
-  if (name === 'cancer') loadStudies();
+  if (name === 'cancer' && !window.GL_WEB) loadStudies();
   if (name === 'med') { const g = genes[$('gene').selectedIndex]; if (g) { $('v-gene').value = g.symbol; if (g.uniprot) $('d-acc').value = g.uniprot; } }
 }
 function setMode(m) {
