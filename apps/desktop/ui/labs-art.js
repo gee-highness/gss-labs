@@ -31,7 +31,13 @@
     s.setAttribute('viewBox', `${a.x || 0} 0 ${a.w || 360} ${a.h}`); s.setAttribute('role', 'img'); s.setAttribute('aria-label', (opt.letters ? 'Diagram: ' + (a.plain || a.label) + ', with parts ' + Object.values(opt.letters).filter(t => t.length < 2).join(', ') : a.label));
     s.setAttribute('style', `width:100%;max-width:${Math.round((a.w || 360) * 1.45)}px;display:block;margin:10px 0`);
     s.innerHTML = (defs(u) + a.body + (opt.letters && a.words ? '' : a.words || '') + tags.join('')).replace(/#~/g, '#' + u).replace(/id="~/g, 'id="' + u);
-    s.focus = keys => { for (const g of s.querySelectorAll('[data-p]')) g.setAttribute('opacity', !keys || !keys.length || keys.includes(g.dataset.p) ? 1 : .3); for (const g of s.querySelectorAll('[data-t]')) g.setAttribute('font-weight', keys && keys.includes(g.dataset.t) ? 700 : 400); };
+    s.focus = keys => { for (const g of s.querySelectorAll('[data-p]')) g.setAttribute('opacity', !keys || !keys.length || keys.includes(g.dataset.p) ? 1 : .3); for (const g of s.querySelectorAll('[data-t]')) g.setAttribute('font-weight', keys && keys.includes(g.dataset.t) ? 700 : 400); s.fit(); };
+    // letters are wider in some fonts and in bold, so each drawing widens itself until every label fits
+    const x0 = a.x || 0, x1 = x0 + (a.w || 360);
+    s.fit = () => { if (!s.isConnected || !s.getClientRects().length) return; let l = x0, r = x1, b = a.h; for (const t of s.querySelectorAll('text')) { const q = t.getBBox(); if (!q.width) continue; l = Math.min(l, q.x - 3); r = Math.max(r, q.x + q.width + 3); b = Math.max(b, q.y + q.height + 2); }
+      const v = [l, 0, r - l, b].map(n => +n.toFixed(1)).join(' '); if (v !== s.getAttribute('viewBox')) s.setAttribute('viewBox', v); };
+    if (window.ResizeObserver) new ResizeObserver(s.fit).observe(s); if (document.fonts) document.fonts.ready.then(s.fit);
+   
     s.piece = k => s.querySelector(`[data-p="${k}"]`); return s;
   }
   GLART.add = (name, fn) => { ART[name] = opt => fn(H, opt); }; GLART.names = () => Object.keys(ART);

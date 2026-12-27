@@ -90,14 +90,15 @@ if (!GEO) test('practice papers: every paper has its exact marks and opens with 
   assert.deepEqual(await p.evaluate(() => window.GL_NSC.filter(q => q.fig && !window.GL_FIGS[q.fig]).map(q => q.id)), [], 'every diagram exists');
 });
 if (!GEO) test('drawings: every view has sound numbers, a text name and labels that fit', async p => {
-  const bad = await p.evaluate(() => { const V = { synapse: [0, 1, 2, 3], mitosis: [0, 1, 2, 3, 4], enzyme: [0, 1, 2, 3, 'hot', 'wrong'], eye: ['far', 'near'], sight: ['ok', 'short', 'shortfix', 'long', 'longfix'], skin: ['ok', 'hot', 'cold'], joint: ['ball', 'hinge', 'pivot', 'glide'], elbow: ['bent', 'straight'], skull: ['ape', 'aus', 'homo'], heart: ['rest', 'fill', 'pump'], animalcell: ['light', 'em'], plantcell: ['light', 'em'], seedling: ['on', 'off'], pyramid: ['n', 'b', 'e'], nucleotide: ['A', 'T', 'G', 'C'], lifecycle: ['Butterfly', 'Frog', 'Chicken', 'Bean plant'] };
+  const bad = await p.evaluate(async () => { await document.fonts.ready; const V = { synapse: [0, 1, 2, 3], mitosis: [0, 1, 2, 3, 4], enzyme: [0, 1, 2, 3, 'hot', 'wrong'], eye: ['far', 'near'], sight: ['ok', 'short', 'shortfix', 'long', 'longfix'], skin: ['ok', 'hot', 'cold'], joint: ['ball', 'hinge', 'pivot', 'glide'], elbow: ['bent', 'straight'], skull: ['ape', 'aus', 'homo'], heart: ['rest', 'fill', 'pump'], animalcell: ['light', 'em'], plantcell: ['light', 'em'], seedling: ['on', 'off'], pyramid: ['n', 'b', 'e'], nucleotide: ['A', 'T', 'G', 'C'], lifecycle: ['Butterfly', 'Frog', 'Chicken', 'Bean plant'] };
     const out = [], host = document.createElement('div'); host.style.width = '360px'; document.body.append(host);
     const check = (name, s) => { host.replaceChildren(s); if (s.focus && s.piece) s.focus([...s.querySelectorAll('[data-t]')].map(g => g.dataset.t)); /* lit labels are bold, so wider */ const S = s.getBoundingClientRect(), t = [...s.querySelectorAll('text')].map(e => [e.textContent, e.getBoundingClientRect()]);
       if (!s.getAttribute('aria-label') || /NaN|undefined|null/.test(s.outerHTML)) out.push(name + ' has a gap');
       for (const [q, a] of t) if (a.left < S.left - 1 || a.right > S.right + 1 || a.top < S.top - 1 || a.bottom > S.bottom + 1) out.push(name + ' label is cut off: ' + q);
       t.forEach(([q, a], i) => t.slice(i + 1).forEach(([r, c]) => { if (Math.min(a.right, c.right) - Math.max(a.left, c.left) > 3 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 4) out.push(name + ' labels overlap: ' + q + ' / ' + r); })); };
-    for (const n of GLART.names()) for (const v of V[n] || [undefined]) check(n + ' ' + v, GLART(n, { v, step: v, lean: .5, pale: false }));
-    for (const k in GL_FIGS) check('exam ' + k, GL_FIGS[k]()); host.remove(); return out; });
+    for (const wide of [0, .35, 1.2]) { host.style.letterSpacing = wide + 'px'; // other devices draw wider letters
+      for (const n of GLART.names()) for (const v of V[n] || [undefined]) check(n + ' ' + v + ' +' + wide, GLART(n, { v, step: v, lean: .5, pale: false })); }
+    host.style.letterSpacing = ''; for (const k in GL_FIGS) check('exam ' + k, GL_FIGS[k]()); host.remove(); return out; });
   assert.deepEqual(bad, []);
   // an exam diagram must not give its answers away
   assert.deepEqual(await p.evaluate(() => ['heart', 'nephron', 'flower', 'cell', 'eye', 'gut'].filter(k => /[a-z]{3}/.test([...GL_FIGS[k]().querySelectorAll('text')].map(t => t.textContent).join(' ')))), ['nephron'].slice(1));
