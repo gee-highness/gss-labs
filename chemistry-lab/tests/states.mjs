@@ -1,0 +1,2 @@
+export default { cases: [[{}, 'is a liquid'], [{ s: 'bromine', T: 25 }, 'is a liquid'], [{ s: 'oxygen', T: 25 }, 'is a gas'], [{ s: 'iron', T: 25 }, 'is a solid'], [{ T: -10 }, 'is a solid'], [{ T: 100 }, 'is a gas']],
+  a: [{ s: 'solid' }, { s: 'gas particles are far apart' }, { s: 'they move more' }, { s: 'freezing' }, { s: 'liquid' }, { s: 'condensation' }, { s: 'particles hitting the walls' }, { s: 'it rises' }, { s: 'Brownian motion' }], cp: [null, null] };
