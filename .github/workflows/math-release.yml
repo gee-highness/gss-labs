@@ -1,0 +1,24 @@
+# A tag math-v* publishes the offline copy of Math Lab to a release; the Website workflow then puts it on the site.
+# There are no Math Lab installers yet.
+name: Math Lab release
+on:
+  push:
+    tags: ["math-v*"]
+permissions:
+  contents: write
+  actions: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          node math-lab/scripts/check_syllabus.mjs --done
+          node math-lab/scripts/test_answers.mjs
+          bash math-lab/scripts/build_web.sh
+          (cd site/math/app && zip -qr "$GITHUB_WORKSPACE/math-lab-offline.zip" .)
+          gh release create "$GITHUB_REF_NAME" math-lab-offline.zip --title "Math Lab $GITHUB_REF_NAME" --notes "Offline copy: unzip and open index.html. No teacher has checked the content yet."
+          gh workflow run pages.yml --ref main
+        env: { GH_TOKEN: "${{ github.token }}" }

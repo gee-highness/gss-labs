@@ -11,7 +11,7 @@
   function lessonView(box, l, back) {
     box.replaceChildren();
     const prog = load(), got = {};
-    box.append(h('button', { text: '← All lessons', onclick: back }), h('h3', { text: l.title }), h('p', { class: 'hint', text: 'About ' + l.min + ' minutes. Syllabus links: ' + Object.entries(l.tags).map(([k, v]) => k + ' ' + v).join('; ') + ' (topic level; check your own syllabus).' }));
+    box.append(h('button', { text: '← All lessons', onclick: back }), h('h3', { text: l.title }), h('p', { class: 'hint', text: 'About ' + l.min + ' minutes. Check your own syllabus.' }));
     const ol = h('ol'); for (const s of l.steps) ol.append(h('li', { text: s })); box.append(ol);
     box.append(h('button', { class: 'primary', text: 'Try it in the lab', onclick: () => openLab(l.lab) }));
     box.append(h('button', { text: 'Print worksheet', onclick: () => GL_TEACH.print(l, false) }), ' ', h('button', { text: 'Print teacher guide', onclick: () => GL_TEACH.print(l, true) }));

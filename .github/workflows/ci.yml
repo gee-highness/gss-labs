@@ -46,6 +46,12 @@ jobs:
       - run: node scripts/test_data.mjs
       - run: node scripts/check_syllabus.mjs
       - run: node scripts/check_plan.mjs
+      - name: Math Lab checks
+        run: |
+          scripts/check_kit.sh math-lab/ui
+          node math-lab/scripts/check_syllabus.mjs --done
+          node math-lab/scripts/check_plan.mjs --done
+          node math-lab/scripts/test_answers.mjs
   web:
     runs-on: ubuntu-latest
     steps:
@@ -62,3 +68,9 @@ jobs:
       - run: npm i --no-save playwright axe-core && npx playwright install --with-deps chromium
       - run: node scripts/test_ui.cjs
       - run: node scripts/check_reading.cjs
+      - name: Math Lab web app, browser tests and reading level
+        run: |
+          bash math-lab/scripts/build_web.sh
+          for f in index.html sw.js manifest.webmanifest engine.js icon-192.png; do test -s site/math/app/$f || { echo "missing $f"; exit 1; }; done
+          node math-lab/scripts/test_ui.cjs
+          node math-lab/scripts/check_reading.cjs

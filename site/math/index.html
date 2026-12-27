@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2e1a55">
+<title>Math Lab: school maths you can change and see</title>
+<meta name="description" content="A free maths lab app for Grades 4 to 12, EGCSE and IGCSE. It works offline. No accounts.">
+<link rel="icon" href="app/icon.svg">
+<link rel="stylesheet" href="app/kit.css">
+<link rel="stylesheet" href="../land.css">
+<style>
+:root{--bg:#f7f5fb;--surface:#fff;--ink:#1d1630;--muted:#575070;--line:#d8d2e6;--edge:#7e7698;--accent:#6730a8;--on:#fff;--soft:#ece4f8;--focus:#b35c00;--bar:#2e1a55;--bar-ink:#f4effc;--logo:url(app/icon.svg)}
+@media (prefers-color-scheme:dark){:root{--bg:#120e1c;--surface:#1c1729;--ink:#ece8f6;--muted:#b0a8c8;--line:#342c4a;--edge:#80769f;--accent:#c3a2ff;--on:#160c2b;--soft:#2c2246;--focus:#ffc04d;--bar:#241445}}
+.bench input{width:6em;font:inherit;min-height:44px;padding:4px 8px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="in" aria-label="Main"><a class="name" href="../"><img src="app/icon.svg" alt="">GSS Labs</a><a href="../#genome">Genome Lab</a><a href="../#geography">Geography Lab</a><a href="app/index.html">Open Math Lab</a></nav></header>
+<main id="main">
+<section class="open"><div class="in"><div>
+<h1>Change a number. See what happens.</h1>
+<p>Math Lab is a free app for school maths. It has 58 labs. It covers Grades 4 to 12, EGCSE and IGCSE. It works with no internet.</p>
+<div class="go"><a class="btn main" href="app/index.html">Open Math Lab</a></div></div>
+<div class="bench"><h2>Try a right-angled triangle</h2>
+<p>Type two short sides. See the long side.</p>
+<p><label>Side a <input id="a" type="number" min="0" max="1000" value="3"></label> <label>Side b <input id="b" type="number" min="0" max="1000" value="4"></label></p>
+<p id="said" role="status"></p></div>
+</div></section>
+<section class="plain"><div class="in"><h2>What is in it</h2>
+<dl class="topics"><dt>Numbers</dt><dd>Place value, fractions, percentages, money, powers</dd><dt>Algebra and graphs</dt><dd>Patterns, equations, curves, calculus, matrices</dd><dt>Shape and measurement</dt><dd>Angles, circles, area, volume, time, units</dd><dt>Trigonometry, data and chance</dt><dd>Triangles, graphs, averages, probability</dd></dl>
+<p>Each lab ends with two questions. The Learn tab has lessons, exam-style questions and practice papers. The Family tab shows time and marks. All questions are original. They are not from past papers.</p></div></section>
+<section class="plain" id="download"><div class="in"><h2>Download</h2>
+<p>Open the web app once. Then choose “Install” or “Add to home screen” in your browser menu.</p>
+<p id="files">There is no download file yet. Use the web app. There are no Android, Windows, macOS or Linux installers yet.</p></div></section>
+<section class="plain"><div class="in"><h2>Before you rely on it</h2>
+<p>No teacher has checked it yet. Check your textbook too. Mathematical Literacy and Additional Mathematics are not included. The money labs are maths practice, not money advice.</p></div></section>
+</main>
+<footer class="end"><div class="in">GSS Labs is made by G Solutions Squared, who also make GSS LMS for schools. <a href="https://gss-lms.vercel.app/demo?src=gsslabs&amp;role=teacher">Try the GSS LMS demo</a></div><p><a href="mailto:g.solutions.squared@gmail.com?subject=Website%20mistake">Report a mistake on this page</a></p>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+function show() { const a = +$('a').value, b = +$('b').value; $('said').textContent = a > 0 && b > 0 && a <= 1000 && b <= 1000 ? 'The long side is ' + +Math.hypot(a, b).toFixed(3) + '.' : 'Type two sides from above 0 up to 1000.'; }
+$('a').oninput = $('b').oninput = show; show();
+fetch('../downloads/math/manifest.json').then(r => r.ok ? r.json() : null).then(m => { const f = m && m.files.find(f => /\.zip$/.test(f.name)); if (!f) return; const a = document.createElement('a'); a.href = '../downloads/math/' + encodeURIComponent(f.name); a.textContent = 'Download the offline copy'; $('files').replaceChildren(a, ' (' + (f.size / 1048576).toFixed(1) + ' MB). Unzip it and open index.html.'); }).catch(() => { });
+</script>
+</body></html>

@@ -3,12 +3,12 @@ ML.lab({ id: 'angles', area: 'geo', title: 'Angles',
   in: [['a', 'Angle in degrees', 50, 0, 360], ['n', 'Sides of a regular polygon', 6, 3, 100]],
   run: v => { const { f } = ML.u, { a, n } = v, type = a === 0 ? 'zero' : a < 90 ? 'acute' : a === 90 ? 'right' : a < 180 ? 'obtuse' : a === 180 ? 'straight' : a < 360 ? 'reflex' : 'a full turn';
     const say = [f(a) + '° is ' + (type === 'a full turn' ? type : 'a ' + type + ' angle') + '.'];
-    if (a <= 180) say.push('On a straight line the angle beside it is ' + f(180 - a) + '°.', 'With parallel lines: corresponding and alternate angles are ' + f(a) + '°, co-interior is ' + f(180 - a) + '°.');
+    if (a <= 180) say.push('On a straight line the angle beside it is ' + f(180 - a) + '°.', 'On parallel lines, a Z angle or F angle is ' + f(a) + '°. The C angle is ' + f(180 - a) + '°.');
     say.push('A regular polygon with ' + n + ' sides: angle sum ' + f((n - 2) * 180) + '°, each interior angle ' + f((n - 2) * 180 / n, 2) + '°, each exterior angle ' + f(360 / n, 2) + '°.');
     const t = a * Math.PI / 180;
     return { say, svg: { box: [-6, -4, 6, 4], alt: 'An angle of ' + a + ' degrees', items: [['sector', 0, 0, 1.2, 0, a], ['line', 0, 0, 4, 0], ['line', 0, 0, 3.5 * Math.cos(t), 3.5 * Math.sin(t), 'a'], ['text', 4.8, 0, f(a) + '°']] } };
   },
-  steps: ['Acute is under 90°. Obtuse is between 90° and 180°. Reflex is over 180°.', 'Angles on a straight line add to 180°. Round a point, to 360°.', 'Vertically opposite angles are equal.', 'With parallel lines, alternate and corresponding angles are equal.', 'The interior angles of a polygon add to (n − 2) × 180°.', 'A line segment has two ends. A ray has one. Perpendicular lines meet at 90°.'],
+  steps: ['Acute is under 90°. Obtuse is between 90° and 180°. Reflex is over 180°.', 'Angles on a straight line add to 180°. Round a point, to 360°.', 'When two lines cross, opposite angles are equal.', 'On parallel lines, alternate angles are equal. So are corresponding ones.', 'The angles inside a polygon add to (n − 2) × 180°.', 'A line segment has two ends. A ray has one. Perpendicular lines meet at 90°.'],
   cp: [['An angle of 200° is', ['reflex', 'obtuse', 'acute', 'straight']], ['The angles inside a hexagon add to', ['720°', '540°', '360°', '1 080°']]],
   qs: ['angletype|4|Is an angle smaller than a right angle called acute or obtuse?|acute|Acute means under 90 degrees',
     'angletype|5|An angle is exactly a quarter turn. How many degrees is it?|90|360 ÷ 4',

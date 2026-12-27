@@ -73,7 +73,7 @@
     const best = [[]]; pool.forEach(x => { for (let s = target; s >= x.p.m; s--) if (!best[s] && best[s - x.p.m]) best[s] = [...best[s - x.p.m], x]; });
     for (let s = target; s >= 0; s--) if (best[s]) return best[s];
   }
-  const group = chosen => { const out = []; for (const x of chosen) { let q = out.find(o => o.id === x.q.id); if (!q) out.push(q = Object.assign({}, x.q, { parts: [] })); q.parts.push(x.p); } out.forEach(q => q.parts = q.parts.map((p, i) => Object.assign({}, p, { n: q.topic.slice(0, 3) + ' ' + (i + 1) }))); return out; };
+  const group = chosen => { const out = []; for (const x of chosen) { let q = out.find(o => o.id === x.q.id); if (!q) out.push(q = Object.assign({}, x.q, { parts: [] })); q.parts.push(x.p); } out.forEach(q => q.parts = q.parts.map((p, i) => Object.assign({}, p, { n: 'Question ' + (out.indexOf(q) + 1) + '.' + (i + 1) }))); return out; };
   // a fixed shuffle: the same paper is the same every time, and two papers differ
   const mix = (list, seed) => list.map((x, i) => [((i + 1) * 2654435761 + seed * 40503) % 4294967291, x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   window.GL_COMPOSE = p => {

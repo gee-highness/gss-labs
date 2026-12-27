@@ -9,7 +9,8 @@ ML.lab({ id: 'trigfunctions', area: 'trig', title: 'Trigonometric graphs and equ
     const Q = fn === 'sin' ? 'positive in quadrants 1 and 2' : fn === 'cos' ? 'positive in quadrants 1 and 4' : 'positive in quadrants 1 and 3';
     say.push(fn + ' is ' + Q + '.');
     const pts = []; let prev = 0; for (const x of range(0, 360, 360)) { let y = a * g((b * x + p) * R) + q; if (fn === 'tan' && (Math.abs(y - prev) > 8 || Math.abs(y) > 30)) { pts.push([x, Infinity]); } pts.push([x, y]); prev = y; }
-    return { say, svg: { box: [-30, -7, 370, 7], tall: 300, alt: 'Graph from 0 to 360 degrees', items: [['line', 0, 0, 360, 0, 'x'], ['line', 0, -7, 0, 7, 'x'], ...[90, 180, 270, 360].flatMap(x => [['line', x, -7, x, 7, 'g'], ['text', x, -0.8, x + '°']]), ...[-4, -2, 2, 4].map(y => ['text', -15, y, f(y)]), ['path', pts]] } };
+    const top = fn === 'tan' ? 7 : Math.max(2, Math.ceil(Math.abs(q) + Math.abs(a)) + 1);
+    return { say, svg: { box: [-30, -top, 385, top], tall: 300, alt: 'Graph from 0 to 360 degrees', items: [['line', 0, 0, 360, 0, 'x'], ['line', 0, -top, 0, top, 'x'], ...[90, 180, 270, 360].flatMap(x => [['line', x, -top, x, top, 'g'], ['text', x, -top * 0.12, x + '°']]), ...[-4, -2, -1, 1, 2, 4].filter(y => Math.abs(y) < top).map(y => ['text', -15, y, f(y)]), ['path', pts]] } };
   },
   steps: ['sin and cos repeat every 360°. tan repeats every 180°.', 'a stretches the graph up. q moves it up.', 'b changes the period. p shifts it sideways.', 'For sin x = k there are usually two answers in one turn.', 'Reduction: sin(180° − x) = sin x and cos(180° − x) = −cos x.'],
   cp: [['sin x = 0.5 for 0° to 360° gives', ['30° and 150°', '30° only', '60° and 120°', '30° and 330°']], ['The period of y = sin 2x is', ['180°', '360°', '720°', '90°']]],

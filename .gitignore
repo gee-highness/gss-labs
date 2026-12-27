@@ -5,3 +5,4 @@ dist/
 apps/desktop/src-tauri/gen/
 genome.wasm
 site/app/
+site/math/app/
