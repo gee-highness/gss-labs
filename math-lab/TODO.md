@@ -53,3 +53,4 @@ No teacher has checked anything here.
 - [x] volume: Volume and surface area (12 exam questions)
 - [x] pythagoras: Pythagoras (5 exam questions)
 - [x] trigright: Right-angled trigonometry (12 exam questions)
+- [x] trigfunctions: Trigonometric graphs and equations (12 exam questions)
