@@ -20,3 +20,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] kc: The equilibrium constant (6 exam questions)
 - [x] ph: The pH scale (7 exam questions)
 - [x] titration: Titration (7 exam questions)
+- [x] redox: Oxidation and reduction (6 exam questions)
