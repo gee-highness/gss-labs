@@ -42,3 +42,4 @@ No teacher has checked anything here.
 - [x] angles: Angles (11 exam questions)
 - [x] construct: Constructions, scale and bearings (8 exam questions)
 - [x] similarity: Similarity, congruence and proportion (12 exam questions)
+- [x] circles: Circle theorems (7 exam questions)

@@ -1,0 +1,1 @@
+export default { cases: [[{}, 'APB at the circle: 50°'], [{ c: 170, p: 90 }, '85°']], a: [136 / 2, 180 / 5, 180 - 90 - 34, Math.sqrt(100 - 64), Math.sqrt(169 - 25), (180 - 40) / 2, 63], cp: [50, 90] };
