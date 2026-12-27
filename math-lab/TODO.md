@@ -20,3 +20,4 @@ No teacher has checked anything here.
 - [x] powers: Powers, roots and standard form (13 exam questions)
 - [x] surds: Surds (5 exam questions)
 - [x] bounds: Upper and lower bounds (4 exam questions)
+- [x] sets: Sets and Venn diagrams (6 exam questions)
