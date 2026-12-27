@@ -15,3 +15,9 @@ Other pages were found by web search and checked from the search summary only, u
 - Nosebleed: lean forward, pinch the soft part 10 to 15 minutes: P https://www.nhs.uk/conditions/Nosebleed/ ; https://www.sja.org.uk/get-advice/first-aid-advice/unresponsive-casualty/nosebleeds/
 - Burn: cool water for 20 minutes, no butter or cream: P https://www.nhs.uk/conditions/burns-and-scalds/treatment/ ; https://www.nbt.nhs.uk/our-services/a-z-services/burns/first-aid-burns (the 20 minutes was not in the search summaries: to check)
 - Bite: wash with soap and water at least 15 minutes, get medical care (rabies): P https://www.who.int/news-room/fact-sheets/detail/rabies ; https://www.who.int/docs/default-source/ntds/rabies/rabies-clinicians-faqs-20sep2018.pdf
+
+## weather
+- Seasons of South Africa by month, winter rain in the south-west, summer rain elsewhere: P https://www.weathersa.co.za ; https://en.wikipedia.org/wiki/Climate_of_South_Africa
+- Lightning, flood and fire advice: P https://www.weather.gov/safety/lightning ; https://www.redcross.org.uk/get-help/prepare-for-emergencies ; https://www.ready.gov/kids
+- Earthquake drop, cover, hold on: P https://www.ready.gov/earthquakes ; https://www.shakeout.org/dropcoverholdon/
+- Weather, seasons, shearing, dipping, migration as topics: P CAPS
