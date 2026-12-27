@@ -53,11 +53,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `enzymedeep` Enzymes and useful microbes (with `enzyme`, `biotech`)
 
-- IG 5 Enzymes: catalyst; complementary shape; enzyme-substrate complex; specificity; kinetic energy; effective collisions
-- IG 21 Biotechnology and genetic modification: biological washing powder; mycoprotein; sticky ends; insect-resistant crops; better nutrition: golden rice
-- EG Enzymes: biological catalysts
-- EG Biotechnology and genetic engineering: biological washing products
-- C10 Chemistry of life: washing powders
+- Nothing left: every point is in the app.
 
 ## `chemdeep` Food chemistry and tests (with `chemlife`)
 
@@ -73,7 +69,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `movementdeep` Into and out of cells (with `osmosis`)
 
-- IG 3 Movement into and out of cells: kinetic energy; dialysis tubing; protein carriers
+- IG 3 Movement into and out of cells: dialysis tubing; protein carriers
 
 ## `photodeep` Photosynthesis experiments (with `photosynthesis`)
 
@@ -147,7 +143,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 ## `selectiondeep` Species and evidence for evolution (with `selection`)
 
 - IG 18 Variation and selection: adaptive feature
-- C12 Natural selection: fossils, modification by descent, biogeography; punctuated equilibrium; Galapagos finches; breeding at different times; courtship behaviour; infertile hybrids
+- C12 Natural selection: fossils, modification by descent, biogeography; punctuated equilibrium; Galapagos finches; breeding at different times; courtship behaviour
 
 ## `dnadeep` DNA: its story and parts (with `dna`)
 

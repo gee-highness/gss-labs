@@ -220,6 +220,22 @@
     T('What causes foetal alcohol syndrome?', 'Alcohol during pregnancy'),
     MC('Which illness is in the excretory system?', ['kidney stones', 'asthma', 'ulcer', 'deafness'], 'Stones form in the kidney.'),
     W('Give ONE risk of high blood pressure.', ['damage to heart or arteries', 'stroke'], 1)]);
+  lesson('enzymedeep', 'enzyme', 'How enzymes work', { EGCSE: '5', IGCSE: '5, 21', CAPS: 'Gr 10 chemistry of life' },
+    ['Enzymes are biological catalysts.', 'The substrate has a shape that is complementary to the active site.', 'Heat denatures an enzyme. Cold only slows it.'],
+    [['What happens to an enzyme at very high temperature?', 'it is denatured', 'it is killed', 'it is used up', 'it grows', 'Its shape changes.'], ['Which enzyme helps remove a grease stain?', 'lipase', 'protease', 'amylase', 'lactase', 'Lipase digests fats.']],
+    ['Explain why an enzyme acts on only one substrate.', 'The active site has a particular shape. Only a substrate with a complementary shape fits to form an enzyme-substrate complex.', ['active site shape', 'complementary', 'complex']]);
+  ex('ez-ig', 'ig', '5 Enzymes', 'Temperature', 'A graph shows rate against temperature for a human enzyme.', [
+    W('Explain why the rate rises from 10 °C to 35 °C.', ['more kinetic energy', 'more effective collisions']),
+    W('Explain why the rate falls above 45 °C.', ['enzyme denatured', 'substrate no longer fits active site']),
+    T('Name the structure formed when a substrate joins an enzyme.', 'Enzyme-substrate complex')]);
+  ex('ez-21', 'ig', '21 Biotechnology and genetic modification', 'Insulin from bacteria', 'Bacteria are changed to make human insulin.', [
+    W('Describe how the insulin gene is put into a plasmid.', ['restriction enzyme cuts both, giving sticky ends', 'ligase joins them']),
+    W('Give ONE benefit of insect-resistant crops.', ['less insecticide', 'higher yield'], 1),
+    T('Name the protein food made from a fungus in a fermenter.', 'Mycoprotein')]);
+  ex('ez-eg', '45', 'Enzymes', 'Washing', 'A powder contains protease.', [
+    T('What type of stain does protease remove?', 'Protein'),
+    W('Explain why washing at 90 °C is not useful with this powder.', ['enzyme denatured', 'active site changes shape']),
+    MC('An enzyme is a…', ['biological catalyst', 'type of sugar', 'living cell', 'mineral'], 'It speeds up reactions.')]);
   // number the parts
   for (const q of N) { q.grade = q.grade || '12'; q.parts.forEach((p, i) => { p.n = (N.indexOf(q) + 1) + '.' + (i + 1); p.m = p.m || 1; }); }
 })();

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Enzymes: collisions and shape, temperature model, washing powder, fermenters, gene cutting and changed crops.
 - Clearer body drawings.
 - Skeletons, joints and muscle; new lab on body systems.
 - Human reproduction in full: both systems, puberty, gametes, the cycle, pregnancy and birth, birth control, infections.

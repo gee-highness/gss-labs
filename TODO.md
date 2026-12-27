@@ -27,7 +27,7 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [x] `bodysystems` Body systems at a glance (new, Grade 9)
 
 ### Wave 2: cells, chemistry and plants
-- [ ] `enzymedeep` Enzymes and useful microbes (with `enzyme`, `biotech`)
+- [x] `enzymedeep` Enzymes and useful microbes (with `enzyme`, `biotech`)
 - [ ] `chemdeep` Food chemistry and tests (with `chemlife`)
 - [ ] `celldeep` Inside the cell (with `cellbasics`, `mitosis`)
 - [ ] `movementdeep` Into and out of cells (with `osmosis`)
