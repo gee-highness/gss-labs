@@ -151,7 +151,7 @@
   ex('ey-12', '12', 'Nervous system and senses', 'Sound and balance', 'A diagram shows a human ear.', [
     W('Describe the path of vibrations from eardrum to nerve.', ['ossicles', 'oval window', 'fluid in cochlea moves hair cells'], 3),
     W('Explain what grommets do.', ['tubes in the eardrum', 'drain fluid / equalise pressure']),
-    MC('Which sense the position of the head?', ['maculae', 'cochlea', 'ossicles', 'pinna'], 'The maculae.')]);
+    MC('Which parts sense the position of the head?', ['maculae', 'cochlea', 'ossicles', 'pinna'], 'The maculae.')]);
   ex('ey-eg', '45', 'Hormones, tropisms, nerves, homeostasis, drugs', 'Bright light', 'A learner walks from a dark room into sunshine.', [
     W('Describe and explain the pupil reflex.', ['circular muscles contract / pupil gets smaller', 'protects the retina']),
     W('Suggest why it is difficult to see colour at dusk.', ['cones need bright light', 'rods do not see colour']),
@@ -462,7 +462,7 @@
     ['Isolated populations can become different species.', 'Courtship, season and infertile hybrids keep species apart.', 'Populations evolve. Single organisms do not.'],
     [['A mule is…', 'an infertile hybrid', 'a new species', 'a mutation', 'a clone', 'It cannot breed.'], ['Galápagos finches differ mainly in…', 'beak shape', 'number of legs', 'blood type', 'number of eyes', 'Beaks suit different food.']],
     ['Explain how a barrier can lead to two species.', 'The groups cannot breed with each other. Selection and mutation change each differently, until they cannot give fertile offspring.', ['no gene flow', 'different selection', 'no fertile offspring']]);
-  ex('sl-12', '12', 'Evolution', 'Island birds', 'Birds on two islands differ in beak and song.', [
+  ex('sl-12', '12', 'Natural selection', 'Island birds', 'Birds on two islands differ in beak and song.', [
     W('Explain how the song can keep the two apart.', ['courtship differs', 'they do not mate']),
     W('Distinguish between gradual change and punctuated equilibrium.', ['gradual: slow steady change', 'punctuated: long stable times then rapid change']),
     T('What is the study of where living things are found?', 'Biogeography')]);
@@ -485,7 +485,7 @@
   lesson('foodkeeping', 'foodprocess', 'Keeping food', { CAPS: 'Gr 6 food processing' },
     ['Germs make food go bad.', 'They need warmth and water.', 'Freezing, drying and pickling make food last.'],
     [['Which takes water out?', 'drying', 'boiling', 'washing', 'cutting', 'Germs need water.'], ['Pickling uses…', 'vinegar', 'air', 'light', 'sand', 'Vinegar is acid.']],
-    ['Why does food last in a freezer?', 'It is very cold, so germs cannot grow.', ['very cold', 'germs stop growing']]);
+    ['Why does food last in a freezer?', 'It is very cold, so most germs cannot grow.', ['very cold', 'germs stop growing']]);
   ex('fk-6', '6', 'Food processing', 'Saving food', 'Gogo has many mangoes and much milk.', [
     W('Name TWO ways to keep the mangoes.', ['dry', 'freeze', 'pickle'], 2),
     T('What local food is made by fermenting milk?', 'Emasi'),

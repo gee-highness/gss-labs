@@ -37,7 +37,7 @@
       box.append(p('This is continental drift. Biogeography is the study of where living things are found. The same fossils on continents now far apart show they were once joined.'));
     }],
     ['South African fossils', box => box.append(table(['Fossil', 'What it is', 'Where and about when'], [['Glossopteris', 'a seed plant with tongue-shaped leaves', 'Karoo rocks, about 300 to 250 million years ago'], ['Lystrosaurus', 'a plant eater related to mammals’ ancestors, not a dinosaur', 'Karoo, about 252 million years ago; also in India and Antarctica'], ['Thrinaxodon', 'a small burrowing relative of mammals', 'Karoo, about 250 million years ago'], ['Coelacanth', 'a lobe-finned fish thought extinct until caught in 1938', 'off East London; its relatives are fossils']]),
-      p('A transitional fossil has features of two groups, such as Archaeopteryx, with feathers and teeth. Fossil tourism brings visitors and money to places like the Karoo, but fossils are protected by law and may not be taken.'), p('A sixth extinction, a new mass extinction, may be under way. People drive it habitat loss, hunting, pollution and climate change.'))],
+      p('A transitional fossil has features of two groups, such as Archaeopteryx, with feathers and teeth. Fossil tourism brings visitors and money to places like the Karoo, but fossils are protected by law and may not be taken.'), p('A sixth extinction, a new mass extinction, may be under way. People drive it through habitat loss, hunting, pollution and climate change.'))],
   ], 'Deep time'));
 
   // humanevodeep
