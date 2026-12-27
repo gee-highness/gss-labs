@@ -12,3 +12,4 @@ Plan: `docs/BUILD_PLAN.md`. Sources and what was not checked: `docs/SOURCES.md`.
 - [x] states: Solids, liquids and gases (9 exam questions)
 - [x] classify: Elements, compounds and mixtures (9 exam questions)
 - [x] ionic: Ionic bonds (6 exam questions)
+- [x] covalent: Covalent bonds (6 exam questions)
