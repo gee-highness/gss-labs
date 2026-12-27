@@ -28,3 +28,13 @@ Other pages were found by web search and checked from the search summary only, u
 - Zebra stripes and biting flies (still studied, so "may"): P https://www.nature.com/articles/s41598-018-36657-2 (Caro and others); https://www.bbc.com/news/science-environment-47315418
 - Giraffe tallest land animal; elephants eat plants, calves drink milk; hippos rest in water: P https://www.sanbi.org ; https://nationalzoo.si.edu/animals
 - Malaria is spread by some mosquitoes: P https://www.who.int/news-room/fact-sheets/detail/malaria ; CAPS
+
+## animalhomes
+- Which animals build, find or carry homes; fresh and salt water; animals that help: P CAPS (animal homes, water animals, animals that help).
+- Honey bees build wax comb; many bees live alone: P https://www.sanbi.org ; https://www.britannica.com/animal/honeybee
+- No honey for babies under one: P https://www.who.int/news-room/fact-sheets/detail/botulism ; https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/
+
+## daysmaps
+- Days, shapes, books, picture maps, transport, road rules: P CAPS.
+- Traffic keeps left in South Africa, so look right, left, right: P https://arrivealive.co.za/Pedestrian-Safety ; https://www.rtmc.co.za
+- Children in the back in a child seat; helmet: P https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries ; https://arrivealive.co.za
