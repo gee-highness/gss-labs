@@ -33,8 +33,8 @@ srv.listen(0, async () => {
     await open((await p.$$eval('#lab-pick option', o => o.map(x => x.value)))[0]);
     await p.evaluate(() => { const B = document.getElementById('lab-body'), mk = (cls, id, w) => { const e = document.createElement('div'); e.className = cls; if (id) e.id = id; e.textContent = w; B.append(e); }; mk('note', '', 'zzfixturenote'); mk('card', 'cp-box', 'zzfixturequiz'); });
     const t = await collect(p, '#lab-body'), L = await p.evaluate(() => JSON.stringify((window.GL_LESSONS || window.GEO_LESSONS || []).map(l => ({ ...l, qs: [{ q: 'zzfixtureanswer' }], quiz: [['zzfixtureanswer']] })).map(lessonText => lessonText)));
-    const lessons = lessonWords(JSON.parse(L)); await b.close(); srv.close();
-    const ok = t.includes('zzfixturenote') && !t.includes('zzfixturequiz') && ![...lessons.values()].join(' ').includes('zzfixtureanswer');
+    const lessons = lessonWords(JSON.parse(L).concat({ lab: 'x', notes: ['zzfixturelesson'], steps: [] })); await b.close(); srv.close();
+    const ok = t.includes('zzfixturenote') && !t.includes('zzfixturequiz') && ![...lessons.values()].join(' ').includes('zzfixtureanswer') && lessons.get('x').includes('zzfixturelesson') && lessons.size > 10;
     console.log(ok ? 'check_taught self-test OK' : 'FAIL self-test: a lab note must count and a question must not'); process.exit(ok ? 0 : 1);
   }
   for (const id of await p.$$eval('#lab-pick option', o => o.map(x => x.value))) { await open(id); add(id, await p.innerText('#lab-title').catch(() => '')); add(id, await collect(p, '#lab-body')); }
