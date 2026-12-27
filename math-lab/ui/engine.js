@@ -1,0 +1,91 @@
+// Math Lab engine: each file in labs/ calls ML.lab({...}). Models are pure functions (run), so tests call them without a screen.
+(function (root) {
+  const ML = root.ML = { labs: [] }, CP = root.GL_CHECKPOINTS = {};
+  root.GL_LESSONS = []; root.GL_NSC = [];
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+  // a number as a learner writes it: thin groups of three, no float noise
+  const f = (x, d) => { if (!isFinite(x)) return 'not defined'; let v = d == null ? +(+x).toPrecision(10) : +(+x).toFixed(d); if (Math.abs(v) < 1e-9) v = 0; if (Math.abs(v) >= 1e15 || (v && Math.abs(v) < 1e-6)) return v.toExponential(3); const [w, p] = String(Math.abs(v)).split('.'); return (v < 0 ? '−' : '') + (w.length > 3 ? w.replace(/\B(?=(\d{3})+$)/g, ' ') : w) + (p ? '.' + p : ''); };
+  const frac = (n, d) => { if (!d) return 'not defined'; const g = gcd(n, d) || 1, s = d < 0 ? -1 : 1; n = s * n / g; d = s * d / g; return d === 1 ? f(n) : f(n) + '/' + f(d); };
+  const need = (ok, msg) => { if (!ok) throw new Error(msg); };
+  const sup = n => String(n).replace(/[-0-9]/g, c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+  // signed term for writing expressions: term(-3,'x') gives ' − 3x'
+  const term = (c, v, first) => { if (!c) return ''; const a = Math.abs(c), body = (a === 1 && v ? '' : f(a)) + (v || ''); return first ? (c < 0 ? '−' : '') + body : (c < 0 ? ' − ' : ' + ') + body; };
+  const poly = (cs, v = 'x') => cs.map((c, i) => [c, cs.length - 1 - i]).filter(t => t[0]).map(([c, p], i) => term(c, p > 1 ? v + sup(p) : p ? v : '', !i)).join('') || '0';
+  const range = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+  ML.u = { gcd, f, frac, need, sup, term, poly, range };
+
+  const LEVEL = { a: 'Grades 4 to 6', b: 'Grades 7 to 9', c: 'Grades 10 to 12 and IGCSE' };
+  const rank = g => g === 'E' || g === 'I' ? 10 : +g;
+  ML.lab = d => {
+    ML.labs.push(d); CP[d.id] = d.cp;
+    d.q = d.qs.map((line, i) => { const [skill, grades, q, a, steps] = line.split('|'); return { id: d.id + '-' + (i + 1), lab: d.id, skill, grades: grades.split(' '), q, a, steps: steps ? steps.split(';') : [] }; });
+    root.GL_LESSONS.push({ id: d.id, title: d.title, min: 10, lab: d.id, topicLab: d.id, tags: { CAPS: 'topics for your grade', IEB: 'topics for your grade', EGCSE: '6880', IGCSE: '0580' }, steps: d.steps, qs: d.cp.map(([q, o], n) => { const at = (n + d.id.length) % 4, list = o.slice(1); list.splice(at, 0, o[0]); return { q, o: list, a: at, why: 'The answer is ' + o[0] + '.' }; }) });
+    for (const band of 'abc') {
+      const set = d.q.filter(x => { const r = Math.min(...x.grades.map(rank)); return (r <= 6 ? 'a' : r <= 9 ? 'b' : 'c') === band; });
+      if (!set.length) continue;
+      root.GL_NSC.push({ id: d.id + '-' + band, level: LEVEL[band], grade: LEVEL[band], grades: [...new Set(set.flatMap(x => x.grades))], topic: d.title, title: d.title + ' (' + LEVEL[band] + ')', intro: 'Show your working. A calculator is allowed unless a part says not.', parts: set.map((x, i) => ML.part(x, i + 1)) });
+    }
+  };
+  ML.part = (x, n) => { const g = [...x.steps, 'Answer: ' + x.a]; return { n: '' + n, t: 'w', q: x.q, m: g.length, g, src: x.id }; };
+
+  // ---------- drawing ----------
+  ML.svg = (s, label) => {
+    const [x0, y0, x1, y1] = s.box, W = 520, k = W / (x1 - x0), ky = s.tall ? s.tall / (y1 - y0) : k, H = Math.max(40, (y1 - y0) * ky), X = x => +((x - x0) * k).toFixed(1), Y = y => +((y1 - y) * ky).toFixed(1), svg = root.GLH.svg;
+    const e = svg('svg', { viewBox: '0 0 ' + W + ' ' + H.toFixed(0), class: 'fig', role: 'img', 'aria-label': label || s.alt || 'Diagram' });
+    const line = (a, b, c, d, cls) => e.append(svg('line', { x1: X(a), y1: Y(b), x2: X(c), y2: Y(d), class: cls }));
+    const text = (x, y, t, a) => e.append(svg('text', { x: Math.max(3, Math.min(W - 3, X(x))), y: Math.max(16, Math.min(H - 4, Y(y))), 'font-size': 17, 'text-anchor': a || 'middle' }, String(t)));
+    if (s.grid) {
+      const step = v => { const p = 10 ** Math.floor(Math.log10(v / 8)); return [1, 2, 5, 10].map(m => m * p).find(m => v / m <= 10); }, sx = step(x1 - x0), sy = step(y1 - y0);
+      for (let x = Math.ceil(x0 / sx) * sx; x <= x1; x += sx) line(x, y0, x, y1, 'g');
+      for (let y = Math.ceil(y0 / sy) * sy; y <= y1; y += sy) line(x0, y, x1, y, 'g');
+      line(x0, 0, x1, 0, 'x'); line(0, y0, 0, y1, 'x');
+      for (let x = Math.ceil(x0 / sx) * sx; x <= x1; x += sx) if (Math.abs(x) > 1e-9) text(x, 0 - 18 / ky, f(x), 'middle');
+      for (let y = Math.ceil(y0 / sy) * sy; y <= y1; y += sy) if (Math.abs(y) > 1e-9) text(0 - 5 / k, y - 5 / ky, f(y), 'end');
+    }
+    for (const [t, ...a] of s.items) {
+      if (t === 'line') line(a[0], a[1], a[2], a[3], a[4] || 'l');
+      else if (t === 'poly' || t === 'path') {
+        // break a curve where it leaves the picture
+        let run = []; const flush = () => { if (run.length > 1) e.append(svg(t === 'poly' ? 'polygon' : 'polyline', { points: run.join(' '), class: a[1] || (t === 'poly' ? 's' : 'a') })); run = []; };
+        for (const [x, y] of a[0]) { if (isFinite(y) && (t === 'poly' || (y >= y0 - (y1 - y0) && y <= y1 + (y1 - y0)))) run.push(X(x) + ',' + Y(y)); else flush(); } flush();
+      } else if (t === 'circle') e.append(svg('ellipse', { cx: X(a[0]), cy: Y(a[1]), rx: Math.abs(a[2] * k), ry: Math.abs(a[2] * ky), class: a[3] || 'l' }));
+      else if (t === 'dot') e.append(svg('circle', { cx: X(a[0]), cy: Y(a[1]), r: 5, class: 'p' }));
+      else if (t === 'rect') e.append(svg('rect', { x: X(a[0]), y: Y(a[1] + a[3]), width: Math.max(0, a[2] * k), height: Math.max(0, a[3] * ky), class: a[4] || 's' }));
+      else if (t === 'sector') { const [cx, cy, r, from, to, cls] = a, sweep = Math.max(0, Math.min(359.99, to - from)), P = d => [X(cx + r * Math.cos(d * Math.PI / 180)), Y(cy + r * Math.sin(d * Math.PI / 180))]; e.append(svg('path', { d: 'M' + X(cx) + ' ' + Y(cy) + ' L' + P(from) + ' A' + r * k + ' ' + r * ky + ' 0 ' + (sweep > 180 ? 1 : 0) + ' 0 ' + P(from + sweep) + ' Z', class: cls || 's' })); }
+      else if (t === 'text') text(a[0], a[1], a[2], a[3]);
+    }
+    return e;
+  };
+
+  // ---------- one lab on screen ----------
+  ML.values = (d, raw) => Object.fromEntries(d.in.map(([k, , def]) => [k, raw && k in raw ? raw[k] : Array.isArray(def) ? def[0] : def]));
+  function build(d, body) {
+    const { h, field, num, val, table, out, C } = root.GLH, box = out(), id = k => 'in-' + d.id + '-' + k;
+    const fields = d.in.map(([k, label, def, min, max, step]) => Array.isArray(def) ? field(id(k), label, 'select', def[0], { options: def.map(v => [v, v]) }) : typeof def === 'string' ? field(id(k), label, 'text', def, { size: 24 }) : field(id(k), label, 'number', def, { min, max, step: step || 1 }));
+    const go = () => {
+      const v = Object.fromEntries(d.in.map(([k, , def]) => [k, typeof def === 'number' ? num(id(k)) : val(id(k))]));
+      box.replaceChildren();
+      try {
+        const r = d.run(v);
+        for (const s of r.say || []) box.append(h('p', { text: s }));
+        if (r.svg) box.append(ML.svg(r.svg, (r.say || [])[0]));
+        if (r.line) { const c = root.GLH.canvas('ml-line', 520, 260, r.line.o.label); box.append(c); root.KIT.lineChart(c, r.line.series.map((s, i) => Object.assign({ color: [C.purple, C.teal, C.orange][i % 3] }, s)), r.line.o); }
+        if (r.bars) { const c = root.GLH.canvas('ml-bars', 520, 240, r.bars.label); box.append(c); root.KIT.bars(c, r.bars.cats, r.bars.series.map((s, i) => Object.assign({ color: [C.purple, C.teal][i % 2] }, s)), { label: r.bars.label }); }
+        if (r.table) box.append(h('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Table of values' }, table(r.table.head, r.table.rows)));
+      } catch (e) { box.append(h('div', { class: 'err', text: e.message })); }
+    };
+    body.append(h('p', { text: d.about }), h('form', { class: 'row', onsubmit: e => { e.preventDefault(); go(); } }, ...fields, h('button', { type: 'submit', class: 'primary', text: 'Run' })), box);
+    go();
+  }
+  ML.build = build;
+
+  root.setupLabs = function () {
+    const { h, $ } = root.GLH, pick = $('lab-pick'), body = $('lab-body'), syl = $('lab-syl');
+    pick.replaceChildren(...ML.labs.map(l => new Option(l.title, l.id)));
+    const NAMES = { caps: 'CAPS and IEB Grade ', egcse: 'EGCSE', igcse: 'IGCSE' };
+    const links = id => Object.entries(root.GSS_TOPICS).map(([s, gs]) => { const g = Object.keys(gs).filter(k => gs[k].some(t => t[2].includes(id))); return g.length ? (s === 'caps' ? NAMES.caps + g.join(', ') : NAMES[s]) : ''; }).filter(Boolean).join('; ');
+    const open = id => { const l = ML.labs.find(x => x.id === id) || ML.labs[0]; body.replaceChildren(); syl.textContent = 'Syllabus links: ' + links(l.id) + '. Check your own syllabus.'; try { build(l, body); } catch (e) { body.append(h('div', { class: 'err', text: String(e) })); } };
+    pick.onchange = () => open(pick.value);
+    root.openLab = id => { root.showTab('labs'); pick.value = id; open(id); };
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

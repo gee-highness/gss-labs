@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Lab</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+/* Math Lab theme: violet ink. */
+:root{--bg:#f7f5fb;--surface:#fff;--ink:#1d1630;--muted:#575070;--line:#d8d2e6;--edge:#7e7698;--accent:#6730a8;--on:#fff;--soft:#ece4f8;--focus:#b35c00;--bar:#2e1a55;--bar-ink:#f4effc;--logo:url(icon.svg)}
+@media (prefers-color-scheme:dark){:root{--bg:#120e1c;--surface:#1c1729;--ink:#ece8f6;--muted:#b0a8c8;--line:#342c4a;--edge:#80769f;--accent:#c3a2ff;--on:#160c2b;--soft:#2c2246;--focus:#ffc04d;--bar:#241445}}
+.k-num{background:#f2c766}.k-alg{background:#c3a2ff}.k-geo{background:#7fd0ab}.k-meas{background:#9cc0f5}.k-trig{background:#f2a196}.k-data{background:#b5d66a}
+.fig{display:block;width:100%;max-width:520px;height:auto;margin:10px 0;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.fig .l{fill:none;stroke:var(--ink);stroke-width:1.5}.fig .a{fill:none;stroke:var(--accent);stroke-width:3}.fig .d{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}.fig .s{fill:var(--soft);stroke:var(--accent);stroke-width:2}.fig .g{stroke:var(--line);stroke-width:1}.fig .x{stroke:var(--edge);stroke-width:1.5}.fig .p{fill:var(--accent)}.fig text{fill:var(--ink)}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in"><h1 id="title">Math Lab</h1>
+<nav aria-label="Main"><div role="tablist" id="tabs" aria-label="Sections">
+<button role="tab" data-tab="labs">Labs</button><button role="tab" data-tab="learn">Learn</button><button role="tab" data-tab="data">About</button>
+</div></nav>
+<details class="prefs"><summary>Settings</summary><div class="pop top"></div></details></div></header>
+<main>
+<section id="pane-labs" role="tabpanel" data-pane="labs">
+<div class="row"><label><span>Choose a lab</span><br><select id="lab-pick"></select></label></div>
+<p><small id="lab-syl"></small></p>
+<div id="lab-body"></div>
+</section>
+<section id="pane-learn" role="tabpanel" data-pane="learn" hidden><h2>Lessons and exam practice</h2><div id="learn-body"></div></section>
+<section id="pane-data" role="tabpanel" data-pane="data" hidden>
+<h2>About Math Lab</h2>
+<p>Practice for school maths. It works with no internet. There are no accounts and no tracking.</p>
+<p>No teacher has checked it yet. Check your textbook too, and report mistakes.</p>
+<p><small>Based on CAPS Mathematics (2011), EGCSE 6880 (2027 to 2029) and Cambridge IGCSE 0580 (2025 to 2027). Mathematical Literacy and Additional Mathematics are not included. All questions are original, not from past papers.</small></p>
+</section>
+</main>
+<script src="topics.js"></script>
+<script src="course.js"></script>
+<script src="report.js"></script>
+<script src="kit.js"></script>
+<script src="labs-core.js"></script>
+<script src="engine.js"></script>
+<!--LABS-->
+<script src="family-core.js"></script>
+<script src="activity.js"></script>
+<script src="promo.js"></script>
+<script src="family.js"></script>
+<script src="learn.js"></script>
+<script src="teacher.js"></script>
+<script src="display.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

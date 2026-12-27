@@ -1,0 +1,142 @@
+# Official learning points, shortened. syllabus | grade | topic | point >skill ; ...   (">skill" says which skill in BUILD_PLAN.md teaches it)
+# South Africa CAPS Mathematics (Department of Basic Education, 2011): Grades 4-6, 7-9, 10-12. IEB (Grades 10-12) examines the same content.
+# Eswatini EGCSE Mathematics 6880, October/November 2027-2029. Cambridge IGCSE Mathematics 0580, 2025-2027 (2028-2030 v2: no teaching changes).
+caps|4|Whole numbers|count forwards and backwards in intervals to 10 000 >count;order, compare and place value of 4-digit numbers >place;odd and even to 1 000 >oddeven;round to 10, 100, 1 000 >round;add and subtract 4-digit numbers >addsub;multiply 2-digit by 2-digit >mul;divide 3-digit by 1-digit >div;multiples of 1-digit numbers to 100 >multiples;commutative, associative, distributive, 0 and 1 >props;ratio, rate, sharing with remainders >ratio;mental facts and estimation >mental
+caps|4|Common fractions|compare and order fractions to eighths >fraccompare;add with the same denominator >fracadd;fractions of whole numbers >fracof;equivalent forms >fracequiv
+caps|4|Number patterns|extend numeric patterns and state the rule >pattern;geometric patterns >geopattern;input and output with flow diagrams >flow;write and solve number sentences >sentence
+caps|4|Shape and space|name 2-D shapes: polygons and circles >shapes;sides straight or curved, right angles >angletype;3-D objects and their faces >solids;lines of symmetry >linesym;composite shapes and tessellations >tess;views of everyday objects >views;grid references and maps >gridref
+caps|4|Measurement|measure and convert length >length;mass in g and kg >mass;capacity in ml and l >capacity;read time, 12 and 24 hour >clock;time intervals and calendars >interval;history of time and measurement >history;temperature in degrees Celsius >temp;measure perimeter >perimeter;area by counting squares >countarea;volume by packing cubes >cubes
+caps|4|Data handling|collect with tallies and order data >tally;pictographs and bar graphs >bargraph;read and report graphs including pie charts >pie;mode >mode;probability experiments and outcomes >outcomes
+caps|5|Whole numbers|count in intervals to 10 000 >count;place value of 6-digit numbers >place;odd and even >oddeven;round to 5, 10, 100, 1 000 >round;add and subtract 5-digit numbers >addsub;multiply 3-digit by 2-digit >mul;divide 3-digit by 2-digit >div;multiples and factors of 2-digit numbers >factors;properties of operations >props;financial and measurement problems, ratio and rate >ratio;estimate and check by inverse operations >mental
+caps|5|Common fractions|count in fractions >fraccompare;add and subtract same denominators and mixed numbers >fracadd;fractions of whole numbers >fracof;equivalent forms >fracequiv
+caps|5|Number patterns|numeric patterns without constant difference or ratio >pattern;geometric patterns >geopattern;flow diagrams and tables >flow;number sentences >sentence
+caps|5|Shape and space|2-D shapes to heptagons >shapes;compare angles with right angles >angletype;3-D objects: prisms, cubes, cylinders, cones, pyramids >solids;line symmetry >linesym;rotation, translation, reflection patterns >transform;views of objects and scenes >views;grid references and directions >gridref
+caps|5|Measurement|convert length units >length;mass >mass;capacity >capacity;analogue, digital and 24-hour time >clock;time intervals >interval;temperature differences >temp;perimeter >perimeter;area by counting squares >countarea;volume by packing >cubes
+caps|5|Data handling|tally and order data >tally;pictographs many-to-one and bar graphs >bargraph;interpret pie charts and summarise >pie;mode and median >mode;probability experiments, count frequency >outcomes
+caps|6|Whole numbers|9-digit numbers and place value >place;prime numbers to 100 >prime;round to 100 000 and 1 000 000 >round;add and subtract 6-digit numbers >addsub;multiply 4-digit by 3-digit >mul;long division 4-digit by 3-digit >div;multiple operations with brackets >order;multiples, factors and prime factors >factors;properties of operations >props;ratio and rate problems >ratio;calculator and estimation >mental
+caps|6|Common fractions|compare and order to twelfths >fraccompare;add and subtract related denominators >fracadd;fractions of whole numbers >fracof;equivalent common, decimal, percentage >fracequiv;percentages of whole numbers >percentof
+caps|6|Decimal fractions|order and place value to 2 decimal places >decimals;add and subtract decimals >decops;multiply by 10 and 100 >power10;equivalence with fractions and percentages >fracequiv
+caps|6|Number patterns|numeric patterns and general rules >pattern;geometric patterns >geopattern;flow diagrams and tables >flow;number sentences >sentence
+caps|6|Shape and space|parallelograms to octagons >shapes;acute, right, obtuse, straight, reflex, revolution >angletype;tetrahedrons, faces, edges, vertices, nets >solids;line symmetry >linesym;enlargement and reduction >enlarge;views of composite objects >views;grid references and directions >gridref
+caps|6|Measurement|convert length with decimals >length;convert mass >mass;kl, l and ml >capacity;time zones >timezone;stopwatch and calendar intervals >interval;perimeter >perimeter;rules for area of squares and rectangles >rectarea;volume of rectangular prisms >prismvol
+caps|6|Data handling|collect with simple questionnaires >tally;double bar graphs >bargraph;pie charts >pie;mode and median, conclusions and predictions >mode;probability outcomes and frequencies >outcomes
+caps|7|Whole numbers|properties including division by 0 >props;calculations with whole numbers >mul;long division >div;LCM and HCF, prime factors >hcf;profit, loss, discount, budgets, loans, simple interest >money;ratio, rate and sharing in a ratio >ratio
+caps|7|Exponents|squares to 12, cubes to 6 and their roots >roots;exponential form >indexform;laws of operations with exponents >indexlaws;scientific notation >sciform
+caps|7|Integers|order and compare integers >integers;add and subtract integers >intops;commutative and associative, inverses >props
+caps|7|Common fractions|add and subtract unrelated denominators >fracadd;multiply fractions and mixed numbers >fracmul;percentage of part of a whole, increase and decrease >percentchange
+caps|7|Decimal fractions|order and round to 2 places >decimals;add, subtract and multiply decimals >decops;divide decimals by whole numbers >decops;equivalent forms >fracequiv
+caps|7|Numeric and geometric patterns|investigate and describe rules >pattern;patterns in diagrams >geopattern
+caps|7|Functions and relationships|input, output and rules: flow diagrams, tables, formulae >flow
+caps|7|Algebraic expressions|variables, constants and algebraic language >algebra
+caps|7|Algebraic equations|number sentences and substitution >substitute;solve by inspection and trial >linear
+caps|7|Graphs|read global graphs: increasing, constant, linear >storygraph
+caps|7|Geometry of 2D shapes|triangles by sides and angles >triangles;quadrilaterals >quads;parts of a circle >circleparts;similar and congruent figures >similar
+caps|7|Geometry of 3D objects|polyhedra, spheres and cylinders >solids;build models with nets >nets
+caps|7|Geometry of straight lines|line segment, ray, parallel, perpendicular >lines
+caps|7|Transformation geometry|translations, reflections, rotations on squared paper >transform;lines of symmetry >linesym;enlargements and reductions >enlarge
+caps|7|Construction|measure and classify angles >angletype;construct angles, circles, parallel and perpendicular lines >construct
+caps|7|Area and perimeter|perimeter of polygons >perimeter;area of squares, rectangles, triangles >triarea;convert area units >areaunits
+caps|7|Surface area and volume|cubes and rectangular prisms: surface area, volume, capacity >prismvol
+caps|7|Data handling|questionnaires, samples and sources >sample;tally, tables, stem-and-leaf >stemleaf;mean, median, mode, range >mean;bar graphs, histograms, pie charts >histogram;conclusions, predictions and bias >bias
+caps|7|Probability|equally likely outcomes and probability >probsingle;relative frequency >relfreq
+caps|8|Whole numbers|calculate and estimate >mul;prime factors, LCM and HCF >hcf;VAT, accounts, hire purchase, exchange rates, commission, rentals, compound interest >money;direct and indirect proportion >proportion
+caps|8|Exponents|laws of exponents >indexlaws;squares and cubes >roots;scientific notation >sciform
+caps|8|Integers|all four operations with integers >intops;commutative, associative, distributive, inverses >props
+caps|8|Common fractions|all operations, divide by fractions >fracmul;squares and cube roots of fractions >fracroot;percentage increase and decrease >percentchange
+caps|8|Decimal fractions|multiply and divide decimals by decimals >decops;round to 2 places >decimals
+caps|8|Numeric and geometric patterns|describe rules in algebraic language >nthlinear
+caps|8|Functions and relationships|input and output with formulae and equations >flow
+caps|8|Algebraic expressions|like and unlike terms, coefficients, monomials to trinomials >algebra;multiply and divide by monomials >expand;squares and cube roots of terms >indexlaws
+caps|8|Algebraic equations|set up and solve equations with inverses and exponents >linear;substitute to make ordered pairs >substitute
+caps|8|Graphs|features: maximum, minimum, discrete, continuous >storygraph;plot points and draw graphs >plot
+caps|8|Geometry of 2D shapes|define triangles and quadrilaterals >quads;congruent and similar properties >similar;unknown sides and angles >triangles
+caps|8|Geometry of 3D objects|the five Platonic solids >platonic;nets of prisms and pyramids >nets
+caps|8|Geometry of straight lines|angles with parallel and intersecting lines >parallel
+caps|8|Transformation geometry|reflect and translate points on a co-ordinate plane >transform;effect of enlargement on area and perimeter >enlarge
+caps|8|Construction|bisect lines and angles, angles of 30, 45, 60 degrees >construct;angle sums by construction >polyangles
+caps|8|Area and perimeter|polygons and circles >circlearea;doubling dimensions >scalefx;area units >areaunits
+caps|8|Surface area and volume|triangular prisms, surface area and volume >prismvol;cubic units and litres >volunits
+caps|8|The theorem of Pythagoras|develop and use Pythagoras >pyth;test for a right angle >pythtest
+caps|8|Data handling|samples and populations >sample;stem-and-leaf and grouping >stemleaf;mean, median, mode, range, extremes >mean;histograms, pie, broken-line graphs >histogram;bias, scales and error >bias
+caps|8|Probability|probability of a single event >probsingle;compare relative frequency >relfreq
+caps|9|Whole numbers|the real number system: natural to irrational >realnums;LCM and HCF by prime factors >hcf;direct and indirect proportion >proportion;compound interest, VAT, hire purchase >money
+caps|9|Exponents|integer exponents and negative powers >indexneg;scientific notation with negative exponents >sciform
+caps|9|Integers|multiple operations with squares and roots of integers >intops
+caps|9|Common fractions|all operations with mixed numbers >fracmul;percentages in context >percentchange
+caps|9|Decimal fractions|multiple operations with decimals >decops
+caps|9|Numeric and geometric patterns|general rules, including quadratic patterns >nthquad
+caps|9|Functions and relationships|equivalence of tables, equations and graphs >lineq
+caps|9|Algebraic expressions|product of two binomials and square of a binomial >expand;factorise: common factor, difference of squares, trinomials >factorise;simplify algebraic fractions >algfrac
+caps|9|Algebraic equations|equations by factorisation: product of factors is 0 >quadratic;linear equations from problems >linear
+caps|9|Graphs|intercepts and gradient of linear graphs >lineq;draw graphs from equations >plot
+caps|9|Geometry of 2D shapes|diagonals of quadrilaterals >quads;conditions for congruent and similar triangles >congruent
+caps|9|Geometry of 3D objects|properties of Platonic solids, spheres, cylinders >platonic;nets >nets
+caps|9|Geometry of straight lines|angle relationships and reasons >parallel
+caps|9|Transformation geometry|reflection in y = x, images of points and figures >transform;enlargement by scale factor on a grid >enlarge
+caps|9|Construction|constructions and minimum conditions for congruence >construct;interior angles of polygons >polyangles
+caps|9|Area and perimeter|polygons and circles with unit conversion >circlearea;doubling dimensions >scalefx
+caps|9|Surface area and volume|surface area and volume of cylinders and prisms >cylinder;effect of doubling dimensions >scalefx
+caps|9|The theorem of Pythagoras|use Pythagoras, answers in surd form >pyth
+caps|9|Data handling|select methods and samples >sample;central tendency, dispersion and outliers >mean;histograms, scatter plots, broken-line graphs >scatter;compare data sets, error and bias >bias
+caps|9|Probability|compound events, two-way tables and tree diagrams >tree;relative frequency >relfreq
+caps|10|Algebra|rational and irrational numbers >realnums;simple surds between integers >surdrange;rounding real numbers >round;binomial by trinomial >expand;factorise trinomials, grouping, sum and difference of cubes >factorcubes;algebraic fractions with cubes >algfrac;laws of exponents with rational exponents >indexfrac;linear and literal equations >subject;quadratic equations >quadratic;exponential equations >expeq;linear inequalities >inequality;simultaneous equations >simul
+caps|10|Number patterns|linear patterns: constant difference >nthlinear
+caps|10|Functions|linear and quadratic functions, shifts and stretches >parabola;hyperbola and exponential graphs >hyperbola;sine, cosine, tangent graphs >trigraph
+caps|10|Finance, growth and decay|simple and compound growth, hire purchase, inflation >growth;exchange rates >money
+caps|10|Trigonometry|ratios in right triangles >trigratio;ratios from 0 to 360 degrees >trigquad;special angles and reciprocals >trigspecial;problems in two dimensions >trigsolve
+caps|10|Euclidean geometry and measurement|revise basic results >parallel;mid-point theorem >midpointthm;properties of special quadrilaterals >quads;volume and surface area with spheres, pyramids, cones >solidsvol
+caps|10|Analytical geometry|distance, gradient and mid-point >distance;parallel and perpendicular lines >perp
+caps|10|Statistics|central tendency and five number summary >quartiles;box and whisker diagrams, dispersion >boxplot
+caps|10|Probability|relative frequency and theoretical probability >relfreq;Venn diagrams >venn;mutually exclusive and complementary events >venn
+caps|11|Algebra|exponents with rational powers >indexfrac;simple surds >surds;quadratic equations and nature of roots >nature;quadratic inequalities >quadineq;one linear and one quadratic equation >simulquad;non-real numbers >realnums
+caps|11|Number patterns|quadratic patterns: constant second difference >nthquad
+caps|11|Functions|horizontal shifts and reflections of parabola, hyperbola, exponential >parabola;trigonometric graphs with period and shift >trigraph;average gradient between two points >avggrad
+caps|11|Finance, growth and decay|straight line and reducing balance depreciation >decay;effective and nominal rates, compounding periods >effective
+caps|11|Trigonometry|identities >trigid;reduction formulae >reduction;general solutions of equations >trigeq;sine, cosine and area rules >sinecos;problems in two dimensions >trigsolve
+caps|11|Euclidean geometry and measurement|circle theorems and riders >circle;tangent theorems >tangent;revise volume and surface area >solidsvol
+caps|11|Analytical geometry|line through two points, parallel or perpendicular >lineeq2;inclination of a line >incline
+caps|11|Statistics|ogives >ogive;variance and standard deviation >stddev;box plots, frequency polygons, outliers, skew >boxplot
+caps|11|Probability|dependent and independent events >independent;Venn diagrams, contingency tables, tree diagrams >tree
+caps|12|Algebra|logarithms >logs;remainder and factor theorems >factorthm
+caps|12|Sequences and series|arithmetic sequences and series >arith;geometric sequences and infinite series, sigma notation >geom
+caps|12|Functions|definition of a function and inverses >inverse;logarithmic graphs >logs;cubic polynomials >cubic
+caps|12|Finance, growth and decay|solve for n >findn;annuities, sinking funds and bond repayments >annuity;compare loan options >annuity
+caps|12|Differential calculus|limits and first principles >limits;rules of differentiation >deriv;tangent equations >tangentline;sketch cubic graphs >cubic;optimisation and rates of change, motion >optimise
+caps|12|Probability|fundamental counting principle >counting;probability with counting >counting;dependent and independent events >independent
+caps|12|Trigonometry|compound and double angle identities >compound;problems in two and three dimensions >trig3d
+caps|12|Euclidean geometry and measurement|proportionality theorem >proportional;similar triangles and Pythagoras proof >congruent
+caps|12|Analytical geometry|equation of a circle >circleeq;tangent to a circle >circleeq
+caps|12|Statistics|scatter plot and choosing linear, quadratic or exponential fit >scatter;least squares regression line >regression;correlation coefficient >regression
+egcse|45|Numbers, sequences and sets|types of numbers: primes, multiples, factors, squares, cubes >realnums;prime factor products >hcf;LCM and HCF >hcf;directed numbers >intops;missing terms: composite, triangle, square, Pascal >pattern;rules for patterns >nthlinear;quadratic, cubic and exponential sequences and nth term >nthquad;Venn diagrams and set notation for two sets >venn;three sets and set builder notation >venn3
+egcse|45|Place value and limits of accuracy|numbers in words and numerals >place;rounding, decimal places, significant figures and estimates >sigfig;upper and lower bounds >bounds;bounds of perimeter and area >bounds
+egcse|45|Operations|fractions: add, subtract >fracadd;multiply and divide fractions >fracmul;directed numbers >intops;decimals and powers of 10 >decops;order of operations >order;convert fractions, decimals, percentages >fracequiv;squares, cubes and roots >roots;order quantities with inequality signs >decimals;check accuracy >mental
+egcse|45|Percentages|percentage of a quantity >percentof;one quantity as a percentage of another, percentage change >percentchange;simple interest >money;repeated percentage change >growth;reverse percentages >reverse
+egcse|45|Personal and household finance|money and currency conversion graphs >money;compound interest >growth;tax, rates, bills and tables >tax
+egcse|45|Ratio and proportion|ratio and sharing >ratio;increase by a ratio and scales >ratio;direct, inverse and joint variation >proportion;time and distance >speed
+egcse|45|Indices|positive, negative and zero indices >indexneg;fractional indices >indexfrac;rules of indices >indexlaws;solve exponential equations >expeq
+egcse|45|Standard form|write and use standard form >sciform
+egcse|45|Properties of shapes|polygons and angle sum >polyangles;prisms, pyramids and nets >nets;vertices, edges, faces >solids;line and rotational symmetry >linesym;symmetry of solids >solidsym;angle facts and parallel lines >parallel;similar and congruent shapes >similar;congruence criteria >congruent;length, area and volume of similar shapes >scalefx;chord and tangent symmetry >tangent;circle angle theorems >circle;geometric proofs >congruent
+egcse|45|Geometrical terms and constructions|terms: point, line, bearing, angle types >lines;vocabulary of shapes and circles >circleparts;measure lengths and angles >angletype;construct triangles and bisectors >construct;scale drawings >scale
+egcse|45|Transformations|reflect, rotate, translate, enlarge >transform;describe transformations >transform;combined transformations >combined;matrices and transformations >mattransform
+egcse|45|Measurement and mensuration|metric units, density >units;24-hour clock and time units >clock;speed, distance, time >speed;rates of change >avggrad;clocks, dials and timetables >interval;perimeter and area of plane shapes >circlearea;trapezium and parallelogram >triarea;cones, spheres, pyramids, frustums >solidsvol;cuboids, cylinders, prisms >cylinder;arc length and sector area >arc
+egcse|45|Trigonometry|Pythagoras >pyth;sine, cosine, tangent >trigratio;elevation and depression >elevation;trigonometric graphs >trigraph;trigonometric equations 0 to 360 >trigeq;obtuse angles >trigquad;sine and cosine rules, area formula >sinecos;three dimensions >trig3d
+egcse|45|Bearings|draw and interpret three-figure bearings >bearing;bearing problems and scale drawings >bearing
+egcse|45|Graphs in practical situations|conversion and distance-time graphs >travel;speed-time graphs: acceleration and distance >speedtime
+egcse|45|Vectors|column vectors, add, subtract, scalar multiple >vector;magnitude >vector;position vectors, parallel and collinear >vectorgeo
+egcse|45|Algebraic representation and formulae|letters and substitution >substitute;change the subject >subject;construct expressions and equations >algebra;expand brackets >expand;simplify expressions >algebra;factorise >factorise;simplify algebraic fractions >algfrac
+egcse|45|Coordinates, graphs and functions|domain, range and function notation >fnotation;inverse and composite functions >inverse;plot points >plot;gradient and y = mx + c >lineq;equation of a line >lineeq2;parallel and perpendicular >perp;length and mid-point >distance;gradients of curves by tangents >avggrad;sketch quadratic graphs >parabola;cubic, reciprocal and exponential graphs >hyperbola;solve equations graphically >graphsolve
+egcse|45|Differentiation|derived function of ax^n >deriv;gradients and turning points >optimise;maximum or minimum >optimise
+egcse|45|Equations and inequalities|linear and fractional equations >linear;graphical solution >graphsolve;linear and double inequalities >inequality;simultaneous linear equations >simul;linear with quadratic >simulquad;quadratic equations: factorise, square, formula >quadratic;form equations from words >sentence;fractional equations with algebraic denominators >fraceq
+egcse|45|Matrices|order of a matrix, add and multiply >matrix;identity, zero, equality >matrix;determinant and inverse >inverse2;simultaneous equations by matrices >inverse2
+egcse|45|Linear programming|inequalities on a number line and in two variables >region;regions and optimisation >linprog
+egcse|45|Statistics|collect and tabulate data >tally;compare data, limits of conclusions >bias;mean, median, mode, range >mean;bar charts, pictograms, stem-and-leaf >stemleaf;pie charts >pie;histograms with equal and unequal widths >histogram;scatter diagrams and correlation >scatter;grouped mean and modal class >groupmean;cumulative frequency, quartiles, percentiles >ogive
+egcse|45|Probability|terms, scale 0 to 1, single events >probsingle;complement >probsingle;relative frequency >relfreq;possibility diagrams >outcomes;and, or, tree and Venn diagrams >tree;dependent events >independent
+igcse|ig|1 Number|natural numbers, integers, primes, squares, cubes, factors, multiples, rational, irrational, reciprocals >realnums;HCF, LCM, prime factors >hcf;sets and Venn diagrams >venn;three sets >venn3;powers and roots >roots;fractions, decimals, percentages, recurring decimals >recurring;ordering and inequality symbols >decimals;four operations and order >order;indices >indexneg;fractional indices >indexfrac;standard form >sciform;estimation and rounding >sigfig;limits of accuracy >bounds;ratio and proportion >ratio;rates, density, pressure, speed >speed;percentages >percentchange;interest >growth;reverse percentages >reverse;calculator and display >mental;time, time zones >timezone;money and exchange >money;exponential growth and decay >decay;surds and rationalising >surds
+igcse|ig|2 Algebra and graphs|letters and substitution >substitute;simplify, expand >expand;factorise >factorise;complete the square >square;algebraic fractions >algfrac;indices in algebra >indexlaws;construct expressions >algebra;linear equations >linear;fractional equations >fraceq;simultaneous equations >simul;linear and non-linear >simulquad;quadratic equations >quadratic;change the subject >subject;inequalities >inequality;regions in two variables >region;sequences and nth term >nthquad;direct and inverse proportion >proportion;travel graphs and conversion graphs >travel;speed-time graphs >speedtime;tables and graphs of functions >plot;solve graphically >graphsolve;sketch linear, quadratic, cubic >cubic;reciprocal and exponential >hyperbola;gradients by tangents >avggrad;differentiation >deriv;turning points >optimise;functions, domain, range >fnotation;inverse and composite >inverse
+igcse|ig|3 Coordinate geometry|Cartesian coordinates >plot;straight-line graphs >lineq;gradient from two points >lineq;length and mid-point >distance;equation of a line >lineeq2;parallel lines >perp;perpendicular lines and bisectors >perp
+igcse|ig|4 Geometry|geometrical terms >lines;vocabulary of shapes and solids >solids;circle vocabulary >circleparts;measure and draw, construct triangles >construct;nets >nets;scale drawings >scale;bearings >bearing;similar shapes: length, area, volume >scalefx;similar triangles >similar;symmetry in two dimensions >linesym;symmetry of solids >solidsym;angle facts >parallel;polygon angles >polyangles;circle theorems >circle;chords and tangents >tangent
+igcse|ig|5 Mensuration|units and conversion >units;perimeter and area >triarea;circles, arcs, sectors >arc;surface area and volume >cylinder;pyramid, cone, sphere >solidsvol;compound shapes and parts >composite
+igcse|ig|6 Trigonometry|Pythagoras >pyth;right-angled triangles >trigratio;shortest distance, elevation and depression >elevation;exact values >trigspecial;graphs of sin, cos, tan >trigraph;trigonometric equations >trigeq;sine and cosine rules, area >sinecos;three dimensions >trig3d
+igcse|ig|7 Transformations and vectors|reflect, rotate, enlarge, translate >transform;negative and fractional scale factors >enlarge;column vectors >vector;magnitude >vector;vector geometry, parallel, collinear >vectorgeo
+igcse|ig|8 Probability|probability scale and notation >probsingle;relative and expected frequency >relfreq;combined events >tree;conditional probability >conditional
+igcse|ig|9 Statistics|classify and tabulate >tally;interpret, compare, restrictions on conclusions >bias;averages, quartiles, range, interquartile range >quartiles;grouped mean and modal class >groupmean;bar charts, pie, pictograms, stem-and-leaf >stemleaf;scatter diagrams and line of best fit >scatter;cumulative frequency >ogive;histograms and frequency density >histogram
