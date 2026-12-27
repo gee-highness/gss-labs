@@ -63,3 +63,6 @@ Other pages were found by web search and checked from the search summary only, u
 
 ## waste
 - Re-use, reduce, recycle, compost, pollution kinds: P CAPS; https://www.epa.gov/recycle. Local collection rules differ: the screen tells the adult to check.
+
+## watersoil
+- Water uses, saving, safe storage; soils and soil creatures: P CAPS; https://www.who.int/news-room/fact-sheets/detail/drinking-water ; https://www.fao.org/soils-portal
