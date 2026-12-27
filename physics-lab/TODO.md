@@ -27,3 +27,4 @@ No teacher has checked anything here.
 - [x] momentum: Momentum, impulse and collisions (9 exam questions)
 - [x] projectile: Up and down: vertical projectiles (5 exam questions)
 - [x] doppler: The Doppler effect (5 exam questions)
+- [x] internalr: Internal resistance (5 exam questions)
