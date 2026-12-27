@@ -40,3 +40,4 @@ No teacher has checked anything here.
 - [x] magnets: Magnets and the Earth’s field (10 exam questions)
 - [x] emfield: The field around a current (5 exam questions)
 - [x] nucleus: Inside the atom and radiation (7 exam questions)
+- [x] halflife: Half-life (5 exam questions)
