@@ -1,0 +1,2 @@
+export default { cases: [[{}, 'rms value'], [{ mode: 'generator with a split ring (DC)' }, 'one way'], [{ mode: 'motor', I: 0 }, 'No current'], [{ N: 1, B: 2, A: 0.517, hz: 50 }, '229.7 V']],
+  a: [{ s: 'movement energy to electrical energy' }, { s: 'split-ring commutator' }, 50, { s: 'electrical energy to movement energy' }, { s: 'increase the current' }, { s: 'left-hand rule' }, Math.round(325 / Math.SQRT2), 230 * 4, { s: 'transformers can change its voltage' }], cp: [null, null] };

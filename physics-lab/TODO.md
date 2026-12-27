@@ -29,3 +29,4 @@ No teacher has checked anything here.
 - [x] doppler: The Doppler effect (5 exam questions)
 - [x] internalr: Internal resistance (5 exam questions)
 - [x] induction: Making a voltage with a magnet (6 exam questions)
+- [x] motorgen: Motors and generators (9 exam questions)
