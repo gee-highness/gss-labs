@@ -22,3 +22,4 @@ No teacher has checked anything here.
 - [x] workpower: Work, energy and power (10 exam questions)
 - [x] ohm: Current, voltage and resistance (11 exam questions)
 - [x] circuits: Series and parallel circuits (9 exam questions)
+- [x] homepower: Electricity at home (10 exam questions)
