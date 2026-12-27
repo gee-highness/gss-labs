@@ -11,10 +11,10 @@ No teacher has checked anything here.
 
 ## Open: could be built
 
-- [ ] Windows, macOS, Linux and Android installers (only the web app and offline zip exist).
-- [ ] Core and Extended are split by skill in EGCSE and IGCSE papers, not question by question.
+- [ ] Release installers: `.github/workflows/math-release.yml` builds them; a tag `math-v*` publishes them. The Linux app was run here; the others have not been run on a device.
+- [ ] A teacher confirms which exam questions are Core and which Extended (`ui/papers.js`).
 - [ ] Practice papers draw from a small bank: the same paper is the same every time.
-- [ ] Learners answer on paper and mark themselves; typed answers are not marked.
+- [ ] Typed answers are marked only for numbers, simple algebra and short words; the rest is self-marked.
 - [ ] No drag-on-drawing interaction and no drawing of constructions; labs use number fields and choices.
 
 ## Built labs
