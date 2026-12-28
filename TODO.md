@@ -8,8 +8,9 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Tasks 2, 3, 4, 11: update crate `crates/lab-update` (31 tests)
 - [x] Task 5a: shell crate `shared/lab-shell` and the two-subject test app (`node scripts/test_shell.mjs`, Linux). Share uses a Save window; the phone share menu and opening a file on macOS or Android are not done.
 - [ ] Task 5b: wire into Genome Lab (waits for the content session)
-- [ ] Task 6: screens (waits for the owner to approve the mock-up)
-- [x] Task 14 (shell side): class server and `class_fetch`, tested over this computer only, never between two devices; screens come with Task 6
+- [~] Task 6: screens written in `shared/ui/` and the review page in `tools/review/` (mock-up approved 28 December; `node scripts/test_updates_ui.cjs`, pretend app underneath). To do: copy into the five labs, report has the update number, sentence keys (Task 12).
+- [~] Android share menu (`shared/lab-share`): written, not run on a phone.
+- [x] Task 14 (shell side): class server and `class_fetch`, tested over this computer only, never between two devices
 - [ ] Tasks 7, 9, 12, 13: other labs, sign-off, text apart from code, fixes
 - [x] Task 8: build, sign, publish (workflows written; never run: they need the owner keys and Vercel)
 - [~] Task 10: `docs/UPDATES.md` written; privacy, changelogs and final review to do

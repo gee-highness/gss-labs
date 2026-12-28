@@ -198,7 +198,7 @@ macro_rules! handler {
             $crate::cmd::update_status, $crate::cmd::update_check, $crate::cmd::update_apply, $crate::cmd::update_cancel,
             $crate::cmd::update_reload, $crate::cmd::update_confirm, $crate::cmd::update_undo, $crate::cmd::update_export,
             $crate::cmd::update_preview, $crate::cmd::update_import, $crate::cmd::update_opened, $crate::cmd::free_space_ok,
-            $crate::cmd::app_check, $crate::cmd::app_download, $crate::cmd::class_start, $crate::cmd::class_stop, $crate::cmd::class_fetch,
+            $crate::cmd::app_check, $crate::cmd::app_download, $crate::cmd::class_start, $crate::cmd::class_stop, $crate::cmd::class_fetch, $crate::cmd::class_count, $crate::cmd::lab_info, $crate::cmd::file_send,
             $($own),*
         ]
     };

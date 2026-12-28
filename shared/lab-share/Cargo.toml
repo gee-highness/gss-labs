@@ -1,0 +1,16 @@
+[package]
+name = "lab-share"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Opens the Android share menu for one file"
+links = "lab-share"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2", default-features = false }
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"] }
+
+[workspace]
