@@ -11,7 +11,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 
 `homesafety` is now Sort it, not Crack the case: a question with a wrong pair could be read as saying that pair is safe.
 
-**Where this stands (28 December 2026):** Chemistry is played the way named here. Math has missions but most are not yet hands-on (see `TODO.md`). Each built row shows what the app asks.
+**Where this stands (28 December 2026):** Chemistry is played the way named here. So is Math. Each built row shows what the app asks.
 
 337 labs: Build it 44, Run a test 30, Turn and watch 90, Crack the case 29, Move the point 65, Sort it 35, Touch the picture 25, Tool 6, Next move 13.
 

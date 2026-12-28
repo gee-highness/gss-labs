@@ -14,9 +14,9 @@
   "places": 4,
   "openScreens": 1,
   "labs": 75,
-  "pictureFirst": 38,
+  "pictureFirst": 75,
   "touch": 73,
-  "missions": 2,
+  "missions": 75,
   "long": 0
  },
  "physics": {

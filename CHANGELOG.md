@@ -1,7 +1,8 @@
 # Changelog
 
 ## All five labs (unreleased)
-- Chemistry and Math labs have first missions, many still plain. Not checked by a teacher.
+- All 75 Math labs now have a hands-on mission or a next-move lesson, each with a picture. Not checked by a teacher.
+- Chemistry labs have missions. Not checked by a teacher.
 - All 52 Chemistry labs have a picture, and 38 are played on it by tapping. Winning keeps the finished picture and says what it showed.
 - Home offers a lab with a mission, with its goal as a question and a picture. Long labs are now three screens or less: later parts open when tapped.
 - Finished missions grow a garden under Me. "Days in a row" is now "days this week". Rewards can be made quiet.
