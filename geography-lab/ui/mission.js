@@ -24,7 +24,7 @@
   function apart(on) {
     const view = $('lab-view'), body = $('lab-body'), old = view.querySelector('.apart-open'); if (old) old.remove();
     view.classList.toggle('apart', on); if (!on) return;
-    for (const c of body.children) c.classList.toggle('keep', /safety/i.test(c.textContent));
+    for (const c of body.children) c.classList.toggle('keep', /safety|medical advice|real person/i.test(c.textContent));
     body.before(el('button', { type: 'button', class: 'apart-open', text: 'The lab below is a separate example. Show it', onclick: () => apart(false) }));
   }
   function draw(guess) {

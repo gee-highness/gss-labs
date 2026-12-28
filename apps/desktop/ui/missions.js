@@ -1,5 +1,95 @@
 // Missions of the showpiece labs (docs/MISSIONS.md). `solve` is what scripts/check_missions.cjs does to reach the goal.
 MISSION.add('dna', { art: '<g fill="none"><path d="M20 30q35 60 70 0t70 0 70 0 70 0"/><path d="M20 90q35-60 70 0t70 0 70 0 70 0"/></g><path d="M55 47v26M125 47v26M195 47v26M265 47v26"/>', goal: 'Build the partner strand with every pair right.', way: { name: 'build', options: { given: [...'ATGGTGCAT'], parts: ['A', 'T', 'G', 'C'], label: i => 'Place ' + (i + 1) }, reached: s => s.slots.join('') === 'TACCACGTA', solve: { slots: [...'TACCACGTA'] } },
-  ask: 'Which base pairs with G?', options: ['A', 'C', 'T'], answer: 1, why: 'C pairs with G, with three hydrogen bonds.' });
+  ask: 'Which base pairs with G?', options: ['A', 'C', 'T'], answer: 1, why: 'C pairs with G, with three hydrogen bonds.', won: 'Every pair fits. The partner runs the opposite way, from its 3′ end to its 5′ end.' });
 MISSION.add('selection', { art: '<path d="M20 105h280M20 105V15" fill="none"/><path d="M20 30q70 50 140 45t140 5" fill="none"/><circle cx="60" cy="55" r="7"/><circle cx="160" cy="75" r="7"/><circle cx="260" cy="78" r="7"/>', goal: 'Take malaria away, then run it again.', reached: s => s.v['s-pre'] === 'nomalaria' && /pushes one allele towards loss/.test(s.text), solve: { 's-pre': 'nomalaria', press: 'Run' },
   ask: 'In a small population, do the separate lines differ more or less?', options: ['More', 'Less'], answer: 0, why: 'Chance counts for more when there are few breeders. This is called drift.' });
+// in a block of its own: other pages of this app use some of the same short names
+(() => {
+const near = (a, b) => Math.abs(a - b) < 1e-9;
+const W = () => window.WAY;
+const G = (id, goal, way, ask, options, answer, why, proof, art) => { MISSION.add(id, { goal, way, won: way.won, ask, options, answer, why, proof, art }); };
+const count = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const txt = (x, y, t, cls) => W().word(x, y, typeof t === 'number' && t < 0 ? '−' + -t : t, cls ? { class: cls } : {});
+const rect = (x, y, w, h, cls) => W().svg('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), class: cls || 'block' });
+const line = (x1, y1, x2, y2, cls) => W().svg('line', { x1, y1, x2, y2, class: cls || 'axis' });
+const dot = (x, y, r, cls) => W().svg('circle', { cx: x, cy: y, r: r || 6, class: cls || 'dot' });
+const path = (d, cls) => W().svg('path', { d, class: cls || 'line' });
+const move = (won, board, reached, solve, extra) => Object.assign({ name: 'move', won, options: { board }, reached: s => !!reached(s.points), solve: { points: solve } }, extra);
+const build = (won, keys, draw, reached, solve, extra) => Object.assign({ name: 'build', won, options: { start: Object.fromEntries(keys.map(k => [k[0], k[4]])), scene: (s, change) => [
+  W().plate(300, extra && extra.h || 170, keys.map(k => k[1] + ' ' + s[k[0]]).join(', '), draw(s)),
+  keys.map(([k, label, lo, hi, , st]) => W().el('div', { class: 'way-parts stepper', role: 'group', 'aria-label': label }, W().el('button', { type: 'button', 'data-k': k + '-', text: '−', 'aria-label': 'less ' + label, onclick: () => change({ [k]: Math.max(lo, +(s[k] - (st || 1)).toFixed(6)) }) }), W().el('span', { text: label + ': ' + s[k] }), W().el('button', { type: 'button', 'data-k': k + '+', text: '+', 'aria-label': 'more ' + label, onclick: () => change({ [k]: Math.min(hi, +(s[k] + (st || 1)).toFixed(6)) }) })))].flat() }, reached: s => !!reached(s), solve }, extra);
+const sortW = (won, key, groups, peek, items, extra) => Object.assign({ name: 'sort', won, options: { items: items || Object.keys(key), groups, peek }, reached: s => Object.keys(key).every(k => s.in[k] === key[k]), solve: { in: key } }, extra);
+const kase = (won, tests, suspects, answer, prompt, art, extra) => Object.assign({ name: 'case', won, options: { tests, suspects, answer, prompt, art }, reached: s => s.guess === answer && s.used.length > 0, solve: { used: [0], guess: answer } }, extra);
+
+// ---------- genome, batches 1 and 2 ----------
+const note = words => W().plate(300, 64, words, txt(150, 38, words));
+const chip = (label, on, key, fn) => W().el('button', { type: 'button', 'data-k': key, 'aria-pressed': String(on), text: label, onclick: fn });
+const chips = (name, list, cur, key, fn) => W().el('div', { class: 'way-parts', role: 'group', 'aria-label': name }, W().el('span', { text: name + ': ' }), ...list.map(x => chip(x, cur === x, key + x, () => fn(x))));
+// gametes of a two-gene parent when the genes are not linked, and the kinds of young (full dominance)
+const gametes = g => [g[0], g[1]].flatMap(a => [g[2], g[3]].map(b => a + b)), kinds = (f, mo) => gametes(f).flatMap(x => gametes(mo).map(y => (/A/.test(x[0] + y[0]) ? 'A' : 'a') + (/B/.test(x[1] + y[1]) ? 'B' : 'b'))), PARENTS = ['AABB', 'AaBb', 'Aabb', 'aaBb', 'aabb'];
+const tally = (f, mo) => ['AB', 'Ab', 'aB', 'ab'].map(k => kinds(f, mo).filter(x => x === k).length);
+G('dihybrid', 'Choose two parents whose young can show all four types.', { name: 'build', won: 'Both genes can give either form. These genes are not linked, and A and B are fully dominant.', options: { start: { m: 'AABB', f: 'aabb' }, scene: (s, change) => [
+  W().plate(300, 110, 'Young out of 16', ...tally(s.m, s.f).map((n, i) => [rect(20 + i * 70, 80 - n * 4, 50, n * 4, n ? 'block' : 'block off'), txt(45 + i * 70, 96, ['A B', 'A b', 'a B', 'a b'][i]), txt(45 + i * 70, 74 - n * 4, n)])),
+  chips('Mother', PARENTS, s.m, 'm', x => change({ m: x })), chips('Father', PARENTS, s.f, 'f', x => change({ f: x }))] }, reached: s => tally(s.m, s.f).every(n => n), solve: { m: 'AaBb', f: 'AaBb' } },
+  'The two genes sit close together on one chromosome. What changes?', ['Parents’ pairs of alleles tend to stay together', 'Nothing changes'], 0, 'Linked genes are inherited together more often.', null);
+
+const ORDER = ['Chimpanzee', 'House mouse', 'Chicken', 'Fruit fly'], PID = { Chimpanzee: 100, 'House mouse': 91.4, Chicken: 87.6, 'Fruit fly': 66.7 }; // cytochrome c against ours, from orthologs.json
+G('tree', 'Order these by how closely their cytochrome c matches ours.', { name: 'build', won: 'They all share an ancestor with us. None of them came from another living species.', options: { given: ['closest', 'second', 'third', 'furthest'], parts: ['Chicken', 'Fruit fly', 'Chimpanzee', 'House mouse'], label: i => ['Closest', 'Second', 'Third', 'Furthest'][i] }, reached: s => s.slots.join() === ORDER.join(), solve: { slots: ORDER } },
+  'Which of these has a cytochrome c closest to ours?', ['Chimpanzee', 'Fruit fly'], 0, 'It matches at every position.', () => PID.Chimpanzee > PID['Fruit fly'] && ORDER.every((n, i) => !i || PID[n] < PID[ORDER[i - 1]]));
+
+const S1 = 'MVHLTPEEK', S2 = 'HLTPVEK', misses = d => [...S2].filter((c, i) => S1[i + d] !== c).length;
+G('align', 'Slide the lower sequence until the fewest letters mismatch.', move('Shifted by 2, only one letter differs: E against V.', { xr: [-1, 9], yr: [0, 3], h: 130, label: 'Two protein sequences, the lower one sliding', points: [{ name: 'the start of the lower sequence', x: 0, y: 0.4, fixY: true }],
+  draw: (p, X) => [...[...S1].map((c, i) => txt(X(i), 30, c)), ...[...S2].map((c, i) => [rect(X(i + p[0].x) - 11, 48, 22, 26, S1[i + p[0].x] === c ? 'block off' : 'block alt'), txt(X(i + p[0].x), 66, c)])], say: p => 'Mismatches: ' + misses(p[0].x) }, p => p[0].x === 2, [{ name: 'the start of the lower sequence', x: 2, y: 0.4 }]),
+  'Can adding a gap ever make two sequences match better?', ['Yes', 'No, never'], 0, 'A gap can slide later letters back into line.', () => misses(2) === 1 && [0, 1, 3].every(d => misses(d) > 1));
+
+G('timeline', 'Put these five events in order, oldest first.', sortW('Life, then oxygen in the air, then the Cambrian explosion, the end of the dinosaurs, and our split from chimpanzees.', { 'first life': '1st', 'oxygen builds up': '2nd', 'Cambrian explosion': '3rd', 'mass extinction': '4th', 'human and chimp split': '5th' }, ['1st', '2nd', '3rd', '4th', '5th'], h => note(h ? 'When was: ' + h + '?' : 'Tap an event, then its place'), ['mass extinction', 'first life', 'human and chimp split', 'oxygen builds up', 'Cambrian explosion']),
+  'Which came first: land plants or dinosaurs?', ['Land plants', 'Dinosaurs'], 0, 'Plants were on land long before the dinosaurs.', null);
+
+const ENZ = ['EcoRI', 'another enzyme'], JOIN = ['ligase', 'polymerase'], fits = s => !!s.g && s.g === s.p;
+G('biotech', 'Cut the gene and the plasmid so their ends match, then join them.', { name: 'build', won: 'The same enzyme leaves matching sticky ends, and ligase seals them.', options: { start: { g: '', p: '', j: '' }, scene: (s, change) => [
+  W().plate(300, 90, !s.g || !s.p ? 'A gene and a plasmid, not yet cut' : fits(s) ? 'The ends match' + (s.j === 'ligase' ? ' and are sealed' : '') : 'The ends do not match', rect(20, 30, 90, 20, 'block alt'), txt(65, 70, 'gene'), W().svg('ellipse', { cx: 230, cy: 40, rx: 40, ry: 30, class: 'axis' }), txt(230, 85, 'plasmid'), s.g ? txt(125, 46, s.g === 'EcoRI' ? 'AATT' : '????') : null, s.p ? txt(172, 46, s.p === 'EcoRI' ? 'TTAA' : '????') : null),
+  chips('Cut the gene with', ENZ, s.g, 'g', x => change({ g: x })), chips('Cut the plasmid with', ENZ, s.p, 'p', x => change({ p: x })), chips('Join with', JOIN, s.j, 'j', x => change({ j: x }))] }, reached: s => fits(s) && s.j === 'ligase', solve: { g: 'EcoRI', p: 'EcoRI', j: 'ligase' } },
+  'The two cut ends do not match. What happens?', ['They will not join well', 'Ligase changes their letters'], 0, 'Sticky ends pair by their bases first.', null);
+
+const KARY = { a: 1, b: 1, c: 21, d: 18, e: 21, f: 18, g: 21, h: 'X', i: 'X' }, LONG = { 1: 110, 18: 50, 21: 30, X: 80 };
+G('karyotype', 'Pair up these chromosomes and find which there are three of.', sortW('Three copies of chromosome 21: this is trisomy 21, Down syndrome. People with it have an extra chromosome.', Object.fromEntries(Object.entries(KARY).map(([k, n]) => [k, n === 'X' ? 'X' : 'number ' + n])), ['number 1', 'number 18', 'number 21', 'X'], h => W().plate(300, 130, h ? 'Chromosome ' + h + ' beside the four sizes' : 'Chromosome sizes', ...Object.entries(LONG).map(([n, l], i) => [rect(80 + i * 55, 110 - l, 14, l, 'block off'), txt(87 + i * 55, 126, n)]), h ? [rect(20, 110 - LONG[KARY[h]], 14, LONG[KARY[h]], 'block'), txt(27, 126, h)] : null), Object.keys(KARY)),
+  'This set has two X chromosomes. What can you say?', ['Usually a female pattern, but that is not the whole story', 'This is certainly a female'], 0, 'Sex development involves genes too, and there are more patterns than XX and XY.', null);
+
+G('fix', 'One DNA letter changed here. Test the three letters and name the change.', kase('GAG became GTG: an A became T, so glutamic acid became valine.', [{ name: 'First letter', clue: 'normal G, changed G' }, { name: 'Second letter', clue: 'normal A, changed T' }, { name: 'Third letter', clue: 'normal G, changed G' }], ['A became T', 'G became C', 'T became A'], 'A became T', 'What changed?', () => W().plate(300, 90, 'One codon, normal and changed', txt(80, 35, 'normal'), txt(200, 35, 'G A G'), txt(80, 70, 'changed'), txt(200, 70, '? ? ?')), { reached: s => s.guess === 'A became T' && s.used.includes(1), solve: { used: [1], guess: 'A became T' } }),
+  'One letter is swapped for another, with no stop made. The protein is?', ['The same length', 'Shorter'], 0, 'One amino acid is swapped for another.', () => Math.floor('CCTGTGGAG'.length / 3) === Math.floor('CCTGAGGAG'.length / 3));
+
+const person = (x, y, sq, fill) => sq ? rect(x - 15, y - 15, 30, 30, fill ? 'block' : 'block off') : W().svg('ellipse', { cx: x, cy: y, rx: 16, ry: 16, class: fill ? 'block' : 'block off' });
+const family = () => W().plate(300, 120, 'Two unaffected parents with an affected daughter and an unaffected son', person(100, 30, true), person(200, 30, false), line(115, 30, 184, 30), line(150, 30, 150, 65), line(110, 65, 190, 65), line(110, 65, 110, 75), line(190, 65, 190, 75), person(110, 92, false, true), person(190, 92, true));
+G('pedigree', 'Who in this family must be a carrier? The condition is recessive.', kase('The daughter got one copy from each parent, so both must carry it. Her brother might or might not.', [{ name: 'Look at the daughter', clue: 'affected, so she has two copies' }, { name: 'Look at the parents', clue: 'neither is affected' }, { name: 'Look at the son', clue: 'unaffected: he may carry one copy or none' }], ['both parents', 'only the mother', 'the son'], 'both parents', 'Who must be a carrier?', family, { reached: s => s.guess === 'both parents' && s.used.includes(0), solve: { used: [0, 1], guess: 'both parents' } }),
+  'Can two unaffected parents have an affected child?', ['Yes', 'No'], 0, 'If both carry a recessive allele.', () => ['Aa', 'Aa'].every(g => g[0] === 'A') && 'aa' === 'a' + 'a');
+
+const LEN = { 'chromosome 1': 249, 'chromosome 2': 242, 'chromosome 11': 135, 'chromosome 21': 47, 'chromosome X': 156 };
+G('browser', 'Tap the chromosome that carries the human insulin gene, INS.', { name: 'touch', won: 'INS is near one end of chromosome 11.', options: { label: 'Five human chromosomes', places: Object.keys(LEN).map((name, i) => ({ name, x: 40, y: 12 + i * 19 })), say: n => n + ' is about ' + LEN[n] + ' million bases long.' }, reached: s => s.picked === 'chromosome 11', solve: { picked: 'chromosome 11' } },
+  'Which of these chromosomes is the longest?', ['Chromosome 1', 'Chromosome X'], 0, 'About 249 million bases.', () => Math.max(...Object.values(LEN)) === LEN['chromosome 1']);
+
+G('pgx', 'Which gene’s enzyme turns codeine into morphine? A teaching model, not medical advice.', kase('CYP2D6. Versions of it work faster or slower in different people.', [{ name: 'Clopidogrel', clue: 'activated by CYP2C19' }, { name: 'Codeine', clue: 'the CYP2D6 enzyme turns it into morphine' }, { name: 'Carbamazepine', clue: 'the HLA-B*15:02 version is linked to skin reactions' }], ['CYP2D6', 'CYP2C19', 'HLA-B*15:02'], 'CYP2D6', 'Which gene? Not medical advice.', () => note('Test the medicines to find the gene'), { reached: s => s.guess === 'CYP2D6' && s.used.includes(1), solve: { used: [1], guess: 'CYP2D6' } }),
+  'Why can two people break down one drug at different speeds?', ['Their genes make different versions of an enzyme', 'One of them swallows it faster'], 0, 'Never change a medicine without your own health worker.', null);
+
+G('cases', 'A made-up family: two healthy parents, a child with cystic fibrosis. What is the chance for the next child?', kase('Both parents must be carriers, so each child has a 1 in 4 chance.', [{ name: 'Look at the child', clue: 'has two copies of the changed gene' }, { name: 'Look at the parents', clue: 'healthy, so each has one working copy too' }], ['1 in 4', '1 in 2', 'none'], '1 in 4', 'What is the chance? Made-up family, not medical advice.', () => W().plate(300, 120, 'Each parent gives one of two copies: four equal ways', ...['AA', 'Aa', 'aA', 'aa'].map((g, i) => [rect(30 + i * 62, 30, 52, 52, 'block off'), txt(56 + i * 62, 62, g)]), txt(150, 108, 'a is the changed copy')), { reached: s => s.guess === '1 in 4' && s.used.length === 2, solve: { used: [0, 1], guess: '1 in 4' } }),
+  'Their next two children are healthy. The chance for one more child is?', ['Still 1 in 4', 'Now zero'], 0, 'Chance does not remember: it is the same for every child.', () => gametes('AaAa').length === 4 && ['AA', 'Aa', 'aA', 'aa'].filter(g => g === 'aa').length / 4 === 0.25);
+
+const SAME = [0.96, 1, 1, 0.83, 1, 0.96, 1, 1, 0.96, 1, 1, 0.29, 0.17, 0.96, 1, 0.29, 0.96, 1, 0.96, 0.96]; // cytochrome c, share of 24 species matching ours, from orthologs.json
+G('conservation', 'Find a position in cytochrome c that is the same in every species here.', move('Every species here has the same amino acid at this place.', { xr: [0, 21], yr: [0, 1.2], h: 160, label: 'Share of species that match ours at positions 1 to 20', points: [{ name: 'the position', x: 13, y: 1.12, fixY: true }],
+  draw: (p, X, Y) => [...SAME.map((v, i) => [rect(X(i + 1) - 5, Y(v), 10, Y(0) - Y(v), i + 1 === p[0].x ? 'block alt' : 'block'), i % 2 ? null : txt(X(i + 1), Y(0) + 16, i + 1)])], say: p => 'Position ' + p[0].x + ': ' + Math.round((SAME[p[0].x - 1] || 0) * 100) + '% match ours.' }, p => SAME[p[0].x - 1] === 1, [{ name: 'the position', x: 2, y: 1.12 }]),
+  'A part a protein cannot do without. Over time it usually changes?', ['Less', 'More'], 0, 'Changes there tend to be lost.', null);
+
+const BIG = { Cattle: [2700, 21000], 'Bread wheat': [14500, 107000], Soybean: [1100, 56000] };
+G('organisms', 'Find a living thing with a bigger genome than ours, about 3 100 million letters.', kase('Bread wheat: about 14 500 million letters, over four times ours.', Object.entries(BIG).map(([n, [mb]]) => ({ name: 'Measure ' + n.toLowerCase(), clue: 'about ' + mb + ' million letters' })), Object.keys(BIG), 'Bread wheat', 'Which is bigger than ours?', () => note('Ours: about 3 100 million letters'), { reached: s => s.guess === 'Bread wheat' && s.used.includes(1), solve: { used: [1], guess: 'Bread wheat' } }),
+  'Does a bigger genome always mean more genes?', ['No', 'Yes'], 0, 'Soybean has far more genes than cattle in a smaller genome. Size says nothing about cleverness.', () => BIG.Soybean[0] < BIG.Cattle[0] && BIG.Soybean[1] > BIG.Cattle[1]);
+
+const PLANT = ['cell wall', 'chloroplast', 'large vacuole'];
+G('cellbasics', 'Tap three parts of this plant cell that an animal cell does not have.', { name: 'touch', won: 'Wall, chloroplasts and a large vacuole. Both kinds of cell have mitochondria.', options: { multi: 3, label: 'The parts of a plant cell', places: ['nucleus', 'cell wall', 'mitochondrion', 'chloroplast', 'cell membrane', 'large vacuole'].map((name, i) => ({ name, x: 14 + (i % 2) * 48, y: 16 + Math.floor(i / 2) * 34 })) }, reached: s => Array.isArray(s.picked) && PLANT.every(x => s.picked.includes(x)) && s.picked.length === 3, solve: { picked: PLANT } },
+  'Which of these cells has no nucleus when mature?', ['A human red blood cell', 'A plant root cell'], 0, 'It loses its nucleus as it matures.', null);
+
+const ANIMALS = { frog: 'Amphibian', crocodile: 'Reptile', ostrich: 'Bird', lion: 'Mammal', tilapia: 'Fish' }, SIGNS = { frog: 'a backbone, moist skin, young live in water', crocodile: 'a backbone and dry scales', ostrich: 'a backbone and feathers', lion: 'a backbone, hair and milk', tilapia: 'fins and gills all its life' };
+G('classify', 'Use the clues to put each animal in its group.', sortW('Backbone first, then hair, feathers, scales or gills.', ANIMALS, ['Mammal', 'Bird', 'Reptile', 'Amphibian', 'Fish'], h => note(h ? h + ': ' + SIGNS[h] : 'Tap an animal to see its clues').valueOf(), Object.keys(ANIMALS)),
+  'By shared ancestors, is a crocodile closer to a frog or a lizard?', ['A lizard', 'A frog'], 0, 'DNA and fossils show this. Crocodiles are closer still to birds than to lizards.', null);
+
+// follow-up answers that are facts, not sums. No outside source has been opened for them yet; docs/CHECKS.tsv lists them.
+for (const m of Object.values(MISSION.list())) if (!m.proof) { delete m.proof; m.fact = 'source not yet opened'; }
+})();

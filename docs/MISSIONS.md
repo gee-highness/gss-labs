@@ -22,31 +22,31 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `dna` | Build it | Build the partner strand with every pair right | Which base pairs with G? |
 | `meiosis` | Run a test | Make a gamete with one chromosome too many | Will more cells give the same share of mistakes? |
 | `variation` | Turn and watch | Turn a bell-shaped spread into just a few separate groups | Will adding genes make the groups clearer or blend them? |
-| `pedigree` | Crack the case | Work out who must be a carrier | Can two unaffected parents have an affected child? |
+| `pedigree` | Crack the case | Who in this family must be a carrier? The condition is recessive | Can two unaffected parents have an affected child? |
 | `hw` | Run a test | Set counts that match the balanced pattern exactly | Will too few Aa people pass the test? |
-| `dihybrid` | Build it | Choose parents whose young show all four types | What changes when the genes sit close together? |
+| `dihybrid` | Build it | Choose two parents whose young can show all four types | The two genes sit close together on one chromosome. What changes? |
 | `selection` | Run a test | Take malaria away, then run it again | In a small population, do the separate lines differ more or less? |
 | `drift` | Run a test | Lose an allele by luck alone | Which loses alleles faster: 10 people or 1000? |
 | `course` | Run a test | Clear every microbe | What happens if treatment stops early? |
 | `breeding` | Run a test | Raise the average as far as you can in 15 generations | Does choosing fewer parents speed up change? |
-| `tree` | Build it | Place the species on the tree, then check | Which species' protein is closest to ours? |
-| `align` | Move the point | Line two sequences up with the fewest mismatches | Will a gap make the match better or worse? |
+| `tree` | Build it | Order these by how closely their cytochrome c matches ours | Which of these has a cytochrome c closest to ours? |
+| `align` | Move the point | Slide the lower sequence until the fewest letters mismatch | Can adding a gap ever make two sequences match better? |
 | `gel` | Run a test | Cut the DNA into exactly three pieces | Which piece travels furthest? |
 | `enzyme` | Turn and watch | Find the fastest temperature and pH | What happens at 80 °C? |
 | `lac` | Turn and watch | Switch the gene fully on | Will it switch on with both sugars present? |
 | `zoom` | Turn and watch | Stop at the size of one cell | Which is bigger: a virus or a ribosome? |
-| `timeline` | Sort it | Put five events in the right order | Which came first: land plants or dinosaurs? |
-| `biotech` | Build it | Cut a gene and join it into the plasmid | What if the two ends do not match? |
-| `karyotype` | Sort it | Pair up the chromosomes and find the extra one | Is this set from a typical male or female? |
-| `fix` | Crack the case | Find the one letter that changed | Will the changed protein be longer, shorter or the same length? |
-| `browser` | Touch the picture | Find the insulin gene on its chromosome | Which chromosome is the longest? |
-| `pgx` | Crack the case | Match each gene to the job its protein does | Why can two people break down one drug at different speeds? |
-| `cases` | Crack the case | Solve a family's case from the clues | What is the chance for the next child? |
+| `timeline` | Sort it | Put these five events in order, oldest first | Which came first: land plants or dinosaurs? |
+| `biotech` | Build it | Cut the gene and the plasmid so their ends match, then join them | The two cut ends do not match. What happens? |
+| `karyotype` | Sort it | Pair up these chromosomes and find which there are three of | This set has two X chromosomes. What can you say? |
+| `fix` | Crack the case | One DNA letter changed here. Test the three letters and name the change | One letter is swapped for another, with no stop made. The protein is? |
+| `browser` | Touch the picture | Tap the chromosome that carries the human insulin gene, INS | Which of these chromosomes is the longest? |
+| `pgx` | Crack the case | Which gene’s enzyme turns codeine into morphine? A teaching model, not medical advice | Why can two people break down one drug at different speeds? |
+| `cases` | Crack the case | A made-up family: two healthy parents, a child with cystic fibrosis. What is the chance for the next child? | Their next two children are healthy. The chance for one more child is? |
 | `smallgenomes` | Move the point | Find a named gene in a small genome | Which has more genes: a virus or a bacterium? |
-| `conservation` | Move the point | Find a position that is the same in every species | Will an important part change more or less? |
+| `conservation` | Move the point | Find a position in cytochrome c that is the same in every species here | A part a protein cannot do without. Over time it usually changes? |
 | `cellmodel` | Turn and watch | Bring the cell back to its healthy state | Will one working copy be enough? |
 | `whereexpressed` | Touch the picture | Find the tissue that uses each gene most | Where will the insulin gene be switched on? |
-| `organisms` | Crack the case | Find a living thing with a bigger genome than ours | Does a bigger genome always mean more genes? |
+| `organisms` | Crack the case | Find a living thing with a bigger genome than ours, about 3 100 million letters | Does a bigger genome always mean more genes? |
 | `region` | Touch the picture | Search a stretch of chromosome 11 and find HBB | Will a longer stretch hold more genes? |
 | `popscenarios` | Run a test | Make the dark moths take over | Will the same thing happen twice with new luck? |
 | `medconcepts` | Crack the case | Match each idea to its example | Which idea explains this story? |
@@ -58,8 +58,8 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `transpiration` | Turn and watch | Make the bubble move fastest | Will wind speed it up or slow it down? |
 | `diet` | Build it | Build a day that meets every need | Which nutrient is missing from this plate? |
 | `respiration` | Turn and watch | Push the runner until lactic acid builds up | When will breathing return to normal? |
-| `cellbasics` | Touch the picture | Find three parts an animal cell does not have | Which cell has no nucleus? |
-| `classify` | Sort it | Use the key to name the mystery animal | Is a crocodile closer to a frog or a lizard? |
+| `cellbasics` | Touch the picture | Tap three parts of this plant cell that an animal cell does not have | Which of these cells has no nucleus when mature? |
+| `classify` | Sort it | Use the clues to put each animal in its group | By shared ancestors, is a crocodile closer to a frog or a lizard? |
 | `heart` | Turn and watch | Pump 10 litres in one minute | Which side has the thicker wall? |
 | `kidney` | Turn and watch | Make the urine as dark as possible | What happens after a long hot run? |
 | `control` | Turn and watch | Bring blood sugar back to normal after a meal | Which hormone will rise first? |

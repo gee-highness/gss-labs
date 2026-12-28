@@ -10,8 +10,18 @@ import vm from 'node:vm';
 export const hash = s => createHash('sha256').update(s).digest('hex').slice(0, 10);
 const worked = want => want !== null && want !== undefined && want.s === undefined;
 
+// a mission's follow-up answer that is a fact, not a sum, needs a source like any other claim
+function withFacts(dir, out) {
+  const missions = [join(dir, 'ui/missions.js'), join(dir, 'apps/desktop/ui/missions.js')].find(existsSync) || '';
+  if (existsSync(missions)) {
+    const all = {}, stub = new Proxy({}, { get: () => () => ({}) });
+    vm.runInNewContext(readFileSync(missions, 'utf8'), { window: { WAY: stub }, WAY: stub, WORDS: {}, MISSION: { add: (id, m) => { all[id] = m; }, list: () => all } });
+    for (const [id, m] of Object.entries(all)) if (m.fact) out.set(`fact:${id}:${hash(m.ask + '|' + m.options[m.answer])}`, { lab: id, kind: 'mission follow-up', text: m.ask, answer: m.options[m.answer], recalculated: false });
+  }
+  return out;
+}
 export async function itemsOf(dir) {
-  if (existsSync(join(dir, 'scripts/items.mjs'))) return (await import(pathToFileURL(join(dir, 'scripts/items.mjs')))).items(hash);
+  if (existsSync(join(dir, 'scripts/items.mjs'))) return withFacts(dir, await (await import(pathToFileURL(join(dir, 'scripts/items.mjs')))).items(hash));
   const { CL, ML, PL } = await import(pathToFileURL(join(dir, 'scripts/load.mjs')));
   const K = CL || ML || PL, out = new Map();
   const add = (id, lab, kind, text, answer = '', recalculated = false) => out.set(id, { lab, kind, text, answer, recalculated });
@@ -29,12 +39,6 @@ export async function itemsOf(dir) {
   // screens of the youngest level (explorers)
   const sets = join(dir, 'ui/explorers/sets.js');
   if (existsSync(sets)) { const win = {}; win.window = win; win.XLAB = (id, title, pic, list) => { for (const [k, name, , screens] of list) for (const s of screens) add(`x:${id}.${k}:${hash(JSON.stringify(s))}`, `${title}: ${name}`, 'ages 5 to 9', `${s[1]} Grown-up: ${s[2]} Choices: ${(s[4] || []).join(', ')}`, s[5] || ''); }; vm.runInNewContext(expand(readFileSync(sets, 'utf8')), win); }
-  // answers to a mission's follow-up that are facts, not sums: they need a source like any other claim
-  const missions = join(dir, 'ui/missions.js');
-  if (existsSync(missions)) {
-    const all = {}, stub = new Proxy({}, { get: () => () => ({}) });
-    vm.runInNewContext(readFileSync(missions, 'utf8'), { window: { WAY: stub }, WAY: stub, WORDS: {}, MISSION: { add: (id, m) => { all[id] = m; }, list: () => all } });
-    for (const [id, m] of Object.entries(all)) if (m.fact) add(`fact:${id}:${hash(m.ask + '|' + m.options[m.answer])}`, id, 'mission follow-up', m.ask, m.options[m.answer]);
-  }
+  withFacts(dir, out);
   return out;
 }
