@@ -2,6 +2,7 @@
 
 ## All five labs (unreleased)
 - A goal is judged only when a dragged point or slider is let go, so passing over the answer no longer wins.
+- Seventeen Geography labs have something to do with a picture, using the app’s own maps and figures. Not checked by a teacher.
 - All 78 planned Genome lessons have something to do before reading. Not checked by a teacher.
 - All 55 Physics labs now have something to do, with a picture. Not checked by a teacher.
 - The lemon-cell lab now warns never to put a real cell in backwards.

@@ -44,7 +44,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `cases` | Crack the case | A made-up family: two healthy parents, a child with cystic fibrosis. What is the chance for the next child? | Their next two children are healthy. The chance for one more child is? |
 | `smallgenomes` | Move the point | Find the spike gene, S. It starts near letter 21 600 | Which has more genes: this virus or the bacterium E. coli? |
 | `conservation` | Move the point | Find a position in cytochrome c that is the same in every species here | A part a protein cannot do without. Over time it usually changes? |
-| `cellmodel` | Turn and watch | Give the cell just enough working copies of a gene whose condition is recessive to stay healthy | Both parents carry one non-working copy. The chance a child has no working copy? |
+| `cellmodel` | Turn and watch | This condition is recessive. Give the cell just enough working copies to stay healthy | Both parents carry one non-working copy. The chance a child has no working copy? |
 | `whereexpressed` | Touch the picture | Tap the organ that uses the insulin gene most | Do your liver cells also carry the insulin gene? |
 | `organisms` | Crack the case | Find a living thing with a bigger genome than ours, about 3 100 million letters | Does a bigger genome always mean more genes? |
 | `region` | Touch the picture | HBB sits about 5 million letters along chromosome 11. Tap it, using the scale | Will a longer stretch of a chromosome hold more genes? |
@@ -61,7 +61,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `cellbasics` | Touch the picture | Tap three parts of this plant cell that an animal cell does not have | Which of these cells has no nucleus when mature? |
 | `classify` | Sort it | Use the clues to put each animal in its group | By shared ancestors, is a crocodile closer to a frog or a lizard? |
 | `heart` | Turn and watch | Pump exactly 10 litres in one minute | Which side of the heart has the thicker wall? |
-| `kidney` | Turn and watch | Make the urine as dark as possible | After a long, hot run, urine is usually? |
+| `kidney` | Turn and watch | Make this model kidney’s urine as dark as possible | After a long, hot run, urine is usually? |
 | `control` | Turn and watch | Bring blood sugar back to 5 after a meal | After a meal, which hormone rises first? |
 | `tropism` | Turn and watch | Make the shoot bend left | The tip is covered and light comes from one side. The shoot? |
 | `reproduction` | Touch the picture | In this 28-day example, tap the day an egg is usually released. It follows the LH peak | Which hormone peaks just before an egg is released? |
@@ -303,33 +303,33 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 
 | Lab | Way to play | Do it | Predict it |
 |---|---|---|---|
-| `coords` | Move the point | Land on Mbabane using numbers only | Is 26° south above or below the equator? |
-| `scale` | Move the point | Measure the real length of the road | Which map shows more detail: 1:10 000 or 1:50 000? |
-| `gridref` | Move the point | Find the school from its six numbers | Which do you read first: across or up? |
-| `contours` | Move the point | Pick the easiest path to the top | What do close lines mean? |
-| `gis` | Build it | Find the best site for a dam | What moves if flat land matters more? |
-| `imagery` | Touch the picture | Find a road, a river and a field | Which photo hides the sides of buildings? |
-| `climate` | Crack the case | Name the place from its graph | Which hemisphere has its rain in January? |
+| `coords` | Move the point | Land on Mbabane using numbers only: 26° S, 31° E | Is 26° south above or below the equator on a north-up map? |
+| `scale` | Move the point | A road is 4 cm long on a 1 : 50 000 map. Walk the marker that far in real kilometres | Which map shows more detail? |
+| `gridref` | Move the point | On this made-up map, find the school at grid reference 324 657 | In a grid reference, which do you read first? |
+| `contours` | Move the point | Drag the walker to where the climb to the top is gentlest | What do contour lines that are close together mean? |
+| `gis` | Build it | A dam needs a river most of all. Pick the best of these three made-up sites | If flat land mattered most, what would happen to the best site? |
+| `imagery` | Touch the picture | Seen from straight above: tap the road, the river and a field | Which view hides the sides of buildings? |
+| `climate` | Crack the case | Name the mystery place from its rain | Most of southern Africa gets its summer rain around which month? |
 | `greenhouse` | Turn and watch | Bring the Earth back to 15 °C | What if there were no greenhouse gases? |
 | `wind` | Turn and watch | Turn the wind the other way | Which way does it bend in the south? |
-| `rainshadow` | Move the point | Move the town to the driest place | Which side of the mountain gets rain? |
+| `rainshadow` | Move the point | The wind blows from the east, off the sea. Move the town to the driest place | Which side of a mountain gets the rain? |
 | `cyclone` | Turn and watch | Give the storm everything it needs | Can one form on the equator? |
 | `warming` | Turn and watch | Keep warming under 2 °C | Does doubling it again add the same or more? |
-| `biomes` | Sort it | Match each climate to its biome | What grows where it is warm and dry? |
-| `quakes` | Touch the picture | Find the edge of a plate from its earthquakes | Where are there almost none? |
+| `biomes` | Sort it | Match each climate to what grows there | What grows where it is warm and dry for most of the year? |
+| `quakes` | Touch the picture | Large earthquakes from 2000 to 2025 are dots. Tap two places on a plate edge | Where are there almost no large earthquakes? |
 | `rivers` | Turn and watch | Stop the flood: get the peak flow to 60 m³/s or less | You pave more land. Does the flood peak come sooner or later? |
 | `tectonics` | Turn and watch | Push until the rock folds | What does pulling make: a fold or a gap? |
 | `slope` | Turn and watch | Make the slope safe again | Will rain hold it together or loosen it? |
 | `coasts` | Turn and watch | Build a sandy spit | Which way will the sand travel? |
 | `soil` | Turn and watch | Save the soil on the farm | Which matters more here: slope or cover? |
-| `population` | Move the point | Find a country that grew faster than Eswatini | What shape has many young people? |
-| `development` | Touch the picture | Find a country that lives long on little money | Do richer countries always live longer? |
-| `migration` | Move the point | Choose the town more people move to | What if it is twice as far? |
-| `settlement` | Build it | Place shops so everyone can reach one | Which needs more customers: a bakery or a hospital? |
-| `energy` | Touch the picture | Find a country that uses little energy but earns well | Does more money mean more energy used? |
+| `population` | Move the point | From 2000 to 2020, find a country that grew faster than Eswatini | A country with many children now will probably… |
+| `development` | Touch the picture | Figures for 2020. Tap a country where people live long on less money | Do countries with more money always have longer lives? |
+| `migration` | Move the point | Two made-up towns: A has 100 000 people, 100 km away. B has 50 000, 50 km away. Choose where more people move from here | The same town is twice as far away. Its pull becomes about… |
+| `settlement` | Build it | Open as few shops as you can so that every home is within reach of one | Which needs more people living near it to stay open? |
+| `energy` | Touch the picture | Tap a country that uses little energy for the money it earns | Does a country with more money always use more energy for each person? |
 | `food` | Turn and watch | Choose the best month to plant | Which month is too dry? |
 | `risk` | Turn and watch | Cut the risk without stopping the storm | Same storm, two towns: is the risk the same? |
-| `eswatini` | Touch the picture | Travel from west to east and name each region | Which region is hottest? |
+| `eswatini` | Touch the picture | Travel across Eswatini from west to east. Tap each region in turn | Which region of Eswatini is usually the hottest? |
 | `southafrica` | Touch the picture | Find the driest place on the map | Which side of southern Africa is wetter? |
 | `myplace` | Move the point | Put your own place on the map | Is it wetter or drier than Mbabane? |
 | `fieldwork` | Build it | Plan a fair survey of the river | Will 3 sites or 30 give a truer answer? |
