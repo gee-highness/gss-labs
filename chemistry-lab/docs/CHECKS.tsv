@@ -35,7 +35,7 @@ cp:formulas:06bb19c201	unconfirmed
 cp:formulas:3a74a8755e	unconfirmed
 cp:fuelcell:49008f013a	unconfirmed
 cp:fuelcell:e0a3c5d6e2	unconfirmed
-cp:fuels:069f7ed193	unconfirmed
+cp:fuels:069f7ed193	confirmed	https://www.hse.gov.uk/gas/domestic/co.htm	poisonous gas produced by incomplete burning	https://en.wikipedia.org/wiki/Carbon_monoxide	odorless
 cp:fuels:38548de82e	unconfirmed
 cp:galvanic:08ca23f9fa	unconfirmed
 cp:galvanic:5a34b237b8	unconfirmed
@@ -101,7 +101,7 @@ cp:structures:54329ee408	unconfirmed
 cp:structures:cc2315c6be	unconfirmed
 cp:titration:1f3748ed34	unconfirmed
 cp:titration:ce847f3e86	unconfirmed
-cp:water:9bbbb6f4a6	unconfirmed
+cp:water:9bbbb6f4a6	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	chlorination to kill microbes	https://en.wikipedia.org/wiki/Water_chlorination	kill bacteria, viruses and other microbes
 cp:water:b319d3a4a2	unconfirmed
 lesson:acids	unconfirmed
 lesson:air	unconfirmed
@@ -166,7 +166,7 @@ paper:p11:960df347c7	unconfirmed
 paper:p11:b62cfec876	unconfirmed
 paper:p11:d68d978bef	unconfirmed
 paper:p12:08ed522125	unconfirmed
-paper:p12:2aa0baa46e	unconfirmed
+paper:p12:2aa0baa46e	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24408/JSON?heading=GHS+Classification	H330	https://en.wikipedia.org/wiki/Bromine	toxicity and volatility
 paper:p12:402d978ea4	unconfirmed
 paper:p12:921ff2293d	unconfirmed
 paper:p12:d0a55cc964	unconfirmed
@@ -177,13 +177,13 @@ paper:p13:868afae3ed	unconfirmed
 paper:p13:c173f9908d	unconfirmed
 paper:p1:0faf933a08	unconfirmed
 paper:p1:1dcab3eb96	unconfirmed
-paper:p1:26e144710f	unconfirmed
+paper:p1:26e144710f	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	chlorination to kill microbes	https://en.wikipedia.org/wiki/Water_chlorination	kill bacteria, viruses and other microbes
 paper:p1:74eed6fc1b	unconfirmed
 paper:p1:aaa605333c	unconfirmed
 paper:p1:d69ffb62ed	unconfirmed
 paper:p1:f2e265e007	unconfirmed
 paper:p2:30f47c749c	unconfirmed
-paper:p2:3719eee1e6	unconfirmed
+paper:p2:3719eee1e6	confirmed	https://www.epa.gov/nps/abandoned-mine-drainage	common form of water pollution in areas where mining took place	https://en.wikipedia.org/wiki/Mining	water contamination
 paper:p2:4d7694810c	unconfirmed
 paper:p2:58f7b0d235	unconfirmed
 paper:p2:b8a22d9691	unconfirmed
@@ -241,8 +241,8 @@ q:acids:cab984b0de	unconfirmed
 q:air:2aa8c0eff7	unconfirmed
 q:air:34d103b959	unconfirmed
 q:air:64c74b5fee	unconfirmed
-q:air:6c4d16a6cb	unconfirmed
-q:air:8aafbef35a	unconfirmed
+q:air:6c4d16a6cb	confirmed	https://www.epa.gov/acidrain/what-acid-rain	burning of fossil fuels to generate electricity	https://en.wikipedia.org/wiki/Acid_rain	coal-fired power plants
+q:air:8aafbef35a	confirmed	https://www.epa.gov/ozone-layer-protection/basic-ozone-layer-science	The ozone layer protects the Earth against most UVB	https://en.wikipedia.org/wiki/Ozone_layer	absorbs most of the Sun
 q:air:9d015d06e2	unconfirmed
 q:alcohols:06dbabfeba	unconfirmed
 q:alcohols:31e6aaa531	unconfirmed
@@ -328,7 +328,7 @@ q:extraction:0735730f30	unconfirmed
 q:extraction:5c2da5f4c2	unconfirmed
 q:extraction:8919e65338	unconfirmed
 q:extraction:9e0fb143f7	unconfirmed
-q:extraction:a1727afdf5	unconfirmed
+q:extraction:a1727afdf5	confirmed	https://www.epa.gov/nps/abandoned-mine-drainage	common form of water pollution in areas where mining took place	https://en.wikipedia.org/wiki/Mining	water contamination
 q:extraction:e2d284de44	unconfirmed
 q:extraction:fdea482956	unconfirmed
 q:fertiliser:1270f13939	unconfirmed
@@ -352,7 +352,7 @@ q:fuelcell:ec283509fb	unconfirmed
 q:fuelcell:f5f3b367ad	unconfirmed
 q:fuels:3283095bdf	unconfirmed
 q:fuels:66a12a6825	unconfirmed
-q:fuels:8de2fe1d47	unconfirmed
+q:fuels:8de2fe1d47	confirmed	https://www.hse.gov.uk/gas/domestic/co.htm	poisonous gas produced by incomplete burning	https://en.wikipedia.org/wiki/Carbon_monoxide	odorless
 q:fuels:989da201f2	unconfirmed
 q:fuels:bf0ea5e2a5	unconfirmed
 q:fuels:d702671f89	unconfirmed
@@ -370,7 +370,7 @@ q:groups:a11f43bd5e	unconfirmed
 q:groups:b1d20efd15	unconfirmed
 q:homesafety:3801f6f592	confirmed	https://www.hse.gov.uk/gas/domestic/co.htm	colourless, odourless, tasteless, poisonous gas	https://en.wikipedia.org/wiki/Carbon_monoxide	odorless
 q:homesafety:5b5eb83668	unconfirmed
-q:homesafety:8023ae5462	unconfirmed
+q:homesafety:8023ae5462	confirmed	https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers	When bleach is mixed with ammonia, toxic gases called chloramines are produced	https://en.wikipedia.org/wiki/Bleach	can react with ammonia
 q:homesafety:e3e2b928ff	unconfirmed
 q:idealgas:4623f4aa75	unconfirmed
 q:idealgas:74076accfd	unconfirmed
@@ -456,7 +456,7 @@ q:organicreact:c10f1eea90	unconfirmed
 q:organicreact:dde8f80a83	unconfirmed
 q:oxides:172e725d0a	unconfirmed
 q:oxides:6be1c51012	unconfirmed
-q:oxides:77c5cab0f6	unconfirmed
+q:oxides:77c5cab0f6	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	sulfur dioxide from the combustion of fossil fuels which contain sulfur	https://en.wikipedia.org/wiki/Sulfur	burns with a blue flame to produce mostly sulfur dioxide
 q:oxides:b194e6aa62	unconfirmed
 q:oxides:b2d4b8a19a	unconfirmed
 q:oxides:d87da40e0c	unconfirmed
@@ -475,7 +475,7 @@ q:ph:7565ec9fd7	unconfirmed
 q:ph:ab62ed778f	unconfirmed
 q:ph:c2fe967457	unconfirmed
 q:polymers:691fce5656	unconfirmed
-q:polymers:97ffe85c07	unconfirmed
+q:polymers:97ffe85c07	confirmed	https://www.niehs.nih.gov/health/topics/agents/dioxins	uncontrolled burning	https://en.wikipedia.org/wiki/Polyvinyl_chloride	increases in dioxin generation with increasing PVC concentrations
 q:polymers:a6d21f3575	unconfirmed
 q:polymers:b1c07e51fe	unconfirmed
 q:polymers:c531e9e759	unconfirmed
@@ -563,7 +563,7 @@ q:water:682728e5eb	unconfirmed
 q:water:a37b763778	unconfirmed
 q:water:c18bf3256c	unconfirmed
 q:water:ca5447c256	unconfirmed
-q:water:e192e75a6c	unconfirmed
+q:water:e192e75a6c	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	chlorination to kill microbes	https://en.wikipedia.org/wiki/Water_chlorination	kill bacteria, viruses and other microbes
 q:water:fbb76d8aae	unconfirmed
 safety:acids:e2c915395c	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/313/JSON?heading=GHS+Classification	H314	https://en.wikipedia.org/wiki/Hydrochloric_acid	H314
 safety:air:691dbdd38f	unconfirmed
@@ -613,6 +613,6 @@ x:kitchen.mix:ebc0e30b8a	unconfirmed
 x:kitchen.solids:14dc38f80c	unconfirmed
 x:kitchen.solids:6f25a0ad05	unconfirmed
 x:kitchen.solids:fec85acfb3	unconfirmed
-x:kitchen.water:4e112f87de	unconfirmed
-x:kitchen.water:4f6404c123	unconfirmed
+x:kitchen.water:4e112f87de	confirmed	https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water	If water is cloudy, let it settle and filter it	https://en.wikipedia.org/wiki/Boiling	making it potable by killing microbes
+x:kitchen.water:4f6404c123	confirmed	https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water	boil and disinfect water to kill most disease-causing microorganisms	https://en.wikipedia.org/wiki/Boiling	killing microbes and viruses
 x:kitchen.water:af28af5138	unconfirmed

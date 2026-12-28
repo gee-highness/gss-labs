@@ -222,7 +222,7 @@ paper:p20:cbebeebedd	unconfirmed
 paper:p20:cf4a708b51	unconfirmed
 paper:p20:d87751c9bc	unconfirmed
 paper:p20:f76bdd8fd4	unconfirmed
-paper:p20:fd21cc9a9e	unconfirmed
+paper:p20:fd21cc9a9e	confirmed	https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf	increasing distance between source and living tissue	https://en.wikipedia.org/wiki/Radiation_protection	handling a source with forceps rather than fingers
 paper:p2:16dec2ec44	unconfirmed
 paper:p2:807fd55fb4	unconfirmed
 paper:p2:9d478ac99a	unconfirmed
@@ -286,7 +286,7 @@ q:circular:67acc4a2f0	unconfirmed
 q:circular:db7095a7df	unconfirmed
 q:circular:fa5df63da7	unconfirmed
 q:conductors:6841432cda	unconfirmed
-q:conductors:b1d08ae41d	unconfirmed
+q:conductors:b1d08ae41d	confirmed	https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf	damp conditions	https://www.hse.gov.uk/pubns/indg231.pdf	can easily become live
 q:conductors:c3d0621cde	unconfirmed
 q:conductors:f045fcb2ff	unconfirmed
 q:coulomb:14d8841cd3	unconfirmed
@@ -350,7 +350,7 @@ q:forces:e12ae7a0cd	unconfirmed
 q:forces:e5f657e837	unconfirmed
 q:fuelpower:0be3c9a6ed	unconfirmed
 q:fuelpower:15082ef310	unconfirmed
-q:fuelpower:2c67310558	unconfirmed
+q:fuelpower:2c67310558	confirmed	https://www.epa.gov/acidrain/what-acid-rain	burning of fossil fuels to generate electricity	https://en.wikipedia.org/wiki/Acid_rain	coal-fired power plants
 q:fuelpower:4ce07afcfd	unconfirmed
 q:fuelpower:4f9d130251	unconfirmed
 q:fuelpower:542bb1336b	unconfirmed
@@ -390,12 +390,12 @@ q:homepower:1e40c7e799	unconfirmed
 q:homepower:21577ad95c	unconfirmed
 q:homepower:657728e0d7	unconfirmed
 q:homepower:6671d9c78d	unconfirmed
-q:homepower:a4ac5a62f5	unconfirmed
+q:homepower:a4ac5a62f5	confirmed	https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf	outer casing of an electrical appliance must be either non-conducting (double-insulated) or earthed	https://en.wikipedia.org/wiki/Ground_(electricity)	metal cases may have them connected to earth ground
 q:homepower:b6e28f1fbd	unconfirmed
 q:homepower:c4b0eb23d3	unconfirmed
 q:homepower:d12b10b130	unconfirmed
 q:homepower:f29d88c251	unconfirmed
-q:homepower:f950e4352e	unconfirmed
+q:homepower:f950e4352e	confirmed	https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf	damaged insulation	https://www.hse.gov.uk/pubns/indg231.pdf	contact with live parts causing shock
 q:hydraulics:7183d0fcbc	unconfirmed
 q:hydraulics:76736877b5	unconfirmed
 q:hydraulics:898322d061	unconfirmed
@@ -512,7 +512,7 @@ q:nucleus:7712e127ef	unconfirmed
 q:nucleus:c4512cb392	unconfirmed
 q:nucleus:d0c7c038c1	unconfirmed
 q:nucleus:dbb873e63d	unconfirmed
-q:nucleus:f2e629b3c6	unconfirmed
+q:nucleus:f2e629b3c6	confirmed	https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf	increasing distance between source and living tissue	https://en.wikipedia.org/wiki/Radiation_protection	handling a source with forceps rather than fingers
 q:ohm:0361ee2777	unconfirmed
 q:ohm:0684275cc8	unconfirmed
 q:ohm:131642028b	unconfirmed
@@ -568,7 +568,7 @@ q:sound:62dfc12b58	unconfirmed
 q:sound:8db3b5239a	unconfirmed
 q:sound:aff43d5e95	unconfirmed
 q:sound:c7ca3c1a9c	unconfirmed
-q:sound:dcc6586acb	unconfirmed
+q:sound:dcc6586acb	confirmed	https://www.fda.gov/radiation-emitting-products/medical-imaging/ultrasound-imaging	based on non-ionizing radiation	https://en.wikipedia.org/wiki/Medical_ultrasound	without the use of magnets or ionizing radiation
 q:sound:fa4522b0bb	unconfirmed
 q:spectra:04a0a7933a	unconfirmed
 q:spectra:8e4ea89297	unconfirmed
@@ -583,7 +583,7 @@ q:spectrum:b39e3e3c65	unconfirmed
 q:spectrum:bcccebb5b3	unconfirmed
 q:spectrum:c4688b807c	unconfirmed
 q:spectrum:d50bff3737	unconfirmed
-q:spectrum:d91c78150e	unconfirmed
+q:spectrum:d91c78150e	confirmed	https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation	life-threatening malignant skin cancer	https://en.wikipedia.org/wiki/Ultraviolet	increased risk of skin cancer
 q:spectrum:f10ec659aa	unconfirmed
 q:spectrum:f235537c39	unconfirmed
 q:springs:097041c08d	unconfirmed
