@@ -1,8 +1,9 @@
 // Every lesson, safety line and question needs a source record in <lab>/docs/CHECKS.tsv:
-//   id <tab> confirmed|recalculated|advice|unconfirmed <tab> url <tab> quote <tab> url <tab> quote [more pairs]
+//   id <tab> confirmed|recalculated|advice|activity|unconfirmed <tab> url <tab> quote <tab> url <tab> quote [more pairs]
 // confirmed = two pages from different sites, one of them primary, each holding the quoted words.
 // recalculated = a sum the answer tests work again on their own. No source and no teacher.
 // advice = a house rule with no fact to source (safety lines only).
+// activity = an explorers screen that is only something to do: a choice, a manner, a routine. No claim to source.
 // Run: node scripts/check_sources.mjs <lab folder> [--add] [--online]
 //   --add     lists new items as unconfirmed   --online  opens every page and looks for the quote
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -30,7 +31,7 @@ const get = u => { try {
   const raw = execFileSync('curl', ['-sfL', ...(u.includes('publications.europa.eu') ? ['-H', 'Accept: application/xhtml+xml', '-H', 'Accept-Language: eng'] : []), '--retry', '3', '--retry-delay', '5', '-m', '90', '--compressed', '-A', 'Mozilla/5.0 (school content check)', u], { maxBuffer: 1 << 26 });
   return plain((raw.subarray(0, 5).toString() === '%PDF-' ? execFileSync('pdftotext', ['-', '-'], { input: raw, maxBuffer: 1 << 26 }) : raw).toString()); } catch { return ''; } };
 const page = u => { if (!pages.has(u)) pages.set(u, get(u)); return pages.get(u); };
-const seen = new Set(); let ok = 0, worked = 0, advice = 0;
+const seen = new Set(); let ok = 0, worked = 0, advice = 0, activity = 0;
 for (const [id, status, ...rest] of rows) {
   const pairs = []; for (let i = 0; i < rest.length; i += 2) pairs.push([rest[i], rest[i + 1]]);
   if (seen.has(id)) fail('listed twice: ' + id);
@@ -39,6 +40,7 @@ for (const [id, status, ...rest] of rows) {
   if (status === 'unconfirmed') continue;
   if (status === 'recalculated') { if (!items.get(id)?.recalculated) fail(id + ': no test works this answer again'); else worked++; continue; }
   if (status === 'advice') { if (!id.startsWith('safety:')) fail(id + ': only a safety line can be advice'); else advice++; continue; }
+  if (status === 'activity') { if (!id.startsWith('x:')) fail(id + ': only an explorers screen can be an activity'); else activity++; continue; }
   if (status !== 'confirmed') { fail(id + ': unknown status ' + status); continue; }
   if (pairs.length < 2 || pairs.some(([u, q]) => !u || !q)) { fail(id + ': needs two pages and their quotes'); continue; }
   if (new Set(pairs.map(([u]) => site(u))).size < 2) fail(id + ': all pages are from one site');
@@ -47,5 +49,5 @@ for (const [id, status, ...rest] of rows) {
   ok++;
 }
 for (const i of items.keys()) if (!seen.has(i)) fail('no source record: ' + i);
-console.log(`${items.size} items: ${ok} confirmed, ${worked} recalculated, ${advice} advice, ${items.size - ok - worked - advice} unconfirmed or missing`);
+console.log(`${items.size} items: ${ok} confirmed, ${worked} recalculated, ${advice} advice, ${activity} activity, ${items.size - ok - worked - advice - activity} unconfirmed or missing`);
 process.exit(bad ? 1 : 0);

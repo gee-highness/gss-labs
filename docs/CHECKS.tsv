@@ -768,7 +768,7 @@ x:animalsort.2.animals:ce7822cc4d	unconfirmed
 x:animalsort.2.animals:d046562b0f	unconfirmed
 x:animalsort.3.insects:0217058d2d	unconfirmed
 x:animalsort.3.insects:3180829222	confirmed	https://www.nps.gov/subjects/pollinators/what-is-a-pollinator.htm	helping make seeds, fruits	https://en.wikipedia.org/wiki/Pollination	bees are particularly important and are highly efficient pollinators
-x:animalsort.3.insects:437233d1f4	unconfirmed
+x:animalsort.3.insects:437233d1f4	activity
 x:animalsort.3.insects:4ae0d05106	confirmed	https://www.ars.usda.gov/plains-area/sidney-mt/northern-plains-agricultural-research-laboratory/nparl-docs/just-for-kids/insects/	it is considered an arachnid, not an insect	https://www.nps.gov/ever/learn/nature/insects.htm	is an arachnid and has eight legs	https://www.nps.gov/ever/learn/nature/insects.htm	insects have six legs	https://en.wikipedia.org/wiki/Spider	unlike insects
 x:animalsort.3.insects:d3ba9a34d5	confirmed	https://www.nps.gov/ever/learn/nature/insects.htm	insects have six legs and two antennae, and their body is made up of three main regions	https://en.wikipedia.org/wiki/Insect	three pairs of legs	https://en.wikipedia.org/wiki/Insect	three-part body
 x:animalsort.3.insects:d547044d00	confirmed	https://www.who.int/news-room/fact-sheets/detail/malaria	spread to humans by some types of mosquitoes	https://medlineplus.gov/malaria.html	when an infected mosquito bites you
@@ -791,9 +791,9 @@ x:animalsort.R.wild-animals:66ba88c66d	unconfirmed
 x:animalsort.R.wild-animals:8421e1aa9c	unconfirmed
 x:animalsort.R.wild-animals:bd839bbebb	confirmed	https://www.fws.gov/press-release/2024-11/us-fish-and-wildlife-service-proposes-endangered-species-act-protections	giraffes are the tallest living terrestrial animal	https://en.wikipedia.org/wiki/Giraffe	tallest living terrestrial animals
 x:daysmaps.1.picture-maps:6231316a67	unconfirmed
-x:daysmaps.1.picture-maps:6a3431d949	unconfirmed
-x:daysmaps.1.picture-maps:7df78c6ebd	unconfirmed
-x:daysmaps.1.picture-maps:c60a487c09	unconfirmed
+x:daysmaps.1.picture-maps:6a3431d949	activity
+x:daysmaps.1.picture-maps:7df78c6ebd	activity
+x:daysmaps.1.picture-maps:c60a487c09	activity
 x:daysmaps.2.road-safety:0ccf547f94	confirmed	https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries	correct helmet use can reduce the risk of death	https://en.wikipedia.org/wiki/Bicycle_helmet	impacts to the head of a cyclist
 x:daysmaps.2.road-safety:c2fc0745d5	unconfirmed
 x:daysmaps.2.road-safety:d941cfba9d	unconfirmed
@@ -806,22 +806,22 @@ x:daysmaps.2.transport:751e01e1da	unconfirmed
 x:daysmaps.2.transport:7f9d5941ae	unconfirmed
 x:daysmaps.2.transport:aa225c9e29	unconfirmed
 x:daysmaps.R.books:04bce0abe9	unconfirmed
-x:daysmaps.R.books:51e606c738	unconfirmed
-x:daysmaps.R.books:8c3f3aa869	unconfirmed
+x:daysmaps.R.books:51e606c738	activity
+x:daysmaps.R.books:8c3f3aa869	activity
 x:daysmaps.R.books:cb66a3a962	unconfirmed
 x:daysmaps.R.books:fe1c12f962	unconfirmed
-x:daysmaps.R.days-of-the-week:a1c4f400d7	unconfirmed
+x:daysmaps.R.days-of-the-week:a1c4f400d7	activity
 x:daysmaps.R.days-of-the-week:a93badb8c1	unconfirmed
 x:daysmaps.R.days-of-the-week:d87f62c007	unconfirmed
 x:daysmaps.R.safety:18caeabed0	unconfirmed
 x:daysmaps.R.safety:43e7bfc63f	unconfirmed
 x:daysmaps.R.safety:b318efcaf5	unconfirmed
 x:daysmaps.R.shapes-and-colours-around-us:805df0cba3	unconfirmed
-x:daysmaps.R.shapes-and-colours-around-us:87aebfa4a4	unconfirmed
+x:daysmaps.R.shapes-and-colours-around-us:87aebfa4a4	activity
 x:daysmaps.R.shapes-and-colours-around-us:9fb112ded0	unconfirmed
 x:daysmaps.R.shapes-and-colours-around-us:ffce4c5beb	unconfirmed
 x:daysmaps.R.transport:1fa9d7be31	unconfirmed
-x:daysmaps.R.transport:42bddf7e9e	unconfirmed
+x:daysmaps.R.transport:42bddf7e9e	activity
 x:daysmaps.R.transport:5981c4256e	unconfirmed
 x:dinos.R.dinosaurs:4124c4f75c	unconfirmed
 x:dinos.R.dinosaurs:612f2e3352	unconfirmed
@@ -883,9 +883,9 @@ x:growfood.R.healthy-living:f34f26221b	confirmed	https://www.nhs.uk/live-well/he
 x:growfood.R.vegetables:0f544fdb4a	unconfirmed
 x:growfood.R.vegetables:2028a7f57b	unconfirmed
 x:growfood.R.vegetables:9407e47db9	unconfirmed
-x:helpers.1.at-school:28acf7bb1c	unconfirmed
+x:helpers.1.at-school:28acf7bb1c	activity
 x:helpers.1.at-school:5f136dc091	unconfirmed
-x:helpers.1.at-school:ab8701c7f5	unconfirmed
+x:helpers.1.at-school:ab8701c7f5	activity
 x:helpers.1.homes:0d19833cc5	unconfirmed
 x:helpers.1.homes:9c6e38111f	unconfirmed
 x:helpers.1.homes:caa394db42	unconfirmed
@@ -893,19 +893,19 @@ x:helpers.1.keeping-my-body-safe:113e958b33	unconfirmed
 x:helpers.1.keeping-my-body-safe:e5fe3c4174	confirmed	https://www.who.int/news-room/questions-and-answers/item/coronavirus-disease-covid-19-how-is-it-transmitted	elbow or tissue	https://kidshealth.org/en/kids/germs.html	sneeze or cough into your elbow
 x:helpers.1.keeping-my-body-safe:eb765cb62b	unconfirmed
 x:helpers.1.keeping-my-body-safe:ef679d0e2c	unconfirmed
-x:helpers.1.manners-and-responsibilities:25b5dbc65f	unconfirmed
-x:helpers.1.manners-and-responsibilities:4724f0e2e9	unconfirmed
-x:helpers.1.manners-and-responsibilities:892b21d13f	unconfirmed
-x:helpers.1.manners-and-responsibilities:b8912782d6	unconfirmed
-x:helpers.1.manners-and-responsibilities:f84d6cf73a	unconfirmed
-x:helpers.1.me:21e7d6796d	unconfirmed
-x:helpers.1.me:35a6660766	unconfirmed
+x:helpers.1.manners-and-responsibilities:25b5dbc65f	activity
+x:helpers.1.manners-and-responsibilities:4724f0e2e9	activity
+x:helpers.1.manners-and-responsibilities:892b21d13f	activity
+x:helpers.1.manners-and-responsibilities:b8912782d6	activity
+x:helpers.1.manners-and-responsibilities:f84d6cf73a	activity
+x:helpers.1.me:21e7d6796d	activity
+x:helpers.1.me:35a6660766	activity
 x:helpers.1.me:b0679a0d73	unconfirmed
-x:helpers.1.my-community:21c08ff235	unconfirmed
+x:helpers.1.my-community:21c08ff235	activity
 x:helpers.1.my-community:45479a8cc2	unconfirmed
 x:helpers.1.my-community:7178d23d1d	unconfirmed
-x:helpers.1.my-community:a4b02b9e3a	unconfirmed
-x:helpers.1.my-family:2d21551f4a	unconfirmed
+x:helpers.1.my-community:a4b02b9e3a	activity
+x:helpers.1.my-family:2d21551f4a	activity
 x:helpers.1.my-family:73b7748242	unconfirmed
 x:helpers.1.safety-in-the-home:606d80e2be	unconfirmed
 x:helpers.1.safety-in-the-home:7cb8f1ec29	unconfirmed
@@ -916,11 +916,11 @@ x:helpers.2.our-country:68c91b5f26	unconfirmed
 x:helpers.2.our-country:b74857ff33	unconfirmed
 x:helpers.2.people-who-help-us:2bc2bfdede	unconfirmed
 x:helpers.2.people-who-help-us:9ae184b78c	unconfirmed
-x:helpers.2.people-who-help-us:e5d68c33be	unconfirmed
-x:helpers.2.ways-we-communicate:0f88980cee	unconfirmed
+x:helpers.2.people-who-help-us:e5d68c33be	activity
+x:helpers.2.ways-we-communicate:0f88980cee	activity
 x:helpers.2.ways-we-communicate:1a394a069a	unconfirmed
 x:helpers.2.ways-we-communicate:485983ed22	unconfirmed
-x:helpers.2.ways-we-communicate:4edca6ebcb	unconfirmed
+x:helpers.2.ways-we-communicate:4edca6ebcb	activity
 x:helpers.2.ways-we-communicate:72d24ed5e0	unconfirmed
 x:helpers.3.keeping-my-body-safe:1d11c6875a	unconfirmed
 x:helpers.3.keeping-my-body-safe:95e19b5ce4	unconfirmed
@@ -931,34 +931,34 @@ x:helpers.3.public-safety:7628a5345b	unconfirmed
 x:helpers.3.public-safety:a080e6b4ad	unconfirmed
 x:helpers.3.public-safety:c35d9e5f99	unconfirmed
 x:helpers.3.public-safety:f57ed767cd	unconfirmed
-x:helpers.3.rights-and-responsibilities:95e25050de	unconfirmed
-x:helpers.3.rights-and-responsibilities:ac7065c23a	unconfirmed
+x:helpers.3.rights-and-responsibilities:95e25050de	activity
+x:helpers.3.rights-and-responsibilities:ac7065c23a	activity
 x:helpers.3.rights-and-responsibilities:ebdf9145c6	confirmed	https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng-02.pdf	to a basic education, including adult basic education	https://www.gov.za/about-sa/education	right to basic education
-x:helpers.R.at-school:37b1600bb2	unconfirmed
+x:helpers.R.at-school:37b1600bb2	activity
 x:helpers.R.at-school:4e0fb47ff6	unconfirmed
-x:helpers.R.at-school:6bb70162de	unconfirmed
-x:helpers.R.home:56c32f96d1	unconfirmed
+x:helpers.R.at-school:6bb70162de	activity
+x:helpers.R.home:56c32f96d1	activity
 x:helpers.R.home:a2e243ae5d	unconfirmed
-x:helpers.R.home:f0143b20c0	unconfirmed
-x:helpers.R.in-the-classroom:3e3fdf0a83	unconfirmed
-x:helpers.R.in-the-classroom:8a64d19869	unconfirmed
-x:helpers.R.in-the-classroom:c49a861ddb	unconfirmed
+x:helpers.R.home:f0143b20c0	activity
+x:helpers.R.in-the-classroom:3e3fdf0a83	activity
+x:helpers.R.in-the-classroom:8a64d19869	activity
+x:helpers.R.in-the-classroom:c49a861ddb	activity
 x:helpers.R.jobs-people-do:8b8f9d23e6	unconfirmed
 x:helpers.R.jobs-people-do:97d7b0ad91	unconfirmed
 x:helpers.R.jobs-people-do:f562c7c741	unconfirmed
 x:helpers.R.jobs-people-do:fe1dc37077	unconfirmed
-x:helpers.R.me:58b1f412c6	unconfirmed
-x:helpers.R.me:d4c93183e2	unconfirmed
-x:helpers.R.my-family:389faa2f0e	unconfirmed
-x:helpers.R.my-family:99da8f7b42	unconfirmed
+x:helpers.R.me:58b1f412c6	activity
+x:helpers.R.me:d4c93183e2	activity
+x:helpers.R.my-family:389faa2f0e	activity
+x:helpers.R.my-family:99da8f7b42	activity
 x:helpers.R.sport:7b9adb87b1	unconfirmed
-x:helpers.R.sport:96008754a5	unconfirmed
+x:helpers.R.sport:96008754a5	activity
 x:helpers.R.sport:e41e52ba1f	unconfirmed
 x:longago.3.about-me:99ceab4744	unconfirmed
-x:longago.3.about-me:d3e910f2e2	unconfirmed
-x:longago.3.about-me:d5d96e03f5	unconfirmed
-x:longago.3.how-people-lived-long-ago:2126b4994d	unconfirmed
-x:longago.3.how-people-lived-long-ago:3ace56094e	unconfirmed
+x:longago.3.about-me:d3e910f2e2	activity
+x:longago.3.about-me:d5d96e03f5	activity
+x:longago.3.how-people-lived-long-ago:2126b4994d	activity
+x:longago.3.how-people-lived-long-ago:3ace56094e	activity
 x:longago.3.how-people-lived-long-ago:5f05bacae6	unconfirmed
 x:longago.3.how-people-lived-long-ago:bc6de48e7f	unconfirmed
 x:longago.3.how-people-lived-long-ago:c934e62f55	unconfirmed
@@ -969,25 +969,25 @@ x:mysenses.1.my-body:5304ef25f1	confirmed	https://www.nhlbi.nih.gov/health/heart
 x:mysenses.1.my-body:b2bb5465e8	unconfirmed
 x:mysenses.1.my-body:be400aef2a	unconfirmed
 x:mysenses.1.my-body:ed096925a1	unconfirmed
-x:mysenses.2.everyone-is-special:157da2d8e8	unconfirmed
-x:mysenses.2.everyone-is-special:3376491a65	unconfirmed
+x:mysenses.2.everyone-is-special:157da2d8e8	activity
+x:mysenses.2.everyone-is-special:3376491a65	activity
 x:mysenses.2.everyone-is-special:4b3db299b1	confirmed	https://www.who.int/news-room/fact-sheets/detail/assistive-technology	wheelchairs, glasses, prosthetic limbs, white canes, and hearing aids	https://en.wikipedia.org/wiki/Hearing_aid	a device designed to improve hearing	https://en.wikipedia.org/wiki/Wheelchair	a wheelchair is a mobilized form of chair
-x:mysenses.2.everyone-is-special:8b4dcca339	unconfirmed
+x:mysenses.2.everyone-is-special:8b4dcca339	activity
 x:mysenses.2.everyone-is-special:e83a95e567	unconfirmed
-x:mysenses.3.feelings:337fd80a2d	unconfirmed
-x:mysenses.3.feelings:ce01417b0e	unconfirmed
-x:mysenses.3.feelings:ef91706f31	unconfirmed
-x:mysenses.3.feelings:f74dc60ace	unconfirmed
+x:mysenses.3.feelings:337fd80a2d	activity
+x:mysenses.3.feelings:ce01417b0e	activity
+x:mysenses.3.feelings:ef91706f31	activity
+x:mysenses.3.feelings:f74dc60ace	activity
 x:mysenses.R.my-body:7297f3c24a	unconfirmed
 x:mysenses.R.my-body:77fd1ec73f	unconfirmed
 x:mysenses.R.my-body:a9ce282265	unconfirmed
 x:mysenses.R.my-body:f0d61f5273	unconfirmed
-x:mysenses.R.sight:1669710655	unconfirmed
+x:mysenses.R.sight:1669710655	activity
 x:mysenses.R.sight:213d4ce0e6	confirmed	https://spaceplace.nasa.gov/all-about-the-sun/en/	you should never look directly at the sun	https://my.clevelandclinic.org/health/diseases/solar-retinopathy	shouldn’t look directly at the sun
 x:mysenses.R.sight:65ead5be57	unconfirmed
 x:mysenses.R.sight:c55b3d52d9	unconfirmed
 x:mysenses.R.sound:09db705e47	confirmed	https://www.nhs.uk/conditions/earwax-build-up/	do not use your fingers or any objects like cotton buds to remove earwax	https://medlineplus.gov/ency/article/000052.htm	inserting cotton swabs, toothpicks, pins, pens, or other objects into the ear	https://www.nidcd.nih.gov/health/noise-induced-hearing-loss	sounds can be harmful when they are too loud	https://www.nhs.uk/conditions/hearing-loss/	damage from loud noise
-x:mysenses.R.sound:11a69d6537	unconfirmed
+x:mysenses.R.sound:11a69d6537	activity
 x:mysenses.R.sound:d4f35b75d5	unconfirmed
 x:mysenses.R.sound:fbcca48f4c	unconfirmed
 x:mysenses.R.taste-and-smell:56f5ee7882	unconfirmed
@@ -1002,7 +1002,7 @@ x:nightday.1.the-sky-at-night:be580a5557	unconfirmed
 x:nightday.1.the-sky-at-night:f89cac3d33	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	a star burns like the sun (the sun is a star)	https://science.nasa.gov/sun/facts/	our sun is a 4.5 billion-year-old yellow dwarf star
 x:nightday.1.the-sky-at-night:f8e511ef66	confirmed	https://spaceplace.nasa.gov/days/en/	completely spin around and make one full rotation	https://en.wikipedia.org/wiki/Earth%27s_rotation	earth rotates once in about 24 hours
 x:nightday.2.life-at-night:39de433bbb	unconfirmed
-x:nightday.2.life-at-night:ae8cd0d105	unconfirmed
+x:nightday.2.life-at-night:ae8cd0d105	activity
 x:nightday.2.life-at-night:baece6e8d4	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	night animals - such as owls, hamsters, porcupines, leopards, jackal	https://en.wikipedia.org/wiki/Owl	most owl species are solitary , nocturnal	https://en.wikipedia.org/wiki/Porcupine	strictly nocturnal	https://en.wikipedia.org/wiki/African_leopard	more active at night
 x:nightday.3.space:386aec62cb	confirmed	https://spaceplace.nasa.gov/satellite/en/	help meteorologists predict weather	https://en.wikipedia.org/wiki/Satellite	weather forecasting , navigation
 x:nightday.3.space:6f5d761d1c	confirmed	https://science.nasa.gov/solar-system/planets/	our solar system has eight planets: mercury, venus, earth, mars, jupiter, saturn, uranus, and neptune	https://en.wikipedia.org/wiki/Solar_System	its eight planets
@@ -1039,7 +1039,7 @@ x:watersoil.R.water:83eb17b2e1	unconfirmed
 x:watersoil.R.water:84f40e2b0e	unconfirmed
 x:watersoil.R.water:ee9877af44	unconfirmed
 x:weather.1.the-weather:988a236da8	unconfirmed
-x:weather.1.the-weather:c3c7872683	unconfirmed
+x:weather.1.the-weather:c3c7872683	activity
 x:weather.2.seasons:33d3b02380	unconfirmed
 x:weather.2.seasons:6e5ec830a5	unconfirmed
 x:weather.2.seasons:deb85050b7	unconfirmed
@@ -1065,7 +1065,7 @@ x:weather.R.summer:c13b6b3269	unconfirmed
 x:weather.R.weather:1067a257dc	unconfirmed
 x:weather.R.weather:8739466be2	unconfirmed
 x:weather.R.weather:a3f938ffde	unconfirmed
-x:weather.R.weather:ec885e4b2b	unconfirmed
+x:weather.R.weather:ec885e4b2b	activity
 x:weather.R.weather:fcc7c023ec	unconfirmed
 x:weather.R.winter:0cd3e39663	unconfirmed
 x:weather.R.winter:5db3a8a3c0	unconfirmed

@@ -10,7 +10,7 @@ const LABS = { genome: ['.', 'Genome Lab'], math: ['math-lab', 'Math Lab'], phys
 if (process.argv[2]) {
   const { itemsOf } = await import('./items_of.mjs'), [dir, name] = LABS[process.argv[2]];
   const items = await itemsOf(join(root, dir));
-  const open = new Set(readFileSync(join(root, dir, 'docs/CHECKS.tsv'), 'utf8').split('\n').map(l => l.split('\t')).filter(c => c[1] === 'unconfirmed' || c[1] === 'advice').map(c => c[0]));
+  const open = new Set(readFileSync(join(root, dir, 'docs/CHECKS.tsv'), 'utf8').split('\n').map(l => l.split('\t')).filter(c => c[1] === 'unconfirmed' || c[1] === 'advice' || c[1] === 'activity').map(c => c[0]));
   const first = k => k === 'safety' ? 0 : 1, rows = [...items].filter(([id]) => open.has(id)).sort(([, a], [, b]) => first(a.kind) - first(b.kind) || String(a.lab || '').localeCompare(String(b.lab || '')));
   const clean = v => String(v).replace(/\s+/g, ' ').trim();
   // a cell starting with = + - @ would run as a formula in a spreadsheet

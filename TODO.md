@@ -39,7 +39,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
   - [x] `mysenses`  [x] `growfood`  [x] `weather`  [x] `animalsort`  [x] `animalhomes`  [x] `daysmaps`
   - [x] `helpers`  [x] `fromfarm`  [x] `nightday`  [x] `dinos`  [x] `waste`  [x] `watersoil`  [x] `longago`
   - [x] All 306 CAPS points have a screen (tested in `scripts/test_ui.cjs`); "covered" means a screen touches the point, not that a teacher judged it well taught
-  - [~] Facts: 58 of 330 screen records confirmed (`docs/CHECKS.tsv`): two opened pages, one primary, that state the screen's facts. A syllabus listing a topic does not count (rechecked 28 December 2026; this cut 110 to 58). The other 272 are unconfirmed
+  - [~] Facts: of 330 screens, 58 confirmed (two opened pages, one primary, stating the facts), 54 marked `activity` (only something to do; read one by one), 218 still unconfirmed (`docs/CHECKS.tsv`)
   - [ ] "Little Explorers" is under More; decide whether it needs a front-page button for parents
   - [owner] Try paper or phone pictures with five children aged 5 to 7 (the plan asked for this before code; not done)
   - [owner] A Grade R teacher reads the screens; Eswatini primary syllabuses not obtained
@@ -48,7 +48,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Physics Lab: 55 labs, papers, website and CI built (not released, no teacher check); open items in `physics-lab/TODO.md`
 
 ## Website
-- [ ] Publish: merge to `main` and check the live page (the push was blocked in the build session; needs the owner's approval)
+- [x] Published 28 December 2026 (`main` at c527662); live pages checked in a browser at 320px and 1280px, not on real devices
 - [owner] Give dates for the Now / Next / Later roadmap, and confirm its order
 - [ ] Geography Lab's own about page does not yet list the installers of the other labs
 
