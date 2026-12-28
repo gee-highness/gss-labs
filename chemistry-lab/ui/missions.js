@@ -9,30 +9,14 @@ MISSION.add('iontests', { won: 'A white solid that dissolves in extra alkali but
 
 const M = (id, goal, reached, solve, ask, options, answer, why) => MISSION.add(id, { goal, reached: s => !!reached(s.v, s.text, s.seen), solve, ask, options, answer, why });
 const has = (s, k, n) => (s[k] || new Set()).size >= n;
-M('diffusion', 'Make the tube 200 cm long, then find the white ring.', v => v.L === 200, { L: 200 },
-  'Which gas travels faster?', ['Ammonia', 'Hydrogen chloride'], 0, 'Ammonia molecules are lighter, so they move faster.');
-M('materials', 'Pick a material that conducts for an electric wire.', v => v.job === 'an electric wire' && (v.mat === 'copper' || v.mat === 'aluminium'), { job: 'an electric wire', mat: 'copper' },
-  'Is glass see-through and waterproof?', ['Yes', 'No'], 0, 'That is why glass can be a window.');
 M('states', 'Heat iron until it is a liquid.', (v, t) => v.s === 'iron' && /iron is a liquid/i.test(t), { s: 'iron', T: 1600 },
   'Is bromine a solid, liquid or gas at 25 °C?', ['Liquid', 'Gas'], 0, 'Choose bromine at 25 °C to see it.');
-M('groups', 'Try all three group 1 metals in water.', (v, t, seen) => v.do === 'group 1 in water' && has(seen, 'm', 3), { m: ['sodium', 'potassium'] },
-  'Which reacts more: lithium or potassium?', ['Lithium', 'Potassium'], 1, 'Reactivity rises down group 1.');
 M('separate', 'Get the salt out of salt water.', v => v.mix === 'salt water' && v.how === 'evaporating', { mix: 'salt water', how: 'evaporating' },
   'Will a filter catch dissolved salt?', ['Yes', 'No'], 1, 'Dissolved particles go through the filter paper.');
-M('purity', 'Find a spot with an Rf of 0.5.', v => Math.abs(v.spot / v.front - 0.5) < 0.005, { spot: 3.5 },
-  'How does a pure solid melt?', ['At one temperature', 'Over a wide range'], 0, 'A wide melting range is a sign that something else is mixed in.');
 M('solutions', 'Make a solution of exactly 0.4 mol/dm³ salt.', v => Math.abs(v.m / 58.5 / v.V - 0.4) < 0.001, { m: 11.7 },
   'Does stirring dissolve more salt, or only faster?', ['More', 'Only faster'], 1, 'Stirring changes the speed, not how much can dissolve.');
-M('water', 'Make river water clear and safe from germs.', v => v.settle === 'yes' && v.filter === 'yes' && v.kill !== 'nothing', { settle: 'yes', filter: 'yes', kill: 'boil' },
-  'Does clear water mean safe water?', ['Yes', 'No'], 1, 'Germs can be too small to see.');
-M('covalent', 'Share electrons to make water.', v => v.s === 'H2O', { s: 'H2O' },
-  'How many shared pairs join two nitrogen atoms?', ['1', '3'], 1, 'Choose N₂ to count them: a triple bond.');
 M('metallic', 'Make copper harder by adding other atoms.', v => v.base === 'copper' && v.add >= 20 && v.push === 'yes', { base: 'copper', add: 30, push: 'yes' },
   'Why do layers slide in a pure metal?', ['The atoms are all the same size', 'The atoms have no electrons'], 0, 'Equal atoms sit in neat layers. A different size gets in the way.');
-M('structures', 'Find a solid form of carbon that conducts.', v => v.s === 'graphite', { s: 'graphite' },
-  'Which one conducts electricity: diamond or graphite?', ['Diamond', 'Graphite'], 1, 'Graphite has electrons that can move between its layers.');
-M('shapes', 'Find a molecule shaped by four bonding pairs.', v => v.mol === 'CH4', { mol: 'CH4' },
-  'Is a water molecule straight or bent?', ['Straight', 'Bent'], 1, 'Its two lone pairs push the bonds together.');
 M('imf', 'Compare water with hydrogen sulfide.', v => v.fam === 'water and hydrogen sulfide', { fam: 'water and hydrogen sulfide' },
   'Why does water boil so high for its size?', ['Hydrogen bonds', 'It is very heavy'], 0, 'Water molecules hold each other with hydrogen bonds.');
 M('idealgas', 'Fill 24 dm³ with one mole of gas, near 101 kPa.', v => v.n === 1 && Math.abs(v.V - 24) < 0.05 && v.T >= 290 && v.T <= 297, { T: 293, V: 24 },
@@ -192,3 +176,74 @@ G('periodic', 'Move to the element that grips electrons hardest.', { won: 'Fluor
   sync: s => ({ along: s.at < 8 ? 'period 2' : 'period 3', prop: 'electronegativity' }), reached: s => s.at === 6, solve: { at: 6 } },
   'Across a period, do atoms get bigger or smaller?', ['Bigger', 'Smaller'], 1, 'The radius falls from sodium to chlorine.',
   '<path d="M40 20h240v80H40zM70 20v80M100 20v80M130 20v80M160 20v80M190 20v80M220 20v80M250 20v80M40 60h240" fill="none"/><circle cx="235" cy="40" r="12"/>');
+
+// ---------- batch 2 ----------
+const sortG = (id, goal, key, groups, extra, ask, options, answer, why, won, art) => G(id, goal, Object.assign({ name: 'sort', won, options: Object.assign({ items: Object.keys(key), groups }, extra.options), reached: s => Object.keys(key).every(k => s.in[k] === key[k]), solve: { in: key } }, extra.way), ask, options, answer, why, art);
+const held = f => s => (s.held ? f(s.held) : {});
+// what a test shows: a thermometer, a beaker, or a few words on a card
+const card = (label, ...parts) => W().plate(300, 130, label, parts);
+const thermo = (name, t, lo, hi, extra) => { const x = 20 + 260 * (t - lo) / (hi - lo); return card(name + ': ' + t + ' °C. ' + (extra || ''), W().word(150, 28, name + ': ' + t + ' °C'), W().svg('rect', { x: 20, y: 46, width: 260, height: 18, rx: 9, class: 'slot' }), W().svg('rect', { x: 20, y: 46, width: Math.max(12, x - 20), height: 18, rx: 9, class: 'pr' }), extra ? W().word(150, 100, extra) : null); };
+const blank = words => card(words, W().word(150, 70, words));
+const beaker = (label, n, flame) => card(label, W().svg('path', { d: 'M80 14v90a12 12 0 0 0 12 12h116a12 12 0 0 0 12-12V14', class: 'glass' }), W().svg('rect', { x: 82, y: 56, width: 136, height: 56, class: 'water' }), flame ? W().svg('path', { d: 'M150 20q-20 24 0 36q20-12 0-36', class: 'lilac' }) : null, Array.from({ length: n }, (_, i) => dot(96 + (i * 23) % 112, 66 + (i * 13) % 40, 3 + i % 3, 'bubble')), W().word(150, 127, label));
+
+// the tube: ten marks, one for each 10 cm
+G('diffusion', 'Mark where the two gases will meet, before the ring shows.', { name: 'move', hide: true, won: 'The ring forms about 59 cm from the ammonia end, because ammonia is lighter and faster.',
+  options: { label: 'A 100 cm tube. Ammonia enters at the left, hydrogen chloride at the right.', cells: Array.from({ length: 10 }, (_, i) => ({ x: i, y: 0, label: String(i * 10 + 10), name: (i * 10) + ' to ' + (i * 10 + 10) + ' cm from the ammonia end' })), check: 'The ring will form here',
+    say: i => i === 5 ? 'Yes.' : i < 5 ? 'Further from the ammonia end: ammonia is the faster gas.' : 'Nearer the ammonia end: the other gas also moves.', show: c => W().el('p', { text: 'NH₃ → ' + c.name + ' ← HCl' }) },
+  sync: () => ({ L: 100 }), reached: s => s.put === 5, solve: { at: 5, put: 5 } },
+  'Two new gases enter a tube. Which one gets further, the light one or the heavy one?', ['The light one', 'The heavy one'], 0, 'Lighter molecules move faster at the same temperature.',
+  '<path d="M20 45h280v30H20z" fill="none"/><path d="M190 45v30" fill="none"/><circle cx="50" cy="60" r="9"/><circle cx="270" cy="60" r="13"/>');
+
+const JOBS = { 'a window': 'glass', 'a raincoat': 'plastic', 'a cooking pot': 'steel', 'an electric wire': 'copper' }, NEEDS = { 'a window': 'see-through and waterproof', 'a raincoat': 'waterproof and able to bend', 'a cooking pot': 'strong and passes heat', 'an electric wire': 'carries electricity and bends' };
+sortG('materials', 'Choose the right material for each job.', JOBS, ['glass', 'plastic', 'steel', 'copper'], { options: { peek: h => blank(h ? h + ' must be ' + NEEDS[h] : 'Tap a job to see what it needs') }, way: { hide: true, sync: held(h => ({ job: h })) } },
+  'Would a glass bridge that bends a lot be safe?', ['Yes', 'No'], 1, 'Glass breaks instead of bending.', 'Each material was chosen for its properties.',
+  '<rect x="50" y="25" width="70" height="70" fill="none"/><path d="M85 25v70M50 60h70" fill="none"/><path d="M190 95l20-70h40l20 70z" fill="none"/>');
+
+const WATER = { lithium: [5, 0], sodium: [10, 0], potassium: [18, 1] };
+sortG('groups', 'Drop three metals in water, then rank how hard they react.', { lithium: 'Gentlest', sodium: 'Middle', potassium: 'Fiercest' }, ['Gentlest', 'Middle', 'Fiercest'],
+  { options: { peek: h => beaker(h ? h + ' in water' : 'A beaker of water', h ? WATER[h][0] : 0, h && WATER[h][1]) }, way: { sync: held(h => ({ do: 'group 1 in water', m: h })) } },
+  'Rubidium is below potassium in group 1. How will it react?', ['More fiercely', 'More gently'], 0, 'Reactivity rises down group 1.', 'Lithium, sodium, potassium: reactivity rises down the group.',
+  '<path d="M90 30v65h60V30M180 30v65h60V30" fill="none"/><circle cx="110" cy="70" r="5"/><circle cx="205" cy="55" r="7"/><circle cx="220" cy="75" r="6"/>');
+
+const SOLID = { diamond: [3500, 'does not conduct', 'Giant covalent'], graphite: [3500, 'conducts', 'Giant covalent'], 'silicon dioxide': [1700, 'does not conduct', 'Giant covalent'], 'sodium chloride': [800, 'conducts only when melted', 'Giant ionic'], ice: [0, 'does not conduct', 'Small molecules'], iodine: [114, 'does not conduct', 'Small molecules'] };
+sortG('structures', 'Test each solid, then sort it by what holds it together.', Object.fromEntries(Object.entries(SOLID).map(([k, v]) => [k, v[2]])), ['Giant covalent', 'Giant ionic', 'Small molecules'],
+  { options: { peek: h => h ? thermo(h + ' melts at', SOLID[h][0], 0, 3600, 'It ' + SOLID[h][1] + '.') : blank('Tap a solid to melt it and test it') }, way: { hide: true, sync: held(h => ({ s: h })) } },
+  'A solid melts at 90 °C and does not conduct. What is it likely to be?', ['Small molecules', 'Giant ionic'], 0, 'Weak forces between molecules break at low temperatures.', 'High melting: giant. Conducts when melted: ionic. Low melting: small molecules.',
+  '<path d="M60 90l30-60 30 60zM90 30v60M190 30h60v60h-60zM190 60h60M220 30v60" fill="none"/><circle cx="90" cy="30" r="8"/><circle cx="220" cy="60" r="8"/>');
+
+const INK = { 'Pen A': 0.3, 'Pen B': 0.6, 'Pen C': 0.8 };
+const paper = st => { const col = (x, name, rf, on) => [dot(x, 104, 5, 'atom-c'), on ? dot(x, 104 - 90 * rf, 9, 'atom-n') : null, W().word(x, 126, name)]; return W().plate(300, 134, 'Chromatography paper. The note’s ink rose to 0.6.', [W().svg('path', { d: 'M10 104h280M10 14h280', class: 'orbit' }), col(45, 'note', 0.6, true), Object.entries(INK).map(([n, rf], i) => col(115 + 70 * i, n, rf, st.used.includes(i)))]); };
+G('purity', 'Which pen wrote the note? Run inks and compare.', { name: 'case', won: 'Pen B’s spot rose as far as the note’s: the same Rf, 0.6.', options: { art: paper, answer: 'Pen B', suspects: Object.keys(INK), tests: Object.entries(INK).map(([n, rf]) => ({ name: 'Run ' + n, clue: 'spot rose ' + rf + ' of the way' })) },
+  sync: s => (s.used.length ? { spot: +(7 * Object.values(INK)[s.used[s.used.length - 1]]).toFixed(1), front: 7 } : {}), reached: s => s.guess === 'Pen B' && s.used.includes(1), solve: { used: [1], guess: 'Pen B' } },
+  'A solid melts anywhere from 76 to 80 °C. Is it pure?', ['Yes', 'No'], 1, 'A pure solid melts sharply at one temperature.',
+  '<path d="M80 15h160v90H80z" fill="none"/><circle cx="120" cy="50" r="10"/><circle cx="160" cy="70" r="10"/><circle cx="200" cy="35" r="10"/>');
+
+const STEPS = ['Settle', 'Filter', 'Chlorine'];
+G('water', 'Build a line that makes river water clear and safe.', { name: 'build', won: 'Settle, filter, then kill germs: clear and safe, though salt stays in.', options: { start: { line: [] }, scene: (s, change) => {
+  const has = n => s.line.includes(n), mud = has('Settle') ? (has('Filter') ? 0 : 6) : has('Filter') ? 4 : 18, germs = has('Chlorine') && s.line.indexOf('Chlorine') > s.line.indexOf('Filter') && has('Filter') ? 0 : 7;
+  const parts = [W().svg('rect', { x: 205, y: 20, width: 80, height: 100, class: 'water' }), Array.from({ length: mud }, (_, i) => dot(212 + (i * 29) % 68, 40 + (i * 17) % 74, 4, 'mud')), Array.from({ length: germs }, (_, i) => dot(215 + (i * 41) % 62, 30 + (i * 23) % 80, 3, 'pr')), W().word(245, 136, 'your water')];
+  [0, 1, 2].forEach(i => parts.push(W().hit(W().svg('g', {}, W().svg('rect', { x: 6 + i * 64, y: 45, width: 58, height: 46, rx: 6, class: s.line[i] ? 'metal' : 'slot' }), W().word(35 + i * 64, 73, s.line[i] || String(i + 1))), s.line[i] ? 'Take out ' + s.line[i] : 'Empty step ' + (i + 1), 'w' + i, () => change({ line: s.line.filter((_, j) => j !== i) }))));
+  return [W().plate(300, 142, 'Treatment line: ' + (s.line.join(', ') || 'empty') + '. Brown dots are mud, red dots are germs.', parts), W().el('div', { class: 'way-parts' }, STEPS.filter(n => !has(n)).map(n => more('+ ' + n, 'p' + n, () => change({ line: s.line.concat(n) })))), W().el('p', { role: 'status', text: s.line.length === 3 ? (s.line.join() === STEPS.join() ? 'Clear and safe.' : 'Not yet. Tap a step to take it out and try another order.') : 'Add three steps in order. Brown dots: mud. Red dots: germs.' })];
+} }, sync: s => ({ settle: s.line.includes('Settle') ? 'yes' : 'no', filter: s.line.includes('Filter') ? 'yes' : 'no', kill: s.line.includes('Chlorine') ? 'add chlorine' : 'nothing' }), reached: s => s.line.join() === STEPS.join(), solve: { line: STEPS } },
+  'Sea water is boiled. Is it still salty?', ['Yes', 'No'], 0, 'Boiling kills germs, but the salt stays in the pot.',
+  '<path d="M20 40h70v50H20zM125 40h70v50h-70zM230 40h70v50h-70zM90 65h35M195 65h35" fill="none"/>');
+
+G('covalent', 'Share electrons until water is built.', { name: 'build', won: 'Two shared pairs join two hydrogens to oxygen: H₂O.', options: { start: { h: 0, bond: [0, 0], say: 'Add a hydrogen atom.' }, scene: (s, change) => {
+  const parts = [dot(150, 100, 30, 'gas'), W().word(150, 107, 'O')], at = [[62, 100], [238, 100]];
+  for (let i = 0; i < 6 - s.bond[0] - s.bond[1]; i++) { const [x, y] = [[120, 58], [145, 50], [170, 56], [120, 142], [145, 150], [170, 144]][i]; parts.push(dot(x, y, 6, 'own')); }
+  for (let i = 0; i < s.h; i++) { const [x, y] = at[i], side = i ? 1 : -1; parts.push(dot(x, y, 20, 'metal'), W().word(x, y + 6, 'H'));
+    if (s.bond[i]) parts.push(dot(150 + 48 * side, 92, 7, 'el'), dot(150 + 48 * side, 108, 7, 'own'));
+    else parts.push(W().hit(dot(x - 32 * side, y, 11, 'el'), 'Share this electron with oxygen', 'b' + i, () => { const bond = s.bond.slice(); bond[i] = 1; change({ bond, say: 'One pair is shared.' }); })); }
+  return [W().plate(300, 190, 'Oxygen with ' + s.h + ' hydrogen atoms, ' + (s.bond[0] + s.bond[1]) + ' shared pairs', parts), W().el('div', { class: 'way-parts' }, s.h < 2 ? more('+ hydrogen', 'ah', () => change({ h: s.h + 1, say: 'Tap the blue electron to share it.' })) : null), W().el('p', { role: 'status', text: s.say })];
+} }, sync: s => (s.bond[0] && s.bond[1] ? { s: 'H2O' } : {}), reached: s => s.bond[0] === 1 && s.bond[1] === 1, solve: { h: 2, bond: [1, 1] } },
+  'Chlorine has 7 outer electrons. How many pairs join two chlorine atoms?', ['1', '2'], 0, 'Each needs one more, so they share one pair.',
+  '<circle cx="160" cy="60" r="28" fill="none"/><circle cx="95" cy="60" r="18" fill="none"/><circle cx="225" cy="60" r="18" fill="none"/><circle cx="122" cy="52" r="6"/><circle cx="122" cy="68" r="6"/><circle cx="198" cy="52" r="6"/><circle cx="198" cy="68" r="6"/>');
+
+G('shapes', 'Three electron pairs push apart. Place them as far apart as they go.', { name: 'build', won: 'Three pairs sit 120° apart: a flat triangle, as in BF₃.', options: { start: { at: [] }, scene: (s, change) => {
+  const parts = [dot(110, 110, 22, 'metal'), W().word(110, 117, 'B')];
+  for (let i = 0; i < 12; i++) { const [x, y] = ring(i, 12, 80, 110, 110), on = s.at.includes(i); if (on) parts.push(W().svg('line', { x1: 110, y1: 110, x2: x, y2: y, class: 'arrow' })); parts.push(W().hit(dot(x, y, 15, on ? 'el' : 'slot'), (on ? 'Take out the pair at ' : 'Put a pair at ') + (i || 12) + ' o’clock', 'o' + i, () => change({ at: on ? s.at.filter(j => j !== i) : s.at.length < 3 ? s.at.concat(i) : s.at }))); }
+  const a = s.at.slice().sort((x, y) => x - y), gap = a.length > 1 ? Math.min(...a.map((v, i) => ((a[(i + 1) % a.length] - v + 12) % 12) * 30)) : 360;
+  return [W().plate(220, 220, s.at.length + ' pairs placed, closest ' + gap + ' degrees apart', parts), W().el('p', { role: 'status', text: s.at.length < 3 ? 'Placed ' + s.at.length + ' of 3.' : gap === 120 ? 'As far apart as they go.' : 'Two pairs are only ' + gap + '° apart. They would push further.' })];
+} }, sync: s => (s.at.length === 3 ? { mol: 'BF3' } : {}), reached: s => s.at.length === 3 && s.at.every(i => s.at.includes((i + 4) % 12)), solve: { at: [0, 4, 8] } },
+  'Two pairs push apart. What angle is between them?', ['180°', '90°'], 0, 'Opposite sides are as far apart as possible.',
+  '<circle cx="160" cy="60" r="16"/><path d="M160 60V8M160 60l45 35M160 60l-45 35" fill="none"/><circle cx="160" cy="10" r="9"/><circle cx="208" cy="97" r="9"/><circle cx="112" cy="97" r="9"/>');

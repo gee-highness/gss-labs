@@ -248,19 +248,19 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `electrons` | Build it | Put all of calcium’s 20 electrons in their shells | How many electrons are in potassium’s outer shell? |
 | `periodic` | Move the point | Move to the element that grips electrons hardest | Across a period, do atoms get bigger or smaller? |
 | `classify` | Sort it | Sort six samples by looking only at their particles | Is brass, a mix of copper and zinc, a compound? |
-| `diffusion` | Move the point | Make the tube 200 cm long, then find the white ring | Which gas travels faster? |
-| `materials` | Sort it | Pick a material that conducts for an electric wire | Is glass see-through and waterproof? |
+| `diffusion` | Move the point | Mark where the two gases will meet, before the ring shows | Two new gases enter a tube. Which one gets further, the light one or the heavy one? |
+| `materials` | Sort it | Choose the right material for each job | Would a glass bridge that bends a lot be safe? |
 | `states` | Turn and watch | Heat iron until it is a liquid | Is bromine a solid, liquid or gas at 25 °C? |
-| `groups` | Sort it | Try all three group 1 metals in water | Which reacts more: lithium or potassium? |
+| `groups` | Sort it | Drop three metals in water, then rank how hard they react | Rubidium is below potassium in group 1. How will it react? |
 | `separate` | Run a test | Get the salt out of salt water | Will a filter catch dissolved salt? |
-| `purity` | Crack the case | Find a spot with an Rf of 0.5 | How does a pure solid melt? |
+| `purity` | Crack the case | Which pen wrote the note? Run inks and compare | A solid melts anywhere from 76 to 80 °C. Is it pure? |
 | `solutions` | Turn and watch | Make a solution of exactly 0.4 mol/dm³ salt | Does stirring dissolve more salt, or only faster? |
-| `water` | Build it | Make river water clear and safe from germs | Does clear water mean safe water? |
+| `water` | Build it | Build a line that makes river water clear and safe | Sea water is boiled. Is it still salty? |
 | `ionic` | Build it | Give away magnesium’s outer electrons until every atom is full | How many sodium atoms does one oxygen atom need? |
-| `covalent` | Build it | Share electrons to make water | How many shared pairs join two nitrogen atoms? |
+| `covalent` | Build it | Share electrons until water is built | Chlorine has 7 outer electrons. How many pairs join two chlorine atoms? |
 | `metallic` | Turn and watch | Make copper harder by adding other atoms | Why do layers slide in a pure metal? |
-| `structures` | Sort it | Find a solid form of carbon that conducts | Which one conducts electricity: diamond or graphite? |
-| `shapes` | Build it | Find a molecule shaped by four bonding pairs | Is a water molecule straight or bent? |
+| `structures` | Sort it | Test each solid, then sort it by what holds it together | A solid melts at 90 °C and does not conduct. What is it likely to be? |
+| `shapes` | Build it | Three electron pairs push apart. Place them as far apart as they go | Two pairs push apart. What angle is between them? |
 | `imf` | Sort it | Compare water with hydrogen sulfide | Why does water boil so high for its size? |
 | `idealgas` | Turn and watch | Fill 24 dm³ with one mole of gas, near 101 kPa | You cool the gas and keep its volume. What happens to the pressure? |
 | `formulas` | Build it | Build aluminium oxide with no charge left over | How many chloride ions go with one calcium ion? |
