@@ -29,6 +29,7 @@ jobs:
       - run: node scripts/test_pack.mjs
       - run: node scripts/test_updates_site.mjs
       - run: node scripts/test_fixes.mjs
+      - run: node scripts/test_sign_off.mjs
       - run: cargo test && cargo clippy --all-targets -- -D warnings
         working-directory: shared/lab-shell
       - run: node scripts/test_shell.mjs

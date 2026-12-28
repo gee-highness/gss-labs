@@ -7,7 +7,8 @@ const theme = fs.readFileSync(path.join(root, 'math-lab/ui/index.html'), 'utf8')
 const PAGE = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Physics Lab</title>
 <link rel="stylesheet" href="math-lab/ui/kit.css"><style>${theme}</style><body><main><section data-pane="labs"><h1>Physics Lab</h1><div id="lab-home">
 <p data-k="physics.1">Mass is measured in newtons.</p><p data-k="physics.2">A force is a push or a pull.</p></div></section></main>
-<script src="shared/ui/updates.js"></script><script src="shared/ui/fix.js"></script></body></html>`;
+<select id="lab-pick" hidden><option value="forces">Forces</option><option value="waves">Waves</option></select><h2 id="lab-title"></h2>
+<script>window.GSS_CHECKED = { waves: { date: "2026-01-05" } };</script><script src="shared/ui/checked.js"></script><script src="shared/ui/updates.js"></script><script src="shared/ui/fix.js"></script></body></html>`;
 const srv = http.createServer((q, r) => {
   const url = decodeURIComponent(q.url.split('?')[0]);
   if (url === '/') return r.writeHead(200, { 'content-type': 'text/html' }).end(PAGE);
@@ -58,6 +59,9 @@ const load = async p => { await files(p); await p.setInputFiles('#upd input[type
 const narrow = async p => assert.ok(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, 'scrolls sideways');
 const two = [{ subject: 'math', number: 2, date: '2026-01-02', shareable: true, size: 100000, changes: '', fixes: [] }, { subject: 'physics', number: 1, date: null, shareable: false, size: 0, changes: '', fixes: [] }];
 
+const show = (p, id) => p.evaluate(id => { document.getElementById('lab-pick').value = id; document.getElementById('lab-title').textContent = id; }, id);
+test('unsigned lab says Not yet checked by a teacher, on the web too', async p => { await show(p, 'forces'); await p.waitForSelector('text=Not yet checked by a teacher'); assert.equal(await p.locator('.checked-mark').count(), 1); }, { web: true });
+test('signed lab shows the date', async p => { await show(p, 'forces'); await show(p, 'waves'); await p.waitForSelector('text=Checked by a teacher, 5 January 2026'); assert.equal(await p.locator('.checked-mark').count(), 1); });
 test('hidden on the web', async p => { assert.equal(await p.locator('button:has-text("Updates and sharing")').count(), 0); assert.equal(await p.locator('dialog').count(), 0); }, { web: true });
 test('the first screen is confirmed', async p => { await p.waitForFunction(() => window.calls.some(c => c[0] === 'update_confirm')); });
 test('online update is shown first and file tools are closed', async p => {
