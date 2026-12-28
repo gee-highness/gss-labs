@@ -13,6 +13,40 @@ const saved = async (p, click) => { const [d] = await Promise.all([p.waitForEven
 const upload = (name, obj) => ({ name, mimeType: 'application/json', buffer: Buffer.from(typeof obj === 'string' ? obj : JSON.stringify(obj)) });
 const BROKEN = /NaN|Infinity|undefined|\[object|TypeError|is not a function|null/;
 
+const whoText = p => p.innerText('#who').then(t => t.trim());
+const pickBand = async (p, b) => { await p.click('#who'); await p.click('[data-band=' + b + ']'); await p.waitForTimeout(100); };
+test('choice: the list shows that grade, then all labs; search looks everywhere; nothing is locked', async p => {
+  const count = () => p.locator('.lablist button').count(), all = await count(); assert.equal(await p.locator('#lab-all').count(), 0, 'no choice, all labs');
+  await p.evaluate(() => GSS_COURSE.set({ s: 'caps', g: '10' })); await p.waitForTimeout(100);
+  const want = await p.evaluate(() => { const l = GSS_COURSE.topics({ s: 'caps', g: '10' }); return [...document.querySelectorAll('#lab-pick option')].filter(o => l.some(t => t[2].includes(o.value))).length; });
+  assert.ok(want > 0 && want < all); assert.equal(await count(), want); assert.equal((await p.innerText('#lab-all')).trim(), 'Show all ' + all + ' labs');
+  const outside = await p.evaluate(() => { const o = [...document.querySelectorAll('#lab-pick option')].find(o => !KIT.forMe(o.value)); return [o.value, o.textContent.split(':')[0]]; });
+  await p.fill('#lab-find', outside[1]); assert.ok(await count() >= 1, 'search finds ' + outside[0]); await p.fill('#lab-find', '');
+  await p.click('#lab-all'); assert.equal(await count(), all); assert.equal(await p.locator('.lablist button[disabled]').count(), 0);
+  await p.evaluate(() => GSS_COURSE.setBand('all')); await p.waitForTimeout(100); assert.equal(await p.locator('#lab-all').count(), 0);
+  const none = await p.evaluate(() => [...document.querySelectorAll('#lab-pick option')].map(o => o.value).filter(id => !(KIT_AGES[id] || []).length)); assert.deepEqual(none, [], 'every lab is in a band');
+});
+test('who: two taps from every page and from a lab; Undo; the choice survives a reload', async p => {
+  for (const t of await p.$$eval('[role=tab][data-tab]', b => b.map(x => x.dataset.tab))) { await tab(p, t); assert.equal(await p.locator('#who').isVisible(), true, t + ' has the button'); }
+  await p.evaluate(() => openLab(document.getElementById('lab-pick').options[0].value)); await p.waitForTimeout(200);
+  await pickBand(p, 'primary'); assert.equal(await whoText(p), 'Grades 4 to 7'); assert.match(await p.innerText('#who-toast'), /Now showing Grades 4 to 7\./);
+  await p.click('#who-toast button:has-text("Undo")'); assert.equal(await whoText(p), 'My grade');
+  await pickBand(p, 'high'); await pickBand(p, 'adult'); await p.click('#who-toast button:has-text("Undo")'); assert.equal(await whoText(p), 'Grades 8 to 12', 'Undo goes back one step');
+  await p.reload(); await p.waitForTimeout(800); assert.equal(await whoText(p), 'Grades 8 to 12');
+  await pickBand(p, 'young'); assert.equal(await p.getAttribute('[data-tab=explore]', 'aria-selected'), 'true', 'ages 5 to 9 opens its own screen');
+  await pickBand(p, 'primary'); assert.equal(await p.getAttribute('[data-tab=explore]', 'aria-selected'), 'false', 'and is as easy to leave'); assert.equal(await whoText(p), 'Grades 4 to 7');
+});
+test('who: an exact grade; hidden in SCORM', async p => {
+  await p.click('#who'); await p.click('#who-exact summary'); await p.click('#who-exact button'); assert.match(await p.innerText('#who-exact'), /Choose a syllabus first/);
+  await p.selectOption('#who-syl', 'caps'); await p.selectOption('#who-grade', '10'); await p.click('#who-exact button'); assert.equal(await whoText(p), 'Grade 10');
+  await p.goto(p.url().split('?')[0] + '?scorm=1'); await p.waitForTimeout(800); assert.equal(await p.locator('#who').count(), 0);
+});
+test('who: storage blocked, the app still opens and says so', async p => {
+  const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('blocked'); }; });
+  await p.reload(); await p.waitForTimeout(900); assert.match(await p.innerText('#who-toast'), /Progress cannot be saved in this window/);
+  await pickBand(p, 'primary'); assert.equal(await p.locator('#who').isVisible(), true); assert.deepEqual(errs, []);
+});
 test('touch: a typed value beyond the slider is used', async p => {
   const ids = await p.$$eval('#lab-pick option', o => o.map(x => x.value)); let found = false;
   for (const id of ids) {
@@ -122,10 +156,9 @@ test('practice papers: every paper opens with its marks and time', async p => {
   await p.fill('[aria-label="Marks for the paper"]', '-5'); await p.click('#learn-body .card:has-text("Build a timed paper") button'); assert.match(await p.innerText('#learn-body'), /Your paper/);
 }, { long: true });
 test('course: every syllabus and grade shows rated topics; progress by topic in Family', async p => {
-  await p.click('.course-pick button:has-text("Show my topics")'); assert.match(await p.innerText('.course-pick'), /Choose a syllabus first/);
   for (const [s, g] of [['caps', '4'], ['caps', '5'], ['caps', '6'], ['caps', '7'], ['caps', '8'], ['caps', '9'], ['caps', '10'], ['caps', '11'], ['caps', '12'], ['lit', '10'], ['lit', '11'], ['lit', '12'], ['tm', '10'], ['tm', '11'], ['tm', '12'], ['add', 'ig'], ['ieb', '10'], ['ieb', '11'], ['ieb', '12'], ['egcse', '45'], ['igcse', 'ig'], ['adult', 'adult']]) {
     const r = await p.evaluate(([s, g]) => { GSS_COURSE.set({ s, g }); KIT.home(); const l = GSS_COURSE.topics({ s, g }); return { n: l.length, good: l.filter(t => t[1] === 'G').length, labs: l.every(t => t[2].every(i => document.querySelector(`#lab-pick option[value="${i}"]`))) }; }, [s, g]);
-    assert.ok(r.n > 3 && r.good === r.n && r.labs, s + g + JSON.stringify(r)); assert.match(await p.innerText('.course summary'), new RegExp(r.n + ' of ' + r.n + ' topics here')); }
+    assert.ok(r.n > 3 && r.good === r.n && r.labs, s + g + JSON.stringify(r)); }
   await open(p, 'counting'); await tab(p, 'family'); assert.match(await p.innerText('.bytopic'), /Labs tried/i);
 });
 test('ages 5 to 9: every screen on a small phone: big buttons, every picture, no sideways scroll, every topic has a screen', async p => {
@@ -175,7 +208,7 @@ test('offline: loads again with no network', async (p, ctx) => { await p.waitFor
 test('download copy: opens from a folder with no server', async p => { await p.goto('file://' + path.join(root, 'index.html')); await p.waitForTimeout(600); assert.equal(await p.locator('.lablist button').count(), 75); await p.locator('.lablist button').first().click(); await p.waitForTimeout(300); assert.ok((await p.innerText('#lab-body')).length > 100); });
 if (axe) for (const scheme of ['light', 'dark']) test('axe (WCAG 2.1 A and AA): every tab and lab, ' + scheme, async p => {
   await p.evaluate(axe); const bad = {}; const run = async w => { for (const v of await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'], resultTypes: ['violations'] }).then(r => r.violations.map(v => [v.id, v.nodes.length, v.nodes[0].html.slice(0, 160)])))) (bad[v[0]] = bad[v[0]] || { ex: v[2], where: [] }).where.push(w); };
-  await run('home'); await p.evaluate(() => { GSS_COURSE.set({ s: 'caps', g: '12' }); KIT.home(); document.querySelector('.course').open = true; }); await run('topics'); for (const t of await p.$$eval('[role=tab]', b => b.map(x => x.dataset.tab))) { await tab(p, t); await run(t); } for (const id of await ids(p)) { await open(p, id); await p.waitForTimeout(60); await run('lab ' + id); } assert.deepEqual(bad, {});
+  await run('home'); await p.evaluate(() => { GSS_COURSE.set({ s: 'caps', g: '12' }); KIT.home(); GSS_WHO.open(); }); await run('grade sheet'); await p.evaluate(() => document.getElementById('who-sheet').close()); for (const t of await p.$$eval('[role=tab]', b => b.map(x => x.dataset.tab))) { await tab(p, t); await run(t); } for (const id of await ids(p)) { await open(p, id); await p.waitForTimeout(60); await run('lab ' + id); } assert.deepEqual(bad, {});
 }, { scheme, still: true, long: true });
 if (process.env.SHOTS) for (const [w, scheme] of [[390, 'light'], [390, 'dark'], [1280, 'light'], [1280, 'dark']]) test(`shots ${w} ${scheme}`, async p => {
   const dir = process.env.SHOTS; fs.mkdirSync(dir, { recursive: true }); const shot = n => p.screenshot({ path: `${dir}/${n}-${w}-${scheme}.png` });

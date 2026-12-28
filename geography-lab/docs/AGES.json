@@ -228,5 +228,21 @@
  ],
  "explorers/myworld": [
   "little"
+ ],
+ "packs": [
+  "primary",
+  "high",
+  "adult"
+ ],
+ "gamecapitals": [
+  "primary",
+  "high"
+ ],
+ "gamecoords": [
+  "primary",
+  "high"
+ ],
+ "teacher": [
+  "adult"
  ]
 }
