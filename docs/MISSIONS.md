@@ -191,35 +191,35 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `motion` | Move the point | A taxi at 10 m/s brakes at 2 m/s². Drag the bus stop to where it will stop | What does a flat line on a speed–time graph mean? |
 | `forces` | Move the point | Friction on this box can reach 12 N. Push so it only just moves | Will it move at 10 N if friction can reach 12 N? |
 | `field` | Turn and watch | Lift a bag on the Moon that you cannot lift here | Does its mass change? |
-| `newton` | Run a test | Reach 2 m/s² with both trolleys | What happens to the rope if the back trolley is heavier? |
+| `newton` | Run a test | Carts of 4 kg and 2 kg are tied together. What pull speeds them up at 2 m/s²? | The same pull on twice the mass gives an acceleration that is? |
 | `energycons` | Turn and watch | Drop the ball so it lands at 10 m/s | Does a heavier ball land faster? |
 | `workpower` | Turn and watch | Move the crate with the least work | Does pulling at an angle help or waste? |
-| `ohm` | Turn and watch | Light the lamp without burning it out | Is a hot lamp's resistance higher or lower? |
+| `ohm` | Turn and watch | Set the voltage that makes a 6 Ω resistor give out 6 W | You double the voltage across a fixed resistor. The current? |
 | `circuits` | Build it | Wire the three lamps so that each one gets the full 12 V | Lamps are in parallel. One breaks. What do the others do? |
-| `homepower` | Turn and watch | Cut the bill in half | Which costs more: a geyser or a light left on? |
-| `waves` | Turn and watch | Fit exactly three waves on the rope | If the frequency doubles, what does the wavelength do? |
-| `momentum` | Run a test | Crash the trolleys so both stop | Does a softer stop take more or less time? |
+| `homepower` | Turn and watch | A 2 kW heater, and one unit (kWh) costs 2.50. How long can it run for 30? | Which costs more to run for an hour? |
+| `waves` | Turn and watch | These waves travel at 2 m/s. Set the frequency so one wave is 0.4 m long | The speed stays the same and the frequency doubles. The wavelength? |
+| `momentum` | Run a test | A 2 kg trolley at 3 m/s hits a still 1 kg trolley and they stick. How fast do they move off? | Right is positive. A 2 kg trolley moves left at 3 m/s. Its momentum? |
 | `projectile` | Run a test | Throw the ball straight up so it lands after 5 seconds. Work out the speed | You throw it twice as fast. How high does it go now? |
 | `doppler` | Turn and watch | Hear a higher note than the siren makes | What changes as it drives past? |
 | `internalr` | Turn and watch | Get the most power out of the battery | Why does the voltage drop when the load is on? |
 | `induction` | Turn and watch | Light the lamp with the magnet | Does a still magnet make a voltage? |
 | `motorgen` | Turn and watch | Make the motor turn faster in three ways | What does the split ring do? |
 | `photo` | Turn and watch | Knock an electron out of zinc | Will brighter red light do it? |
-| `spectra` | Move the point | Make the red line of hydrogen | Which jump gives more energy: 3 to 2 or 4 to 2? |
+| `spectra` | Move the point | Hydrogen gives red light, about 656 nm. From which level did the electron drop to level 2? | A bigger energy jump gives light with a wavelength that is? |
 | `refract` | Move the point | Trap the light inside the glass: drag the start of the ray | Going from air into glass, light bends which way? |
 | `lens` | Move the point | Make a sharp image the same size as the candle | What do you see through the lens when the candle is closer than F? |
 | `reflect` | Move the point | Choose where the ray meets the mirror so that it hits the star | How far behind a flat mirror is the image? |
 | `spectrum` | Sort it | Match each wave to its use | Which has the shorter wavelength: radio or X-rays? |
 | `transformer` | Turn and watch | Turn 230 V into 12 V | Why send power at a high voltage? |
-| `magnets` | Move the point | Find a place where the compass needle points straight down | What does the field do between two like poles? |
+| `magnets` | Move the point | Find a place where the compass needle points straight down the page | What does the field do between two like poles? |
 | `emfield` | Turn and watch | Make the coil's field twice as strong | Which way do the lines go round the wire? |
 | `nucleus` | Crack the case | A sealed box in this model sends out radiation. Block it to find out which kind | What stops alpha? |
-| `halflife` | Run a test | Find the half-life from the dice | How much is left after three half-lives? |
-| `density` | Turn and watch | Make the block float | Does a bigger block of the same stuff float better? |
+| `halflife` | Run a test | A sample has 800 atoms and a half-life of 8 days. After how long are 100 left? | Can you tell when one chosen atom will decay? |
+| `density` | Turn and watch | This block is 100 cm³. Set its mass so it floats in water but sinks in cooking oil (0.92 g/cm³) | What decides whether something floats in water? |
 | `incline` | Move the point | Raise the ramp until the block only just slips | Will a heavier block slip sooner on the same ramp? |
-| `gravity` | Turn and watch | Cut the pull to a quarter | Do you pull on the Earth as hard as it pulls you? |
+| `gravity` | Turn and watch | A 1 kg mass weighs 9.8 N on the ground. How far from Earth’s centre does it weigh 2.45 N? | You go to the Moon. What happens to your mass? |
 | `moments` | Move the point | A 300 N child sits 1.5 m from the pivot. Where must a 450 N adult sit to balance? | Can a small weight balance a large one? |
-| `springs` | Turn and watch | Stretch the spring exactly 5 cm | What happens past the limit? |
+| `springs` | Turn and watch | This spring needs 200 N for each metre. Hang the weight that stretches it 4 cm | A spring is stretched far past its elastic limit. Does it go back to its old length? |
 | `circular` | Turn and watch | Take the bend without sliding | Which way does the stone fly if the string is cut? |
 | `hydraulics` | Turn and watch | Lift the car with one hand | Where is the pressure greatest in the dam? |
 | `temperature` | Turn and watch | Mark 25 °C on a blank thermometer | What happens to a rail on a hot day? |
@@ -232,15 +232,15 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `diffraction` | Turn and watch | Spread the wave as wide as it can go | Does a narrower gap spread it more or less? |
 | `charge` | Sort it | Sort the pairs: do they push apart or pull together? | You rub a plastic ruler with wool and it becomes negative. Which way did electrons move? |
 | `coulomb` | Turn and watch | Make the push four times stronger | What if one charge changes sign? |
-| `energyforms` | Sort it | Sort where the torch's energy goes | Can more useful energy come out than goes in? |
+| `energyforms` | Sort it | Sort these: energy that is stored, or energy on the move | When a torch runs, is energy used up? |
 | `fuelpower` | Run a test | Keep the lights on for a whole day | When is the demand highest? |
-| `conductors` | Sort it | Find everything that lights the lamp | Will pencil lead conduct? |
-| `cells` | Build it | Build a cell from a lemon | Will two strips of the same metal work? |
-| `machines` | Build it | Lift the load with a quarter of the force | Does the machine save work or only force? |
+| `conductors` | Sort it | Test each thing in the gap, then sort it | Which is the better conductor? |
+| `cells` | Build it | One cell is in backwards. Build a battery that still gives 6 V | In a lemon cell, where does the energy come from? |
+| `machines` | Build it | Lift a 400 N load by pulling with only 100 N. Use as few ropes as you can | Does a machine save you work? |
 | `engines` | Turn and watch | Get the most work from the heat | Can an engine turn all its heat into work? |
 | `capacitor` | Turn and watch | Store twice the charge | What happens when the plates move closer? |
-| `semicon` | Build it | Light the LED | What if you turn it round? |
-| `logic` | Build it | Build the car alarm | When is an OR gate off? |
+| `semicon` | Build it | Light this 2 V LED from 5 V with no more than 20 mA | An LED is connected backwards. What happens? |
+| `logic` | Build it | Pick the gate whose lamp goes off only when both switches are on | A NOT gate is given 1. What comes out? |
 
 ## Chemistry (52)
 

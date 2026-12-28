@@ -59,7 +59,7 @@
       for (const t of old.querySelectorAll('.way-group li span')) t.textContent = t.textContent.replace(' ✕', ' ✓');
       for (const h of old.querySelectorAll('[role=button]')) { h.removeAttribute('role'); h.removeAttribute('tabindex'); h.style.pointerEvents = 'none'; }
     }
-    card.replaceChildren(...[head(m, 'Done: ', q.goal), old, el('p', { class: 'mission-why', role: 'status', text: q.won || 'You did it. The lab below shows the result.' }), next].filter(Boolean));
+    card.replaceChildren(...[head(m, 'Done: ', q.goal), old, el('p', { class: 'mission-why', role: 'status', text: (typeof q.won === 'function' ? q.won(card.game && card.game.state()) : q.won) || 'You did it. The lab below shows the result.' }), next].filter(Boolean));
   }
   // a goal is judged only once a drag or slider is let go, or after the keys and − / + buttons have rested
   const REST = 700; let held = false, timer = 0, pending = null, typed = 0;

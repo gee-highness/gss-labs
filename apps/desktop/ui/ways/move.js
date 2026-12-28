@@ -41,7 +41,9 @@ function board(box, b) {
     const def = i => b.points[i], put = (i, x, y) => { const base = from || s.points, points = base.map(q => Object.assign({}, q)); points[i].x = snap(x, step(def(i)), x0, x1); if (!def(i).fixY) points[i].y = snap(y, def(i).stepY || step(def(i)), y0, y1); // b.swap: things that take places change over, never share one
       if (b.swap) points.forEach((q, j) => { if (j !== i && q.x === points[i].x) q.x = base[i].x; });
       if (points[i].x !== s.points[i].x || points[i].y !== s.points[i].y || s.at !== i) change({ points, at: i }); };
-    const handles = s.points.map((q, i) => WAY.hit(WAY.svg('g', {}, WAY.svg('circle', { cx: X(q.x), cy: Y(q.y), r: 16, class: 'grab' }), WAY.svg('circle', { cx: X(q.x), cy: Y(q.y), r: 8, class: 'knob' })), q.name + ' at ' + q.x + (def(i).fixY ? '' : ', ' + q.y) + '. Move it with the arrow keys.', 'h' + i, () => {}));
+    // def.place puts the knob on something that moves off its own line
+    const spot = (q, i) => def(i).place ? def(i).place(q, X, Y) : [X(q.x), Y(q.y)];
+    const handles = s.points.map((q, i) => { const [cx, cy] = spot(q, i); return WAY.hit(WAY.svg('g', {}, WAY.svg('circle', { cx, cy, r: 16, class: 'grab' }), WAY.svg('circle', { cx, cy, r: 8, class: 'knob' })), q.name + ' at ' + q.x + (def(i).fixY ? '' : ', ' + q.y) + '. Move it with the arrow keys.', 'h' + i, () => {}); });
     handles.forEach((h, i) => h.addEventListener('keydown', e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (d) { e.preventDefault(); const q = s.points[i]; put(i, q.x + d[0] * step(def(i)), q.y + d[1] * (def(i).stepY || step(def(i)))); } }));
     const pic = WAY.plate(W, H, b.label, b.draw(s.points, X, Y), handles);
     const where = (g, e) => { const r = g.getBoundingClientRect(); return [x0 + ((e.clientX - r.left) / r.width * W - pad) / (W - 2 * pad) * (x1 - x0), y0 + (H - pad - (e.clientY - r.top) / r.height * H) / (H - 2 * pad) * (y1 - y0)]; };

@@ -1,7 +1,7 @@
 PL.lab({ id: 'vectors', area: 'mech', title: WORDS['physics.53'],
   about: WORDS['physics.54'],
   leaves: WORDS['physics.55'],
-  in: [['a', WORDS['physics.56'], 6, 0, 1000, 0.1], ['ta', WORDS['physics.57'], 0, -360, 360, 1], ['b', WORDS['physics.58'], 8, 0, 1000, 0.1], ['tb', WORDS['physics.59'], 90, -360, 360, 1]],
+  in: [['a', WORDS['physics.56'], 6, 0, 1000, 'any'], ['ta', WORDS['physics.57'], 0, -360, 360, 'any'], ['b', WORDS['physics.58'], 8, 0, 1000, 'any'], ['tb', WORDS['physics.59'], 90, -360, 360, 'any']],
   run: v => { const { f } = PL.u, R = d => d * Math.PI / 180, ax = v.a * Math.cos(R(v.ta)), ay = v.a * Math.sin(R(v.ta)), bx = v.b * Math.cos(R(v.tb)), by = v.b * Math.sin(R(v.tb)), x = ax + bx, y = ay + by, r = Math.hypot(x, y), t = Math.atan2(y, x) * 180 / Math.PI;
     const m = Math.max(1, v.a, v.b, r) * 1.15, cl = n => Math.abs(n) < 1e-9 ? 0 : n;
     return { say: [r < 1e-9 ? WORDS['physics.60'] : 'Resultant: ' + f(r, 2) + ' at ' + f(cl(t), 1) + WORDS['physics.61'], 'x parts: ' + f(cl(ax), 2) + ' + ' + f(cl(bx), 2) + ' = ' + f(cl(x), 2) + '. y parts: ' + f(cl(ay), 2) + ' + ' + f(cl(by), 2) + ' = ' + f(cl(y), 2) + '.'],

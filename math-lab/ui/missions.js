@@ -212,7 +212,7 @@ G('functions', 'Find the input that makes f(x) = 2x + 3 give 11.', following(s =
 G('curves', 'Fit your curve exactly over the dotted one.', following(s => ({ kind: 'parabola a(x − p)² + q', a: 1, p: s.points[0].x, q: s.points[0].y }), move('Moving p slides the curve sideways, q slides it up: (x + 2)² + 1.', { xr: [-6, 6], yr: [-2, 10], h: 210, label: 'Your parabola and a dotted one', points: [{ name: 'turning point', x: 2, y: 3 }],
   draw: (p, X, Y) => [axes(X, Y, -6, 6, -2, 10, 1), curve(x => (x + 2) * (x + 2) + 1, -6, 6, X, Y, 'ghost'), curve(x => (x - p[0].x) * (x - p[0].x) + p[0].y, -6, 6, X, Y)], say: p => 'Your turning point: (' + p[0].x + ' ; ' + p[0].y + ')' },
   p => p[0].x === -2 && p[0].y === 1, [{ name: 'turning point', x: -2, y: 1 }])),
-  'In y = (x − p)² + q, p grows. Which way does the curve move?', ['Right', 'Left'], 0, 'The bottom is at x = p.', () => [1, 3].every(p => (p - p) * (p - p) === 0) && 3 > 1,
+  'In y = (x − p)² + q, p grows. Which way does the curve move?', ['Right', 'Left'], 0, 'The bottom is at x = p.', () => [1, 3].every(p => [-5, -3, -1, 0, 1, 2, 3, 4, 5].sort((a, b) => (a - p) ** 2 - (b - p) ** 2)[0] === p),
   '<path d="M90 20q50 130 100 0" fill="none"/><path d="M120 20q50 130 100 0" fill="none"/>');
 
 const roots = [{ name: 'first root', x: 0, y: 0, fixY: true }, { name: 'second root', x: 0, y: 0, fixY: true }, { name: 'third root', x: 0, y: 0, fixY: true }];
@@ -475,3 +475,6 @@ G('adtrig', 'Find sin 150° from sin 30°, one step at a time.', next('sin 150°
   step('In the second quarter.', 'What sign has sine there?', 'positive', ['negative', 'The point is still above the axis.']),
   step('Same height as 30°.', 'So sin 150° is?', '0,5', ['−0,5', 'It is above the axis.'], ['0,87', 'That is cos 30°.'])]),
   'What is cos 120°?', ['−0,5', '0,5'], 0, 'Second quarter, so negative: −cos 60°.', () => near(Math.sin(150 * RAD), 0.5) && near(Math.cos(120 * RAD), -0.5));
+
+// these follow-up answers are facts, not sums: nothing here can work them out. No outside source has been opened for them yet.
+for (const id of ['shapes', 'trigrules', 'datacharts', 'scatter', 'litgraphs', 'probability', 'litchance']) { const m = MISSION.list()[id]; delete m.proof; m.fact = 'source not yet opened'; }
