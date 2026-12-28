@@ -13,22 +13,6 @@ MISSION.add('equations', { goal: 'Get x alone in four moves.', way: { name: 'nex
 // the other labs: the goal is reached by setting the lab's own controls
 const M = (id, goal, reached, solve, ask, options, answer, why) => MISSION.add(id, { goal, reached: s => !!reached(s.v, s.text, s.seen), solve, ask, options, answer, why });
 const near = (a, b) => Math.abs(a - b) < 1e-9;
-M('shapes', 'Find a shape with exactly five sides.', v => v.s === 'pentagon', { s: 'pentagon' },
-  'Does every rhombus have four equal sides?', ['Yes', 'No'], 0, 'That is what makes it a rhombus.');
-M('solids', 'Find a solid with exactly 5 faces.', v => v.s === 'triangular prism' || v.s === 'square pyramid', { s: 'square pyramid' },
-  'For a cube, what is faces + vertices − edges?', ['2', '0'], 0, '6 + 8 − 12 = 2.');
-M('angles', 'Make an obtuse angle.', v => v.a > 90 && v.a < 180, { a: 120 },
-  'What is the angle sum of a hexagon?', ['720°', '540°'], 0, 'It splits into four triangles of 180°.');
-M('construct', 'Set up a triangle with three equal sides.', v => v.a === v.b && v.b === v.c && v.a > 0, { b: 6, c: 6 },
-  'Can sides of 1, 2 and 10 make a triangle?', ['Yes', 'No'], 1, 'The two short sides cannot reach across.');
-M('similarity', 'Make an image with 9 times the area.', v => v.k === 3, { k: 3 },
-  'Lengths double. What happens to volumes?', ['× 4', '× 8'], 1, 'Volume uses three lengths: 2 × 2 × 2.');
-M('circles', 'Make the angle at the circle 60°.', (v, t) => /Angle APB at the circle: 60°/.test(t), { c: 120 },
-  'The angle at the centre is 100°. What is the angle at the circle?', ['50°', '200°'], 0, 'It is half the angle at the centre.');
-M('circlegeom', 'Move the circle’s centre to the origin.', v => v.a === 0 && v.b === 0, { a: 0, b: 0 },
-  'What angle does a tangent make with the radius?', ['90°', '45°'], 0, 'A tangent only touches, square to the radius.');
-M('transforms', 'Turn the shape half way round.', v => v.t === 'rotate 180°', { t: 'rotate 180°' },
-  'Which keeps the size of a shape?', ['A reflection', 'An enlargement by 2'], 0, 'A reflection only flips it.');
 M('position', 'Walk to block D1.', (v, t) => /you are in block D1\b/i.test(t), { row: 1 },
   'You face north and turn right. Which way do you face?', ['East', 'West'], 0, 'Clockwise from north comes east.');
 M('vectors', 'Make vector b parallel to vector a.', v => v.a * v.d === v.b * v.c && (v.c || v.d), { c: 6, d: 8 },
@@ -315,3 +299,61 @@ G('matrices', 'Build a matrix that leaves A unchanged when multiplied.', build('
   s => { const m = M22.map(k => s[k]), A = [2, 1, 5, 3]; return [grid2(8, A, 'A'), grid2(108, m, 'yours'), grid2(208, mul(A, m), 'A × yours')]; }, s => mul([2, 1, 5, 3], M22.map(k => s[k])).join() === '2,1,5,3', { a: 1, b: 0, c: 0, d: 1 }, { h: 115 }),
   'Is A × B always the same as B × A for matrices?', ['No', 'Yes'], 0, 'The order matters.', () => mul([1, 1, 0, 1], [1, 0, 1, 1]).join() !== mul([1, 0, 1, 1], [1, 1, 0, 1]).join(),
   '<path d="M80 20h-10v80h10M140 20h10v80h-10M180 20h-10v80h10M240 20h10v80h-10" fill="none"/><circle cx="95" cy="40" r="7"/><circle cx="125" cy="80" r="7"/>');
+
+// ---------- batch 5: shapes, solids, angles and circles ----------
+const RAD = Math.PI / 180;
+G('shapes', 'Turn the square into a rhombus that is not a square.', build('All four sides are still equal, but the corners are no longer right angles: a rhombus.', [['angle', 'corner angle', 30, 90, 90, 10], ['b', 'second side', 2, 6, 4]],
+  s => { const u = 24, dx = s.b * u * Math.cos(s.angle * RAD), dy = s.b * u * Math.sin(s.angle * RAD); return [path('M70 150h96l' + dx + ' ' + -dy + 'h-96z', 'area'), txt(150, 18, s.b === 4 && s.angle === 90 ? 'square' : s.b === 4 ? 'rhombus' : s.angle === 90 ? 'rectangle' : 'parallelogram')]; }, s => s.b === 4 && s.angle !== 90, { angle: 60, b: 4 }),
+  'Is every square also a rectangle?', ['Yes', 'No'], 0, 'A square has four right angles, which is all a rectangle needs.', () => [90, 90, 90, 90].every(a => a === 90),
+  '<path d="M60 90h60V30H60zM170 90h60l30-52h-60z" fill="none"/>');
+
+// a set of squares folds into a cube when rolling a cube over them puts each on a different face
+const folds = cells => { if (cells.length !== 6) return false; const at = new Set(cells), seen = new Map(), roll = (f, d) => d === 0 ? [f[4], f[5], f[2], f[3], f[1], f[0]] : d === 1 ? [f[5], f[4], f[2], f[3], f[0], f[1]] : d === 2 ? [f[2], f[3], f[1], f[0], f[4], f[5]] : [f[3], f[2], f[0], f[1], f[4], f[5]], q = [[cells[0], [0, 1, 2, 3, 4, 5]]]; seen.set(cells[0], 0);
+  while (q.length) { const [c, f] = q.pop(), x = c % 4, y = (c - x) / 4; [[1, 0, 0], [-1, 0, 1], [0, 1, 2], [0, -1, 3]].forEach(([dx, dy, d]) => { const n = (y + dy) * 4 + x + dx; if (x + dx >= 0 && x + dx < 4 && at.has(n) && !seen.has(n)) { const g = roll(f, d); seen.set(n, g[0]); q.push([n, g]); } }); }
+  return seen.size === 6 && new Set(seen.values()).size === 6; };
+G('solids', 'Choose six squares that fold up into a cube.', { name: 'build', won: 'Those six fold into a cube. There are eleven different nets that do.', options: { start: { on: [] }, scene: (s, change) => [
+  W().plate(200, 150, s.on.length + ' of 6 squares chosen', count(12, i => W().hit(rect(10 + (i % 4) * 46, 6 + Math.floor(i / 4) * 46, 42, 42, s.on.includes(i) ? 'block' : 'block off'), (s.on.includes(i) ? 'Take away square ' : 'Add square ') + (i + 1), 'n' + i, () => change({ on: s.on.includes(i) ? s.on.filter(j => j !== i) : s.on.length < 6 ? s.on.concat(i) : s.on })))),
+  W().el('p', { role: 'status', text: s.on.length < 6 ? s.on.length + ' of 6 chosen.' : folds(s.on) ? 'It folds.' : 'Two squares would land on the same face. Try another shape.' })] }, reached: s => folds(s.on), solve: { on: [1, 4, 5, 6, 7, 9] } },
+  'How many edges does a cube have?', ['12', '8'], 0, '4 round the top, 4 round the bottom, 4 upright.', () => 6 * 4 / 2 === 12,
+  '<path d="M140 10h30v30h-30zM110 40h120v30H110zM140 70h30v30h-30z" fill="none"/>');
+
+const turn = p => ((Math.atan2(p[0].y, p[0].x) / RAD) + 360) % 360;
+G('angles', 'Open the angle until it is a reflex angle.', move('A reflex angle is more than 180° and less than 360°.', { xr: [-5, 5], yr: [-5, 5], h: 260, label: 'An angle with a moving arm', points: [{ name: 'the moving arm', x: 3, y: 3 }],
+  draw: (p, X, Y) => { const a = turn(p), r = 40, end = [X(0) + r * Math.cos(a * RAD), Y(0) - r * Math.sin(a * RAD)]; return [line(X(0), Y(0), X(5), Y(0), 'line'), line(X(0), Y(0), X(p[0].x), Y(p[0].y), 'line'), path('M' + (X(0) + r) + ' ' + Y(0) + 'A' + r + ' ' + r + ' 0 ' + (a > 180 ? 1 : 0) + ' 0 ' + end.join(' '), 'ghost')]; }, say: p => Math.round(turn(p)) + '°' },
+  p => turn(p) > 180, [{ name: 'the moving arm', x: 0, y: -4 }]),
+  'What do the outside angles of any polygon add up to?', ['360°', '180°'], 0, 'Walking all the way round turns you once.', () => [3, 4, 6, 10].every(n => near(n * (180 - (n - 2) * 180 / n), 360)),
+  '<path d="M160 60h90M160 60l-40 45" fill="none"/><path d="M195 60a35 35 0 1 0-58 26" fill="none"/>');
+
+const gap = (p, x, y) => Math.hypot(p[0].x - x, p[0].y - y);
+G('construct', 'Find the third corner: 4 from A and 5 from B.', move('The corner is where the two compass arcs cross.', { xr: [-1, 7], yr: [-4.5, 4.5], h: 260, label: 'Points A and B, 6 apart, and two compass circles', points: [{ name: 'corner C', x: 1, y: 1, step: 0.25 }],
+  draw: (p, X, Y) => { const u = X(1) - X(0); return [W().svg('ellipse', { cx: X(0), cy: Y(0), rx: 4 * u, ry: Y(0) - Y(4), class: 'ghost' }), W().svg('ellipse', { cx: X(6), cy: Y(0), rx: 5 * u, ry: Y(0) - Y(5), class: 'ghost' }), path('M' + X(0) + ' ' + Y(0) + 'L' + X(6) + ' ' + Y(0) + 'L' + X(p[0].x) + ' ' + Y(p[0].y) + 'Z', 'area'), txt(X(0) - 10, Y(0) + 4, 'A'), txt(X(6) + 10, Y(0) + 4, 'B')]; }, say: p => 'From A: ' + gap(p, 0, 0).toFixed(1) + '. From B: ' + gap(p, 6, 0).toFixed(1) + '.' },
+  p => Math.abs(gap(p, 0, 0) - 4) < 0.2 && Math.abs(gap(p, 6, 0) - 5) < 0.2, [{ name: 'corner C', x: 2.25, y: 3.25 }]),
+  'Can sides of 2, 3 and 6 make a triangle?', ['No', 'Yes'], 0, '2 and 3 together cannot reach across 6.', () => 2 + 3 < 6,
+  '<path d="M60 100h200L130 30z" fill="none"/><path d="M110 20q30 5 45 30M160 20q-30 10-45 35" fill="none"/>');
+
+G('similarity', 'Drag the corner until the area is four times as big.', move('Both sides doubled, so the area is 2 × 2 = 4 times as big.', { xr: [0, 10], yr: [0, 8], h: 220, label: 'A 3 by 2 rectangle and its enlargement', points: [{ name: 'the corner', x: 3, y: 2, step: 0.5 }],
+  draw: (p, X, Y) => { const k = p[0].x / 3; return [axes(X, Y, 0, 10, 0, 8, 1), path('M' + X(0) + ' ' + Y(0) + 'H' + X(3 * k) + 'V' + Y(2 * k) + 'H' + X(0) + 'Z', 'area'), path('M' + X(0) + ' ' + Y(0) + 'H' + X(3) + 'V' + Y(2) + 'H' + X(0) + 'Z', 'ghost')]; }, say: p => { const k = p[0].x / 3; return 'Scale ' + +k.toFixed(2) + ', area ' + +(6 * k * k).toFixed(1) + ' (was 6)'; } },
+  p => p[0].x === 6, [{ name: 'the corner', x: 6, y: 4 }]),
+  'All sides of a shape are doubled. The area is multiplied by?', ['4', '2'], 0, 'Two lengths are multiplied for area.', () => (2 * 3) * (2 * 2) === 4 * (3 * 2),
+  '<path d="M60 70h60v30H60zM160 40h120v60H160z" fill="none"/>');
+
+const onRing = p => Math.atan2(p[0].y, p[0].x) / RAD, AB = [220, 320], minor = a => { const d = (a + 360) % 360; return d > AB[0] && d < AB[1]; };
+G('circles', 'Move P until the angle at P is 130°.', move('On the short arc the angle is 130°. Everywhere on the long arc it is 50°.', { xr: [-6, 6], yr: [-6, 6], h: 280, label: 'A circle with chord AB and a point P', points: [{ name: 'point P', x: 0, y: 5, step: 0.5 }],
+  draw: (p, X, Y) => { const a = onRing(p), P = [X(5 * Math.cos(a * RAD)), Y(5 * Math.sin(a * RAD))], E = AB.map(d => [X(5 * Math.cos(d * RAD)), Y(5 * Math.sin(d * RAD))]); return [W().svg('ellipse', { cx: X(0), cy: Y(0), rx: X(5) - X(0), ry: Y(0) - Y(5), class: 'axis' }), path('M' + E[0].join(' ') + 'L' + P.join(' ') + 'L' + E[1].join(' '), 'line'), line(...E[0], ...E[1]), dot(...P), txt(E[0][0] - 8, E[0][1] + 16, 'A'), txt(E[1][0] + 8, E[1][1] + 16, 'B')]; }, say: p => 'Angle at P: ' + (minor(onRing(p)) ? 130 : 50) + '°' },
+  p => minor(onRing(p)), [{ name: 'point P', x: 0, y: -5 }]),
+  'P is on a circle and AB is a diameter. What is the angle at P?', ['90°', '180°'], 0, 'Half of the 180° at the centre.', () => 180 / 2 === 90,
+  '<circle cx="160" cy="60" r="55" fill="none"/><path d="M115 92L150 7l55 85z" fill="none"/>');
+
+G('circlegeom', 'Move the circle so it passes through the star.', move('The star is exactly one radius, 3, from the centre.', { xr: [-4, 8], yr: [-4, 6], h: 260, label: 'A circle of radius 3 and a marked point at 4, 1', points: [{ name: 'the centre', x: -1, y: 0 }],
+  draw: (p, X, Y) => [axes(X, Y, -4, 8, -4, 6, 1), W().svg('ellipse', { cx: X(p[0].x), cy: Y(p[0].y), rx: X(3) - X(0), ry: Y(0) - Y(3), class: 'line' }), txt(X(4), Y(1) + 6, '★')], say: p => 'Centre (' + p[0].x + ' ; ' + p[0].y + '), distance to the star ' + +gap(p, 4, 1).toFixed(2) },
+  p => near(gap(p, 4, 1), 3), [{ name: 'the centre', x: 1, y: 1 }]),
+  'What angle does a tangent make with the radius where they meet?', ['90°', '45°'], 0, 'The tangent only touches, square to the radius.', () => [[3, 0], [0, 3]].every(([rx, ry]) => rx * -ry + ry * rx === 0),
+  '<circle cx="140" cy="60" r="45" fill="none"/><circle cx="140" cy="60" r="4"/><path d="M185 10v100" fill="none"/>');
+
+G('transforms', 'Slide the triangle onto its shadow.', move('A slide is a translation: every corner moved 5 right and 2 up.', { xr: [-5, 6], yr: [-4, 5], h: 240, label: 'A triangle and its shadow', points: [{ name: 'the triangle', x: -3, y: -2 }],
+  draw: (p, X, Y) => { const tri = (x, y, cls) => path('M' + X(x) + ' ' + Y(y) + 'L' + X(x + 2) + ' ' + Y(y) + 'L' + X(x) + ' ' + Y(y + 2) + 'Z', cls); return [axes(X, Y, -5, 6, -4, 5, 1), tri(2, 0, 'ghost'), tri(p[0].x, p[0].y, 'area')]; }, say: p => 'Moved ' + (p[0].x + 3) + ' right and ' + (p[0].y + 2) + ' up.' },
+  p => p[0].x === 2 && p[0].y === 0, [{ name: 'the triangle', x: 2, y: 0 }]),
+  'Does a reflection change the size of a shape?', ['No', 'Yes'], 0, 'It only flips it over.', () => Math.hypot(2 - 0, 0) === Math.hypot(-2 - 0, 0),
+  '<path d="M60 100h50L60 50z"/><path d="M200 70h50l-50-50z" fill="none"/>');
+
+for (const id of ['simultaneous', 'inequalities', 'functions', 'expressions', 'factorising', 'surds']) MISSION.list()[id].way.hide = true; // the lab below would give the answer away

@@ -139,14 +139,14 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `cubics` | Move the point | Make the curve cross the axis three separate times | f(2) = 0 for a cubic f. Which is a factor? |
 | `calculus` | Move the point | Slide the tangent along y = x² until it is flat | What is the gradient of y = x² at x = 3? |
 | `matrices` | Build it | Build a matrix that leaves A unchanged when multiplied | Is A × B always the same as B × A for matrices? |
-| `shapes` | Build it | Find a shape with exactly five sides | Does every rhombus have four equal sides? |
-| `solids` | Build it | Find a solid with exactly 5 faces | For a cube, what is faces + vertices − edges? |
-| `angles` | Move the point | Make an obtuse angle | What is the angle sum of a hexagon? |
-| `construct` | Move the point | Set up a triangle with three equal sides | Can sides of 1, 2 and 10 make a triangle? |
-| `similarity` | Move the point | Make an image with 9 times the area | Lengths double. What happens to volumes? |
-| `circles` | Move the point | Make the angle at the circle 60° | The angle at the centre is 100°. What is the angle at the circle? |
-| `circlegeom` | Move the point | Move the circle’s centre to the origin | What angle does a tangent make with the radius? |
-| `transforms` | Move the point | Turn the shape half way round | Which keeps the size of a shape? |
+| `shapes` | Build it | Turn the square into a rhombus that is not a square | Is every square also a rectangle? |
+| `solids` | Build it | Choose six squares that fold up into a cube | How many edges does a cube have? |
+| `angles` | Move the point | Open the angle until it is a reflex angle | What do the outside angles of any polygon add up to? |
+| `construct` | Move the point | Find the third corner: 4 from A and 5 from B | Can sides of 2, 3 and 6 make a triangle? |
+| `similarity` | Move the point | Drag the corner until the area is four times as big | All sides of a shape are doubled. The area is multiplied by? |
+| `circles` | Move the point | Move P until the angle at P is 130° | P is on a circle and AB is a diameter. What is the angle at P? |
+| `circlegeom` | Move the point | Move the circle so it passes through the star | What angle does a tangent make with the radius where they meet? |
+| `transforms` | Move the point | Slide the triangle onto its shadow | Does a reflection change the size of a shape? |
 | `position` | Move the point | Walk to block D1 | You face north and turn right. Which way do you face? |
 | `vectors` | Move the point | Make vector b parallel to vector a | What is the length of the vector (3 ; 4)? |
 | `units` | Sort it | Change a mass instead of a length | How many millimetres are in 2.5 cm? |
