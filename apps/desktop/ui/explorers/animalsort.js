@@ -37,7 +37,7 @@ XLAB('animalsort', 'Sorting animals', '🐾', [
   ['1', 'Is a spider an insect?', `One ant and one spider have ${XM.total([6, 8])} legs together. Count them.`, '🕷️', ['🚫 No*', '✅ Yes'], 'A spider has eight legs, so it is not an insect.'],
   ['2', 'Which one is an insect?', 'Name flies, mosquitoes, ants and beetles.', '🔍', ['🪲 Beetle*', '🐌 Snail', '🐦 Bird'], 'Beetles, ants, flies and mosquitoes are insects.'],
   ['3', 'Draw a ladybird', 'Watch an insect without touching it, then draw it. Count legs and spots.', '🐞', ['✏️ I will draw it', '👀 I will look first'], 'Good scientists look and draw.'],
-  ['4', 'How do bees help us?', 'Keep still near bees. Ask about allergies.', '🐝', ['🌸 They carry pollen*', '🧹 They sweep'], 'Bees help plants make fruit, and make honey.'],
+  ['4', 'How do bees help us?', 'Keep still near bees. Ask about allergies.', '🐝', ['🌸 They carry pollen*', '🧹 They sweep'], 'Bees help plants make fruit and seeds.'],
   ['5', 'Which one can spread sickness?', 'Show nets and covered food.', '🔍', ['🦟 Mosquito*', '🐞 Ladybird', '🦋 Butterfly'], 'Some mosquitoes spread malaria.'],
 ]],
 ['3.life-cycles', 'Life cycles', '🔄', [

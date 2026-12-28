@@ -9,7 +9,7 @@ XLAB('nightday', 'Day, night and space', '🌙', [
 ['2.life-at-night', 'Life at night', '🦉', [
   ['1', 'Getting ready for bed', 'Act out your own bedtime. Tell or read a story.', '🛏️', ['>🛁 Wash', '>🪥 Brush teeth', '>📖 A story', '>😴 Sleep', '>💭 Dream'], 'Then morning comes.'],
   ['2', 'Who works at night?', 'Name someone you know who works at night.', '🌃', ['👮 Police officer*', '🧑‍⚕️ Doctor*', '🧑‍✈️ Pilot*', '🛝 A slide'], 'Guards, doctors, nurses, pilots and truck drivers may work at night.'],
-  ['3', 'Touch an animal that is busy at night', 'Listen at night for animal sounds. Leave wild animals alone.', '🌙', ['🦉 Owl*', '🐔 Hen', '🐝 Bee'], 'Owls, porcupines, leopards, jackals and hamsters are often busy at night.'],
+  ['3', 'Touch an animal that is busy at night', 'Listen at night for animal sounds. Leave wild animals alone.', '🌙', ['🦉 Owl*', '🐔 Hen', '🐝 Bee'], 'Owls, porcupines and leopards are often busy at night.'],
 ]],
 ['3.space', 'Space', '🚀', [
   ['1', 'What does Earth look like from space?', 'Find the Earth picture: blue sea, brown and green land, white cloud.', '🛰️', ['🌍 Blue, with land and clouds*', '🟥 A red square'], 'Most of the Earth is covered by sea.'],
