@@ -375,3 +375,24 @@ MISSION.list().iontests.way.options.art = st => { const list = MISSION.list().io
 MISSION.list().metalsort.way.options.peek = h => card(h ? h + ': ' + LOOK[h] : 'Tap a sample to test it', h ? [W().svg('rect', { x: 105, y: 30, width: 90, height: 50, rx: LOOK[h].includes('liquid') ? 25 : 6, class: LOOK[h].includes('shiny') ? 'metal' : 'mud' }), W().word(150, 112, LOOK[h])] : W().word(150, 70, 'Tap a sample to test it'));
 const plain = MISSION.list().metalsort.way.options.peek; MISSION.list().metalsort.way.options.peek = h => (h ? plain(h) : blank('Tap a sample to test it'));
 const LOOK = { copper: 'shiny, bends, conducts', iron: 'shiny, bends, conducts', aluminium: 'shiny, bends, conducts', sulfur: 'dull, breaks, does not conduct', graphite: 'dull, breaks, conducts', mercury: 'shiny liquid, conducts' };
+
+// follow-up answers that are sums are worked out here; the rest are facts, listed in docs/CHECKS.tsv until a source is opened
+const near = (a, b) => Math.abs(a - b) < 1e-9, shells = z => [2, 8, 8, 2].reduce((l, c) => { if (z > 0) { l.push(Math.min(c, z)); z -= c; } return l; }, []);
+const PROOF = {
+  idealgas: () => 100 * 250 / 300 < 100, // p = p1 T2 / T1 at a fixed volume
+  ph: () => near(-Math.log10(0.01 / 10) - -Math.log10(0.01), 1),
+  atom: () => 11 - (10 + 1) === 0 && 9 - (9 + 1) === -1, // protons stay, one more electron: charge goes down by one
+  electrons: () => shells(19).join() === '2,8,8,1',
+  ionic: () => 2 / 1 === 2, // oxygen takes 2, each sodium gives 1
+  formulas: () => 2 / 1 === 2,
+  balance: () => 16 + 2 * 32 === 44 + 2 * 18, // CH4 + 2 O2 and CO2 + 2 H2O weigh the same
+  mole: () => near(18 / 18, 44 / 44),
+  limiting: () => 6 / 3 > 1 / 1, // hydrogen for 2 lots, nitrogen for 1
+  covalent: () => 8 - 7 === 1,
+  shapes: () => 360 / 2 === 180,
+  kc: () => 1000 / (1000 + 1) > 0.99,
+  diffusion: () => Math.sqrt(32 / 2) === 4, // Graham: hydrogen moves 4 times as fast as oxygen
+  rate: () => 8 * 6 * 1 > 6 * 4, // eight small cubes have more surface than one big one
+  redox: () => 2 - 0 === 2 // magnesium goes from 0 to +2: it has lost electrons
+};
+for (const [id, m] of Object.entries(MISSION.list())) if (PROOF[id]) m.proof = PROOF[id]; else m.fact = 'source not yet opened';

@@ -190,29 +190,29 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `vectors` | Move the point | Forces of 6 N east and 8 N north act. Drag a third force to balance them | Can forces of 6 N and 8 N add to 10 N? |
 | `motion` | Move the point | A taxi at 10 m/s brakes at 2 m/s². Drag the bus stop to where it will stop | What does a flat line on a speed–time graph mean? |
 | `forces` | Move the point | Friction on this box can reach 12 N. Push so it only just moves | Will it move at 10 N if friction can reach 12 N? |
-| `field` | Turn and watch | Lift a bag on the Moon that you cannot lift here | Does its mass change? |
+| `field` | Turn and watch | You can lift 150 N. On the Moon (1.62 N/kg), what is the heaviest whole number of kilograms you can lift? | The bag goes to the Moon. Does its mass change? |
 | `newton` | Run a test | Carts of 4 kg and 2 kg are tied together. What pull speeds them up at 2 m/s²? | The same pull on twice the mass gives an acceleration that is? |
-| `energycons` | Turn and watch | Drop the ball so it lands at 10 m/s | Does a heavier ball land faster? |
-| `workpower` | Turn and watch | Move the crate with the least work | Does pulling at an angle help or waste? |
+| `energycons` | Turn and watch | From how high must a ball drop to land at 10 m/s? Ignore air | Without air, which ball lands faster: a heavy one or a light one? |
+| `workpower` | Turn and watch | A crate needs 40 N to slide 10 m. Your power is 80 W. How many seconds does it take? | You carry a bag along level ground. What work does your upward force do on it? |
 | `ohm` | Turn and watch | Set the voltage that makes a 6 Ω resistor give out 6 W | You double the voltage across a fixed resistor. The current? |
 | `circuits` | Build it | Wire the three lamps so that each one gets the full 12 V | Lamps are in parallel. One breaks. What do the others do? |
 | `homepower` | Turn and watch | A 2 kW heater, and one unit (kWh) costs 2.50. How long can it run for 30? | Which costs more to run for an hour? |
 | `waves` | Turn and watch | These waves travel at 2 m/s. Set the frequency so one wave is 0.4 m long | The speed stays the same and the frequency doubles. The wavelength? |
 | `momentum` | Run a test | A 2 kg trolley at 3 m/s hits a still 1 kg trolley and they stick. How fast do they move off? | Right is positive. A 2 kg trolley moves left at 3 m/s. Its momentum? |
 | `projectile` | Run a test | Throw the ball straight up so it lands after 5 seconds. Work out the speed | You throw it twice as fast. How high does it go now? |
-| `doppler` | Turn and watch | Hear a higher note than the siren makes | What changes as it drives past? |
-| `internalr` | Turn and watch | Get the most power out of the battery | Why does the voltage drop when the load is on? |
-| `induction` | Turn and watch | Light the lamp with the magnet | Does a still magnet make a voltage? |
-| `motorgen` | Turn and watch | Make the motor turn faster in three ways | What does the split ring do? |
-| `photo` | Turn and watch | Knock an electron out of zinc | Will brighter red light do it? |
+| `doppler` | Turn and watch | A 400 Hz siren drives towards you. Sound goes at 340 m/s. At what speed does it sound like 425 Hz? | The siren passes and drives away. The note you hear? |
+| `internalr` | Turn and watch | A 12 V battery has 1 Ω inside it. Which load gets the most power from it? | Why does the battery’s voltage drop when a load is on? |
+| `induction` | Turn and watch | A coil of 100 turns gains 0.02 Wb of flux. In what time, to make 4 V? | A magnet rests inside a coil. Is there a voltage? |
+| `motorgen` | Turn and watch | This motor has 50 turns, 0.2 T and 0.1 m². What current gives 3 N·m of turning force? | What does the split ring in a motor do? |
+| `photo` | Turn and watch | Zinc holds its electrons with 6.9 × 10⁻¹⁹ J. Find the lowest frequency, to one decimal, that frees one | Will brighter red light free electrons from zinc? |
 | `spectra` | Move the point | Hydrogen gives red light, about 656 nm. From which level did the electron drop to level 2? | A bigger energy jump gives light with a wavelength that is? |
 | `refract` | Move the point | Trap the light inside the glass: drag the start of the ray | Going from air into glass, light bends which way? |
 | `lens` | Move the point | Make a sharp image the same size as the candle | What do you see through the lens when the candle is closer than F? |
 | `reflect` | Move the point | Choose where the ray meets the mirror so that it hits the star | How far behind a flat mirror is the image? |
 | `spectrum` | Sort it | Match each wave to its use | Which has the shorter wavelength: radio or X-rays? |
-| `transformer` | Turn and watch | Turn 230 V into 12 V | Why send power at a high voltage? |
+| `transformer` | Turn and watch | In this model, turn 60 V into 12 V. The first coil has 500 turns. How many has the second? | Does a transformer work on steady current from a cell? |
 | `magnets` | Move the point | Find a place where the compass needle points straight down the page | What does the field do between two like poles? |
-| `emfield` | Turn and watch | Make the coil's field twice as strong | Which way do the lines go round the wire? |
+| `emfield` | Turn and watch | At 5 cm from this wire the field is 4 × 10⁻⁵ T. How far out is it half as strong? | Which way do the field lines go round a straight wire? |
 | `nucleus` | Crack the case | A sealed box in this model sends out radiation. Block it to find out which kind | What stops alpha? |
 | `halflife` | Run a test | A sample has 800 atoms and a half-life of 8 days. After how long are 100 left? | Can you tell when one chosen atom will decay? |
 | `density` | Turn and watch | This block is 100 cm³. Set its mass so it floats in water but sinks in cooking oil (0.92 g/cm³) | What decides whether something floats in water? |
@@ -220,25 +220,25 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `gravity` | Turn and watch | A 1 kg mass weighs 9.8 N on the ground. How far from Earth’s centre does it weigh 2.45 N? | You go to the Moon. What happens to your mass? |
 | `moments` | Move the point | A 300 N child sits 1.5 m from the pivot. Where must a 450 N adult sit to balance? | Can a small weight balance a large one? |
 | `springs` | Turn and watch | This spring needs 200 N for each metre. Hang the weight that stretches it 4 cm | A spring is stretched far past its elastic limit. Does it go back to its old length? |
-| `circular` | Turn and watch | Take the bend without sliding | Which way does the stone fly if the string is cut? |
-| `hydraulics` | Turn and watch | Lift the car with one hand | Where is the pressure greatest in the dam? |
-| `temperature` | Turn and watch | Mark 25 °C on a blank thermometer | What happens to a rail on a hot day? |
-| `heatcap` | Turn and watch | Heat water and oil to the same temperature | Which warms faster? |
-| `statechange` | Run a test | Turn all the ice to steam | What does the temperature do while the ice melts? |
-| `heatflow` | Turn and watch | Keep the room warm with the thinnest wall | Which is the better insulator: glass or glass wool? |
-| `gaslaws` | Turn and watch | Double the pressure | What happens if you squeeze it to half the volume? |
+| `circular` | Turn and watch | The road can give 8 000 N of grip. A 1 000 kg car takes a 50 m bend. What is its top speed? | A stone swung on a string. The string is cut. It flies off? |
+| `hydraulics` | Turn and watch | Lift a 5 000 N car with a 100 N push. The small piston is 0.01 m². What is the smallest big piston? | Where is the water pressure greatest against a dam wall? |
+| `temperature` | Turn and watch | A blank thermometer: ice reads 2 cm and steam 22 cm. Put a mark at 25 °C | What happens to a steel rail on a hot day? |
+| `heatcap` | Turn and watch | 84 000 J warms 1 kg of water by 20 °C. By how much does it warm 1 kg of oil (2 000 J per kg per °C)? | The same heat goes into equal masses of water and oil. Which gets hotter? |
+| `statechange` | Run a test | 0.5 kg of ice at 0 °C gets 1 000 W. It takes 334 000 J per kg to melt. How many whole seconds to melt it all? | What does the temperature do while the ice melts? |
+| `heatflow` | Turn and watch | A 10 m² wall holds in 15 °C. Find the thinnest glass wool (k = 0.04) that loses no more than 200 W | Which keeps heat in better: glass or glass wool? |
+| `gaslaws` | Turn and watch | A gas is at 100 kPa, 3 L and 27 °C. Warmed to 127 °C, what volume gives 200 kPa? | You squeeze a gas to half its volume at the same temperature. The pressure? |
 | `pulses` | Move the point | Shape the second pulse so that the two cancel when they meet | What happens to the two pulses after they pass? |
-| `sound` | Turn and watch | Make a high, quiet note | Can you hear a bell in empty space? |
-| `diffraction` | Turn and watch | Spread the wave as wide as it can go | Does a narrower gap spread it more or less? |
+| `sound` | Turn and watch | You clap and the echo comes back after 0.6 s. Sound goes at 340 m/s. How far is the wall? | A bell rings in empty space. Can you hear it? |
+| `diffraction` | Turn and watch | Light of 650 nm passes a slit. How wide is the slit if the first dark band is at 30°? | A narrower gap spreads the wave? |
 | `charge` | Sort it | Sort the pairs: do they push apart or pull together? | You rub a plastic ruler with wool and it becomes negative. Which way did electrons move? |
-| `coulomb` | Turn and watch | Make the push four times stronger | What if one charge changes sign? |
+| `coulomb` | Turn and watch | Two charges 0.3 m apart push on each other. How far apart for a push 4 times as strong? | One of the two charges changes sign. The push becomes? |
 | `energyforms` | Sort it | Sort these: energy that is stored, or energy on the move | When a torch runs, is energy used up? |
-| `fuelpower` | Run a test | Keep the lights on for a whole day | When is the demand highest? |
+| `fuelpower` | Run a test | Hydro gives 500 MW and the sun up to 800 MW. What is the least coal power that keeps the lights on all day? | When is the demand highest in this model? |
 | `conductors` | Sort it | Test each thing in the gap, then sort it | Which is the better conductor? |
-| `cells` | Build it | One cell is in backwards. Build a battery that still gives 6 V | In a lemon cell, where does the energy come from? |
-| `machines` | Build it | Lift a 400 N load by pulling with only 100 N. Use as few ropes as you can | Does a machine save you work? |
-| `engines` | Turn and watch | Get the most work from the heat | Can an engine turn all its heat into work? |
-| `capacitor` | Turn and watch | Store twice the charge | What happens when the plates move closer? |
+| `cells` | Build it | One cell is in backwards, so this battery gives only 3 V. Find it and turn it round | In a lemon cell, where does the energy come from? |
+| `machines` | Build it | With no friction, lift a 400 N load by pulling only 100 N. Use as few ropes as you can | Does a machine save you work? |
+| `engines` | Turn and watch | An engine takes 1 000 J at 600 °C and dumps heat at 30 °C. What is the most work it can do, to the nearest 10 J below? | Can an engine turn all its heat into work? |
+| `capacitor` | Turn and watch | How many volts put 2.4 mC of charge on a 100 μF capacitor? | The two plates move closer. What happens to the capacitance? |
 | `semicon` | Build it | Light this 2 V LED from 5 V with no more than 20 mA | An LED is connected backwards. What happens? |
 | `logic` | Build it | Pick the gate whose lamp goes off only when both switches are on | A NOT gate is given 1. What comes out? |
 

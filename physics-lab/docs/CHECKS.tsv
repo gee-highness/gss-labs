@@ -109,6 +109,26 @@ cp:waves:1ea874783e	unconfirmed
 cp:waves:648dd66972	unconfirmed
 cp:workpower:1d46dac290	unconfirmed
 cp:workpower:7403440cbf	unconfirmed
+fact:cells:cb7c7a260e	unconfirmed
+fact:charge:34dd79da17	unconfirmed
+fact:circular:bd939bfb53	unconfirmed
+fact:coulomb:3dc7d1013a	unconfirmed
+fact:emfield:28b82736ed	unconfirmed
+fact:energyforms:874818ab9d	unconfirmed
+fact:gravity:7431174217	unconfirmed
+fact:induction:af4cb7a33a	unconfirmed
+fact:internalr:f40d2785ae	unconfirmed
+fact:magnets:9b3a256d1d	unconfirmed
+fact:motion:29134aeed5	unconfirmed
+fact:motorgen:ef99f793be	unconfirmed
+fact:nucleus:6757c97844	unconfirmed
+fact:pulses:3f3901d455	unconfirmed
+fact:reflect:b27c202b41	unconfirmed
+fact:sound:e2fbbf7f49	unconfirmed
+fact:spectrum:6da3aaf1a2	unconfirmed
+fact:springs:4e13b5bad8	unconfirmed
+fact:statechange:a31afda7a6	unconfirmed
+fact:transformer:9656c54467	unconfirmed
 lesson:capacitor	unconfirmed
 lesson:cells	unconfirmed
 lesson:charge	unconfirmed
@@ -639,7 +659,7 @@ q:workpower:8f8bb48841	recalculated
 q:workpower:981f88c27b	recalculated
 q:workpower:9c5d092ad0	unconfirmed
 safety:capacitor:6080c9bae1	unconfirmed
-safety:cells:4606f9efa7	advice
+safety:cells:a5ef6747f7	unconfirmed
 safety:charge:ab0dbc17d7	confirmed	https://www.weather.gov/safety/lightning-outdoors	Stay away from tall, isolated trees	https://en.wikipedia.org/wiki/Lightning_strike	trees also attract lightning strikes
 safety:circuits:702d840074	confirmed	https://www.hse.gov.uk/pubns/indg139.pdf	short-circuiting the battery	https://en.wikipedia.org/wiki/Short_circuit	rapid increase of temperature
 safety:circular:ee17c3d940	advice

@@ -116,12 +116,13 @@ const OHMS = { 'iron nail': 0.1, 'copper coin': 0.01, 'pencil lead (graphite)': 
 G('conductors', 'Test each thing in the gap, then sort it.', sortW('Metals and graphite let current through. Plastic, dry wood and rubber do not.', Object.fromEntries(Object.keys(OHMS).map(k => [k, lit(k) ? 'Lamp lights' : 'Lamp stays off'])), ['Lamp lights', 'Lamp stays off'], h => W().plate(300, 90, h ? h + ' in the gap: the lamp ' + (lit(h) ? 'lights' : 'stays off') : 'A cell, a lamp and a gap', path('M40 20H120M180 20H260V70H40V20', 'axis'), txt(150, 16, h || 'gap'), W().svg('ellipse', { cx: 150, cy: 70, rx: 14, ry: 14, class: h && lit(h) ? 'block alt' : 'block off' })), Object.keys(OHMS), { sync: s => (s.held ? { thing: s.held } : {}) }),
   'Which is the better conductor?', ['A copper coin', 'A pencil lead'], 0, 'Copper has far less resistance.', () => 3 / (6 + OHMS['copper coin']) > 3 / (6 + OHMS['pencil lead (graphite)']));
 
-const volts = s => 1.5 * (s.n - 2);
-G('cells', 'One cell is in backwards. Build a battery that still gives 6 V.', following(s => ({ what: words8('physics.1759'), n: s.n, turned: 1 }), build('Six cells, one backwards: five push forwards and one pushes back, 4 × 1.5 = 6 V.', [['n', 'cells', 1, 8, 2]],
-  s => [...count(s.n, i => [rect(20 + i * 34, 30, 28, 40, i ? 'block' : 'block alt'), txt(34 + i * 34, 90, i ? '→' : '←')]), txt(150, 130, +volts(s).toFixed(1) + ' V')], s => volts(s) === 6, { n: 6 }, { h: 145 })),
+// one cell starts in backwards; tapping a cell turns it round, and the right way round is what wins
+const volts = back => 1.5 * (4 - 2 * back.length);
+G('cells', 'One cell is in backwards, so this battery gives only 3 V. Find it and turn it round.', following(s => ({ what: words8('physics.1759'), n: 4, turned: s.back.length }), { name: 'build', won: 'All four now push the same way: 4 × 1.5 = 6 V.', options: { start: { back: [2] }, scene: (s, change) => [
+  W().plate(300, 110, 'Four cells in a row giving ' + volts(s.back) + ' V', count(4, i => { const b = s.back.includes(i); return W().hit(W().svg('g', {}, rect(30 + i * 62, 20, 50, 50, b ? 'block alt' : 'block'), txt(55 + i * 62, 52, b ? '←' : '→', 'on-dark big')), 'Cell ' + (i + 1) + ', pointing ' + (b ? 'left' : 'right') + '. Turn it round.', 'c' + i, () => change({ back: b ? s.back.filter(j => j !== i) : s.back.concat(i) })); }), txt(150, 100, volts(s.back) + ' V'))] }, reached: s => !s.back.length, solve: { back: [] } }),
   'In a lemon cell, where does the energy come from?', ['The two metals reacting', 'The lemon is a fuel'], 0, 'Zinc and copper react differently. The juice only carries charge.', () => true);
 
-G('machines', 'Lift a 400 N load by pulling with only 100 N. Use as few ropes as you can.', following(s => ({ m: 'pulley system', L: 400, a: s.n, b: 1, eff: 100 }), build('Four ropes share 400 N: 100 N each. You pull 4 m of rope to lift the load 1 m.', [['n', 'ropes holding the load', 1, 8, 1]],
+G('machines', 'With no friction, lift a 400 N load by pulling only 100 N. Use as few ropes as you can.', following(s => ({ m: 'pulley system', L: 400, a: s.n, b: 1, eff: 100 }), build('Four ropes share 400 N: 100 N each. You pull 4 m of rope to lift the load 1 m.', [['n', 'ropes holding the load', 1, 8, 1]],
   s => [line(60, 15, 240, 15), ...count(s.n, i => line(150 + (i - (s.n - 1) / 2) * 16, 15, 150 + (i - (s.n - 1) / 2) * 16, 85, 'line')), rect(110, 85, 80, 30, 'block'), txt(150, 130, 'pull ' + +(400 / s.n).toFixed(1) + ' N'), txt(150, 150, 'rope pulled for 1 m of lift: ' + s.n + ' m', 'small')], s => s.n === 4, { n: 4 }, { h: 160 })),
   'Does a machine save you work?', ['No', 'Yes'], 0, 'A smaller pull goes a longer way. The work is the same.', () => 100 * 4 === 400 * 1);
 
@@ -176,9 +177,115 @@ G('gravity', 'A 1 kg mass weighs 9.8 N on the ground. How far from Earth’s cen
   'You go to the Moon. What happens to your mass?', ['It stays the same', 'It gets less'], 0, 'Mass is how much matter you have. Weight is the pull on it.', () => true);
 
 G('halflife', 'A sample has 800 atoms and a half-life of 8 days. After how long are 100 left?', runner('800 → 400 → 200 → 100 is three half-lives: 24 days.', [['t', 'days', 0, 48, 8, 4, 24]],
-  s => { const t = s.ran == null ? 0 : s.ran; return W().plate(300, 110, 'Atoms left after ' + t + ' days, against 100', line(20, 100, 280, 100), rect(120, 100 - 800 * 0.5 ** (t / 8) / 9, 60, 800 * 0.5 ** (t / 8) / 9, 'block'), line(20, 100 - 100 / 9, 280, 100 - 100 / 9, 'ghost'), txt(250, 100 - 100 / 9 - 4, '100')); }, 'Choose a time, then wait.', 'Wait',
+  s => { const t = s.ran == null ? 0 : s.ran; return W().plate(300, 110, 'Atoms left after ' + t + ' days, against 100', s.ran == null ? txt(150, 9, 'now: 800') : null, line(20, 100, 280, 100), rect(120, 100 - 800 * 0.5 ** (t / 8) / 9, 60, 800 * 0.5 ** (t / 8) / 9, 'block'), line(20, 100 - 100 / 9, 280, 100 - 100 / 9, 'ghost'), txt(250, 100 - 100 / 9 - 4, '100')); }, 'Choose a time, then wait.', 'Wait',
   s => 'After ' + s.t + ' days about ' + +(800 * 0.5 ** (s.t / 8)).toFixed(1) + ' atoms are left.', t => t === 24, s => ({ N0: 800, T: 8, t: s.t, bg: 0, dice: 100 })),
   'Can you tell when one chosen atom will decay?', ['No', 'Yes'], 0, 'Decay is random for each atom.', () => 800 * 0.5 ** (24 / 8) === 100);
 
+// ---------- batch 5: fields, energy, machines of electricity, motion ----------
+const bar = (y, label, v, max, mark, cls) => [rect(20, y, 260, 18, 'block off'), rect(20, y, Math.max(0, Math.min(1, v / max)) * 260, 18, cls), mark == null ? null : line(20 + mark / max * 260, y - 4, 20 + mark / max * 260, y + 22, 'ghost'), txt(150, y - 5, label)];
+const towards = (a, b) => [words8(a), words8(b)].find(w => String(w).startsWith('towards')) || '';
+
+G('field', 'You can lift 150 N. On the Moon (1.62 N/kg), what is the heaviest whole number of kilograms you can lift?', turner('92 kg weighs 149 N there; 93 kg is over 150 N.', [['m', 'mass in kg', 10, 120, 40, 1]],
+  s => W().plate(300, 80, 'A bag of ' + s.m + ' kg being lifted on the Moon', rect(115, 20, 70, 50, 'block'), txt(150, 50, s.m + ' kg', 'on-dark'), line(150, 4, 150, 20, 'line')), s => s.m === 92, { m: 92 }, s => ({ m: s.m, where: 'Moon' })),
+  'The bag goes to the Moon. Does its mass change?', ['No', 'Yes'], 0, 'Mass stays. Only the pull on it changes.', () => 92 * 1.62 <= 150 && 93 * 1.62 > 150);
+
+G('energycons', 'From how high must a ball drop to land at 10 m/s? Ignore air.', turner('g × h = half of v²: h = 100 ÷ 19.6 = 5.1 m.', [['h', 'height in m', 1, 10, 2, 0.1]],
+  s => W().plate(300, 140, 'A ball ' + s.h + ' m above the ground', line(20, 130, 280, 130), line(60, 130, 60, 10), ...[0, 5, 10].map(n => txt(40, 134 - n * 12, n + ' m')), dot(150, 130 - s.h * 12, 9)), s => Math.abs(Math.sqrt(19.6 * s.h) - 10) < 0.11, { h: 5.1 }, s => ({ m: 2, h0: s.h, h: 0, lost: 0 })),
+  'Without air, which ball lands faster: a heavy one or a light one?', ['Both the same', 'The heavy one'], 0, 'Mass cancels out of the sum.', () => Math.abs(Math.sqrt(19.6 * 5.1) - 10) < 0.1);
+
+G('workpower', 'A crate needs 40 N to slide 10 m. Your power is 80 W. How many seconds does it take?', turner('Work is 40 × 10 = 400 J, and 400 ÷ 80 = 5 s.', [['t', 'seconds', 1, 20, 12, 1]],
+  s => W().plate(300, 70, 'A crate pushed 10 m', line(10, 55, 290, 55), rect(20, 25, 40, 30, 'block'), arrow(65, 40, 105, 40, 'line'), txt(230, 45, '10 m in ' + s.t + ' s')), s => s.t === 5, { t: 5 }, s => ({ F: 40, th: 0, d: 10, fr: 40, t: s.t })),
+  'You carry a bag along level ground. What work does your upward force do on it?', ['None', 'A lot'], 0, 'The force is at right angles to the movement.', () => near(Math.round(Math.cos(90 * RAD) * 1e9), 0) && 40 * 10 / 80 === 5);
+
+const note_at = vs => 400 * 340 / (340 - vs);
+G('doppler', 'A 400 Hz siren drives towards you. Sound goes at 340 m/s. At what speed does it sound like 425 Hz?', turner('400 × 340 ÷ (340 − 20) = 425 Hz.', [['vs', 'speed in m/s', 0, 60, 5, 1]],
+  s => W().plate(300, 120, 'Sound waves bunched up in front of a moving siren', ...count(4, i => { const r = 14 * (i + 1); return W().svg('ellipse', { cx: 140 - (i + 1) * s.vs * 0.14, cy: 60, rx: r, ry: r, class: 'axis' }); }), rect(132, 52, 18, 14, 'block alt'), dot(270, 60, 7), txt(270, 85, 'you')), s => s.vs === 20, { vs: 20 }, s => ({ fs: 400, c: 340, vs: s.vs, sd: towards('physics.540', 'physics.541'), vl: 0 })),
+  'The siren passes and drives away. The note you hear?', ['Drops', 'Rises'], 0, 'The waves are stretched out behind it.', () => near(note_at(20), 425) && 400 * 340 / (340 + 20) < 400);
+
+const power = R => (12 / (R + 1)) ** 2 * R;
+G('internalr', 'A 12 V battery has 1 Ω inside it. Which load gets the most power from it?', turner('A load equal to the resistance inside: 1 Ω gets 36 W.', [['R', 'load in Ω', 0.5, 10, 5, 0.5]],
+  s => W().plate(300, 90, 'A battery, its inside resistance and a load', path('M30 25H270V75H30Z', 'axis'), rect(60, 15, 50, 20, 'block alt'), txt(85, 52, 'inside 1 Ω'), rect(180, 15, 50, 20, 'block'), txt(205, 52, 'load ' + s.R + ' Ω')), s => s.R === 1, { R: 1 }, s => ({ emf: 12, r: 1, R: s.R })),
+  'Why does the battery’s voltage drop when a load is on?', ['Some is used inside the battery', 'The load makes it run flat at once'], 0, 'Current through the inside resistance takes some voltage.', () => power(1) === 36 && power(1) > power(0.5) && power(1) > power(1.5));
+
+G('induction', 'A coil of 100 turns gains 0.02 Wb of flux. In what time, to make 4 V?', turner('100 × 0.02 ÷ 0.5 = 4 V.', [['t', 'seconds', 0.1, 2, 1.5, 0.1]],
+  s => W().plate(300, 80, 'A magnet going into a coil in ' + s.t + ' s', rect(20, 30, 70, 22, 'block alt'), txt(55, 46, 'N'), arrow(95, 41, 140, 41, 'line'), ...count(8, i => W().svg('ellipse', { cx: 160 + i * 13, cy: 41, rx: 8, ry: 26, class: 'axis' })), txt(150, 78, s.t + ' s')), s => near(s.t, 0.5), { t: 0.5 }, s => ({ N: 100, B: 0.2, A: 0.1, th: 0, t: s.t, way: 'in' })),
+  'A magnet rests inside a coil. Is there a voltage?', ['No', 'Yes'], 0, 'Only a changing field makes a voltage.', () => true);
+
+G('motorgen', 'This motor has 50 turns, 0.2 T and 0.1 m². What current gives 3 N·m of turning force?', turner('50 × 0.2 × 0.1 = 1, so 3 A gives 3 N·m.', [['I', 'current in A', 0, 10, 1, 0.5]],
+  s => W().plate(300, 110, 'A coil between two magnets', rect(20, 25, 40, 60, 'block'), txt(40, 60, 'N', 'on-dark'), rect(240, 25, 40, 60, 'block alt'), txt(260, 60, 'S'), rect(105, 35, 90, 40, 'block off'), txt(150, 60, s.I + ' A')), s => s.I === 3, { I: 3 }, s => ({ mode: 'motor', N: 50, B: 0.2, A: 0.1, I: s.I })),
+  'What does the split ring in a motor do?', ['Swaps the current each half turn', 'Stores charge'], 0, 'So the coil keeps turning the same way.', () => true);
+
+const E15 = f => 6.63e-34 * f * 1e14;
+G('photo', 'Zinc holds its electrons with 6.9 × 10⁻¹⁹ J. Find the lowest frequency, to one decimal, that frees one.', turner('6.9 × 10⁻¹⁹ ÷ 6.63 × 10⁻³⁴ = 10.4 × 10¹⁴ Hz, so 10.5 is the first that does it.', [['f', 'frequency × 10¹⁴ Hz', 5, 15, 7, 0.1]],
+  s => W().plate(300, 90, 'Light of ' + s.f + ' times ten to the 14 hertz on zinc', rect(60, 60, 180, 20, 'block'), txt(150, 75, 'zinc', 'on-dark'), arrow(60, 10, 130, 56, 'line'), txt(210, 30, s.f + ' × 10¹⁴ Hz')), s => s.f > 10.4 && s.f < 10.65, { f: 10.5 }, s => ({ metal: 'zinc', f: s.f, bright: 'dim' })),
+  'Will brighter red light free electrons from zinc?', ['No', 'Yes'], 0, 'Each red photon has too little energy, however many there are.', () => E15(4.5) < 6.9e-19 && E15(10.5) > 6.9e-19 && E15(10.4) < 6.9e-19);
+
+G('transformer', 'In this model, turn 60 V into 12 V. The first coil has 500 turns. How many has the second?', turner('12 is a fifth of 60, and a fifth of 500 is 100.', [['Ns', 'turns on the second coil', 10, 300, 200, 10]],
+  s => W().plate(300, 110, 'Two coils on an iron core', rect(70, 15, 160, 80, 'block off'), rect(100, 35, 100, 40, 'slot'), ...count(10, i => line(58, 25 + i * 6, 112, 29 + i * 6, 'line')), ...count(Math.ceil(s.Ns / 20), i => line(188, 25 + i * 4, 242, 28 + i * 4, 'line')), txt(40, 108, '500 turns'), txt(250, 108, s.Ns + ' turns')), s => s.Ns === 100, { Ns: 100 }, s => ({ Vp: 60, Np: 500, Ns: s.Ns, supply: words8('physics.910') })),
+  'Does a transformer work on steady current from a cell?', ['No', 'Yes'], 0, 'It needs a field that keeps changing: alternating current.', () => true);
+
+const wire = r => 4e-7 * Math.PI * 10 / (2 * Math.PI * r / 100);
+G('emfield', 'At 5 cm from this wire the field is 4 × 10⁻⁵ T. How far out is it half as strong?', turner('The field falls as 1 ÷ distance: twice as far, half as strong.', [['r', 'distance in cm', 1, 20, 5, 1]],
+  s => W().plate(300, 110, 'A wire seen end on, and a point ' + s.r + ' cm away', dot(60, 55, 8), W().svg('ellipse', { cx: 60, cy: 55, rx: 10 + s.r * 2.2, ry: 10 + s.r * 2.2, class: 'ghost' }), dot(70 + s.r * 2.2, 55, 6, 'block alt'), txt(210, 60, s.r + ' cm')), s => s.r === 10, { r: 10 }, s => ({ shape: 'straight wire', I: 10, r: s.r })),
+  'Which way do the field lines go round a straight wire?', ['In circles around it', 'Straight out from it'], 0, 'Point your right thumb along the current; your fingers curl with the field.', () => true);
+
+G('circular', 'The road can give 8 000 N of grip. A 1 000 kg car takes a 50 m bend. What is its top speed?', turner('F = m × v² ÷ r: 8 000 = 1 000 × v² ÷ 50, so v = 20 m/s.', [['v', 'speed in m/s', 5, 30, 10, 1]],
+  s => W().plate(300, 110, 'A car on a bend at ' + s.v + ' m/s', path('M30 100Q150 -20 270 100', 'axis'), rect(137, 30, 26, 16, 'block'), arrow(150, 50, 150, 90, 'ghost'), txt(230, 40, s.v + ' m/s')), s => s.v === 20, { v: 20 }, s => ({ m: 1000, v: s.v, r: 50, cut: 'holds' })),
+  'A stone swung on a string. The string is cut. It flies off?', ['Straight along the tangent', 'Straight outwards'], 0, 'With no force it goes on the way it was going.', () => true);
+
+G('hydraulics', 'Lift a 5 000 N car with a 100 N push. The small piston is 0.01 m². What is the smallest big piston?', turner('The pressure is the same: 100 ÷ 0.01 = 5 000 ÷ 0.5.', [['A2', 'big piston in m²', 0.05, 1, 0.1, 0.05]],
+  s => W().plate(300, 120, 'A jack with a small and a big piston', path('M40 40V100H260V40', 'axis'), rect(41, 70, 218, 29, 'block off'), rect(45, 62, 20, 8, 'block alt'), rect(170, 62, Math.max(10, s.A2 * 90), 8, 'block'), txt(55, 55, '100 N'), txt(215, 55, '5 000 N'), txt(150, 116, s.A2 + ' m²')), s => near(s.A2, 0.5), { A2: 0.5 }, s => ({ what: 'hydraulic jack', F: 100, A: 0.01, A2: s.A2 })),
+  'Where is the water pressure greatest against a dam wall?', ['At the bottom', 'At the top'], 0, 'There is more water above pressing down.', () => 1000 * 9.8 * 10 > 1000 * 9.8 * 1 && 100 / 0.01 === 5000 / 0.5);
+
+// ---------- batch 6: heat, sound, waves, charge, power stations ----------
+G('temperature', 'A blank thermometer: ice reads 2 cm and steam 22 cm. Put a mark at 25 °C.', turner('A quarter of the way from 2 cm to 22 cm is 7 cm.', [['l', 'mark in cm', 0, 24, 12, 0.5]],
+  s => W().plate(300, 90, 'A thermometer with the mark at ' + s.l + ' cm', rect(20, 35, 260, 16, 'slot'), dot(20, 43, 12, 'block alt'), ...[[2, 'ice'], [22, 'steam']].map(([c, n]) => [line(20 + c * 10.8, 28, 20 + c * 10.8, 58), txt(20 + c * 10.8, 74, n)]), line(20 + s.l * 10.8, 20, 20 + s.l * 10.8, 58, 'line'), txt(20 + s.l * 10.8, 15, s.l + ' cm')), s => s.l === 7, { l: 7 }, s => ({ l0: 2, l100: 22, l: s.l })),
+  'What happens to a steel rail on a hot day?', ['It gets a little longer', 'It gets shorter'], 0, 'Its particles shake more and need more room.', () => (25 / 100) * (22 - 2) + 2 === 7 && 12e-6 * 30 * 30 > 0);
+
+G('heatcap', '84 000 J warms 1 kg of water by 20 °C. By how much does it warm 1 kg of oil (2 000 J per kg per °C)?', turner('84 000 ÷ (1 × 2 000) = 42 °C.', [['dT', 'rise in °C', 5, 80, 20, 1]],
+  s => W().plate(300, 90, 'Water up 20 degrees and oil up ' + s.dT, ...bar(20, 'water +20 °C', 20, 80, null, 'block'), ...bar(62, 'oil +' + s.dT + ' °C', s.dT, 80, null, 'block alt')), s => s.dT === 42, { dT: 42 }, s => ({ what: 'heat one thing', m: 1, mat: 'cooking oil', dT: s.dT })),
+  'The same heat goes into equal masses of water and oil. Which gets hotter?', ['The oil', 'The water'], 0, 'Water needs more heat for each degree. Heat and temperature are different things.', () => 84000 / 2000 > 84000 / 4200);
+
+const melt = t => Math.min(1, 1000 * t / (0.5 * 334000));
+G('statechange', '0.5 kg of ice at 0 °C gets 1 000 W. It takes 334 000 J per kg to melt. How many whole seconds to melt it all?', runner('0.5 × 334 000 = 167 000 J, and at 1 000 W that is 167 s.', [['t', 'seconds', 0, 300, 60, 1, 167]],
+  s => { const f = s.ran == null ? 0 : melt(s.ran); return W().plate(300, 80, s.ran == null ? 'A block of ice on a heater' : Math.round(f * 100) + ' per cent melted, still at 0 °C', rect(20, 66, 260, 8, 'block alt'), rect(100, 16 + 50 * f, 100, 50 * (1 - f), 'block off'), rect(70, 66 - 8 * f, 160, 8 * f, 'block'), txt(260, 30, '0 °C')); }, 'Choose a time, then heat.', 'Heat',
+  s => 'After ' + s.t + ' s, ' + Math.round(melt(s.t) * 100) + '% of the ice has melted.', t => t >= 167 && t <= 170, s => ({ m: 0.5, P: 1000 })),
+  'What does the temperature do while the ice melts?', ['It stays at 0 °C', 'It rises steadily'], 0, 'The energy is pulling the particles apart.', () => true);
+
+G('heatflow', 'A 10 m² wall holds in 15 °C. Find the thinnest glass wool (k = 0.04) that loses no more than 200 W.', turner('0.04 × 10 × 15 ÷ 0.03 = 200 W, so 3 cm.', [['d', 'thickness in cm', 1, 20, 10, 0.5]],
+  s => W().plate(300, 90, 'A wall ' + s.d + ' cm thick, warm on one side', txt(60, 48, 'warm'), txt(240, 48, 'cold'), rect(150 - s.d * 3, 10, s.d * 6, 65, 'block'), txt(150, 88, s.d + ' cm')), s => s.d === 3, { d: 3 }, s => ({ mat: 'glass wool', A: 10, dT: 15, d: s.d })),
+  'Which keeps heat in better: glass or glass wool?', ['Glass wool', 'Glass'], 0, 'The trapped air carries heat badly.', () => near(0.04 * 10 * 15 / 0.03, 200) && 0.04 < 1);
+
+G('gaslaws', 'A gas is at 100 kPa, 3 L and 27 °C. Warmed to 127 °C, what volume gives 200 kPa?', turner('Use kelvin: 100 × 3 ÷ 300 = 200 × V ÷ 400, so V = 2 L.', [['V', 'volume in L', 0.5, 4, 3, 0.5]],
+  s => W().plate(300, 90, 'A piston holding ' + s.V + ' litres', path('M20 20H260M20 70H260M20 20V70', 'axis'), rect(21, 21, s.V * 55, 48, 'block off'), rect(21 + s.V * 55, 21, 10, 48, 'block'), txt(150, 86, s.V + ' L')), s => s.V === 2, { V: 2 }, s => ({ p1: 100, V1: 3, t1: 27, t2: 127, V2: s.V })),
+  'You squeeze a gas to half its volume at the same temperature. The pressure?', ['Doubles', 'Halves'], 0, 'The particles hit the walls twice as often.', () => 100 * 3 / (27 + 273) === 200 * 2 / (127 + 273));
+
+G('sound', 'You clap and the echo comes back after 0.6 s. Sound goes at 340 m/s. How far is the wall?', turner('The sound goes there and back: 340 × 0.6 ÷ 2 = 102 m.', [['d', 'distance in m', 10, 200, 50, 1]],
+  s => W().plate(300, 90, 'A clap and a wall ' + s.d + ' m away', dot(20, 45, 8), txt(20, 75, 'you'), rect(30 + s.d * 1.2, 10, 12, 70, 'block'), arrow(34, 35, 24 + s.d * 1.2, 35, 'line'), arrow(24 + s.d * 1.2, 55, 34, 55, 'ghost'), txt(150, 88, s.d + ' m')), s => s.d === 102, { d: 102 }, null),
+  'A bell rings in empty space. Can you hear it?', ['No', 'Yes'], 0, 'Sound needs a material to travel through.', () => true);
+
+const dark = w => Math.asin(Math.min(1, 650 / w)) / RAD;
+G('diffraction', 'Light of 650 nm passes a slit. How wide is the slit if the first dark band is at 30°?', turner('sin 30° = 0.5 = 650 ÷ width, so 1 300 nm.', [['w', 'width in nm', 700, 3000, 2000, 50]],
+  s => W().plate(300, 110, 'A slit ' + s.w + ' nm wide', line(100, 5, 100, 55 - s.w / 200), line(100, 55 + s.w / 200, 100, 105), arrow(20, 55, 90, 55, 'line'), line(100, 55, 250, 55 - 150 * Math.tan(30 * RAD) * 0.6, 'ghost'), txt(255, 20, '30°'), txt(150, 100, s.w + ' nm')), s => s.w === 1300, { w: 1300 }, s => ({ wl: 650, w: s.w })),
+  'A narrower gap spreads the wave?', ['More', 'Less'], 0, 'The closer the gap is to the wavelength, the wider it spreads.', () => near(Math.round(dark(1300)), 30) && dark(1000) > dark(2000));
+
+G('coulomb', 'Two charges 0.3 m apart push on each other. How far apart for a push 4 times as strong?', turner('The force goes as 1 ÷ r²: half the distance, four times the push.', [['r', 'distance in m', 0.05, 0.6, 0.3, 0.05]],
+  s => W().plate(300, 80, 'Two positive charges ' + s.r + ' m apart', ...[-1, 1].map(k => [dot(150 + k * s.r * 200, 40, 14, 'block'), txt(150 + k * s.r * 200, 45, '+', 'on-dark')]), txt(150, 76, s.r + ' m')), s => near(s.r, 0.15), { r: 0.15 }, s => ({ q1: 2, q2: 3, r: s.r })),
+  'One of the two charges changes sign. The push becomes?', ['A pull', 'A stronger push'], 0, 'Unlike charges attract.', () => true);
+
+const HOURS = [0, 3, 6, 9, 12, 15, 18, 21, 24], DEMAND = [3200, 3000, 4200, 4800, 4500, 4600, 5800, 4800, 3300], SUN = [0, 0, 0.1, 0.7, 1, 0.6, 0.05, 0, 0], supply = (c, i) => c + 500 + 800 * SUN[i];
+G('fuelpower', 'Hydro gives 500 MW and the sun up to 800 MW. What is the least coal power that keeps the lights on all day?', runner('At 18:00 demand is 5 800 and the others give 540, so coal must give at least 5 260: 5 300.', [['coal', 'coal in MW, in hundreds', 3000, 6500, 4000, 100, 5300]],
+  s => W().plate(300, 130, s.ran == null ? 'Demand through one day' : 'Supply against demand through one day', ...HOURS.map((h, i) => [rect(14 + i * 31, 112 - DEMAND[i] / 60, 24, DEMAND[i] / 60, s.ran != null && supply(s.ran, i) < DEMAND[i] ? 'block alt' : 'block off'), s.ran == null ? null : line(12 + i * 31, 112 - supply(s.ran, i) / 60, 40 + i * 31, 112 - supply(s.ran, i) / 60, 'line'), txt(26 + i * 31, 126, h)])), 'Choose the coal power, then run the day.', 'Run the day',
+  s => { const n = HOURS.filter((h, i) => supply(s.coal, i) < DEMAND[i]).length; return n ? 'The power fails at ' + n + ' of the times shown.' : 'The lights stay on all day.'; }, c => c === 5300, s => ({ what: words8('physics.1690'), coal: s.coal, hydro: 500, sun: 800, wind: 0, nuc: 0 })),
+  'When is the demand highest in this model?', ['In the evening', 'In the middle of the night'], 0, 'People cook, wash and light their homes.', () => DEMAND.indexOf(Math.max(...DEMAND)) === 6 && HOURS.every((h, i) => supply(5300, i) >= DEMAND[i]) && HOURS.some((h, i) => supply(5200, i) < DEMAND[i]));
+
+G('engines', 'An engine takes 1 000 J at 600 °C and dumps heat at 30 °C. What is the most work it can do, to the nearest 10 J below?', turner('1 − 303 ÷ 873 = 0.653, so at most 653 J: 650.', [['W', 'work in J', 0, 1000, 300, 10]],
+  s => W().plate(300, 100, 'Heat in, work out and heat dumped', ...bar(20, 'heat in 1 000 J', 1000, 1000, null, 'block alt'), ...bar(66, 'work ' + s.W + ' J, the rest dumped', s.W, 1000, null, 'block')), s => s.W === 650, { W: 650 }, s => ({ what: 'engine', Qin: 1000, W: s.W, Th: 600, Tc: 30 })),
+  'Can an engine turn all its heat into work?', ['No', 'Yes'], 0, 'Some heat must always be dumped somewhere colder.', () => Math.abs(1000 * (1 - 303 / 873) - 653) < 1 && 1 - 303 / 873 < 1);
+
+G('capacitor', 'How many volts put 2.4 mC of charge on a 100 μF capacitor?', turner('V = Q ÷ C = 0.0024 ÷ 0.0001 = 24 V.', [['V', 'volts', 0, 50, 12, 1]],
+  s => W().plate(300, 90, 'A capacitor at ' + s.V + ' V', line(130, 15, 130, 75, 'line'), line(170, 15, 170, 75, 'line'), line(40, 45, 130, 45), line(170, 45, 260, 45), txt(150, 88, s.V + ' V, 100 μF')), s => s.V === 24, { V: 24 }, s => ({ what: words8('physics.1859'), uF: 100, V: s.V })),
+  'The two plates move closer. What happens to the capacitance?', ['It goes up', 'It goes down'], 0, 'Capacitance is bigger when the gap is smaller.', () => 2.4e-3 / 100e-6 > 23.999 && 2.4e-3 / 100e-6 < 24.001 && 1 / 0.5 > 1 / 1);
+
 // these follow-up answers are facts, not sums: nothing here can work them out. No outside source has been opened for them yet.
-for (const id of ['motion', 'spectrum', 'nucleus', 'charge', 'pulses', 'reflect', 'magnets', 'energyforms', 'cells', 'springs', 'gravity']) { const m = MISSION.list()[id]; delete m.proof; m.fact = 'source not yet opened'; }
+for (const id of ['motion', 'spectrum', 'nucleus', 'charge', 'pulses', 'reflect', 'magnets', 'energyforms', 'cells', 'springs', 'gravity', 'induction', 'motorgen', 'transformer', 'emfield', 'circular', 'statechange', 'sound', 'coulomb', 'internalr']) { const m = MISSION.list()[id]; delete m.proof; m.fact = 'source not yet opened'; }
