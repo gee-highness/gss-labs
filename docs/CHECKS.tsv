@@ -832,19 +832,19 @@ x:dinos.R.dinosaurs:b803acc56b	confirmed	https://www.nps.gov/subjects/fossils/di
 x:dinos.R.dinosaurs:c6b62871ba	unconfirmed
 x:dinos.R.dinosaurs:deb9fcc7cf	confirmed	https://www.nps.gov/subjects/fossils/dinosaurs-in-the-fossil-record.htm	were left by carnivores	https://www.nps.gov/articles/000/paleontology-of-dinosaur-trackway-national-natural-landmark.htm	bipedal herbivores	https://en.wikipedia.org/wiki/Dinosaur	some were herbivorous , others carnivorous
 x:fromfarm.3.products-and-processes:62fd31b5ab	unconfirmed
-x:fromfarm.3.products-and-processes:740e689380	unconfirmed
+x:fromfarm.3.products-and-processes:740e689380	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	dairy; meat	https://en.wikipedia.org/wiki/Meat	meat is animal tissue
 x:fromfarm.3.products-and-processes:d6af5fd9c3	unconfirmed
 x:fromfarm.3.products-and-processes:f12409b702	unconfirmed
 x:fromfarm.R.dairy-farming:00a13ca946	unconfirmed
 x:fromfarm.R.dairy-farming:7b58445914	unconfirmed
-x:fromfarm.R.dairy-farming:a5ea7f7536	unconfirmed
+x:fromfarm.R.dairy-farming:a5ea7f7536	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	how we get butter	https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/	milk, cheese, yoghurt	https://en.wikipedia.org/wiki/Butter	churning milk or cream
 x:fromfarm.R.wool-farming:52a7f6276a	unconfirmed
 x:fromfarm.R.wool-farming:f13e8bf937	unconfirmed
-x:fromfarm.R.wool-farming:f1eeca46fd	unconfirmed
+x:fromfarm.R.wool-farming:f1eeca46fd	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	where wool comes from	https://en.wikipedia.org/wiki/Sheep	wool is the most widely used animal fiber
 x:growfood.1.food:74f66f3333	unconfirmed
-x:growfood.1.food:96258fa808	unconfirmed
-x:growfood.1.food:b51f8339a3	unconfirmed
-x:growfood.1.food:f0afd5b238	unconfirmed
+x:growfood.1.food:96258fa808	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	where different foods come from: fruit; vegetables; dairy; meat	https://en.wikipedia.org/wiki/Meat	meat is animal tissue	https://en.wikipedia.org/wiki/Milk	cow's milk
+x:growfood.1.food:b51f8339a3	confirmed	https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/	eat at least 5 portions of a variety of fruit and vegetables a day	https://www.who.int/news-room/fact-sheets/detail/healthy-diet	many people do not eat enough fruit and vegetables
+x:growfood.1.food:f0afd5b238	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	fresh, tinned, dried, frozen	https://en.wikipedia.org/wiki/Food_preservation	canning
 x:growfood.1.healthy-habits:3d62476519	unconfirmed
 x:growfood.1.healthy-habits:40db16ed81	unconfirmed
 x:growfood.1.healthy-habits:5e71b4a210	unconfirmed
@@ -853,31 +853,31 @@ x:growfood.1.healthy-habits:f0d5b07e62	confirmed	https://www.nhs.uk/live-well/be
 x:growfood.1.plants-and-seeds:507cbdb95c	unconfirmed
 x:growfood.1.plants-and-seeds:85cd2d031a	unconfirmed
 x:growfood.1.plants-and-seeds:8bd98c8121	unconfirmed
-x:growfood.1.plants-and-seeds:9b65c6ddd6	unconfirmed
+x:growfood.1.plants-and-seeds:9b65c6ddd6	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	what plants need to grow	https://en.wikipedia.org/wiki/Germination	water , oxygen or air
 x:growfood.1.plants-and-seeds:bc685c9618	unconfirmed
 x:growfood.1.plants-and-seeds:da81d3e1ec	unconfirmed
 x:growfood.2.healthy-living:31de23d9b4	unconfirmed
-x:growfood.2.healthy-living:602e102e09	unconfirmed
+x:growfood.2.healthy-living:602e102e09	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	smoking, alcohol, drugs	https://www.who.int/news-room/fact-sheets/detail/tobacco	tobacco kills
 x:growfood.2.healthy-living:70e618f89b	unconfirmed
-x:growfood.2.healthy-living:75818d3fc5	unconfirmed
+x:growfood.2.healthy-living:75818d3fc5	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	simple ways of purifying water	https://en.wikipedia.org/wiki/Boiling	killing microbes and viruses
 x:growfood.2.what-we-need-to-live:41aaaf2615	unconfirmed
-x:growfood.2.what-we-need-to-live:610ab3b84b	unconfirmed
-x:growfood.2.what-we-need-to-live:a2820d7d00	unconfirmed
+x:growfood.2.what-we-need-to-live:610ab3b84b	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	why we need water, sources of water	https://www.who.int/news-room/fact-sheets/detail/drinking-water	contaminated water and poor sanitation
+x:growfood.2.what-we-need-to-live:a2820d7d00	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	protection from the sun	https://www.nhs.uk/live-well/seasonal-health/heatwave-how-to-cope-in-hot-weather/	sunscreen, a hat and light clothes
 x:growfood.2.what-we-need-to-live:fe293268a9	unconfirmed
 x:growfood.3.health-protection:856968f3b4	confirmed	https://www.who.int/news-room/fact-sheets/detail/rabies	wash the wound with water and soap for at least 15 minutes and seek medical attention	https://www.woah.org/en/disease/rabies/	washed for a minimum of 15 minutes
 x:growfood.3.health-protection:aef184030f	confirmed	https://www.nhs.uk/conditions/burns-and-scalds/	under cool running water for 20 minutes	https://en.wikipedia.org/wiki/Burn	about 20 minutes of cool running water	https://www.nhs.uk/conditions/burns-and-scalds/	butter on burns or scalds	https://kidshealth.org/en/parents/burns.html	do not apply butter
 x:growfood.3.health-protection:ed01274931	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	not touching other people	https://medlineplus.gov/ency/patientinstructions/000452.htm	wear gloves every time you touch blood
 x:growfood.3.health-protection:ee6ab5d4e6	confirmed	https://www.nhs.uk/conditions/nosebleed/	pinch your nose just above your nostrils for 10 to 15 minutes	https://www.sja.org.uk/get-advice/first-aid-advice/bleeding/nosebleeds/	pinch the soft part of their nose
-x:growfood.3.healthy-eating:0b9ecfde21	unconfirmed
+x:growfood.3.healthy-eating:0b9ecfde21	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	a balanced diet	https://www.who.int/news-room/fact-sheets/detail/healthy-diet	balance, moderation and diversity
 x:growfood.3.healthy-eating:2a623a0070	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	dairy - milk, cheese, yoghurt	https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/	milk, cheese, yoghurt	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	carbohydrates - bread, maize
 x:growfood.3.healthy-eating:32adcdd64f	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	proteins - eggs, beans, meat, nuts	https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/	beans, pulses, fish, eggs, meat and other protein foods
-x:growfood.3.healthy-eating:8f1f009003	unconfirmed
+x:growfood.3.healthy-eating:8f1f009003	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	vitamins - fruit and vegetables	https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/	fruit and vegetables
 x:growfood.R.fruit:021e69487a	unconfirmed
 x:growfood.R.fruit:6a75df463b	unconfirmed
 x:growfood.R.fruit:9d92163eae	unconfirmed
 x:growfood.R.healthy-living:02444cb50e	unconfirmed
 x:growfood.R.healthy-living:0b903005f5	confirmed	https://www.nhs.uk/live-well/best-way-to-wash-your-hands/	after using the toilet	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	good toilet habits
-x:growfood.R.healthy-living:4b2f633489	unconfirmed
+x:growfood.R.healthy-living:4b2f633489	confirmed	https://medlineplus.gov/healthysleep.html	release growth hormone, which helps children grow	https://www.nhlbi.nih.gov/health/sleep/why-sleep-important	sleep also helps support growth and development	https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-children-and-young-people/	at least 60 minutes	https://www.who.int/news-room/fact-sheets/detail/physical-activity	physical activity promotes bone health
 x:growfood.R.healthy-living:bb8f35ccef	unconfirmed
 x:growfood.R.healthy-living:f34f26221b	confirmed	https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/	twice a day	https://medlineplus.gov/dentalhealth.html	brush your teeth twice a day
 x:growfood.R.vegetables:0f544fdb4a	unconfirmed
@@ -1010,29 +1010,29 @@ x:nightday.3.space:b4b3b75b1e	unconfirmed
 x:nightday.3.space:ba0756091f	confirmed	https://spaceplace.nasa.gov/all-about-earth/en/	water covers 70% of earth	https://en.wikipedia.org/wiki/Earth	water is contained in its ocean
 x:nightday.3.space:cfacf6febd	unconfirmed
 x:nightday.3.space:e1f1ea5e9d	confirmed	https://spaceplace.nasa.gov/telescopes/en/	a tool that astronomers use to see faraway objects	https://en.wikipedia.org/wiki/Telescope	a device used to observe distant objects
-x:waste.3.pollution:068200e9c1	unconfirmed
+x:waste.3.pollution:068200e9c1	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	effects of pollution on the environment	https://en.wikipedia.org/wiki/Marine_debris	they can entangle fish , dolphins , sea turtles
 x:waste.3.pollution:4a2cacd1a6	unconfirmed
-x:waste.3.pollution:a32c8065b3	unconfirmed
+x:waste.3.pollution:a32c8065b3	confirmed	https://www.who.int/news-room/fact-sheets/detail/drinking-water	contaminated water and poor sanitation are linked to transmission of diseases	https://en.wikipedia.org/wiki/Water_pollution	waterborne diseases
 x:waste.3.pollution:f01f5abe59	unconfirmed
 x:waste.3.recycling:4756c9c2a7	unconfirmed
-x:waste.3.recycling:75914cb231	unconfirmed
-x:waste.3.recycling:7655e5d095	unconfirmed
+x:waste.3.recycling:75914cb231	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	recycling (used things that can be made into something new)	https://www.epa.gov/recycle/how-do-i-recycle-common-recyclables	newspapers can be recycled
+x:waste.3.recycling:7655e5d095	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	re-using (things that can be used again)	https://en.wikipedia.org/wiki/Reuse	reuse is the action or practice of using an item
 x:waste.3.recycling:8053b5b19b	unconfirmed
 x:waste.3.recycling:941f49c68f	unconfirmed
 x:waste.3.recycling:c0c4997b23	confirmed	https://www.epa.gov/recycle/composting-home	fruit and vegetable scraps	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	making compost out of things that rot
 x:waste.3.recycling:e8c0322425	unconfirmed
-x:waste.3.recycling:eec76beddf	unconfirmed
+x:waste.3.recycling:eec76beddf	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	re-using water	https://en.wikipedia.org/wiki/Reclaimed_water	reuse water in this way in cities or for irrigation
 x:waste.R.healthy-environment:54c20d048d	unconfirmed
 x:waste.R.healthy-environment:b4e30001a4	unconfirmed
 x:waste.R.healthy-environment:f4540df665	unconfirmed
 x:watersoil.1.water:053faaec7f	confirmed	https://www.epa.gov/watersense/statistics-and-facts	turning off the tap while brushing your teeth	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	ways of saving water
-x:watersoil.1.water:0ad6b7d282	unconfirmed
-x:watersoil.1.water:74c17d103b	unconfirmed
+x:watersoil.1.water:0ad6b7d282	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	ways water is wasted	https://www.epa.gov/watersense/statistics-and-facts	household leaks can waste
+x:watersoil.1.water:74c17d103b	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	safe and unsafe drinking water	https://www.who.int/news-room/fact-sheets/detail/drinking-water	contaminated water and poor sanitation are linked to transmission of diseases
 x:watersoil.1.water:9c050d6c1a	unconfirmed
 x:watersoil.1.water:d36bcdd166	unconfirmed
-x:watersoil.2.soil:720a83b17e	unconfirmed
-x:watersoil.2.soil:e96024ca1a	unconfirmed
-x:watersoil.2.soil:eb12ba848e	unconfirmed
+x:watersoil.2.soil:720a83b17e	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	soil for the growth of plants	https://en.wikipedia.org/wiki/Loam	loam soils generally contain more nutrients
+x:watersoil.2.soil:e96024ca1a	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	different soils - colours and textures	https://en.wikipedia.org/wiki/Sand	sand feels gritty when rubbed between the fingers
+x:watersoil.2.soil:eb12ba848e	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	earthworms, moles	https://en.wikipedia.org/wiki/Soil	earthworms
 x:watersoil.R.water:2a618b40a1	unconfirmed
 x:watersoil.R.water:6d6682c28b	unconfirmed
 x:watersoil.R.water:83eb17b2e1	unconfirmed
@@ -1040,10 +1040,10 @@ x:watersoil.R.water:84f40e2b0e	unconfirmed
 x:watersoil.R.water:ee9877af44	unconfirmed
 x:weather.1.the-weather:988a236da8	unconfirmed
 x:weather.1.the-weather:c3c7872683	unconfirmed
-x:weather.2.seasons:33d3b02380	unconfirmed
+x:weather.2.seasons:33d3b02380	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	sheep shearing, animal dipping	https://en.wikipedia.org/wiki/Sheep	usually harvested by shearing
 x:weather.2.seasons:6e5ec830a5	unconfirmed
-x:weather.2.seasons:deb85050b7	unconfirmed
-x:weather.2.seasons:eb4e7e6c44	unconfirmed
+x:weather.2.seasons:deb85050b7	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	sowing, growing and harvesting	https://en.wikipedia.org/wiki/Harvest	harvesting is the process of collecting plants
+x:weather.2.seasons:eb4e7e6c44	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	the four seasons	https://en.wikipedia.org/wiki/Season	four seasons based on the gregorian calendar
 x:weather.2.seasons:ef5bb04568	unconfirmed
 x:weather.3.disasters-and-what-we-should-do:213706115b	confirmed	https://www.weather.gov/safety/lightning-safety	when thunder roars, go indoors	https://www.weather.gov/safety/lightning-tips	never shelter under an isolated tree	https://en.wikipedia.org/wiki/Lightning_strike	sheltering under trees	https://www.weather.gov/safety/lightning-tips	ponds, lakes and other bodies of water
 x:weather.3.disasters-and-what-we-should-do:225414474e	confirmed	https://www.ready.gov/home-fires	get out of your home quickly	https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire.html	get out, stay out and call for help	https://kidshealth.org/en/parents/fire-safety.html	crawl under the smoke	https://kidshealth.org/en/parents/fire-safety.html	try to hide from a fire
@@ -1067,7 +1067,7 @@ x:weather.R.weather:8739466be2	unconfirmed
 x:weather.R.weather:a3f938ffde	unconfirmed
 x:weather.R.weather:ec885e4b2b	unconfirmed
 x:weather.R.weather:fcc7c023ec	unconfirmed
-x:weather.R.winter:0cd3e39663	unconfirmed
+x:weather.R.winter:0cd3e39663	confirmed	https://www.gov.za/about-sa/geography-and-climate	western cape gets most of its rainfall in winter	https://en.wikipedia.org/wiki/Climate_of_South_Africa	coldest days in june	https://en.wikipedia.org/wiki/Climate_of_South_Africa	snow collects on the high mountains
 x:weather.R.winter:5db3a8a3c0	unconfirmed
 x:weather.R.winter:75dcb7b3c1	unconfirmed
 x:weather.R.winter:d726be33f9	unconfirmed
