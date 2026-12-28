@@ -67,7 +67,7 @@ Layout: `dir/<number>/files/…`, `dir/<number>/{pack.zip,manifest.json,manifest
 
 ### Task 5: Shell crate and Genome Lab
 **Files:** Create `shared/lab-shell/{Cargo.toml,src/lib.rs,keys.txt}` (own `[workspace]`); modify `apps/desktop/src-tauri/{Cargo.toml,src/lib.rs}`.
-**Interfaces:** `lab_shell::attach(builder, context, subjects: &[(&str /*id*/, &str /*mount path*/)]) -> (Builder, Context)` (single apps mount at `""`); commands `update_status() -> [{subject, number, date, shareable, size}]`, `update_check(channel) -> [{subject, number, size, changes}]`, `update_apply(subject, channel)` (emits progress, cancellable), `update_cancel()`, `update_undo(subject)`, `update_confirm(subject)`, `update_export(subjects) -> String`, `update_preview(bytes) -> [Item]`, `update_import(bytes) -> [Item]`. Base address: `LAB_UPDATE_URL`, read at build time; unset means checks say "Updates are not set up yet."
+**Interfaces:** `lab_shell::attach(builder, context, subjects: &[(&str /*id*/, &str /*mount path*/)]) -> (Builder, Context)` (single apps mount at `""`); commands `update_status() -> [{subject, number, date, shareable, size}]`, `update_check(channel) -> [{subject, number, size, changes}]`, `update_apply(subject, channel)` (emits progress, cancellable), `update_cancel()`, `app_check() -> Option<{version, size, url}>` (signed `latest.json`, only newer than the running version), `app_download()` (opens `url` with the opener plugin; `https` only), `free_space_ok(size) -> bool`, `update_undo(subject)`, `update_confirm(subject)`, `update_export(subjects) -> String`, `update_preview(bytes) -> [Item]`, `update_import(bytes) -> [Item]`. Base address: `LAB_UPDATE_URL`, read at build time; unset means checks say "Updates are not set up yet."
 Download in Rust with a size limit of `manifest.size`, so page CSP stays unchanged. `keys.txt`: current and spare public keys.
 - [ ] Implement using the Task 1 method. Add a debug `GL_AUTOTEST` script that installs a locally signed package and reads a marker from the new page.
 - [ ] `cargo clippy -- -D warnings` in `apps/desktop/src-tauri`; run the autotest under `xvfb-run`. Also build a test-only two-subject shell (`shared/lab-shell/examples/two-subjects`): a file exported from it loads into the one-subject app and the reverse. Expected: marker found, progress value kept. Commit.
@@ -76,7 +76,7 @@ Download in Rust with a size limit of `manifest.size`, so page CSP stays unchang
 **Files:** Create `apps/desktop/ui/updates.js`; modify its `index.html`, `report.js`, `scripts/test_ui.cjs`. Load `gss-design` and `ui-ux-behaves:ui-ux` first; use only kit styles.
 Build the **Updates and sharing** page exactly as the spec's Screens section, only when `window.__TAURI__` exists. Calls `update_confirm` once the first screen is drawn. Report body gains `Update: <number>`.
 - [ ] Clickable mock with a fake `__TAURI__` first; send the owner screenshots of the page, share, preview and error states (320 px and 1280 px, light and dark). **Wait for the owner's yes.**
-- [ ] Failing UI tests: `hidden on the web`, `one subject shows one row and no tick boxes`, `two subjects can be ticked`, `size shown before download`, `preview shows will load and skipped`, `cancel changes nothing`, `undo offered after load`, `nothing to share explains why`, `refusal message is shown`, `works by keyboard at 320px with no sideways scroll`, `report has the update number`.
+- [ ] Failing UI tests: `hidden on the web`, `one subject shows one row and no tick boxes`, `two subjects can be ticked`, `size shown before download`, `preview shows will load and skipped`, `cancel changes nothing`, `undo offered after load`, `nothing to share explains why`, `online update is shown first and file tools are closed`, `every download button shows its size`, `new app version shows Get it and opens the link`, `no space is said before download`, `lost connection offers Try again`, `last checked is shown offline`, `refusal message is shown`, `works by keyboard at 320px with no sideways scroll`, `report has the update number`.
 - [ ] Implement; `node scripts/test_ui.cjs` passes including the accessibility scan. Commit.
 
 ### Task 7: The other four labs
@@ -90,6 +90,8 @@ Build the **Updates and sharing** page exactly as the spec's Screens section, on
 Publish: run all checks for the lab, build, `minisign -S` with secret `CONTENT_SIGNING_KEY`, attach to release `content-<subject>-<number>`, deploy the assembled static folder with `VERCEL_TOKEN`. Promote (manual): re-sign the manifest with `channel: live`, same pack, redeploy.
 - [ ] Failing test: `pack has every built file and a matching sha256`; `the Rust verify accepts it` (test key).
 - [ ] Implement; a failing lab check must stop the job before signing. Commit.
+
+- [ ] `release*.yml`: after a release, write and sign `apps/<app-id>/latest.json` (version, per-platform URL and size from the release assets). Test: `latest.json lists every platform asset with its size`.
 
 ### Task 9: Who checked what
 **Files:** Create `scripts/sign_off.mjs`, `<lab>/docs/SIGNOFF.json`, `checked.js` in each ui; modify the five build scripts.

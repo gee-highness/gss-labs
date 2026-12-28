@@ -48,15 +48,23 @@ The manifest holds: subject, channel, a number that only goes up, the lowest she
 
 **Safety net.** After a swap, the new screens must report "started" within a few seconds. If not, the app returns to the previous version. A new installer newer than the downloaded package wins over it.
 
-**Screens.** One page, **Updates and sharing**, opened from the home screen. Nothing checks or downloads by itself.
+**Screens.** One page, **Updates and sharing**, opened from the home screen. Updating online is the main way; files are the fallback. Nothing checks or downloads by itself.
 
     Updates and sharing
-    Physics      Updated 3 Jan        [Update 4 MB]
+    Best: update here yourself, over the internet.
+    Physics      Updated 3 Jan        4 MB  [Update]
     Chemistry    Came with the app    Up to date
-    [ Check for updates ]
-    Send to someone    [ Share lessons ]
-    Got a file?        [ Load a file ]
+    [ Check for updates ]    Last checked 12 days ago
 
+    A new version of the app is out (18 MB)  [Get it]
+
+    No internet? Use a file        (closed until tapped)
+      [ Load a file ]   [ Share lessons ]
+
+- **Sizes:** every download shows its size before the tap (**Update 4 MB**, **Update all 9 MB**), and "3 of 9 MB"-style progress counts up to it. A shared file's size is shown before sharing and loading. If the device lacks the space, say so before starting.
+- **New app version:** when the whole app is newer, show its version and size with **Get it**, which opens the latest download for this device in the browser. The app never installs itself. Lessons that need the newer app say so and show the same button.
+- **Reminder:** "Last checked" comes from the device; no network is used to show it.
+- **Failure:** a lost connection keeps the old lessons and offers **Try again**.
 - **Check:** one button for all subjects, then what changed and the size beside each, with **Update** or **Update all** and a progress bar that can be cancelled.
 - **Share:** tick subjects (all with something to share are ticked), see the size, then the phone's share menu, or **Save** on a computer. Subjects with nothing to share are greyed, with the reason.
 - **Load:** choose the file, or open it from WhatsApp or the file list. Before anything changes, a preview:
@@ -71,6 +79,8 @@ The manifest holds: subject, channel, a number that only goes up, the lowest she
 - A one-subject app shows one row and no tick boxes.
 - Works at 320 px, light and dark, by keyboard and screen reader; large targets; status is words, never colour alone. Every error says what is wrong and what to do.
 - The test channel is a teacher setting, hidden from children.
+
+**App versions.** A signed `/apps/<app-id>/latest.json` holds the version, and a download link and size for each platform. The check button reads it together with the lesson manifests.
 
 **Publishing.** A workflow runs every lab's checks and stops if one fails. It then builds the package, signs it and puts it on `test`. A second, manual step copies the same file to `live`.
 
