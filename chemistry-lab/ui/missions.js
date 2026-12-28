@@ -1,5 +1,8 @@
 // Missions of the showpiece labs (docs/MISSIONS.md). `solve` is what scripts/check_missions.cjs does to reach the goal.
-MISSION.add('metalsort', { goal: 'Look at all six samples.', reached: s => (s.seen.s || new Set()).size >= 6, solve: { s: ['iron', 'aluminium', 'sulfur', 'graphite', 'mercury'] },
-  ask: 'Is graphite a metal?', options: ['Yes', 'No'], answer: 1, why: 'Graphite conducts, but it is dull and breaks. It is a non-metal.' });
-MISSION.add('iontests', { goal: 'Find the unknown that fizzes in dilute acid.', reached: s => s.v.x === 'G' && s.v.test === 'add dilute acid', solve: { x: 'G', test: 'add dilute acid' },
-  ask: 'Aluminium ions give a white solid with sodium hydroxide. Add more. What happens?', options: ['It dissolves', 'It stays'], answer: 0, why: 'The white solid is soluble in excess. Test unknown E to see it.' });
+MISSION.add('metalsort', { goal: 'Test each sample below, then sort it.', way: { name: 'sort', options: { items: ['copper', 'iron', 'aluminium', 'sulfur', 'graphite', 'mercury'], groups: ['Metal', 'Not a metal'] }, sync: s => (s.held ? { s: s.held } : {}),
+  reached: s => ['copper', 'iron', 'aluminium', 'mercury'].every(x => s.in[x] === 'Metal') && ['sulfur', 'graphite'].every(x => s.in[x] === 'Not a metal'), solve: { in: { copper: 'Metal', iron: 'Metal', aluminium: 'Metal', mercury: 'Metal', sulfur: 'Not a metal', graphite: 'Not a metal' } } },
+  ask: 'Graphite conducts electricity. Is that enough to make it a metal?', options: ['Yes', 'No'], answer: 1, why: 'Graphite is dull and breaks. It is a non-metal that conducts.' });
+MISSION.add('iontests', { goal: 'Name unknown E with as few tests as you can.', way: { name: 'case', options: { answer: 'Aluminium chloride', suspects: ['Zinc chloride', 'Aluminium chloride', 'Aluminium sulfate', 'Calcium chloride'], tests: [
+  { name: 'Sodium hydroxide', clue: 'white solid, dissolves in extra' }, { name: 'Ammonia', clue: 'white solid, stays in extra' }, { name: 'Silver nitrate', clue: 'white solid' }, { name: 'Barium nitrate', clue: 'no solid' }, { name: 'Flame', clue: 'no useful colour' }] },
+  reached: s => s.guess === 'Aluminium chloride' && s.used.length > 0, solve: { used: [1, 2], guess: 'Aluminium chloride' } },
+  ask: 'Aluminium ions give a white solid with sodium hydroxide. Add more. What happens?', options: ['It dissolves', 'It stays'], answer: 0, why: 'The white solid is soluble in excess sodium hydroxide.' });

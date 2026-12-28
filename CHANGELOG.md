@@ -1,6 +1,7 @@
 # Changelog
 
 ## All five labs (unreleased)
+- Hands-on parts in six of them: build a DNA strand, drag a line onto two stars, solve an equation move by move, sort metals, name a mystery powder, find the driest place on a map.
 - Ten labs (two in each subject) have three missions: do it, guess it, explain it. Not yet tried by a teacher or learner.
 - The same four places in every lab: Home, Labs, Practise, Me. A first opening asks one question: "Who is learning?"
 - Home suggests one lab to play now, three more and a puzzle of the day.

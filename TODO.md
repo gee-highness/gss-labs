@@ -27,6 +27,8 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [~] Stage 2: one menu and a new Home in all apps, one shared copy of the front-end files
 - [x] Task 14: `mission.js`, `missions.js` for the ten showpiece labs, marks on lab cards, `scripts/check_missions.cjs` in CI. No teacher or learner has tried them
 - [~] Stage 3: ten showpiece labs, tried by five people before going on
+- [x] Task 15: eight ways to play (`shared/ui/ways/`), each answers to tap and keyboard
+- [x] Task 16: the ten showpiece labs (two per subject), goals and science checked by tests. **Waiting on people: nobody has tried them**
 - [ ] Stage 4: the game
 - [ ] Stage 5: all other labs
 - [ ] Stage 6: youngest and adults

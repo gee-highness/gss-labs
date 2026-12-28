@@ -1,0 +1,21 @@
+// Move the point: drag a point, tap the grid, or use the arrow keys. o: { min, max, points: [{ name, x, y }], stars: [[x, y]] }  state: { points, at }
+WAY.move = (box, o) => {
+  const NS = 'http://www.w3.org/2000/svg', span = o.max - o.min, X = x => (x - o.min) / span * 300 + 10, Y = y => 310 - (y - o.min) / span * 300;
+  const s = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const clamp = v => Math.max(o.min, Math.min(o.max, Math.round(v)));
+  let drag = null;
+  return WAY.make(box, { points: o.points, at: 0 }, (st, change) => {
+    const svg = s('svg', { viewBox: '0 0 320 320', class: 'way-grid', role: 'img', 'aria-label': 'Grid from ' + o.min + ' to ' + o.max + '. ' + st.points.map(p => p.name + ' at ' + p.x + ', ' + p.y).join('. ') + '. Stars at ' + o.stars.map(q => q.join(', ')).join(' and ') + '.' });
+    for (let v = o.min; v <= o.max; v++) { svg.append(s('line', { x1: X(v), y1: 10, x2: X(v), y2: 310, class: 'g' }), s('line', { x1: 10, y1: Y(v), x2: 310, y2: Y(v), class: 'g' })); }
+    const [a, b] = st.points; if (b) svg.append(s('line', { x1: X(a.x), y1: Y(a.y), x2: X(b.x), y2: Y(b.y), class: 'l' }));
+    for (const [x, y] of o.stars) { const t = s('text', { x: X(x), y: Y(y) + 9, 'text-anchor': 'middle', class: 'star' }); t.textContent = '★'; svg.append(t); }
+    st.points.forEach((p, i) => svg.append(s('circle', { cx: X(p.x), cy: Y(p.y), r: i === st.at ? 11 : 8, class: 'p' })));
+    const put = (i, x, y) => { const points = st.points.map(q => Object.assign({}, q)); points[i].x = clamp(x); points[i].y = clamp(y); change({ points, at: i }); };
+    const where = e => { const r = e.currentTarget.getBoundingClientRect(); return [o.min + ((e.clientX - r.left) / r.width * 320 - 10) / 300 * span, o.min + (310 - (e.clientY - r.top) / r.height * 320) / 300 * span]; };
+    svg.addEventListener('pointerdown', e => { const [x, y] = where(e), near = st.points.map((p, i) => [Math.hypot(p.x - x, p.y - y), i]).sort((m, n) => m[0] - n[0])[0]; drag = near[0] < 1.2 ? near[1] : st.at; put(drag, x, y); });
+    box.onpointermove = e => { if (drag === null) return; const g = box.querySelector('svg'), r = g.getBoundingClientRect(), [x, y] = where({ currentTarget: g, clientX: e.clientX, clientY: e.clientY }); if (r.width && (clamp(x) !== box._x || clamp(y) !== box._y)) { box._x = clamp(x); box._y = clamp(y); put(drag, x, y); } };
+    box.onpointerup = box.onpointerleave = box.onpointercancel = () => { drag = null; };
+    return [WAY.el('div', { class: 'way-parts' }, st.points.map((p, i) => WAY.el('button', { type: 'button', 'data-k': 'p' + i, 'aria-pressed': String(i === st.at), text: p.name + ' (' + p.x + ', ' + p.y + ')', onclick: () => change({ at: i }),
+      onkeydown: e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (d) { e.preventDefault(); put(i, p.x + d[0], p.y + d[1]); } } }))), svg, WAY.el('p', { class: 'hint', text: 'Drag a point, tap the grid, or pick a point and use the arrow keys.' })];
+  });
+};

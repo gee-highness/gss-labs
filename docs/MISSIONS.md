@@ -7,7 +7,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 - **Explain it**: the third mission is the two checkpoint questions every lab already has.
 - A mission joins the app only when a test has reached its goal in the lab and the fact it teaches is in `docs/CHECKS.tsv`.
 
-**Built (28 December 2026):** `dna` `selection` `lines` `equations` `circuits` `projectile` `metalsort` `iontests` `rivers` `southafrica`. Their rows below show what the app asks. Changed from the draft because the lab has nothing to move, drag or tap for it: `equations` (no move-by-move yet), `lines` (no stars to pass through), `southafrica` (no map to touch), `metalsort` and `iontests` (no sorting or test counting yet); `selection` now removes malaria because the lab opens with the allele already kept. A test (`scripts/check_missions.cjs`) reaches every built goal. No teacher or learner has tried them.
+**Built (28 December 2026):** `dna` `selection` `lines` `equations` `circuits` `projectile` `metalsort` `iontests` `rivers` `southafrica`. Their rows below show what the app asks. `dna` `lines` `equations` `metalsort` `iontests` `southafrica` have their own hands-on part (build, move, next, sort, case, touch). Changed from the draft: `selection` now removes malaria, because the lab opens with the allele already kept; `circuits`, `projectile` and `rivers` use the lab's own controls with a sharper goal. A test (`scripts/check_missions.cjs`) reaches every built goal. No teacher or learner has tried them.
 
 337 labs: Build it 44, Run a test 30, Turn and watch 90, Crack the case 29, Move the point 65, Sort it 35, Touch the picture 25, Tool 6, Next move 13.
 
@@ -124,11 +124,11 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `series` | Turn and watch | Make a series that never passes 16 | What if the ratio is bigger than 1? |
 | `expressions` | Next move | Multiply out two brackets, one tile at a time | What sign will the last term have? |
 | `factorising` | Next move | Find the two numbers that add to 5 and multiply to 6 | Which pair will work? |
-| `equations` | Next move | Change the numbers so that x equals 10 | If you add 1 to one side only, does x stay the same? |
+| `equations` | Next move | Get x alone in four moves | If you add 1 to one side only, does x stay the same? |
 | `quadratics` | Move the point | Drag the curve until it touches the axis once | How many roots when it floats above the axis? |
 | `simultaneous` | Next move | Make one letter disappear | What if the two lines are parallel? |
 | `inequalities` | Move the point | Find the best point in the shaded region | What happens to the sign when you divide by a negative? |
-| `lines` | Move the point | Give the line a gradient of exactly 2 | What is the gradient of a flat line? |
+| `lines` | Move the point | Pass the line through both stars | What is the gradient of a flat line? |
 | `travel` | Move the point | Shape the graph so the car goes 700 m | Does the steepest part mean fastest or speeding up most? |
 | `functions` | Move the point | Find the input that gives 11 | Where do a function and its inverse meet? |
 | `curves` | Move the point | Fit the curve over the dotted one | Which way does it move when p grows? |
@@ -276,7 +276,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `redox` | Next move | Follow the electrons from one metal to the other | Which one is oxidised? |
 | `oxides` | Sort it | Sort oxides into acid and base | What colour will litmus turn with burnt sulfur? |
 | `salts` | Crack the case | Pick the right method for the salt | Will this salt dissolve? |
-| `iontests` | Crack the case | Find the unknown that fizzes in dilute acid | Does the aluminium white solid dissolve in extra alkali? |
+| `iontests` | Crack the case | Name unknown E with as few tests as you can | Does the aluminium white solid dissolve in extra alkali? |
 | `carbonates` | Crack the case | Turn limestone into limewater | What turns limewater milky? |
 | `electrolysis` | Turn and watch | Collect a metal at one side | Which side does the metal go to? |
 | `galvanic` | Build it | Build the cell with the highest voltage | Which metal will dissolve? |
@@ -289,7 +289,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `fuels` | Sort it | Send each part of crude oil to its level | Which has the shorter chains: petrol or diesel? |
 | `air` | Run a test | Find how much of the air is oxygen | What will the syringe read at the end? |
 | `fertiliser` | Turn and watch | Make the most ammonia for the least cost | Does hotter give more or less ammonia? |
-| `metalsort` | Sort it | Look at all six samples | Is graphite a metal? |
+| `metalsort` | Sort it | Test each sample and sort it | Is graphite a metal? |
 | `reactivity` | Sort it | Put the metals in order by testing them | Will copper push zinc out of its solution? |
 | `corrosion` | Crack the case | Keep one nail shiny for a week | Which tube will rust first? |
 | `extraction` | Crack the case | Choose how to get each metal out | Why not use carbon for aluminium? |
@@ -326,7 +326,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `food` | Turn and watch | Choose the best month to plant | Which month is too dry? |
 | `risk` | Turn and watch | Cut the risk without stopping the storm | Same storm, two towns: is the risk the same? |
 | `eswatini` | Touch the picture | Travel from west to east and name each region | Which region is hottest? |
-| `southafrica` | Touch the picture | Pick the driest place from the table | Which side is wetter: east or west? |
+| `southafrica` | Touch the picture | Find the driest place on the map | Which side is wetter: east or west? |
 | `myplace` | Move the point | Put your own place on the map | Is it wetter or drier than Mbabane? |
 | `fieldwork` | Build it | Plan a fair survey of the river | Will 3 sites or 30 give a truer answer? |
 | `graphs` | Sort it | Match each set of data to a graph | Which graph shows change over time? |

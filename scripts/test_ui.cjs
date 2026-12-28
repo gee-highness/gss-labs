@@ -13,6 +13,21 @@ const saved = async (p, click) => { const [d] = await Promise.all([p.waitForEven
 
 const whoText = p => p.innerText('#who').then(t => t.trim());
 const pickBand = async (p, b) => { await p.click('#who'); await p.click('[data-band=' + b + ']'); await p.waitForTimeout(100); };
+test('ways: every way to play answers to a tap and to the keyboard', async p => {
+  const names = await p.evaluate(() => Object.keys(window.WAY).filter(k => !['el', 'make'].includes(k)).sort()); assert.deepEqual(names, ['build', 'case', 'move', 'next', 'run', 'sort', 'touch', 'turn']);
+  await p.evaluate(() => { const o = { turn: { controls: [{ key: 'a', label: 'A', min: 0, max: 9, value: 1 }] }, build: { given: ['A'], parts: ['T'], label: i => 'Place ' + i }, sort: { items: ['x'], groups: ['g'] }, touch: { label: 'm', places: [{ name: 'here', x: 40, y: 40 }] }, move: { min: 0, max: 5, points: [{ name: 'A', x: 1, y: 1 }], stars: [[2, 2]] }, run: { start: 's', step: n => 'step ' + n }, case: { answer: 'y', suspects: ['y'], tests: [{ name: 't', clue: 'c' }] }, next: { end: 'e', steps: [{ show: 's', ask: 'a', choices: [{ text: 'go', right: true }] }] } };
+    window.T = {}; for (const k in o) { const b = document.createElement('div'); b.id = 'w-' + k; document.querySelector('main').prepend(b); window.T[k] = WAY[k](b, o[k]); } });
+  const st = k => p.evaluate(k => window.T[k].state(), k), press = async sel => { await p.focus(sel); await p.keyboard.press('Enter'); };
+  await p.focus('#w-turn input'); await p.keyboard.press('ArrowRight'); assert.equal((await st('turn')).a, 2);
+  await p.click('#w-build .way-parts button'); assert.deepEqual((await st('build')).slots, ['T']);
+  await press('#w-sort [data-k=ix]'); await press('#w-sort [data-k=gg]'); assert.equal((await st('sort')).in.x, 'g');
+  await p.click('#w-touch [data-k=here]'); assert.equal((await st('touch')).picked, 'here');
+  await p.focus('#w-move [data-k=p0]'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowUp'); assert.deepEqual((await st('move')).points[0], { name: 'A', x: 2, y: 2 });
+  const r = await p.locator('#w-move svg').boundingBox(); await p.mouse.click(r.x + r.width / 320 * (10 + 300 * 4 / 5), r.y + r.height / 320 * (310 - 300 * 4 / 5)); assert.deepEqual((await st('move')).points[0], { name: 'A', x: 4, y: 4 }, 'tap on the grid');
+  await press('#w-run [data-k=go]'); assert.equal((await st('run')).n, 1);
+  await p.click('#w-case [data-k=t0]'); await press('#w-case [data-k=ay]'); assert.match(await p.innerText('#w-case'), /Yes, it is y/);
+  await press('#w-next [data-k=c0]'); assert.equal((await st('next')).done, 1);
+});
 test('missions: do it, then guess; marks are kept and shown on the card', async p => {
   const id = await p.evaluate(() => Object.keys(MISSION.list())[0]); await p.evaluate(id => openLab(id), id); await p.waitForTimeout(500);
   assert.match(await p.innerText('#mission'), /Mission 1 of 3/); assert.doesNotMatch(await p.innerText('#mission'), /null|undefined/); assert.equal(await p.locator('#mission .mission-mark').count(), 3);

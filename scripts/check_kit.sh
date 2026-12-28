@@ -8,4 +8,5 @@ for f in mission.js home.js people.js activity.js family.js course.js who.js tou
 # Geography has no projector or teacher screen
 for f in display.js teacher.js; do cmp "shared/ui/$f" "$HERE/$f"; [ ! -f "$OTHER/$f" ] || cmp "shared/ui/$f" "$OTHER/$f"; done
 cmp shared/ui/explorers-engine.js "$HERE/explorers/engine.js"; cmp shared/ui/explorers-engine.js "$OTHER/explorers/engine.js"
+for f in shared/ui/ways/*.js; do cmp "$f" "$HERE/ways/${f##*/}"; cmp "$f" "$OTHER/ways/${f##*/}"; done
 echo "kit copies match"

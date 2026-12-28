@@ -23,12 +23,21 @@
     const id = now, q = all[id], m = marks(id), at = m.indexOf(false);
     const head = el('p', { class: 'mission-head' }, el('b', { text: at < 0 ? 'All three missions done' : 'Mission ' + (at + 1) + ' of 3' }), dots(m));
     const kids = [head];
-    if (at === 0) kids.push(el('p', { class: 'mission-goal', text: q.goal }), q.choose ? el('div', { class: 'row' }, q.choose.map((c, i) => el('button', { type: 'button', text: c, onclick: () => { if (i === q.right) { save(id, 0); draw(); } else card.querySelector('[role=status]').textContent = 'Not that one. Look again.'; } }))) : null);
+    if (at === 0) kids.push(el('p', { class: 'mission-goal', text: q.goal }), q.way ? play(id, q.way) : null);
     else if (at === 1) kids.push(el('p', { class: 'mission-goal', text: 'Guess first: ' + q.ask }), el('div', { class: 'row' }, q.options.map((o, i) => el('button', { type: 'button', 'data-guess': String(i), text: o, onclick: () => { save(id, 1); draw(i); } }))));
     else if (at === 2) kids.push(el('p', { class: 'mission-goal', text: 'Explain it: answer the two questions under the lab.' }), el('button', { type: 'button', text: 'Show the questions', onclick: () => { const d = $('cp-box'); if (d) { const x = d.tagName === 'DETAILS' ? d : d.querySelector('details'); if (x) x.open = true; d.scrollIntoView(); } } }));
     if (guess != null) kids.push(el('p', { class: 'mission-why', text: (guess === q.answer ? 'You were right. ' : 'Good try. ') + q.why }));
     kids.push(el('p', { class: 'hint', role: 'status', text: at === 1 && m[0] && guess == null ? 'You did it.' : '' }));
     card.replaceChildren(...kids.filter(Boolean));
+  }
+  // the hands-on part (shared/ui/ways); what it does is copied into the lab's own boxes so the lab answers too
+  function play(id, w) {
+    const box = el('div'), game = window.WAY[w.name](box, w.options);
+    game.on(st => {
+      if (w.sync) for (const [k, x] of Object.entries(w.sync(st))) { const c = $('in-' + id + '-' + k) || $(k); if (c && String(c.value) !== String(x)) { c.value = x; for (const t of ['input', 'change']) c.dispatchEvent(new Event(t, { bubbles: true })); } }
+      if (!marks(id)[0] && w.reached(st)) { save(id, 0); setTimeout(draw, 0); }
+    });
+    card.game = game; return box;
   }
   function check() {
     due = 0; if (!now || !card.isConnected) return; const s = state(now), m = marks(now), q = all[now];
