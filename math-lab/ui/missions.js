@@ -13,27 +13,6 @@ MISSION.add('equations', { goal: 'Get x alone in four moves.', way: { name: 'nex
 // the other labs: the goal is reached by setting the lab's own controls
 const M = (id, goal, reached, solve, ask, options, answer, why) => MISSION.add(id, { goal, reached: s => !!reached(s.v, s.text, s.seen), solve, ask, options, answer, why });
 const near = (a, b) => Math.abs(a - b) < 1e-9;
-M('litmaps', 'Make the plan distance stand for 5 km.', v => v.on * v.scale === 500000, { on: 10 },
-  'On a 1 : 50 000 plan, what does 1 cm stand for?', ['500 m', '50 m'], 0, '50 000 cm is 500 m.');
-M('litdata', 'Make the range of the list 20.', v => { const n = v.list.split(',').map(Number); return Math.max(...n) - Math.min(...n) === 20; }, { list: '10, 15, 11, 15, 20, 30' },
-  'What is the range of 11 to 20?', ['9', '15'], 0, 'Range is largest minus smallest.');
-M('litchance', 'Make the chance exactly one half.', v => v.want * 2 === v.all && v.want > 0, { want: 3 },
-  'You expect 10 sixes in 60 rolls. Are you sure to get 10?', ['Yes', 'No'], 1, 'Real results vary.');
-M('tmnumbers', 'Find the number whose binary form is 10000.', (v, t) => /in binary is 10000\./.test(t), { n: 16 },
-  'What is 13 in binary?', ['1101', '1011'], 0, '8 + 4 + 1 = 13.');
-M('tmcircles', 'Make the angle half a turn.', v => v.deg === 180, { deg: 180 },
-  'How many radians are in 180°?', ['π', '2π'], 0, 'A full turn is 2π.');
-M('tmcalculus', 'Find an integral of exactly 0.', (v, t) => /integral from [^ ]+ to [^ ]+ is 0\./i.test(t) && v.lo < v.hi, { lo: -3, hi: 3, a: 0, b: 1 },
-  'How does area below the x-axis count in an integral?', ['Negative', 'Positive'], 0, 'So parts above and below can cancel.');
-M('admodulus', 'Make one solution x = 10.', (v, t) => /x = 10\b|or x = 10\b/.test(t), { c: 17 },
-  'How many solutions can |ax + b| = c have when c is positive?', ['Two', 'One'], 0, 'The inside can be c or −c.');
-M('adbinomial', 'Expand a bracket with exactly 6 terms.', v => v.n === 5 && v.a !== 0 && v.b !== 0, { n: 5 },
-  'How many terms does (1 + 2x)⁴ have?', ['4', '5'], 1, 'One more than the power.');
-M('adcalculus', 'Find a time when the particle is at rest.', (v, t) => /velocity 0 m\/s/.test(t), { t: 3 },
-  'What do you get by differentiating displacement?', ['Velocity', 'Force'], 0, 'Velocity is the rate of change of displacement.');
-M('adtrig', 'Make the graph swing 5 above and below its middle.', v => Math.abs(v.A) === 5, { A: 5 },
-  'What is the period of y = 3 sin(2x) + 1?', ['180°', '360°'], 0, '360° divided by 2.');
-
 // ---------- hands-on. Each `proof` works the follow-up answer out again; the mission check runs it ----------
 const W = () => window.WAY;
 const G = (id, goal, way, ask, options, answer, why, proof, art) => { MISSION.add(id, { goal, way, won: way.won, ask, options, answer, why, proof, art }); };
@@ -439,3 +418,54 @@ G('litmeasure', 'Measure out 45 mm with the marker.', move('45 mm is 4,5 cm.', {
 
 G('litshape', 'Fence 20 m of rope into the biggest floor you can.', turns('A square, 5 m by 5 m, gives the most floor: 25 m².', [['w', 'width in m', 1, 9, 2]], s => s.w === 5, { solve: { w: 5 }, options: { controls: [{ key: 'w', label: 'width in m', min: 1, max: 9, value: 2 }], art: s => W().plate(300, 190, 'A rectangle with a fence of 20 metres', rect(150 - s.w * 9, 95 - (10 - s.w) * 9, s.w * 18, (10 - s.w) * 18, 'area'), txt(150, 186, s.w + ' m × ' + (10 - s.w) + ' m = ' + s.w * (10 - s.w) + ' m²')) } }),
   'A tin of paint covers 8 m². A 30 m² wall needs how many tins?', ['4', '3'], 0, '3 tins cover only 24 m².', () => Math.ceil(30 / 8) === 4 && [1, 2, 3, 4, 6, 7, 8, 9].every(w => w * (10 - w) < 25));
+
+// ---------- batch 9: maps, data, technical and advanced maths ----------
+G('litmaps', 'The scale is 1 : 50 000. Walk the marker 2 km from home.', move('2 km is 200 000 cm, and that is 4 cm on the plan.', { xr: [-0.5, 8.5], yr: [0, 3], h: 130, label: 'A road on a plan, measured in centimetres', points: [{ name: 'the walker', x: 1, y: 2, step: 0.5, fixY: true }],
+  draw: (p, X, Y) => [rect(X(0), Y(1.4), X(8) - X(0), Y(0.2) - Y(1.4), 'block off'), ...Array.from({ length: 9 }, (_, i) => [line(X(i), Y(1.4), X(i), Y(1)), txt(X(i), Y(0.45), i)]).flat(), txt(X(0), Y(2.6), 'home'), path('M' + X(p[0].x) + ' ' + Y(2) + 'V' + Y(1.4), 'line')], say: p => p[0].x + ' cm on the plan.' },
+  p => p[0].x === 4, [{ name: 'the walker', x: 4, y: 2 }]),
+  'On a 1 : 100 plan, a wall is 3 cm. How long is it really?', ['3 m', '30 m'], 0, '3 × 100 = 300 cm.', () => 4 * 50000 === 200000 && 3 * 100 === 300);
+
+const MARKS = [50, 52, 48, 51, 99], bars = () => W().plate(300, 130, 'Five marks: ' + MARKS.join(', '), MARKS.map((m, i) => [rect(30 + i * 52, 110 - m, 34, m, 'block'), txt(47 + i * 52, 126, m)]));
+G('litdata', 'The mean mark is 60, yet most got about 50. Find out why.', kase('One mark of 99 pulls the mean up. The median, 51, is fairer here.', [{ name: 'Find the median', clue: 'In order: 48, 50, 51, 52, 99. The middle is 51.' }, { name: 'Leave out 99', clue: 'The other four have a mean of 50,25.' }], ['one very high mark', 'an adding mistake', 'too few pupils'], 'one very high mark', 'What caused it?', bars),
+  'Which average is least upset by one huge value?', ['Median', 'Mean'], 0, 'It looks only at the middle.', () => MARKS.reduce((a, b) => a + b) / 5 === 60 && [...MARKS].sort((a, b) => a - b)[2] === 51);
+
+const ROLLS = [3, 6, 1, 4, 6, 2, 5, 6, 3, 1];
+G('litchance', 'Roll the die until a six has come up three times.', { name: 'run', won: 'Three sixes in 8 rolls here. In the long run it is about 1 roll in 6.', options: { start: 'No rolls yet.', art: n => W().plate(300, 60, 'The rolls so far', ROLLS.slice(0, n).map((r, i) => [rect(4 + i * 29.5, 14, 26, 30, r === 6 ? 'block alt' : 'block off'), txt(17 + i * 29.5, 35, r)])), step: n => { const k = Math.min(n, ROLLS.length); return 'Sixes: ' + ROLLS.slice(0, k).filter(r => r === 6).length + ' in ' + k + ' rolls.'; } }, reached: s => ROLLS.slice(0, s.n).filter(r => r === 6).length >= 3, solve: { n: 8 } },
+  'A die has not shown a six for 20 rolls. The chance of a six now is?', ['1 in 6', 'More than 1 in 6'], 0, 'The die has no memory.', () => ROLLS.slice(0, 8).filter(r => r === 6).length === 3);
+
+G('tmnumbers', 'Switch the bits on to make 13.', build('8 + 4 + 1 = 13, so 13 is 1101 in binary.', [['a', 'eights', 0, 1, 0], ['b', 'fours', 0, 1, 0], ['c', 'twos', 0, 1, 0], ['d', 'ones', 0, 1, 0]],
+  s => [['a', 8], ['b', 4], ['c', 2], ['d', 1]].map(([k, v], i) => [rect(40 + i * 60, 20, 44, 44, s[k] ? 'block' : 'block off'), txt(62 + i * 60, 80, v)]).concat(txt(150, 100, 8 * s.a + 4 * s.b + 2 * s.c + s.d)), s => 8 * s.a + 4 * s.b + 2 * s.c + s.d === 13, { a: 1, b: 1, c: 0, d: 1 }, { h: 110 }),
+  'What is binary 1010 in ordinary numbers?', ['10', '5'], 0, '8 + 2 = 10.', () => parseInt('1010', 2) === 10 && parseInt('1101', 2) === 13);
+
+G('tmcircles', 'Turn the wheel until it has rolled more than 3 m.', turns('Each turn covers one circumference, π × diameter.', [['n', 'turns', 1, 10, 1]], s => Math.PI * 0.5 * s.n > 3, { solve: { n: 2 }, options: { controls: [{ key: 'n', label: 'turns', min: 1, max: 10, value: 1 }], art: s => { const d = Math.PI * 0.5 * s.n; return W().plate(300, 90, 'A wheel 0,5 m across rolling along a road', line(10, 70, 290, 70), line(10, 70, 10 + d * 17, 70, 'line'), W().svg('ellipse', { cx: 10 + d * 17, cy: 50, rx: 20, ry: 20, class: 'area' }), line(197, 30, 197, 76, 'ghost'), txt(197, 24, '11 m'), txt(70, 20, d.toFixed(2) + ' m')); } } }),
+  'A circle has radius 7 cm and π is 22/7. Its circumference is?', ['44 cm', '154 cm'], 0, '2 × 22/7 × 7 = 44.', () => near(2 * 22 / 7 * 7, 44) && Math.PI * 0.5 * 2 > 3);
+
+G('tmcalculus', 'Slide to where the slope of x² is 6.', move('The slope of x² is 2x, so it is 6 when x = 3.', { xr: [-1, 5], yr: [-4, 20], h: 220, label: 'The curve y = x squared with a tangent', points: [{ name: 'the touching point', x: 1, y: 1, step: 0.5, fixY: true }],
+  draw: (p, X, Y) => { const a = p[0].x; return [axes(X, Y, -1, 5, -4, 20, 4), curve(x => x * x, -1, 4.4, X, Y), line(X(a - 1), Y(a * a - 2 * a), X(a + 1), Y(a * a + 2 * a), 'ghost'), dot(X(a), Y(a * a))]; }, say: p => 'At x = ' + p[0].x + ' the slope is ' + 2 * p[0].x },
+  p => p[0].x === 3, [{ name: 'the touching point', x: 3, y: 9 }]),
+  'What is the derivative of x³?', ['3x²', 'x²'], 0, 'Bring the power down and take one off.', () => Math.abs((8.000120001 - 8) / 0.00001 - 12) < 0.01);
+
+const numline = (X, Y) => [line(X(-8), Y(0), X(8), Y(0)), ...[-8, -6, -4, -2, 0, 2, 4, 6, 8].map(n => txt(X(n), Y(0) + 17, n))];
+G('admodulus', 'Solve |x − 1| = 4: put each dot on one answer.', move('x = −3 or x = 5: both are 4 steps from 1.', { xr: [-8, 8], yr: [0, 3], h: 130, label: 'A number line', points: [{ name: 'first answer', x: -1, y: 1, fixY: true }, { name: 'second answer', x: 2, y: 1, fixY: true }],
+  draw: (p, X, Y) => [numline(X, Y), dot(X(1), Y(2)), txt(X(1), Y(2) - 8, '1')], say: p => 'Distances from 1: ' + Math.abs(p[0].x - 1) + ' and ' + Math.abs(p[1].x - 1) },
+  p => [p[0].x, p[1].x].sort((a, b) => a - b).join() === '-3,5', [{ name: 'first answer', x: -3, y: 1 }, { name: 'second answer', x: 5, y: 1 }]),
+  'How many solutions has |x| = −2?', ['None', 'Two'], 0, 'A distance is never negative.', () => Math.abs(-3 - 1) === 4 && Math.abs(5 - 1) === 4);
+
+const triangle = done => W().plate(300, 130, "Pascal's triangle", ['1', '1  1', '1  2  1', done > 1 ? '1  3  3  1' : '?'].map((r, i) => txt(150, 22 + i * 30, r)));
+G('adbinomial', 'Expand (1 + x)³, one step at a time.', next('1 + 3x + 3x² + x³.', triangle, '(1 + x)³ = 1 + 3x + 3x² + x³', [
+  step('Rows: 1 · 1 1 · 1 2 1', 'What is the next row?', '1 3 3 1', ['1 2 2 1', 'Add the two numbers above each place.'], ['1 4 6 4 1', 'That is one row further.']),
+  step('The row is 1 3 3 1.', 'Which powers of x go with it?', '1, x, x², x³', ['x, x², x³, x⁴', 'The first term has no x.']),
+  step('Put them together.', 'Which is right?', '1 + 3x + 3x² + x³', ['1 + x³', 'The middle terms are missing.'])]),
+  'What is the coefficient of x² in (1 + x)⁴?', ['6', '4'], 0, 'The row is 1 4 6 4 1.', () => near(Math.pow(1.5, 3), 1 + 3 * 0.5 + 3 * 0.25 + 0.125) && near(Math.pow(1.5, 4), 1 + 4 * 0.5 + 6 * 0.25 + 4 * 0.125 + 0.0625));
+
+G('adcalculus', 'Drag the edge until the area under y = x from 0 is 8.', move('The area is x² ÷ 2, which is 8 when x = 4.', { xr: [0, 6], yr: [0, 6], h: 260, label: 'The area under the line y = x', points: [{ name: 'the right edge', x: 2, y: 0, step: 0.5, fixY: true }],
+  draw: (p, X, Y) => [axes(X, Y, 0, 6, 0, 6, 1), path('M' + X(0) + ' ' + Y(0) + 'H' + X(p[0].x) + 'V' + Y(p[0].x) + 'Z', 'area'), line(X(0), Y(0), X(6), Y(6))], say: p => 'Area: ' + +(p[0].x ** 2 / 2).toFixed(3) },
+  p => p[0].x === 4, [{ name: 'the right edge', x: 4, y: 0 }]),
+  'What is the integral of 2x?', ['x² + C', '2x² + C'], 0, 'Differentiate x² and you get 2x back.', () => 4 * 4 / 2 === 8);
+
+const wheel = () => W().plate(300, 130, 'An angle of 30 degrees in a circle of radius 1', W().svg('ellipse', { cx: 150, cy: 65, rx: 55, ry: 55, class: 'axis' }), path('M150 65H197.6V37.5Z', 'area'), txt(232, 40, '30°'));
+G('adtrig', 'Find sin 150° from sin 30°, one step at a time.', next('sin 150° = sin 30° = 0,5.', wheel, 'sin 150° = 0,5', [
+  step('150° = 180° − 30°', 'Which quarter is 150° in?', 'second', ['first', 'The first quarter ends at 90°.'], ['third', 'The third starts at 180°.']),
+  step('In the second quarter.', 'What sign has sine there?', 'positive', ['negative', 'The point is still above the axis.']),
+  step('Same height as 30°.', 'So sin 150° is?', '0,5', ['−0,5', 'It is above the axis.'], ['0,87', 'That is cos 30°.'])]),
+  'What is cos 120°?', ['−0,5', '0,5'], 0, 'Second quarter, so negative: −cos 60°.', () => near(Math.sin(150 * RAD), 0.5) && near(Math.cos(120 * RAD), -0.5));
