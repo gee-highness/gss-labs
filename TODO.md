@@ -15,7 +15,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Task 12: 21 201 texts in `content/<lab>.json` (`scripts/move_words.mjs`); every screen and item reads the same as before
 - [x] Task 13: tap a sentence, send the fix, review it, apply it, "Your fix is in"
 - [x] Task 8: build, sign, publish (workflows written; never run: they need the owner keys and Vercel)
-- [~] Task 10: `docs/UPDATES.md` written; privacy, changelogs and final review to do
+- [~] Task 10: `docs/UPDATES.md`, privacy files and changelogs done; final review and CI to do
 - [owner] Update domain, two signing keys, `CONTENT_SIGNING_KEY` and `VERCEL_TOKEN` secrets, Vercel project; try the APK on Android
 
 ## Lab patches (27 December 2026 assessment)
