@@ -106,14 +106,14 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 
 | Lab | Way to play | Do it | Predict it |
 |---|---|---|---|
-| `places` | Move the point | Find a number that rounds to 5 000 | What is 4 567 rounded to the nearest 100? |
-| `operations` | Build it | Make an answer of exactly 1 000 by multiplying | What is 476 × 3? |
-| `factors` | Build it | Find two different numbers with a highest common factor of 15 | What is the lowest common multiple of 4 and 6? |
-| `realnums` | Sort it | Find a square root that is a whole number | Is the square root of 20 rational? |
-| `integers` | Move the point | Make −10 by subtracting | What is (−3) × (−5)? |
-| `fractions` | Build it | Make two different fractions that are equal | Which is bigger: 2/3 or 3/4? |
-| `fracops` | Build it | Add two fractions to make exactly 1 | What is 1/2 + 1/3? |
-| `decimals` | Move the point | Make the two decimals equal | Which is bigger: 0.45 or 0.5? |
+| `places` | Move the point | Drag the digit cards into the largest possible number | What does 4 567 round to, to the nearest 100? |
+| `operations` | Build it | Hit 72 using two number tiles and one sign | Without working it out: is 49 × 21 nearer 1 000 or 10 000? |
+| `factors` | Build it | Find a number with exactly three factors | Can a highest common factor be bigger than the smaller number? |
+| `realnums` | Sort it | Put each number in the smallest set it fits | Is the square root of 16 rational? |
+| `integers` | Move the point | Jump from −3 to 5 in one move | Taking away a negative number: which way do you move? |
+| `fractions` | Build it | Make two fractions that fill one whole | Which is bigger: two thirds or three quarters? |
+| `fracops` | Build it | Add two fractions to make exactly one half | Divide 3 by one half. Is the answer bigger or smaller than 3? |
+| `decimals` | Move the point | Land between 0.4 and 0.5 | Which is bigger: 0.45 or 0.5? |
 | `percent` | Turn and watch | Find a sale price of 120 | Take 20% off 150. What is left? |
 | `ratio` | Build it | Share 60 so that the parts are 20 and 40 | In direct proportion y = 12x, x doubles. What does y do? |
 | `money` | Turn and watch | Sell at a profit of 100% | Cost 200, sold at 250. What is the profit? |

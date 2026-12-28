@@ -34,6 +34,8 @@ const named = app => Object.fromEntries([...sections.find(x => x.startsWith('## 
         console.log('ok   ' + app + ' ' + id);
       } catch (e) { bad++; console.log('FAIL ' + app + ' ' + id + ': ' + e.message.split('\n')[0]); }
     });
+    // Math follow-up answers are worked out again, not taken on trust
+    if (app === 'math') { const wrong = await p.evaluate(() => Object.entries(MISSION.list()).filter(([, m]) => !m.proof || m.proof() !== true).map(x => x[0])); console.log('     math: ' + (ids.length - wrong.length) + ' of ' + ids.length + ' answers worked out again'); if (wrong.length) { bad++; console.log('FAIL math answer not proved: ' + wrong.join(' ')); } }
     // hands-on ways and pictures, over every lesson of the subject
     const need = named(app), have = await p.evaluate(() => Object.fromEntries(Object.entries(MISSION.list()).map(([k, m]) => [k, m.way ? m.way.name : null])));
     const missing = Object.keys(need).filter(k => have[k] !== need[k]), plain = [];

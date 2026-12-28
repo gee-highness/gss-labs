@@ -1,6 +1,8 @@
 // Move the point: drag a point, tap the grid, or use the arrow keys. o: { min, max, points: [{ name, x, y }], stars: [[x, y]] }  state: { points, at }
 WAY.move = (box, o) => {
   // o.cells: a chart of named squares the point moves over: [{ x, y, label, name }]; o.show(cell) -> node
+  // o.board: points dragged on a picture. { xr: [lo, hi], yr: [lo, hi], h, points: [{ name, x, y, step, fixY }], draw(points, X, Y) -> svg nodes, say(points) }
+  if (o.board) return board(box, o.board);
   if (o.cells) return WAY.make(box, { at: o.start || 0 }, (s, change) => {
     const go = i => change({ at: i }), here = o.cells[s.at], W = Math.max(...o.cells.map(c => c.x)) + 1, H = Math.max(...o.cells.map(c => c.y)) + 1;
     const step = (dx, dy) => { for (let k = 1; k < W + H; k++) { const i = o.cells.findIndex(c => c.x === here.x + dx * k && c.y === here.y + dy * k); if (i >= 0) return go(i); } };
@@ -30,3 +32,20 @@ WAY.move = (box, o) => {
       onkeydown: e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (d) { e.preventDefault(); put(i, p.x + d[0], p.y + d[1]); } } }))), svg, WAY.el('p', { class: 'hint', text: 'Drag a point, tap the grid, or pick a point and use the arrow keys.' })];
   });
 };
+
+function board(box, b) {
+  const W = 320, H = b.h || 220, pad = 22, [x0, x1] = b.xr, [y0, y1] = b.yr, X = x => pad + (x - x0) / (x1 - x0) * (W - 2 * pad), Y = y => H - pad - (y - y0) / (y1 - y0) * (H - 2 * pad);
+  const step = p => p.step || 1, snap = (v, st, lo, hi) => +Math.max(lo, Math.min(hi, Math.round(v / st) * st)).toFixed(6);
+  let drag = null;
+  return WAY.make(box, { points: b.points.map(p => ({ name: p.name, x: p.x, y: p.y })), at: 0 }, (s, change) => {
+    const def = i => b.points[i], put = (i, x, y) => { const points = s.points.map(q => Object.assign({}, q)); points[i].x = snap(x, step(def(i)), x0, x1); if (!def(i).fixY) points[i].y = snap(y, def(i).stepY || step(def(i)), y0, y1); if (points[i].x !== s.points[i].x || points[i].y !== s.points[i].y || s.at !== i) change({ points, at: i }); };
+    const handles = s.points.map((q, i) => WAY.hit(WAY.svg('g', {}, WAY.svg('circle', { cx: X(q.x), cy: Y(q.y), r: 16, class: 'grab' }), WAY.svg('circle', { cx: X(q.x), cy: Y(q.y), r: 8, class: 'knob' })), q.name + ' at ' + q.x + (def(i).fixY ? '' : ', ' + q.y) + '. Move it with the arrow keys.', 'h' + i, () => {}));
+    handles.forEach((h, i) => h.addEventListener('keydown', e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (d) { e.preventDefault(); const q = s.points[i]; put(i, q.x + d[0] * step(def(i)), q.y + d[1] * (def(i).stepY || step(def(i)))); } }));
+    const pic = WAY.plate(W, H, b.label, b.draw(s.points, X, Y), handles);
+    const where = (g, e) => { const r = g.getBoundingClientRect(); return [x0 + ((e.clientX - r.left) / r.width * W - pad) / (W - 2 * pad) * (x1 - x0), y0 + (H - pad - (e.clientY - r.top) / r.height * H) / (H - 2 * pad) * (y1 - y0)]; };
+    pic.addEventListener('pointerdown', e => { const [x, y] = where(pic, e), near = s.points.map((q, i) => [Math.hypot(X(q.x) - X(x), def(i).fixY ? 0 : Y(q.y) - Y(y)), i]).sort((a, c) => a[0] - c[0])[0]; drag = near[1]; put(drag, x, y); });
+    box.onpointermove = e => { if (drag !== null) put(drag, ...where(box.querySelector('svg'), e)); };
+    box.onpointerup = box.onpointerleave = box.onpointercancel = () => { drag = null; };
+    return [pic, b.say ? WAY.el('p', { role: 'status', text: b.say(s.points) }) : null];
+  });
+}

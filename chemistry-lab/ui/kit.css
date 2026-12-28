@@ -182,3 +182,5 @@ body[data-view=lab] #more-labs{display:none}
 .way-plate path.slot{fill:#e9e5f3;stroke:#8a8598;stroke-width:2}
 .mission.won .way .way-parts{display:none}.mission.won .way button:disabled{opacity:1}.mission.won .way-group>button{background:none;color:inherit}
 .mission.won .way-plate{max-width:230px;margin-inline:auto}
+.way-plate[aria-label]{touch-action:none}.way-plate .grab{fill:transparent}.way-plate .knob{fill:#b06d00;stroke:#fff;stroke-width:2}.way-plate .axis{stroke:#8a8598;stroke-width:1.5;fill:none}.way-plate .grid{stroke:#e8e5ef;fill:none}.way-plate .line{stroke:#5b2d91;stroke-width:3;fill:none}.way-plate .ghost{stroke:#b06d00;stroke-width:2;stroke-dasharray:6 5;fill:none}.way-plate .area{fill:#cbb8ef;fill-opacity:.6;stroke:#5b2d91;stroke-width:2}.way-plate .dot{fill:#5b2d91}.way-plate .block{fill:#8d6fd0;stroke:#fff;stroke-width:1.5}.way-plate .block.alt{fill:#e0a53a}.way-plate .block.off{fill:#eceaf2;stroke:#b9b4c8}
+.way-plate text.big{font-size:22px}
