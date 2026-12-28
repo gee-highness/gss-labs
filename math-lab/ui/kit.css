@@ -132,7 +132,7 @@ table.t td,table.t th,main table th,main table td{padding:7px 12px 7px 0;text-al
 /* sliders beside number boxes (touch.js) */
 #lab-body label:has(>.slide){flex:1 1 260px;max-width:360px}input.slide{display:inline-block;width:calc(100% - 8rem);max-width:240px;vertical-align:middle;margin-right:10px}.slide+input{width:7rem}
 #lab-body .result svg.fig{max-height:300px;width:100%}#lab-body .result>p{margin:4px 0}
-@media (max-width:600px){#lab-body .result svg.fig,#lab-body .result canvas{max-height:210px;width:auto;max-width:100%!important;margin-inline:auto;display:block}}
+@media (max-width:600px){#lab-body .result svg.fig,#lab-body .result canvas{max-height:200px;width:auto;max-width:100%!important;margin-inline:auto;display:block}}
 /* the grade button (who.js) */
 .bar-in #who{margin-left:auto;min-height:var(--tap);white-space:nowrap}.bar-in #who+.prefs{margin-left:0}#who::after{content:" \25BE"}
 .bar #who{background:transparent;color:inherit;border-color:rgb(255 255 255/.5);padding:8px 10px}
@@ -144,3 +144,4 @@ table.t td,table.t th,main table th,main table td{padding:7px 12px 7px 0;text-al
 .who-band{display:block;width:100%;min-height:56px;margin:0 0 8px;text-align:left}.who-band[aria-pressed=true]{outline:3px solid currentColor;outline-offset:-3px}#who-exact summary{min-height:var(--tap);padding:10px 0;cursor:pointer}
 #who-toast{position:fixed;left:12px;right:12px;bottom:76px;z-index:30;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;max-width:520px;margin:auto;padding:10px 14px;background:#111;color:#fff;border-radius:var(--r)}#who-toast[hidden]{display:none}#who-toast button{background:#fff;color:#111}
 .strip .segs,.strip .segs i{min-width:0}.strip .segs{overflow:hidden}
+.title-row{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between}.title-row h2{margin-right:auto}#lab-again{min-height:var(--tap)}

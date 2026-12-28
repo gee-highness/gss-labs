@@ -1,6 +1,7 @@
 # Changelog
 
 ## All five labs (unreleased)
+- "Start again" beside the title of every lab.
 - A button at the top of every page shows the grade or age. Two taps change it, with Undo. "Just let me look around" shows everything.
 - The Labs list now shows your grade first, then "Show all labs". Nothing is locked. The old syllabus form on the Labs page is gone.
 - Choosing Maths Literacy, Technical or Additional Mathematics no longer removes your grade in the other labs.

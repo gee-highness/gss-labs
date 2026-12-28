@@ -16,6 +16,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Task 4: Maths Literacy, Technical and Additional Maths no longer clear the grade elsewhere or blank the Learn box; age band saved (`gss-band`)
 - [x] Task 5: grade button at the top of all five apps; two taps, Undo, works from Little Explorers; says so when progress cannot be saved; hidden in SCORM
 - [x] Task 6: the choice shortens the Labs list, with "Show all N labs"; search looks everywhere; tools placed in bands by hand in `scripts/lab_ages.mjs`
+- [x] Task 7: no install banner on the first screen (now under Settings); "Start again" beside every lab title; "not yet checked" once per lab; safety words never folded
 - [ ] Stage 2: one menu and a new Home in all apps, one shared copy of the front-end files
 - [ ] Stage 3: ten showpiece labs, tried by five people before going on
 - [ ] Stage 4: the game

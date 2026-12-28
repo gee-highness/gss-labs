@@ -42,7 +42,7 @@
   }
   // for labs that build their own page: run fn when one of these controls changes (ids separated by spaces)
   function follow(body, ids, fn) {
-    let due = 0; const soon = () => { if (!due) due = requestAnimationFrame(() => { due = 0; if (body.isConnected) fn(); }); };
+    let due = 0; const soon = () => { if (!due) due = requestAnimationFrame(() => { due = 0; if (body.querySelector('#' + ids.split(' ')[0])) fn(); }); }; // not if another lab is open now
     for (const id of ids.split(' ')) {
       const c = body.querySelector('#' + id), box = c.closest('label') || c;
       box.addEventListener('input', e => { if (e.target.classList.contains('slide')) soon(); });

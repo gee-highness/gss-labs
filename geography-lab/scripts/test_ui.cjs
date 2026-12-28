@@ -13,6 +13,21 @@ const saved = async (p, click) => { const [d] = await Promise.all([p.waitForEven
 
 const whoText = p => p.innerText('#who').then(t => t.trim());
 const pickBand = async (p, b) => { await p.click('#who'); await p.click('[data-band=' + b + ']'); await p.waitForTimeout(100); };
+test('start again: beside the title, and the lab opens as it began; no install banner on the first screen', async p => {
+  assert.equal(await p.locator('header + #install-bar, body > #install-bar').count(), 0, 'not under the header'); assert.equal(await p.locator('.prefs #install-bar, #pane-settings #install-bar').count(), 1, 'offered in Settings');
+  const id = await p.evaluate(async () => { for (const o of document.getElementById('lab-pick').options) { openLab(o.value); await new Promise(r => setTimeout(r, 60)); if ([...document.querySelectorAll('#lab-body input[type=number]')].some(e => e.offsetParent)) return o.value; } });
+  const i = p.locator('#lab-body input[type=number]:visible').first(), was = await i.inputValue(), max = await i.getAttribute('max') || String(+was + 1);
+  await i.fill(max === was ? String(+was - 1) : max); await p.click('#lab-again'); await p.waitForTimeout(150); assert.equal(await p.locator('#lab-body input[type=number]:visible').first().inputValue(), was, id);
+});
+test('labels: "not yet checked" is said once, and safety words are never folded away', async p => {
+  const bad = [];
+  for (const id of await p.$$eval('#lab-pick option', o => o.map(x => x.value))) {
+    await p.evaluate(id => openLab(id), id); await p.waitForTimeout(100);
+    const r = await p.evaluate(() => [(document.querySelector('#lab-view').innerText.match(/not (yet )?(been )?checked/gi) || []).length, [...document.querySelectorAll('#lab-body details:not([open])')].filter(d => [...d.children].some(c => c.tagName !== 'SUMMARY' && /safety:|never (touch|test|do)/i.test(c.textContent)) && !d.matches('#cp-box, #cp-box details')).length]);
+    if (r[0] > 1 || r[1]) bad.push(id + ' ' + r.join('/'));
+  }
+  assert.deepEqual(bad, []);
+}, { long: true });
 test('choice: the list shows that grade, then all labs; search looks everywhere; nothing is locked', async p => {
   const count = () => p.locator('.lablist button').count(), all = await count(); assert.equal(await p.locator('#lab-all').count(), 0, 'no choice, all labs');
   await p.evaluate(() => GSS_COURSE.set({ s: 'caps', g: '10' })); await p.waitForTimeout(100);
@@ -312,7 +327,7 @@ if (GEO) test('every lab: each number and choice changes something, no id is use
   }
   assert.deepEqual(bad, []);
   await p.evaluate(() => openLab('townmodels')); await p.waitForTimeout(250); const n = p.locator('#tm-a'), r = p.locator('#lab-body input[type=range]').first(); await r.fill('500'); assert.equal(await n.inputValue(), '500', 'slider sets the number');
-  await p.click('#lab-reset'); await p.waitForTimeout(250); assert.equal(await p.locator('#tm-a').inputValue(), '100', 'reset restores the start');
+  await p.click('#lab-again'); await p.waitForTimeout(250); assert.equal(await p.locator('#tm-a').inputValue(), '100', 'reset restores the start');
 }, { width: 390, height: 800 });
 if (GEO) test('phone: long introductions fold, and the first-visit guide can be closed for good', async p => {
   assert.equal(await p.locator('#guide').isVisible(), true); await p.click('#guide button'); await p.reload(); await p.waitForTimeout(800); assert.equal(await p.locator('#guide').count(), 0);
