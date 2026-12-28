@@ -5,7 +5,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 
 ## Lab content updates (plan: docs/superpowers/plans/2026-12-28-lab-content-updates.md)
 - [x] Task 1 spike: desktop gate passes (results in the spec). Android and file association untested.
-- [ ] Tasks 2, 3, 4, 11: update crate (verify, install, share, changed files only)
+- [x] Tasks 2, 3, 4, 11: update crate `crates/lab-update` (31 tests)
 - [ ] Task 5: shell crate and Genome Lab
 - [ ] Task 6: screens (waits for the owner to approve the mock-up)
 - [ ] Tasks 7, 9, 12, 13, 14: other labs, sign-off, text apart from code, fixes, class sharing
