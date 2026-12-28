@@ -67,6 +67,12 @@ function figures(all) {
     // Math follow-up answers are worked out again, not taken on trust
     { const r = await p.evaluate(() => { const all = Object.entries(MISSION.list()), ids = f => all.filter(f).map(x => x[0]); return { goals: ids(([, m]) => m.goalProof && m.goalProof() === true), badGoals: ids(([, m]) => m.goalProof && m.goalProof() !== true), facts: ids(([, m]) => m.fact), wrong: ids(([, m]) => !m.fact && (!m.proof || m.proof() !== true)) }; }); console.log('     ' + app + ': ' + r.goals.length + ' goals worked out, ' + (ids.length - r.wrong.length - r.facts.length) + ' questions worked out, ' + r.facts.length + ' facts'); if (r.wrong.length || r.badGoals.length) { bad++; console.log('FAIL ' + app + ' not proved: ' + r.wrong.concat(r.badGoals.map(x => x + ' (goal)')).join(' ')); } }
     // hands-on ways and pictures, over every lesson of the subject
+    if (app === 'geography') {
+      // a mission that puts a number beside a place from the data files must say which figures it uses
+      const names = [...geoData('climate').places.map(p => p.name), ...Object.values(geoData('worldbank').countries).map(c => c.name)];
+      const loose = await p.evaluate(names => Object.entries(MISSION.list()).filter(([, m]) => !m.figures).flatMap(([k, m]) => { const texts = []; const walk = v => { if (typeof v === 'string') texts.push(v); else if (v && typeof v === 'object') Object.values(v).forEach(walk); }; walk([m.goal, m.ask, m.options, m.why, m.way]); return texts.flatMap(t => t.split(/(?<=[.?!])\s+/)).filter(t => /\d/.test(t) && names.some(n => new RegExp('\\b' + n.replace(/[^\w ]/g, '.') + '\\b').test(t))).map(t => k + ': "' + t + '" names a place beside a number and lists no figures'); }), names);
+      if (loose.length) { bad++; console.log('FAIL geography\n     ' + loose.join('\n     ')); }
+    }
     if (app === 'geography') { const all = await p.evaluate(() => Object.fromEntries(Object.entries(MISSION.list()).filter(([, m]) => m.figures).map(([k, m]) => [k, m.figures]))); const wrong = figures(all); if (wrong.length) { bad++; wrong.forEach(w => console.log('FAIL geography ' + w)); } else console.log('     geography: figures in ' + Object.keys(all).length + ' missions match the data files'); }
     const need = named(app), have = await p.evaluate(() => Object.fromEntries(Object.entries(MISSION.list()).map(([k, m]) => [k, m.way ? m.way.name : null])));
     const missing = Object.keys(need).filter(k => have[k] !== need[k]), plain = [], wordy = [];

@@ -2,6 +2,7 @@
 WAY.move = (box, o) => {
   // o.cells: a chart of named squares the point moves over: [{ x, y, label, name }]; o.show(cell) -> node
   // o.board: points dragged on a picture. { xr: [lo, hi], yr: [lo, hi], h, points: [{ name, x, y, step, fixY }], draw(points, X, Y) -> svg nodes, say(points) }
+  if (o.scene) return WAY.make(box, o.start, o.scene);
   if (o.board) return board(box, o.board);
   if (o.cells) return WAY.make(box, { at: o.start || 0 }, (s, change) => {
     const go = i => change({ at: i }), here = o.cells[s.at], W = Math.max(...o.cells.map(c => c.x)) + 1, H = Math.max(...o.cells.map(c => c.y)) + 1;

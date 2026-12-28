@@ -321,7 +321,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `tectonics` | Turn and watch | Move the two sides until the layers of rock fold | Pulling rock apart makes… |
 | `slope` | Turn and watch | Change this model slope until it holds | Heavy rain makes a slope… |
 | `coasts` | Turn and watch | Choose the wave direction that builds a spit towards the east | Which way does sand travel along a beach? |
-| `soil` | Turn and watch | Stop the rain washing the soil off this sloping field | What holds soil best on a slope? |
+| `soil` | Turn and watch | Cut the soil loss from this sloping field as low as you can | What holds soil best on a slope? |
 | `population` | Move the point | From 2000 to 2020, find a country that grew faster than Eswatini | A country with many children now will probably… |
 | `development` | Touch the picture | Figures for 2020. Of the countries earning under 10 000 dollars a person, tap the one with the longest lives | Do countries with more money always have longer lives? |
 | `migration` | Move the point | Two made-up towns: A has 100 000 people, 100 km away. B has 50 000, 50 km away. Choose where more people move from here | The same town is twice as far away. Its pull becomes about… |
@@ -331,30 +331,30 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `risk` | Turn and watch | The storm will come either way. Cut the risk for this town | The same storm hits two towns. Is the risk the same? |
 | `eswatini` | Touch the picture | Travel across Eswatini from west to east. Tap each region in turn | Which region of Eswatini is usually the hottest? |
 | `southafrica` | Touch the picture | Find the driest place on the map | Which side of southern Africa is wetter? |
-| `myplace` | Move the point | Put your own place on the map. Nothing about it leaves this device | Is Upington wetter or drier than Mbabane? |
+| `myplace` | Move the point | Put your own place, or the nearest place to you, on the land of this map. Nothing about it leaves this device | Is Upington wetter or drier than Mbabane? |
 | `fieldwork` | Build it | Plan a fair and safe survey of a river | Will 3 places or 30 give a truer answer? |
 | `graphs` | Sort it | Match each set of data to the graph that shows it best | Which graph shows change over time? |
-| `gamecapitals` | Sort it | Beat your own best | How many of ten will you get? |
-| `gamecoords` | Move the point | Beat your own best | How many of ten will you get? |
-| `gamesymbols` | Sort it | Beat your own best | How many of ten will you get? |
+| `gamecapitals` | Sort it | Ten capitals. Beat your own best | How many capital cities does South Africa have? |
+| `gamecoords` | Move the point | Ten places. Tap the right quarter of the world and beat your best | Which line splits north from south? |
+| `gamesymbols` | Sort it | Ten map signs and colours. Beat your own best | Before you trust a colour on a map, what do you read? |
 | `globe` | Turn and watch | It is noon at home (UTC+2). Find the time zone where it is midnight | Which month has the longest day south of the equator? |
 | `mapread` | Touch the picture | The school has a flag. Find it in all four views | Which view shows how tall things are? |
 | `riverland` | Touch the picture | Follow the river from the mountain to the sea. Tap each landform | Where does a river drop what it carries? |
-| `ruralsettle` | Touch the picture | Match each village to its pattern | Why do farms line up along a road? |
-| `weatherstation` | Crack the case | Use the instruments to forecast tomorrow | What does falling pressure bring? |
-| `farming` | Turn and watch | Raise the harvest without wasting water | Which farm sells most of what it grows? |
-| `industry` | Move the point | Put the factory where it costs least | Heavy raw material: near the mine or the market? |
-| `tourism` | Turn and watch | Keep more of the money in town | What happens when the lodge is owned far away? |
-| `townmodels` | Build it | Place homes, shops and factories | Who pays most to be in the centre? |
-| `water` | Run a test | Get the dam through the dry season | How long will the water last? |
-| `climateregions` | Crack the case | Name the city from its climate | Which city has rain in winter? |
-| `pandemics` | Run a test | Stop the outbreak spreading | If each person infects fewer than one, what happens? |
-| `popdeep` | Turn and watch | Hold the population steady | Which counts more here: births or arrivals? |
-| `tectonicdeep` | Turn and watch | Make a rift valley | How much more energy has a 7 than a 6? |
-| `thermal` | Turn and watch | Use less coal for the same power | Where does most of the heat go? |
-| `cyclonedeep` | Touch the picture | Find the calm place in the storm | Which stage has an eye? |
-| `economy` | Turn and watch | Make one rand do the work of three | What if people save more? |
-| `localclimate` | Turn and watch | Find the warm part of the valley at night | Which slope is sunnier in the south? |
+| `ruralsettle` | Touch the picture | Three made-up villages. Tap each settlement pattern | Why do farms often line up along a road? |
+| `weatherstation` | Crack the case | Use the instruments to forecast tomorrow | What does falling pressure often bring? |
+| `farming` | Turn and watch | Get 9 baskets of harvest using no more than 3 drums of water | Which farm sells most of what it grows? |
+| `industry` | Move the point | Put each factory where carrying costs least | Heavy raw material that loses weight: where should the factory be? |
+| `tourism` | Turn and watch | Keep at least R60 of every R100 a visitor spends in the town | What happens to profit when the lodge is owned far away? |
+| `townmodels` | Build it | Build the simple ring model: shops in the centre, factories next, homes outside | Who usually pays most to be in the centre? |
+| `water` | Run a test | Use as much water a month as you can and still have some left after six dry months | On a hot, windy day, does a dam lose more water or less? |
+| `climateregions` | Crack the case | Name the mystery city from its climate | Which city has its rain in winter? |
+| `pandemics` | Run a test | Stop a made-up illness, the Zib sniffles: each sick person must pass it to fewer than one other | If each sick person infects fewer than one other, what happens? |
+| `popdeep` | Turn and watch | Hold this made-up town steady: 30 born and 18 die each year | If 30 are born, 18 die and nobody moves, what happens? |
+| `tectonicdeep` | Turn and watch | Make a rift valley: move the two plates | How much more energy has a magnitude 7 quake than a 6? |
+| `thermal` | Turn and watch | Make 100 units of electricity from 250 units of coal or less | Where does most of the heat in a coal station go? |
+| `cyclonedeep` | Touch the picture | Find the calm place in the storm, then the worst wind | Which storm has an eye? |
+| `economy` | Turn and watch | Make R1 spent in town cause at least R3 of spending | If people save more, what happens to the multiplier? |
+| `localclimate` | Turn and watch | A still, clear night. Put the house in the warmest part of this valley | South of the equator, which slope gets more sun? |
 | `mining` | Turn and watch | Decide if the ore is worth digging | What if the price halves? |
 | `synoptic` | Touch the picture | Find the cold front | What will the wind do after it passes? |
 | `atmosphere` | Move the point | Send the balloon to the coldest layer | Does it always get colder as you go up? |
