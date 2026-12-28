@@ -1,7 +1,7 @@
 # Little Explorers: sources
 
 "P" is the primary source. `CAPS` is the Life Skills document named at the top of `CAPS_POINTS.txt`, read in full for these topics.
-**Most links here have not been checked.** `CAPS` was read. A link marked (s) came up in a web search and was judged from the search summary only, not opened. A link with no mark was written from memory: it was neither searched nor opened, and may be wrong or dead. Every fact needs a person to open two sources before it counts as confirmed.
+**The record of what is confirmed is now `docs/CHECKS.tsv`** (rows starting `x:`): a screen is confirmed only when two pages that were opened, one primary, hold the quoted words. `node scripts/check_sources.mjs . --online` reopens them. The lists below are first notes, not proof: links marked (s) were seen in search summaries only; unmarked links were written from memory and may be wrong.
 
 ## mysenses
 - Five senses; body parts; never look into the Sun; be inclusive of children who do not hear or see well: P CAPS; https://kidshealth.org/en/parents/solar-eclipse-safety.html (s)

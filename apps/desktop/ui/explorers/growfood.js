@@ -56,7 +56,7 @@ XLAB('growfood', 'Grow and eat', '🌱', [
   ['2', 'Which plate is balanced?', 'Draw a plate of your supper and name the groups.', '🍽️', ['🥗 A bit of each*', '🍬 Only sweets'], 'A balanced meal has food from different groups.'],
 ]],
 ['3.health-protection', 'First help', '🩹', [
-  ['1', 'Your nose bleeds. What do you do?', 'Help: sit, lean forward and pinch the soft part for 10 minutes.', '🩸', ['🧑 Call a grown-up and lean forward*', '🛌 Lie flat on your back'], 'Sit, lean forward and get a grown-up.'],
+  ['1', 'Your nose bleeds. What do you do?', 'Help: sit, lean forward and pinch the soft part for 10 to 15 minutes.', '🩸', ['🧑 Call a grown-up and lean forward*', '🛌 Lie flat on your back'], 'Sit, lean forward and get a grown-up.'],
   ['1', 'You have a small burn. What helps?', 'Cool a burn under running water for 20 minutes. Get medical help for bad burns or any animal bite.', '🔥', ['🚰 Cool water and a grown-up*', '🧈 Butter'], 'Cool water, never butter. Tell a grown-up.'],
   ['1', 'A dog bites you. What now?', 'Wash a bite or scratch with soap and water for 15 minutes, then go to a clinic. Rabies is a risk.', '🐕', ['🧑 Tell a grown-up*', '🤫 Hide it'], 'Tell a grown-up fast. A bite must be washed and checked.'],
   ['2', 'A friend is bleeding. What do you do?', 'Say: help by calling an adult. Never touch another person\'s blood.', '🩸', ['📣 Call a grown-up*', '✋ Touch the blood'], 'Do not touch blood. Call a grown-up.'],

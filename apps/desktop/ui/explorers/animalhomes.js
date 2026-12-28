@@ -1,8 +1,8 @@
 XLAB('animalhomes', 'Animal homes', '🏡', [
 ['2.animal-homes', 'Who lives where?', '🏡', [
-  ['1', 'Who builds a nest?', 'Watch from far away. Never touch a nest or take eggs.', '🪺', ['🐦 Bird*', '🐄 Cow', '🐟 Fish'], 'Birds build nests with grass, twigs and mud.'],
-  ['1', 'Who makes a home of wax?', 'Keep away from bees. Look at a picture of honeycomb.', '🍯', ['🐝 Honey bee*', '🐕 Dog', '🐸 Frog'], 'Honey bees build wax combs. Some other bees live alone.'],
-  ['1', 'Who makes tunnels in a big nest?', 'Watch an ant trail without stepping on it.', '🕳️', ['🐜 Ant*', '🦒 Giraffe', '🦅 Eagle'], 'Ants dig nests with many rooms.'],
+  ['1', 'Who builds a nest?', 'Watch from far away. Never touch a nest or take eggs.', '🪺', ['🐦 Bird*', '🐄 Cow', '🐟 Fish'], 'Birds build nests for their eggs.'],
+  ['1', 'Who makes a home of wax?', 'Keep away from bees. Look at a picture of honeycomb.', '🍯', ['🐝 Honey bee*', '🐕 Dog', '🐸 Frog'], 'Honey bees build combs of wax.'],
+  ['1', 'Who makes tunnels in a big nest?', 'Watch an ant trail without stepping on it.', '🕳️', ['🐜 Ant*', '🦒 Giraffe', '🦅 Eagle'], 'Ants live together in nests.'],
   ['2', 'Who sleeps on cliffs and in tall trees?', 'Say: never feed or go near baboons.', '⛰️ 🌳', ['🐒 Baboon*', '🐠 Fish', '🐄 Cow'], 'Baboons find safe places to sleep.'],
   ['2', 'Who finds a hole or rocks to hide in?', 'Never put a hand into a hole or under a rock.', '🪨', ['🐍 Snake*', '🐑 Sheep', '🐘 Elephant'], 'Snakes find a home that is ready.'],
   ['2', 'Who uses a tree for a home?', 'Look for a squirrel or a bird in a tree.', '🌳', ['🐿️ Squirrel*', '🐳 Whale', '🐊 Crocodile'], 'Squirrels use tree holes or build leaf nests.'],

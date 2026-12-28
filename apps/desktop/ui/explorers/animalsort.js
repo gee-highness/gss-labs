@@ -38,7 +38,7 @@ XLAB('animalsort', 'Sorting animals', '🐾', [
   ['2', 'Which one is an insect?', 'Name flies, mosquitoes, ants and beetles.', '🔍', ['🪲 Beetle*', '🐌 Snail', '🐦 Bird'], 'Beetles, ants, flies and mosquitoes are insects.'],
   ['3', 'Draw a ladybird', 'Watch an insect without touching it, then draw it. Count legs and spots.', '🐞', ['✏️ I will draw it', '👀 I will look first'], 'Good scientists look and draw.'],
   ['4', 'How do bees help us?', 'Keep still near bees. Ask about allergies.', '🐝', ['🌸 They carry pollen*', '🧹 They sweep'], 'Bees help plants make fruit, and make honey.'],
-  ['5', 'Which one can spread sickness?', 'Show nets and covered food.', '🔍', ['🦟 Mosquito*', '🐞 Ladybird', '🦋 Butterfly'], 'Some mosquitoes spread malaria. Flies carry germs.'],
+  ['5', 'Which one can spread sickness?', 'Show nets and covered food.', '🔍', ['🦟 Mosquito*', '🐞 Ladybird', '🦋 Butterfly'], 'Some mosquitoes spread malaria.'],
 ]],
 ['3.life-cycles', 'Life cycles', '🔄', [
   ['1 2', 'A butterfly\'s life', 'Say: a life cycle is the changes from start to grown-up, round again.', '🦋', ['>🥚 Egg', '>🐛 Caterpillar', '>\uE001 Pupa', '>🦋 Butterfly'], 'Then the butterfly lays eggs.'],

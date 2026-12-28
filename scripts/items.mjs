@@ -1,5 +1,5 @@
 // Everything in Genome Lab that needs a source record (see check_sources.mjs).
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 export function items(hash) {
   const ui = new URL('../apps/desktop/ui/', import.meta.url);
@@ -11,5 +11,10 @@ export function items(hash) {
   for (const l of win.GL_LESSONS) add('lesson', l.id, l);
   for (const q of win.GL_NSC) add('q', q.id, q.parts);
   for (const [lab, k] of Object.entries(win.GL_KEYWORDS)) add('key', lab, k);
+  // Little Explorers: one record for each screen.
+  const ex = { XM: { waterings: (a, b) => a / b, total: a => a.reduce((x, y) => x + y, 0), steps: (a, b) => a / b, drops: (a, b) => a * b, years: (a, b) => a - b } };
+  ex.XLAB = (id, t, pic, sets) => { for (const [k, , , screens] of sets) for (const s of screens) out.add(`x:${id}.${k}:${hash(JSON.stringify(s))}`); };
+  vm.createContext(ex);
+  for (const f of readdirSync(new URL('explorers/', ui)).filter(f => !['engine.js', 'pics.js', 'own.js'].includes(f))) vm.runInContext(readFileSync(new URL('explorers/' + f, ui), 'utf8'), ex);
   return out;
 }
