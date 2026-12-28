@@ -445,9 +445,9 @@ G('tmcalculus', 'Slide to where the slope of x² is 6.', move('The slope of x² 
   p => p[0].x === 3, [{ name: 'the touching point', x: 3, y: 9 }]),
   'What is the derivative of x³?', ['3x²', 'x²'], 0, 'Bring the power down and take one off.', () => Math.abs((8.000120001 - 8) / 0.00001 - 12) < 0.01);
 
-const numline = (X, Y) => [line(X(-8), Y(0), X(8), Y(0)), ...[-8, -6, -4, -2, 0, 2, 4, 6, 8].map(n => txt(X(n), Y(0) + 17, n))];
+const signed8 = (X, Y) => [line(X(-8), Y(0), X(8), Y(0)), ...[-8, -6, -4, -2, 0, 2, 4, 6, 8].map(n => txt(X(n), Y(0) + 17, n))];
 G('admodulus', 'Solve |x − 1| = 4: put each dot on one answer.', move('x = −3 or x = 5: both are 4 steps from 1.', { xr: [-8, 8], yr: [0, 3], h: 130, label: 'A number line', points: [{ name: 'first answer', x: -1, y: 1, fixY: true }, { name: 'second answer', x: 2, y: 1, fixY: true }],
-  draw: (p, X, Y) => [numline(X, Y), dot(X(1), Y(2)), txt(X(1), Y(2) - 8, '1')], say: p => 'Distances from 1: ' + Math.abs(p[0].x - 1) + ' and ' + Math.abs(p[1].x - 1) },
+  draw: (p, X, Y) => [signed8(X, Y), dot(X(1), Y(2)), txt(X(1), Y(2) - 8, '1')], say: p => 'Distances from 1: ' + Math.abs(p[0].x - 1) + ' and ' + Math.abs(p[1].x - 1) },
   p => [p[0].x, p[1].x].sort((a, b) => a - b).join() === '-3,5', [{ name: 'first answer', x: -3, y: 1 }, { name: 'second answer', x: 5, y: 1 }]),
   'How many solutions has |x| = −2?', ['None', 'Two'], 0, 'A distance is never negative.', () => Math.abs(-3 - 1) === 4 && Math.abs(5 - 1) === 4);
 

@@ -171,16 +171,16 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `litgraphs` | Move the point | A taxi costs 20, plus 10 a km. Drag the line to match | A line on a distance graph goes flat. The traveller is? |
 | `litmeasure` | Move the point | Measure out 45 mm with the marker | How many millilitres are in 2,5 litres? |
 | `litshape` | Turn and watch | Fence 20 m of rope into the biggest floor you can | A tin of paint covers 8 m². A 30 m² wall needs how many tins? |
-| `litmaps` | Move the point | Make the plan distance stand for 5 km | On a 1 : 50 000 plan, what does 1 cm stand for? |
-| `litdata` | Crack the case | Make the range of the list 20 | What is the range of 11 to 20? |
-| `litchance` | Run a test | Make the chance exactly one half | You expect 10 sixes in 60 rolls. Are you sure to get 10? |
-| `tmnumbers` | Build it | Find the number whose binary form is 10000 | What is 13 in binary? |
-| `tmcircles` | Turn and watch | Make the angle half a turn | How many radians are in 180°? |
-| `tmcalculus` | Move the point | Find an integral of exactly 0 | How does area below the x-axis count in an integral? |
-| `admodulus` | Next move | Make one solution x = 10 | How many solutions can /ax + b/ = c have when c is positive? |
-| `adbinomial` | Next move | Expand a bracket with exactly 6 terms | How many terms does (1 + 2x)⁴ have? |
-| `adcalculus` | Move the point | Find a time when the particle is at rest | What do you get by differentiating displacement? |
-| `adtrig` | Next move | Make the graph swing 5 above and below its middle | What is the period of y = 3 sin(2x) + 1? |
+| `litmaps` | Move the point | The scale is 1 : 50 000. Walk the marker 2 km from home | On a 1 : 100 plan, a wall is 3 cm. How long is it really? |
+| `litdata` | Crack the case | The mean mark is 60, yet most got about 50. Find out why | Which average is least upset by one huge value? |
+| `litchance` | Run a test | Roll the die until a six has come up three times | A die has not shown a six for 20 rolls. The chance of a six now is? |
+| `tmnumbers` | Build it | Switch the bits on to make 13 | What is binary 1010 in ordinary numbers? |
+| `tmcircles` | Turn and watch | Turn the wheel until it has rolled more than 3 m | A circle has radius 7 cm and π is 22/7. Its circumference is? |
+| `tmcalculus` | Move the point | Slide to where the slope of x² is 6 | What is the derivative of x³? |
+| `admodulus` | Next move | Solve |x − 1| = 4: put each dot on one answer | How many solutions has /x/ = −2? |
+| `adbinomial` | Next move | Expand (1 + x)³, one step at a time | What is the coefficient of x² in (1 + x)⁴? |
+| `adcalculus` | Move the point | Drag the edge until the area under y = x from 0 is 8 | What is the integral of 2x? |
+| `adtrig` | Next move | Find sin 150° from sin 30°, one step at a time | What is cos 120°? |
 
 ## Physics (55)
 
