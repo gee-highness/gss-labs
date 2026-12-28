@@ -1,6 +1,6 @@
 # Lab content updates without reinstalling
 
-Status: waiting for the owner's approval. Nothing is built yet.
+Status: approved by the owner, 28 December 2026. Nothing is built yet.
 
 ## Why
 Teachers will check the labs while using them and report mistakes. Fixes must reach installed apps from inside the app, without a new download of the installer.
@@ -33,7 +33,7 @@ Teachers will check the labs while using them and report mistakes. Fixes must re
 
 The manifest holds: app id, channel, a number that only goes up, the lowest shell version that can run it, the package address, size and SHA-256, and a one-line "what changed".
 
-**Signing.** The manifest is signed (minisign, as Tauri's updater uses). The public key is built into the app. The private key is a repository secret that only the owner sets. The app refuses a bad signature, a wrong app id or channel, a wrong hash, or a number not higher than what it has.
+**Signing.** The manifest is signed (minisign, as Tauri's updater uses). Two public keys are built into the app: the one in use and a spare whose private half the owner keeps offline, so a lost or stolen key can be replaced. The private key is a repository secret that only the owner sets. The app refuses a bad signature, a wrong app id or channel, a wrong hash, or a number not higher than what it has.
 
 **In the app.** The Rust shell does the download and all checks, so the web pages get no new network permission. It unpacks to the app's data folder, refusing paths that leave it. Files are served from there when present, otherwise from the files inside the installer. The web address inside the app must not change, or saved progress is lost.
 
@@ -43,9 +43,11 @@ The manifest holds: app id, channel, a number that only goes up, the lowest shel
 
 **What the learner sees.** Under Settings or About: "Lessons updated: <date>", a **Check for updates** button, then what changed, the size, and **Update**. Errors say what is wrong and what to do ("No internet. Try again when you are connected."). The test channel is switched on by a teacher setting, not shown to children.
 
-**Publishing.** A workflow builds the package, signs it and puts it on `test`. A second, manual step copies the same file to `live`.
+**Publishing.** A workflow runs every lab's checks and stops if one fails. It then builds the package, signs it and puts it on `test`. A second, manual step copies the same file to `live`.
 
-**Unchecked lessons.** Each lab whose items are not all confirmed in `CHECKS.tsv` shows "Not yet checked by a teacher". It goes away when a teacher signs that lab off.
+**Who checked what.** Each lab shows "Not yet checked by a teacher" until a teacher signs it off, then "Checked by a teacher" with the date. The sign-off records a fingerprint of the lab's text, so any later change removes it. A teacher is named only if they agree.
+
+**Reports.** A problem report includes the lab and the update number.
 
 **Privacy.** A check sends only what any web download sends. The privacy files say so.
 
