@@ -126,3 +126,13 @@ jobs:
       - if: startsWith(github.ref, 'refs/tags/')
         run: gh release upload "${{ github.ref_name }}" Geography-Lab-android.apk --clobber
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+
+  updates:
+    # tell installed apps there is a newer installer (the site workflow signs latest.json)
+    needs: [desktop, android]
+    if: ${{ startsWith(github.ref, 'refs/tags/') && !cancelled() }}
+    permissions: { actions: write }
+    runs-on: ubuntu-22.04
+    steps:
+      - run: gh workflow run updates-site.yml -R "$GITHUB_REPOSITORY" --ref main -f tag="$GITHUB_REF_NAME" -f lab=geography-lab/desktop
+        env: { GH_TOKEN: "${{ github.token }}" }

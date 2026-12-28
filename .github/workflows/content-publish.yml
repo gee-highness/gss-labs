@@ -1,0 +1,56 @@
+# Puts a subject's lessons on the TEST channel. Run it by hand (Actions > Publish lessons), from the branch or tag that
+# has the content you want. Every check runs first; a failure stops before anything is signed.
+# To undo a bad update, run it again from the last good tag: it goes out with a higher number. See docs/UPDATES.md.
+name: Publish lessons
+on:
+  workflow_dispatch:
+    inputs:
+      subject: { description: Subject, type: choice, required: true, options: [genome, geography, math, physics, chemistry] }
+      changes: { description: "One plain line: what changed", required: true }
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+  publish:
+    needs: checks
+    permissions: { contents: write, actions: write }
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: wasm32-unknown-unknown }
+      - run: sudo apt-get update && sudo apt-get install -y minisign
+      - name: Build the web app
+        env: { SUBJECT: "${{ inputs.subject }}" }
+        run: |
+          case "$SUBJECT" in
+            genome) ;; # the desktop app is made straight from apps/desktop/ui
+            *) bash "$SUBJECT-lab/scripts/build_web.sh" ;;
+          esac
+      - name: Build, sign and release the test copy
+        env:
+          SUBJECT: ${{ inputs.subject }}
+          CHANGES: ${{ inputs.changes }}
+          CONTENT_SIGNING_KEY: ${{ secrets.CONTENT_SIGNING_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -n "$CONTENT_SIGNING_KEY" ] || { echo "::error::Add the CONTENT_SIGNING_KEY secret first (docs/UPDATES.md)."; exit 1; }
+          umask 077; printf '%s\n' "$CONTENT_SIGNING_KEY" > "$RUNNER_TEMP/key"
+          NUMBER=$(date -u +%Y%m%d%H%M)
+          node scripts/build_pack.mjs "$SUBJECT" test "$NUMBER" --changes "$CHANGES" --out out
+          M="out/$SUBJECT/test/manifest.json"
+          minisign -S -s "$RUNNER_TEMP/key" -m "$M" -x "$M.sig"
+          rm "$RUNNER_TEMP/key"
+          # would an installed app accept it? catches a signing key that does not match shared/lab-shell/keys.txt
+          ok=
+          for pub in $(grep -v '^#' shared/lab-shell/keys.txt); do
+            cargo run -q -p lab-update --example check_pack -- out "$SUBJECT" test "$pub" && ok=1 && break
+          done
+          [ -n "$ok" ] || { echo "::error::No key in shared/lab-shell/keys.txt accepts this signature."; exit 1; }
+          (cd out && zip -qr ../pack.zip files)
+          cp "$M" test.manifest.json; cp "$M.sig" test.manifest.json.sig
+          gh release create "content-$SUBJECT-$NUMBER" pack.zip test.manifest.json test.manifest.json.sig \
+            --target "$GITHUB_SHA" --prerelease --title "$SUBJECT lessons $NUMBER (test)" --notes "$CHANGES"
+          echo "Number $NUMBER is on the test channel." >> "$GITHUB_STEP_SUMMARY"
+          gh workflow run updates-site.yml -R "$GITHUB_REPOSITORY"

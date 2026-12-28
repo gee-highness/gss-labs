@@ -10,7 +10,8 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [ ] Task 5b: wire into Genome Lab (waits for the content session)
 - [ ] Task 6: screens (waits for the owner to approve the mock-up)
 - [ ] Tasks 7, 9, 12, 13, 14: other labs, sign-off, text apart from code, fixes, class sharing
-- [ ] Task 8: build, sign, publish (`scripts/build_pack.mjs` done; workflows to do); Task 10: docs and finish
+- [x] Task 8: build, sign, publish (workflows written; never run: they need the owner keys and Vercel)
+- [ ] Task 10: docs and finish
 - [owner] Update domain, two signing keys, `CONTENT_SIGNING_KEY` and `VERCEL_TOKEN` secrets, Vercel project; try the APK on Android
 
 ## Lab patches (27 December 2026 assessment)

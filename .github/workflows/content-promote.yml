@@ -1,0 +1,26 @@
+# Moves a tried test copy to the LIVE channel: the same files, signed again as live. Run it by hand.
+name: Promote lessons to live
+on:
+  workflow_dispatch:
+    inputs:
+      release: { description: "Release to promote, e.g. content-math-202601020304", required: true }
+jobs:
+  promote:
+    permissions: { contents: write, actions: write }
+    runs-on: ubuntu-24.04
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y minisign
+      - env:
+          TAG: ${{ inputs.release }}
+          CONTENT_SIGNING_KEY: ${{ secrets.CONTENT_SIGNING_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$TAG" =~ ^content-[a-z]+-[0-9]+$ ]] || { echo "::error::Not a lessons release."; exit 1; }
+          [ -n "$CONTENT_SIGNING_KEY" ] || { echo "::error::Add the CONTENT_SIGNING_KEY secret first (docs/UPDATES.md)."; exit 1; }
+          umask 077; printf '%s\n' "$CONTENT_SIGNING_KEY" > "$RUNNER_TEMP/key"
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p test.manifest.json
+          jq -c '.channel = "live"' test.manifest.json > live.manifest.json
+          minisign -S -s "$RUNNER_TEMP/key" -m live.manifest.json -x live.manifest.json.sig
+          rm "$RUNNER_TEMP/key"
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" live.manifest.json live.manifest.json.sig --clobber
+          gh workflow run updates-site.yml -R "$GITHUB_REPOSITORY"

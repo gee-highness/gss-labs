@@ -95,7 +95,9 @@ pub(crate) fn safe_files(files: &[FileRef]) -> bool {
 /// Is `data` signed by one of these keys?
 pub fn verify_signed(data: &[u8], sig: &str, keys: &[&str]) -> Result<(), Refusal> {
     let sig = Signature::decode(sig).map_err(|_| Refusal::BadSignature)?;
-    let ok = keys.iter().any(|k| PublicKey::from_base64(k.trim()).is_ok_and(|k| k.verify(data, &sig, false).is_ok()));
+    let ok = keys.iter().any(|k| {
+        PublicKey::from_base64(k.trim()).is_ok_and(|k| k.verify(data, &sig, false).is_ok())
+    });
     ok.then_some(()).ok_or(Refusal::BadSignature)
 }
 
