@@ -143,7 +143,9 @@
     if ($('lab-body')) new MutationObserver(apply).observe($('lab-body'), { childList: true }); // labs opened from the list do not fire onchange
     const say = button(WORDS['genome.6642'], () => { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance($('lab-body').innerText.slice(0, 6000)); u.lang = (document.documentElement.lang || 'en'); stop.hidden = false; u.onend = u.onerror = () => { stop.hidden = true; }; speechSynthesis.speak(u); }), stop = button(WORDS['genome.6643'], () => { if (window.speechSynthesis) speechSynthesis.cancel(); stop.hidden = true; }); stop.hidden = true;
     if (!window.speechSynthesis) { say.disabled = stop.disabled = true; say.title = WORDS['genome.6644']; }
-    const title = document.querySelector('.title-row'); if (title) { const tools = h('div', { class: 'title-tools' }); tools.append(...[$('lab-again'), say, stop].filter(Boolean)); title.append(tools); } else syl.parentNode.parentNode.insertBefore(h('div', { class: 'row' }, say, ' ', stop), syl.parentNode);
+    const tools = h('div', { class: 'title-tools' }); tools.append(say, stop); syl.parentNode.parentNode.insertBefore(tools, syl.parentNode);
+    // the lab view is built after this runs: then "Start again" joins the same row, so the mission starts higher
+    setTimeout(function join(n) { const again = $('lab-again'); if (again) tools.prepend(again); else if (!(n > 100)) setTimeout(join, 50, (n || 0) + 1); }, 0);
     syl.parentNode.parentNode.insertBefore(hint, syl.parentNode); apply();
   };
 })();
