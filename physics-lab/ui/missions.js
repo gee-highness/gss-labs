@@ -20,6 +20,7 @@ const following = (sync, way) => Object.assign(way, { sync, start: sync(way.opti
 const kase = (won, tests, suspects, answer, prompt, art, extra) => Object.assign({ name: 'case', won, options: { tests, suspects, answer, prompt, art }, reached: s => s.guess === answer && s.used.length > 0, solve: { used: [0], guess: answer } }, extra);
 
 // ---------- batch 1: measuring, motion, forces, light and magnets ----------
+const note = words => W().plate(300, 64, words, txt(150, 38, words));
 const RAD = Math.PI / 180, G9 = 9.8, deg = (y, x) => Math.atan2(y, x) / RAD;
 const arrow = (x0, y0, x1, y1, cls) => { const a = Math.atan2(y1 - y0, x1 - x0), tip = d => (x1 - 9 * Math.cos(a + d)) + ' ' + (y1 - 9 * Math.sin(a + d)); return path('M' + x0 + ' ' + y0 + 'L' + x1 + ' ' + y1 + 'M' + tip(0.45) + 'L' + x1 + ' ' + y1 + 'L' + tip(-0.45), cls); };
 

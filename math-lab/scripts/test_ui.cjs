@@ -201,8 +201,8 @@ test('live: every lab reacts without Run', async p => {
   assert.deepEqual(still, []);
 }, { long: true });
 test('live: an empty box waits', async p => {
-  let id; for (id of await ids(p)) { await open(p, id); await p.waitForTimeout(100); if (await p.locator('#lab-body form input[type=number]').count()) break; }
-  const i = p.locator('#lab-body form input[type=number]').first(), box = p.locator('#lab-body .out.result'), was = await box.innerHTML();
+  let id; for (id of await ids(p)) { await open(p, id); await p.waitForTimeout(100); if (await p.locator('#lab-body form input[type=number]:visible').count()) break; }
+  const i = p.locator('#lab-body form input[type=number]:visible').first(), box = p.locator('#lab-body .out.result'), was = await box.innerHTML();
   await i.fill(''); await p.waitForTimeout(300); assert.equal(await i.inputValue(), ''); assert.equal(await box.innerHTML(), was, 'the last result stays');
   await i.blur(); await p.waitForTimeout(200); assert.match(await p.locator('#lab-body .fix').first().innerText(), /Empty. Using/);
 });
