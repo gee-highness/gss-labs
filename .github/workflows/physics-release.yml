@@ -57,6 +57,7 @@ jobs:
           releaseDraft: false
           args: ${{ matrix.args }}
   android:
+    if: ${{ vars.BUILD_ANDROID == 'true' }} # parked until the owner makes the Android key; the site says "coming soon"
     needs: desktop
     if: ${{ !cancelled() }}
     permissions: { contents: write }

@@ -80,6 +80,7 @@ jobs:
             geography-lab/src-tauri/target/**/release/bundle/**/*.rpm
             geography-lab/src-tauri/target/**/release/bundle/**/*.AppImage
   android:
+    if: ${{ vars.BUILD_ANDROID == 'true' }} # parked until the owner makes the Android key; the site says "coming soon"
     needs: desktop
     if: ${{ !cancelled() }}
     permissions: { contents: write }

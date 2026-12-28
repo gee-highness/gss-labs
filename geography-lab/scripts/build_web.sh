@@ -26,6 +26,7 @@ cat > "$OUT/manifest.webmanifest" <<'M'
 M
 cp src-tauri/icons/128x128.png "$OUT/icon-128.png"
 cp src-tauri/icons/512x512.png "$OUT/icon-512.png"
+python3 ../scripts/add_install.py "$OUT"
 (cd "$OUT" && find . -type f ! -name sw.js ! -name pack-index.json | sed 's|^\./||' | sort) > "$GF"
 VER=$(cd "$OUT" && find . -type f ! -name sw.js ! -name pack-index.json -exec sha1sum {} + | sort | sha1sum | cut -c1-12)
 python3 - "$OUT/sw.js" "$VER" "$GF" <<'P'
@@ -34,7 +35,7 @@ files=['./']+[l.strip() for l in open(sys.argv[3]) if l.strip()]
 open(sys.argv[1],'w').write('''const V="geo-%s",F=%s;
 self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x.startsWith("geo-")).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||/pack-index[.]json/.test(e.request.url))return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});
+self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||/pack-index[.]json/.test(e.request.url))return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||(e.request.mode==="navigate"?caches.match("index.html"):0)||fetch(e.request)))});
 ''' % (sys.argv[2], json.dumps(files)))
 P
 echo "web app built: $OUT ($(du -sh $OUT | cut -f1), $(wc -l < "$GF") files)"

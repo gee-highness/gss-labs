@@ -5,6 +5,7 @@ cd "$(dirname "$0")/../.."; OUT=site/chemistry/app
 rm -rf "$OUT"; mkdir -p "$OUT"; cp -r chemistry-lab/ui/. "$OUT/"
 node scripts/words.mjs chemistry "$OUT"       # the words, from content/chemistry.json
 node scripts/sign_off.mjs chemistry --write "$OUT"   # only sign-offs whose words are unchanged
+python3 scripts/add_install.py "$OUT"
 python3 - "$OUT" <<'P'
 import sys,glob,os,json,hashlib
 out=sys.argv[1]; p=out+'/index.html'; s=open(p,encoding='utf-8').read()
