@@ -101,6 +101,13 @@ Genome, Geography, Math, Physics and Chemistry, through one shared updater modul
 5. Opening a `.labupdate` file from outside opens the app (desktop and Android). If not, **Load a file** remains.
 If 1 or 2 fails, come back to the owner before building further.
 
+**Spike results, 28 December 2026** (Math Lab shell, Tauri 2.13, Linux under a virtual screen):
+1. Desktop passes: a file in the app data folder replaced `index.html` through `Context::set_assets`, the address stayed `tauri://localhost`, and saved progress was kept, also after removing the file. Android: **untested** (no device).
+2. Desktop passes: replaced inline scripts and styles ran with no CSP violation, and the policy still blocked an outside connection. The replaced page must report no built-in script hashes (the shell returns none for it).
+3. Android save and open: **untested**; the owner needs to try the APK.
+4. Passes by reading the code: every saved key has the lab's prefix (`gl-`, `ml-`, `pl-`, `cl-`, `geo-`). `gss-course` (curriculum and grade) is shared on purpose. Geography's `exam:`, `assignment-` and `results-` have no prefix; no other lab uses them.
+5. File association: Tauri has `bundle.fileAssociations`; **untested**, not a gate. **Load a file** remains.
+
 ## Needed from the owner
 - A domain name for the update address.
 - Creating the signing key and adding it, and a Vercel token, as repository secrets.
