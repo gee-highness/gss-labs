@@ -18,7 +18,8 @@ srv.listen(0, async () => {
       scrollTo(0, 0); const body = document.getElementById('lab-body'), seen = e => e.offsetParent !== null || e.getClientRects().length > 0;
       return {
         pictureFirst: [...body.parentElement.querySelectorAll('#mission svg, #lab-body svg, #lab-body canvas, #lab-body img')].some(e => { const r = e.getBoundingClientRect(); return seen(e) && r.width > 100 && r.height > 60 && r.top < innerHeight; }),
-        touch: [...body.querySelectorAll('input[type=range], input[type=checkbox], input[type=radio], select, button:not(.savepng):not([type=submit]), [data-drag]')].some(e => seen(e) && !e.closest('#cp-box')),
+        // the mission's way to play counts too: a lab that folds below it is still played by touch
+        touch: [...body.querySelectorAll('input[type=range], input[type=checkbox], input[type=radio], select, button:not(.savepng):not([type=submit]), [data-drag]'), ...body.parentElement.querySelectorAll('#mission .way [role=button], #mission .way button, #mission .way input[type=range]')].some(e => seen(e) && !e.closest('#cp-box')),
         missions: body.parentElement.querySelectorAll('.mission-mark').length >= 3,
         long: document.documentElement.scrollHeight > 3 * innerHeight,
       };
