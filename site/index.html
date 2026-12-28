@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#12304f">
-<title>GSS Labs: Genome, Geography, Math, Physics and Chemistry Labs</title>
-<meta name="description" content="Five free lab apps for school. Genome Lab has 76 biology and genetics labs, Geography Lab has 36 geography labs, Math Lab has 58 maths labs Physics Lab has 55 physics labs and Chemistry Lab has 51 chemistry labs. Open them in a browser or install them.">
+<title>GSS Labs: free school labs, downloads and what is coming</title>
+<meta name="description" content="Five free school lab apps: Genome, Geography, Math, Physics and Chemistry. Ages 5 to adult. Web apps, installers and what is coming next. Not yet checked by teachers.">
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="app/kit.css">
 <link rel="stylesheet" href="land.css">
@@ -17,61 +17,86 @@
 .codons{display:flex;flex-wrap:wrap;gap:12px 14px;margin:16px 0 12px}.codon{border:0;padding:0;margin:0;min-width:0;text-align:center}.codon div{display:flex;gap:3px}.codon button{width:32px;min-width:32px;min-height:46px;padding:0;border:1px solid #0003;border-radius:5px;font:700 1.15rem Atkinson,monospace;color:#13212d}.codon output{display:block;font-size:.9rem;margin-top:5px;min-height:1.4em}.codon.hit output{font-weight:750;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 .bA{background:#8fd3ae}.bT{background:#f2a497}.bC{background:#9dbef5}.bG{background:#f3cd6b}.said{min-height:6.2em}
 @media(max-width:420px){.codon button{width:29px;min-width:29px}.said{min-height:8em}}
+/* one colour per subject, used for that lab's name and buttons only */
+#genome{--accent:#1c5fc4}#math{--accent:#6730a8}#physics{--accent:#8a4b00}#chemistry{--accent:#a3245c}
+@media (prefers-color-scheme:dark){#genome{--accent:#86b6ff}#math{--accent:#c3a2ff}#physics{--accent:#f0b35a}#chemistry{--accent:#ff9cc4}#math,#physics,#chemistry{--on:#140d1f}}
+.top a[href="#main"]{white-space:nowrap}
+.check{background:var(--soft);padding:18px 0;border-bottom:1px solid var(--line)}.check p{margin:0;max-width:75ch}
+.labs{padding:56px 0 8px}.labs>.in>h2{margin-bottom:.2em!important}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px 48px;padding:36px 0;border-top:1px solid var(--line)}
+.entry>*{min-width:0}.entry h3{display:flex;align-items:center;gap:12px;margin:0 0 .5em;font:700 1.55rem Bricolage,system-ui,sans-serif;color:var(--accent)}.entry h3 img{width:40px;height:40px;border-radius:9px;flex:none}
+.entry p{margin:.6em 0;max-width:52ch}.entry .go{margin-top:18px}.entry .topics{align-self:start}.entry .shots{grid-column:1/-1;margin:16px 0 0}
+.status{font-weight:650}
+.wide{width:100%;border-collapse:collapse;margin:18px 0}.wide th,.wide td{text-align:left;vertical-align:top;padding:12px 14px;border-top:1px solid var(--line)}.wide thead th{border-top:0;border-bottom:2px solid var(--edge)}.wide td.n{font-variant-numeric:tabular-nums}
+.get td ul{margin:0;padding:0;list-style:none}.get a,.road a,.plain a{overflow-wrap:anywhere}
+.road{list-style:none;margin:22px 0 0;padding:0;max-width:820px}.road>li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 24px;position:relative;padding:0 0 34px}
+.road h3{margin:0;font:700 1.3rem Bricolage,system-ui,sans-serif}.road ul{margin:0;padding:0 0 0 26px;border-left:2px solid var(--edge);list-style:none}.road ul li{margin:0 0 10px}.road ul li b{display:block}
+@media(max-width:800px){.entry{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.road>li{grid-template-columns:minmax(0,1fr)}
+.wide,.wide tbody,.wide tr,.wide th,.wide td{display:block}.wide thead{display:none}.wide tr{border-top:1px solid var(--line);padding:10px 12px}.wide th,.wide td{border:0;padding:4px 0!important}.wide td::before{content:attr(data-lab) ": ";font-weight:600}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><nav class="in" aria-label="Main"><a class="name" href="./"><img src="img/icon.png" alt="">GSS Labs</a><a href="#genome">Genome Lab</a><a href="#geography">Geography Lab</a><a href="#math">Math Lab</a><a href="#physics">Physics Lab</a><a href="#chemistry">Chemistry Lab</a><a href="#download">Download</a></nav></header>
+<header class="top"><nav class="in" aria-label="Main"><a class="name" href="./"><img src="img/icon.png" alt="">GSS Labs</a><a href="#labs">Labs</a><a href="#ages">Ages</a><a href="#download">Download</a><a href="#next">Coming next</a><a href="#mistake">Report a mistake</a></nav></header>
 <main id="main">
 <section class="open"><div class="in"><div>
-<h1>Change one letter. See what it does.</h1>
-<p>GSS Labs is five free apps for school. Genome Lab has 76 biology and genetics labs. Geography Lab has 36 geography labs. Math Lab has 58 maths labs. Physics Lab has 55 physics labs. Chemistry Lab has 51 chemistry labs. Learners change something, watch the result, then check what they understood.</p>
-<div class="go"><a class="btn main" href="app/index.html">Open Genome Lab</a><a class="btn" href="https://gss-lms.vercel.app/geography-lab/">Open Geography Lab</a></div></div>
+<h1>Change one thing. See what happens.</h1>
+<p>GSS Labs is five free apps for school, with <span data-n="all">337</span> labs. Learners change something, watch the result, then check what they understood. No account and no tracking.</p>
+<div class="go"><a class="btn main" href="#labs">Choose a lab</a><a class="btn" href="#download">Download</a></div></div>
 <div class="bench"><h2>The start of the HBB gene</h2>
 <p>These 21 letters begin the recipe for haemoglobin, which carries oxygen in blood. Tap a letter to change it.</p>
 <div class="codons" id="codons"></div><p class="said" id="said" role="status"></p><button type="button" id="sickle">Show the sickle cell change</button> <button type="button" id="undo">Put it back</button></div>
 </div></section>
-<section class="lab" id="genome"><div class="in"><h2>Genome Lab</h2>
-<p>From a single DNA letter to whole populations. After the first visit it works offline, apart from a few labs that look up live gene data.</p>
-<div class="shots"><img src="img/genome-wide.webp" width="1100" height="820" loading="lazy" alt="The natural selection lab: fitness settings above a chart of eight populations settling at a balance point"><img src="img/genome-phone.webp" width="390" height="780" loading="lazy" alt="The list of labs on a phone, with a strip of DNA that fills in as labs are tried"></div>
-<dl class="topics"><dt>DNA, genes and proteins</dt><dd>Base pairing, translation, gene switches, whole small genomes</dd><dt>Families and inheritance</dt><dd>Dihybrid crosses, family trees, karyotypes, counselling cases</dd><dt>Cells and lab methods</dt><dd>Meiosis, enzymes, gels and PCR, planning an investigation</dd><dt>Evolution and populations</dt><dd>Selection, drift, breeding, Hardy-Weinberg, drug resistance</dd></dl>
-<div class="go"><a class="btn main" href="app/index.html">Open Genome Lab</a></div></div></section>
-<section class="lab" id="geography"><div class="in"><h2>Geography Lab</h2>
-<p>Maps, climate, landforms and people, using real data from NASA, the USGS and the World Bank. Switch between Eswatini EGCSE and South Africa CAPS or IEB topics.</p>
-<div class="shots"><img src="img/geography-wide.webp" width="1100" height="820" loading="lazy" alt="The earthquakes lab: a world map with real earthquakes tracing the plate boundaries"><img src="img/geography-phone.webp" width="390" height="780" loading="lazy" alt="A climate graph for Mbabane on a phone"></div>
-<dl class="topics"><dt>Map skills</dt><dd>Grid references, scale, contours, cross-sections, choosing a site with GIS</dd><dt>Climate and weather</dt><dd>Climate graphs for 62 places, wind, rain shadow, cyclones, warming</dd><dt>Land and water</dt><dd>Earthquakes, floods, slopes, coasts, soil erosion</dd><dt>People and places</dt><dd>Population, migration, energy, food, Eswatini’s four regions</dd></dl>
-<div class="go"><a class="btn main" href="https://gss-lms.vercel.app/geography-lab/">Open Geography Lab</a></div></div></section>
-<section class="lab" id="math"><div class="in"><h2>Math Lab</h2>
-<p>Change a number and see the graph, shape or sum change. For Grades 4 to 12, EGCSE and IGCSE. It works offline. No teacher has checked it yet.</p>
-<dl class="topics"><dt>Numbers and algebra</dt><dd>Fractions, percentages, equations, graphs, calculus</dd><dt>Shape and data</dt><dd>Circles, volume, trigonometry, averages, probability</dd></dl>
-<div class="go"><a class="btn main" href="math/app/index.html">Open Math Lab</a><a class="btn" href="math/">About Math Lab</a></div></div></section>
-<section class="lab" id="physics"><div class="in"><h2>Physics Lab</h2>
-<p>Change a number and see the motion, circuit or light ray change. For Grades 4 to 12, EGCSE and IGCSE. It works offline. No teacher has checked it yet.</p>
-<dl class="topics"><dt>Movement, energy and heat</dt><dd>Forces, momentum, machines, work, gases, power stations</dd><dt>Waves, electricity and atoms</dt><dd>Sound, lenses, circuits, motors, radiation</dd></dl>
-<div class="go"><a class="btn main" href="physics/app/index.html">Open Physics Lab</a><a class="btn" href="physics/">About Physics Lab</a></div></div></section>
-<section class="lab" id="chemistry"><div class="in"><h2>Chemistry Lab</h2>
-<p>Change something and see atoms, reactions and curves change. For Grades 4 to 12, EGCSE and IGCSE. It works offline. No teacher has checked it yet.</p>
-<dl class="topics"><dt>Matter, atoms and amounts</dt><dd>Mixtures, the Periodic Table, bonds, formulas, moles</dd><dt>Reactions, metals and carbon</dt><dd>Acids, titration, rates, cells, organic names, fuels</dd></dl>
-<div class="go"><a class="btn main" href="chemistry/app/index.html">Open Chemistry Lab</a><a class="btn" href="chemistry/">About Chemistry Lab</a></div></div></section>
-<section class="plain"><div class="in"><h2>For learners, parents and teachers</h2>
-<dl class="topics"><dt>Learners</dt><dd>Every lab ends with two questions. Lessons, quizzes and exam practice are in the Learn tab.</dd><dt>Parents</dt><dd>The Family tab shows how long your child worked, on which labs, and their practice marks. You can set a PIN.</dd><dt>Teachers</dt><dd>Print worksheets from both apps. In Geography Lab you can also set assignments, collect results as files and add the labs to your school’s LMS.</dd><dt>Privacy</dt><dd>No accounts. Time and marks stay on the device until someone chooses to save or send a report.</dd></dl></div></section>
+<div class="check"><div class="in"><p><b>Teachers have not yet checked the content.</b> Some of it may be wrong. Check safety advice with a teacher before you use it. <a href="#mistake">How to report a mistake</a></p></div></div>
+<section class="labs" id="labs"><div class="in"><h2>The five labs</h2>
+<p>Each lab works in a web browser, on a phone or computer.</p>
+<article class="entry" id="genome"><div><h3><img src="img/icon.png" alt="">Genome Lab</h3>
+<p>Biology and genetics, from one DNA letter to whole populations. <span data-n="genome">82</span> labs, and <span data-y="genome">13</span> picture labs for ages 5 to 9.</p>
+<p><span class="status">Not yet checked by a teacher.</span> Health topics are for learning, not medical advice.</p>
+<div class="go"><a class="btn main" href="app/index.html">Open Genome Lab</a></div></div>
+<dl class="topics"><dt>DNA, genes and proteins</dt><dd>Base pairing, translation, gene switches, small genomes</dd><dt>Families and inheritance</dt><dd>Crosses, family trees, karyotypes, counselling cases</dd><dt>Cells and lab methods</dt><dd>Meiosis, enzymes, gels and PCR, planning an investigation</dd><dt>Evolution and populations</dt><dd>Selection, drift, breeding, drug resistance</dd></dl><div class="shots"><img src="img/genome-wide.webp" width="1100" height="820" loading="lazy" alt="The natural selection lab: fitness settings above a chart of eight populations"><img src="img/genome-phone.webp" width="390" height="780" loading="lazy" alt="The list of labs on a phone, with a strip of DNA that fills in as labs are tried"></div></article>
+<article class="entry" id="geography"><div><h3><img src="geography/app/img/icon.png" alt="">Geography Lab</h3>
+<p>Maps, climate, landforms and people, with data from NASA, the USGS and the World Bank. <span data-n="geography">73</span> labs, and <span data-y="geography">1</span> picture lab for ages 5 to 9.</p>
+<p><span class="status">Not yet checked by a teacher.</span> Do not use it for navigation or safety decisions.</p>
+<div class="go"><a class="btn main" href="geography/app/index.html">Open Geography Lab</a><a class="btn" href="geography/app/about.html">About Geography Lab</a></div></div>
+<dl class="topics"><dt>Map skills</dt><dd>Grid references, scale, contours, choosing a site</dd><dt>Climate and weather</dt><dd>Climate graphs for 62 places, wind, cyclones, warming</dd><dt>Land and water</dt><dd>Earthquakes, floods, slopes, coasts, soil erosion</dd><dt>People and places</dt><dd>Population, migration, energy, food, Eswatini’s regions</dd></dl><div class="shots"><img src="img/geography-wide.webp" width="1100" height="820" loading="lazy" alt="The earthquakes lab: a world map with real earthquakes along the plate edges"><img src="img/geography-phone.webp" width="390" height="780" loading="lazy" alt="A climate graph for Mbabane on a phone"></div></article>
+<article class="entry" id="math"><div><h3><img src="math/app/icon.svg" alt="">Math Lab</h3>
+<p>School maths where you change a number and see the graph or shape change. <span data-n="math">75</span> labs, and <span data-y="math">5</span> picture labs for ages 5 to 9.</p>
+<p><span class="status">Not yet checked by a teacher.</span> The money labs are maths practice, not money advice.</p>
+<div class="go"><a class="btn main" href="math/app/index.html">Open Math Lab</a><a class="btn" href="math/">About Math Lab</a></div></div>
+<dl class="topics"><dt>Numbers and algebra</dt><dd>Fractions, percentages, equations, graphs, calculus</dd><dt>Shape and data</dt><dd>Circles, volume, trigonometry, averages, probability</dd><dt>Extra courses</dt><dd>Maths Literacy, Technical Maths, Additional Maths</dd></dl></article>
+<article class="entry" id="physics"><div><h3><img src="physics/app/icon.svg" alt="">Physics Lab</h3>
+<p>School physics where you change a number and see the motion, circuit or ray change. <span data-n="physics">55</span> labs, and <span data-y="physics">2</span> picture labs for ages 5 to 9.</p>
+<p><span class="status">Not yet checked by a teacher.</span> Check all safety advice with a teacher before you try anything.</p>
+<div class="go"><a class="btn main" href="physics/app/index.html">Open Physics Lab</a><a class="btn" href="physics/">About Physics Lab</a></div></div>
+<dl class="topics"><dt>Movement, energy and heat</dt><dd>Forces, momentum, machines, work, gases, power stations</dd><dt>Waves, electricity and atoms</dt><dd>Sound, lenses, circuits, motors, radiation</dd></dl></article>
+<article class="entry" id="chemistry"><div><h3><img src="chemistry/app/icon.svg" alt="">Chemistry Lab</h3>
+<p>School chemistry where you change something and see atoms, reactions and curves change. <span data-n="chemistry">52</span> labs, and <span data-y="chemistry">1</span> picture lab for ages 5 to 9.</p>
+<p><span class="status">Not yet checked by a teacher.</span> Check all safety advice with a teacher before you touch a chemical.</p>
+<div class="go"><a class="btn main" href="chemistry/app/index.html">Open Chemistry Lab</a><a class="btn" href="chemistry/">About Chemistry Lab</a></div></div>
+<dl class="topics"><dt>Matter, atoms and amounts</dt><dd>Mixtures, the Periodic Table, bonds, formulas, moles</dd><dt>Reactions, metals and carbon</dt><dd>Acids, titration, rates, cells, organic names, fuels</dd></dl></article></div></section>
+<section class="plain" id="ages"><div class="in"><h2>Every age group</h2>
+<p>The number of labs for each age. One lab can suit more than one age.</p>
+<table class="wide"><thead><tr><th scope="col">Who</th><th scope="col">Genome Lab</th><th scope="col">Geography Lab</th><th scope="col">Math Lab</th><th scope="col">Physics Lab</th><th scope="col">Chemistry Lab</th></tr></thead><tbody><tr><th scope="row">Ages 5 to 9 (picture labs)</th><td class="n" data-lab="Genome Lab" data-a="genome little">13</td><td class="n" data-lab="Geography Lab" data-a="geography little">1</td><td class="n" data-lab="Math Lab" data-a="math little">5</td><td class="n" data-lab="Physics Lab" data-a="physics little">2</td><td class="n" data-lab="Chemistry Lab" data-a="chemistry little">1</td></tr><tr><th scope="row">Grades 4 to 7</th><td class="n" data-lab="Genome Lab" data-a="genome primary">17</td><td class="n" data-lab="Geography Lab" data-a="geography primary">5</td><td class="n" data-lab="Math Lab" data-a="math primary">29</td><td class="n" data-lab="Physics Lab" data-a="physics primary">10</td><td class="n" data-lab="Chemistry Lab" data-a="chemistry primary">8</td></tr><tr><th scope="row">Grades 8 to 12, Forms 1 to 5</th><td class="n" data-lab="Genome Lab" data-a="genome high">61</td><td class="n" data-lab="Geography Lab" data-a="geography high">64</td><td class="n" data-lab="Math Lab" data-a="math high">74</td><td class="n" data-lab="Physics Lab" data-a="physics high">53</td><td class="n" data-lab="Chemistry Lab" data-a="chemistry high">51</td></tr><tr><th scope="row">Adults</th><td class="n" data-lab="Genome Lab" data-a="genome adult">22</td><td class="n" data-lab="Geography Lab" data-a="geography adult">20</td><td class="n" data-lab="Math Lab" data-a="math adult">16</td><td class="n" data-lab="Physics Lab" data-a="physics adult">25</td><td class="n" data-lab="Chemistry Lab" data-a="chemistry adult">25</td></tr></tbody></table>
+<dl class="topics"><dt>Young children</dt><dd>A grown-up reads each screen aloud. The child touches pictures. No scores or timers.</dd><dt>Parents</dt><dd>The Family tab shows time worked, labs tried and practice marks. You can set a PIN.</dd><dt>Teachers</dt><dd>Print worksheets. Geography Lab can also set work and collect results as files.</dd></dl></div></section>
 <section class="plain" id="download"><div class="in"><h2>Download</h2>
 <p>The web app is the smallest download. Open it once, then choose “Install” or “Add to home screen” in your browser menu.</p>
-<table class="get"><thead><tr><th scope="col">Device</th><th scope="col">Genome Lab</th><th scope="col">Geography Lab</th></tr></thead><tbody>
-<tr data-os="web"><th scope="row">Any phone or computer</th><td data-lab="Genome Lab"><a href="app/index.html">Open the web app</a></td><td data-lab="Geography Lab"><a href="https://gss-lms.vercel.app/geography-lab/">Open the web app</a></td></tr>
-<tr data-os="android"><th scope="row">Android</th><td data-id="gen" data-lab="Genome Lab">No installer yet. Use the web app.</td><td data-id="geo" data-lab="Geography Lab">No installer yet. Use the web app.</td></tr>
-<tr data-os="win"><th scope="row">Windows</th><td data-id="gen" data-lab="Genome Lab">No installer yet. Use the web app.</td><td data-id="geo" data-lab="Geography Lab">No installer yet. Use the web app.</td></tr>
-<tr data-os="mac"><th scope="row">macOS</th><td data-id="gen" data-lab="Genome Lab">No installer yet. Use the web app.</td><td data-id="geo" data-lab="Geography Lab">No installer yet. Use the web app.</td></tr>
-<tr data-os="linux"><th scope="row">Linux</th><td data-id="gen" data-lab="Genome Lab">No installer yet. Use the web app.</td><td data-id="geo" data-lab="Geography Lab">No installer yet. Use the web app.</td></tr>
-</tbody></table>
-<p><a href="math/#download">Math Lab downloads</a> · <a href="physics/#download">Physics Lab downloads</a> · <a href="chemistry/#download">Chemistry Lab downloads</a></p>
-<p class="hint">The installers are not signed with a certificate yet, so Windows and macOS warn about an unknown publisher.</p></div></section>
+<table class="wide get"><thead><tr><th scope="col">Lab</th><th scope="col">Web app</th><th scope="col">Installers</th></tr></thead><tbody><tr><th scope="row">Genome Lab</th><td data-lab="Web app"><a href="app/index.html">Open the web app<span class="sr"> of Genome Lab</span></a></td><td data-lab="Installers" data-files="downloads/">No installer yet. Use the web app.</td></tr><tr><th scope="row">Geography Lab</th><td data-lab="Web app"><a href="geography/app/index.html">Open the web app<span class="sr"> of Geography Lab</span></a></td><td data-lab="Installers" data-files="downloads/geo/">No installer yet. Use the web app.</td></tr><tr><th scope="row">Math Lab</th><td data-lab="Web app"><a href="math/app/index.html">Open the web app<span class="sr"> of Math Lab</span></a></td><td data-lab="Installers" data-files="downloads/math/">No installer yet. Use the web app.</td></tr><tr><th scope="row">Physics Lab</th><td data-lab="Web app"><a href="physics/app/index.html">Open the web app<span class="sr"> of Physics Lab</span></a></td><td data-lab="Installers" data-files="downloads/physics/">No installer yet. Use the web app.</td></tr><tr><th scope="row">Chemistry Lab</th><td data-lab="Web app"><a href="chemistry/app/index.html">Open the web app<span class="sr"> of Chemistry Lab</span></a></td><td data-lab="Installers" data-files="downloads/chemistry/">No installer yet. Use the web app.</td></tr></tbody></table>
+<noscript><p>Installers are listed on the <a href="https://github.com/gee-highness/gss-labs/releases">releases page on GitHub</a>.</p></noscript>
+<p class="hint">Installers are made less often than the web app, so they can have fewer labs. They are not signed, so Windows and macOS warn about an unknown publisher.</p></div></section>
+<section class="plain" id="next"><div class="in"><h2>Coming next</h2>
+<p>Everything below is planned or being built. None of it is ready to use. There are no dates yet, and the order can change.</p>
+<ol class="road"><li><h3>Now</h3><ul><li><b>Lesson updates inside the apps</b>Get new lessons without installing again. Being built.</li><li><b>Sharing with a class</b>Pass lessons from one device to another without internet. Being built.</li><li><b>Teachers’ fixes</b>A teacher marks a mistake and the fix reaches learners. Being built.</li></ul></li><li><h3>Next</h3><ul><li><b>More for Math Lab</b>More maths labs and practice. Planned.</li><li><b>Business Lab, with accounting</b>Planned.</li><li><b>Money Lab</b>Planned.</li><li><b>Farm Lab</b>Planned.</li><li><b>Code Lab</b>Planned.</li></ul></li><li><h3>Later</h3><ul><li><b>Earth and Space Lab</b>Planned.</li><li><b>Language Lab (English)</b>Planned.</li><li><b>History Lab</b>Planned.</li><li><b>Health Lab</b>Planned.</li><li><b>Civics Lab, with Religious Education</b>Planned.</li><li><b>Make Lab (engineering)</b>Planned.</li><li><b>Arts Lab</b>Planned.</li><li><b>One app for each age group</b>Little Explorers, primary, high school and adults. Planned.</li></ul></li></ol></div></section>
+<section class="plain" id="mistake"><div class="in"><h2>Report a mistake</h2>
+<dl class="topics"><dt>Inside a lab</dt><dd>Open “Report a mistake on this page” under the lesson. It writes an email for you. You press send.</dd><dt>On this website</dt><dd><a href="mailto:g.solutions.squared@gmail.com?subject=Website%20mistake">Email g.solutions.squared@gmail.com</a></dd><dt>On GitHub</dt><dd><a href="https://github.com/gee-highness/gss-labs/issues">Open an issue</a>. The page is public.</dd></dl>
+<p>Say which lab, what it shows and what it should show. Do not add private details. Under 18? Ask an adult first.</p></div></section>
 <section class="plain"><div class="in"><h2>What these labs are not</h2>
-<p>They are teaching models. Numbers show the direction and shape of an effect, and each lab says where its data comes from. Genome Lab gives no medical advice and no laboratory protocols. Syllabus links are at topic level, so check them against your own syllabus.</p>
-<p>Genome Lab is open source under Apache-2.0. <a href="https://github.com/gee-highness/gss-labs">Read or improve the code on GitHub</a>.</p></div></section>
+<p>They are teaching models. Numbers show the direction and shape of an effect. Syllabus links are at topic level, so check them against your own syllabus. The labs give no medical advice. English only for now.</p>
+<p>The code is public under Apache-2.0. <a href="https://github.com/gee-highness/gss-labs">Read or improve it on GitHub</a>.</p></div></section>
 </main>
-<footer class="end"><div class="in">GSS Labs is made by G Solutions Squared, who also make GSS LMS for schools. <a href="https://gss-lms.vercel.app/demo?src=gsslabs&amp;role=teacher">Try the GSS LMS demo</a></div><p><a href="mailto:g.solutions.squared@gmail.com?subject=Website%20mistake">Report a mistake on this page</a></p>
-</footer>
+<footer class="end"><div class="in">GSS Labs is made by G Solutions Squared, who also make GSS LMS for schools. <a href="https://gss-lms.vercel.app/demo?src=gsslabs&amp;role=teacher">Try the GSS LMS demo</a></div></footer>
 <script>
 const START = 'ATGGTGCATCTGACTCCTGAG', AA = { F: 'Phe', L: 'Leu', I: 'Ile', M: 'Met', V: 'Val', S: 'Ser', P: 'Pro', T: 'Thr', A: 'Ala', Y: 'Tyr', '*': 'Stop', H: 'His', Q: 'Gln', N: 'Asn', K: 'Lys', D: 'Asp', E: 'Glu', C: 'Cys', W: 'Trp', R: 'Arg', G: 'Gly' }, CODE = 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG', B = 'TCAG';
 const aa = c => CODE[B.indexOf(c[0]) * 16 + B.indexOf(c[1]) * 4 + B.indexOf(c[2])], $ = id => document.getElementById(id); let dna = START, last = -1;
@@ -90,13 +115,14 @@ function draw(focus) {
 }
 $('sickle').onclick = () => { dna = START.slice(0, 19) + 'T' + START.slice(20); last = 19; draw(); }; $('undo').onclick = () => { dna = START; last = -1; draw(); $('sickle').focus(); }; draw();
 
-/* release files: Pages writes a manifest next to the files when a version is published */
-const OS = { win: /\.(msi|exe)$/i, mac: /\.dmg$/i, linux: /\.(appimage|deb|rpm)$/i, android: /\.apk$/i }, KIND = { msi: 'Installer for schools (.msi)', exe: 'Installer (.exe)', dmg: 'Disk image (.dmg)', appimage: 'Any Linux (.AppImage)', deb: 'Debian, Ubuntu (.deb)', rpm: 'Fedora, openSUSE (.rpm)', apk: 'App file (.apk)' };
-const ua = navigator.userAgent, os = /Android/i.test(ua) ? 'android' : /iPhone|iPad/i.test(ua) ? 'web' : /Windows/i.test(ua) ? 'win' : /Mac/i.test(ua) ? 'mac' : /Linux/i.test(ua) ? 'linux' : 'web';
-const you = document.querySelector(`.get tr[data-os=${os}]`); if (you) { you.classList.add('you'); you.querySelector('th').append(' (your device)'); }
-async function files(lab, base) { try { const r = await fetch(base + 'manifest.json'); if (!r.ok) return; const m = await r.json();
-  for (const [k, re] of Object.entries(OS)) { const td = document.querySelector(`.get tr[data-os=${k}] td[data-id=${lab}]`), fs = m.files.filter(f => re.test(f.name)).sort((a, b) => a.size - b.size); if (!td || !fs.length) continue;
-    td.replaceChildren(...fs.flatMap(f => { const a = document.createElement('a'), mb = f.size / 1048576; a.href = base + encodeURIComponent(f.name); a.textContent = KIND[f.name.split('.').pop().toLowerCase()] || f.name; return [a, ', ' + (mb < 10 ? mb.toFixed(1) : Math.round(mb)) + ' MB' + (mb > 200 ? '. Large: the web app uses far less data' : ''), document.createElement('br')]; })); } } catch (e) { } }
-files('gen', 'downloads/'); files('geo', 'downloads/geo/');
+/* installers: Pages writes a manifest for each lab that has a release with files */
+const KIND = { msi: ['win', 'Windows installer for schools (.msi)'], exe: ['win', 'Windows installer (.exe)'], dmg: ['mac', 'macOS (.dmg)'], appimage: ['linux', 'Any Linux (.AppImage)'], deb: ['linux', 'Debian and Ubuntu (.deb)'], rpm: ['linux', 'Fedora and openSUSE (.rpm)'], apk: ['android', 'Android (.apk)'] };
+const ua = navigator.userAgent, os = /Android/i.test(ua) ? 'android' : /iPhone|iPad/i.test(ua) ? '' : /Windows/i.test(ua) ? 'win' : /Mac/i.test(ua) ? 'mac' : /Linux/i.test(ua) ? 'linux' : '';
+const ext = f => f.name.split('.').pop().toLowerCase();
+document.querySelectorAll('[data-files]').forEach(async td => { try { const base = td.dataset.files, r = await fetch(base + 'manifest.json'); if (!r.ok) return; const m = await r.json();
+  const fs = m.files.filter(f => KIND[ext(f)]).sort((a, b) => (KIND[ext(b)][0] === os) - (KIND[ext(a)][0] === os) || a.size - b.size); if (!fs.length) return;
+  const ul = document.createElement('ul'), p = document.createElement('span'); p.textContent = 'Version ' + m.tag.replace(/^[a-z-]*v/, '') + (m.date ? ', ' + new Date(m.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+  for (const f of fs) { const li = document.createElement('li'), a = document.createElement('a'), mb = f.size / 1048576; a.href = f.url || base + encodeURIComponent(f.name); a.textContent = KIND[ext(f)][1]; li.append(a, ', ' + (mb < 10 ? mb.toFixed(1) : Math.round(mb)) + ' MB' + (mb > 200 ? '. Large: the web app uses far less data' : '') + (KIND[ext(f)][0] === os ? ' (your device)' : '')); ul.append(li); }
+  td.replaceChildren(p, ul); } catch (e) { } });
 </script>
 </body></html>

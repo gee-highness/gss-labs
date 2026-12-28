@@ -2,7 +2,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: ["site/**", "crates/**", "apps/desktop/ui/**", "scripts/build_web.sh", "math-lab/**", "physics-lab/**", "chemistry-lab/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "crates/**", "apps/desktop/ui/**", "scripts/build_web.sh", "math-lab/**", "physics-lab/**", "chemistry-lab/**", "geography-lab/**", ".github/workflows/pages.yml"]
   release:
     types: [published]
   workflow_dispatch:
@@ -25,6 +25,8 @@ jobs:
           bash math-lab/scripts/build_web.sh
           bash physics-lab/scripts/build_web.sh
           bash chemistry-lab/scripts/build_web.sh
+          bash geography-lab/scripts/build_web.sh
+          mkdir -p site/geography && rm -rf site/geography/app && cp -r geography-lab/dist site/geography/app
       - name: Put the latest release files on the site
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
@@ -36,12 +38,14 @@ jobs:
             # a release made before its installers are ready has no files: publish the site without them
             [ "$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets -q '.assets|length')" = 0 ] && { echo "::warning::$TAG has no files yet"; return 0; }
             mkdir -p "$2"; gh release download "$TAG" -D "$2" -R "$GITHUB_REPOSITORY"
-            find "$2" -type f -size +95M -delete # keep the site under GitHub Pages size limits; those files stay on the release
+            find "$2" -type f -size +95M -delete # keep the site under GitHub Pages size limits; those files are linked on the release instead
+            gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets,publishedAt > /tmp/release.json
             python3 - "$TAG" "$2" <<'P'
           import json,os,sys
           tag,d=sys.argv[1],sys.argv[2]
-          fs=[{'name':f,'size':os.path.getsize(d+'/'+f)} for f in sorted(os.listdir(d)) if os.path.isfile(d+'/'+f) and f!='manifest.json']
-          json.dump({'tag':tag,'files':fs},open(d+'/manifest.json','w'))
+          r=json.load(open('/tmp/release.json'))
+          fs=[{'name':a['name'],'size':a['size'],**({} if os.path.isfile(d+'/'+a['name']) else {'url':a['url']})} for a in r['assets']]
+          json.dump({'tag':tag,'date':r['publishedAt'],'files':fs},open(d+'/manifest.json','w'))
           P
           }
           fetch "v" site/downloads
