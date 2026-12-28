@@ -33,7 +33,7 @@ const build = (won, keys, draw, reached, solve, extra) => Object.assign({ name: 
 const sortW = (won, key, groups, peek, items, extra) => Object.assign({ name: 'sort', won, options: { items: items || Object.keys(key), groups, peek }, reached: s => Object.keys(key).every(k => s.in[k] === key[k]), solve: { in: key } }, extra);
 const step = (show, ask, right, ...wrong) => ({ show, ask, choices: [{ text: right, right: true }, ...wrong.map(([text, why]) => ({ text, why }))] });
 const next = (won, draw, end, steps, extra) => Object.assign({ name: 'next', won, options: { draw, end, steps }, reached: s => s.done === steps.length, solve: { done: steps.length } }, extra);
-const note = words => W().plate(300, 50, words, txt(150, 31, words));
+const note = words => W().plate(300, 64, words, txt(150, 38, words));
 
 // ---------- batch 1: numbers ----------
 // the lab below shows the same case as the picture, from the start
