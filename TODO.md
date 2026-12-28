@@ -6,10 +6,11 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 ## Lab content updates (plan: docs/superpowers/plans/2026-12-28-lab-content-updates.md)
 - [x] Task 1 spike: desktop gate passes (results in the spec). Android and file association untested.
 - [x] Tasks 2, 3, 4, 11: update crate `crates/lab-update` (31 tests)
-- [ ] Task 5: shell crate and Genome Lab
+- [x] Task 5a: shell crate `shared/lab-shell` and the two-subject test app (`node scripts/test_shell.mjs`, Linux). Share uses a Save window; the phone share menu and opening a file on macOS or Android are not done.
+- [ ] Task 5b: wire into Genome Lab (waits for the content session)
 - [ ] Task 6: screens (waits for the owner to approve the mock-up)
 - [ ] Tasks 7, 9, 12, 13, 14: other labs, sign-off, text apart from code, fixes, class sharing
-- [ ] Task 8: build, sign, publish; Task 10: docs and finish
+- [ ] Task 8: build, sign, publish (`scripts/build_pack.mjs` done; workflows to do); Task 10: docs and finish
 - [owner] Update domain, two signing keys, `CONTENT_SIGNING_KEY` and `VERCEL_TOKEN` secrets, Vercel project; try the APK on Android
 
 ## Lab patches (27 December 2026 assessment)

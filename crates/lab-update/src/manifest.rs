@@ -92,14 +92,16 @@ pub(crate) fn safe_files(files: &[FileRef]) -> bool {
     })
 }
 
+/// Is `data` signed by one of these keys?
+pub fn verify_signed(data: &[u8], sig: &str, keys: &[&str]) -> Result<(), Refusal> {
+    let sig = Signature::decode(sig).map_err(|_| Refusal::BadSignature)?;
+    let ok = keys.iter().any(|k| PublicKey::from_base64(k.trim()).is_ok_and(|k| k.verify(data, &sig, false).is_ok()));
+    ok.then_some(()).ok_or(Refusal::BadSignature)
+}
+
 /// Signature first; nothing in an unsigned manifest is believed.
 pub fn verify_manifest(json: &[u8], sig: &str, r: &Rules) -> Result<Manifest, Refusal> {
-    let sig = Signature::decode(sig).map_err(|_| Refusal::BadSignature)?;
-    if !r.keys.iter().any(|k| {
-        PublicKey::from_base64(k.trim()).is_ok_and(|k| k.verify(json, &sig, false).is_ok())
-    }) {
-        return Err(Refusal::BadSignature);
-    }
+    verify_signed(json, sig, r.keys)?;
     let m: Manifest = serde_json::from_slice(json).map_err(|_| Refusal::Damaged)?;
     if m.subject != r.subject {
         Err(Refusal::WrongSubject)

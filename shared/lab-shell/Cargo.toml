@@ -1,0 +1,24 @@
+[package]
+name = "lab-shell"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Lets a lab app update its own screens: signed downloads, share files, undo"
+
+[dependencies]
+fs4 = "0.13"
+lab-update = { path = "../../crates/lab-update" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-opener = "2"
+ureq = "2"
+
+[dev-dependencies]
+minisign = "0.7"
+tempfile = "3"
+
+# Not part of the root workspace: it needs platform GUI libraries.
+[workspace]
