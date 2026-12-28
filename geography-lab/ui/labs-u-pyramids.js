@@ -1,23 +1,23 @@
 (function () {
   const M = window.GEO_MODEL;
-  geoLab('pyramids', 'Population spread and structure', { eswatini: 'population: distribution and structure', caps: 'population geography: distribution and structure' }, geoUnit('pyramids', {
-    intro: 'People are not spread evenly. See how crowded each South African province is, then check how many depend on workers.',
+  geoLab('pyramids', WORDS['geography.2861'], { eswatini: WORDS['geography.2862'], caps: WORDS['geography.2863'] }, geoUnit('pyramids', {
+    intro: WORDS['geography.2864'],
     model: body => {
-      body.append(window.GEO.h('h4', { text: 'Density of each province, Census 2022' }), window.GEO.table(['Province', 'People', 'Per km²'], M.PROVINCES.map(([n, p, a]) => [n, p.toLocaleString(), (p / a).toFixed(p / a < 10 ? 1 : 0)])));
-      body.append(window.GEO.h('h4', { text: 'Dependency ratio' }));
-      geoCalc(body, [['py-y', 'Under 15 (%)', 40, 0, 100], ['py-w', 'Aged 15 to 64 (%)', 55, 0, 100], ['py-o', 'Aged 65 and over (%)', 5, 0, 100]], (y, w, o) => Math.abs(y + w + o - 100) > 0.5 ? 'The three shares must add to 100.' : M.dependency(y, w, o) === null ? 'With no one of working age there is no ratio.' : `${M.dependency(y, w, o).toFixed(1)} dependants for every 100 of working age.`);
+      body.append(window.GEO.h('h4', { text: WORDS['geography.2865'] }), window.GEO.table(['Province', 'People', WORDS['geography.2866']], M.PROVINCES.map(([n, p, a]) => [n, p.toLocaleString(), (p / a).toFixed(p / a < 10 ? 1 : 0)])));
+      body.append(window.GEO.h('h4', { text: WORDS['geography.2867'] }));
+      geoCalc(body, [['py-y', 'Under 15 (%)', 40, 0, 100], ['py-w', WORDS['geography.2868'], 55, 0, 100], ['py-o', WORDS['geography.2869'], 5, 0, 100]], (y, w, o) => Math.abs(y + w + o - 100) > 0.5 ? WORDS['geography.2870'] : M.dependency(y, w, o) === null ? WORDS['geography.2871'] : `${M.dependency(y, w, o).toFixed(1)} dependants for every 100 of working age.`);
     },
     cards: [
-      ['Where people live and why', ['Population distribution is where people are. Population density is people per square kilometre.', 'Water, mild climate, gentle land, soil, minerals, jobs and transport draw people.', 'Deserts and steep mountains have few people.', 'Cities grew at harbours, such as Durban, and on minerals, as Johannesburg did on gold.']],
-      ['Reading a pyramid', ['Males are on the left, females on the right, young at the bottom.', 'A wide base means many births. A bulge of adults may show workers arriving.', 'Dependants are the young and the old.']]
+      [WORDS['geography.2872'], [WORDS['geography.2873'], WORDS['geography.2874'], WORDS['geography.2875'], WORDS['geography.2876']]],
+      [WORDS['geography.2877'], [WORDS['geography.2878'], WORDS['geography.2879'], WORDS['geography.2880']]]
     ],
-    source: 'Counts: Statistics South Africa, Census 2022. Areas: South African Government (gov.za). Density = people ÷ area.',
-    check: [['Which province is most crowded?', ['Gauteng', 'Northern Cape', 'Free State', 'Limpopo']], ['Population density is', ['people for each square kilometre', 'births each year', 'the number of towns', 'the total area']]],
-    lesson: { title: 'Population spread', both: 1, notes: ['Gauteng is small and crowded.', 'Northern Cape is large and thinly peopled.', 'Water and work shape where people live.'], quiz: [['Johannesburg grew because of', 'gold', ['a harbour', 'fishing', 'snow']], ['The largest province by area is', 'Northern Cape', ['Gauteng', 'Mpumalanga', 'KwaZulu-Natal']], ['Dependants are', 'the young and old', ['all workers', 'only farmers', 'visitors']]] },
+    source: WORDS['geography.2881'],
+    check: [[WORDS['geography.2882'], ['Gauteng', WORDS['geography.2883'], WORDS['geography.2884'], 'Limpopo']], [WORDS['geography.2885'], [WORDS['geography.2886'], WORDS['geography.2887'], WORDS['geography.2888'], WORDS['geography.2889']]]],
+    lesson: { title: WORDS['geography.2890'], both: 1, notes: [WORDS['geography.2891'], WORDS['geography.2892'], WORDS['geography.2893']], quiz: [[WORDS['geography.2894'], 'gold', ['a harbour', 'fishing', 'snow']], [WORDS['geography.2895'], WORDS['geography.2883'], ['Gauteng', 'Mpumalanga', 'KwaZulu-Natal']], [WORDS['geography.2896'], WORDS['geography.2897'], [WORDS['geography.2898'], WORDS['geography.2899'], 'visitors']]] },
     exams: [
-      ['x-py1', 3, ['C6 Why people live where they do', 'C10 Population distribution and structure'], 'Density', 'A district has 90 000 people on 1 500 km². Calculate its density and say whether that is more or less than Gauteng.', ['90 000 ÷ 1 500 (1)', '60 people per km² (1)', 'Much less than Gauteng (1)']],
-      ['x-py2', 3, ['C6 Why people live where they do', 'C10 Population distribution and structure'], 'Distribution', 'Give three reasons why the Northern Cape has a low population density.', ['Little water (1)', 'Poor farming conditions (1)', 'Few large towns or jobs (1)']],
-      ['x-py3', 3, ['C6 Why people live where they do', 'C10 Population distribution and structure'], 'Cities', 'Name two South African cities and why each grew where it did.', ['A city with a correct reason (1)', 'A second city (1)', 'Its correct reason (1)']]
+      ['x-py1', 3, [WORDS['geography.2900'], WORDS['geography.2901']], 'Density', WORDS['geography.2902'], ['90 000 ÷ 1 500 (1)', WORDS['geography.2903'], WORDS['geography.2904']]],
+      ['x-py2', 3, [WORDS['geography.2900'], WORDS['geography.2901']], 'Distribution', WORDS['geography.2905'], [WORDS['geography.2906'], WORDS['geography.2907'], WORDS['geography.2908']]],
+      ['x-py3', 3, [WORDS['geography.2900'], WORDS['geography.2901']], 'Cities', WORDS['geography.2909'], [WORDS['geography.2910'], WORDS['geography.2911'], WORDS['geography.2912']]]
     ]
   }));
 })();

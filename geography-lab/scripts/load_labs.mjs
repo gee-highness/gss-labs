@@ -1,6 +1,7 @@
 // Runs the lab files without a screen, so scripts see every lab, checkpoint, lesson and exam question the app has.
+import { expand } from '../../scripts/words.mjs';
 import { readFileSync } from 'node:fs';
-const ui = new URL('../ui/', import.meta.url), read = f => readFileSync(new URL(f, ui), 'utf8');
+const ui = new URL('../ui/', import.meta.url), read = f => expand(readFileSync(new URL(f, ui), 'utf8'));
 export function load() {
   const win = {}, labs = [], noop = () => ({});
   win.window = win; win.GEO = { h: noop, $: noop, note: noop, field: noop, num: noop, out: noop, canvas: noop, button: noop, table: noop, C: {} };

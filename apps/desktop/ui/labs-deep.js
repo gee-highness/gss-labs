@@ -13,17 +13,17 @@
   function parts(body, id, list, title) {
     const c = window.GSS_COURSE && GSS_COURSE.get(), grade = c && /^(caps|ieb)$/.test(c.s) && +c.g < 10 ? +c.g : 99;
     let shown = list.map((p, i) => i).filter(i => ((LEVEL[id] || [])[i] || 0) <= grade); if (!shown.length) shown = list.map((p, i) => i);
-    const opt = i => new Option(list[i][0], String(i)), pick = field(id, 'Part to study', 'select', String(shown[0]), { options: shown.map(i => [String(i), list[i][0]]) });
+    const opt = i => new Option(list[i][0], String(i)), pick = field(id, WORDS['genome.4089'], 'select', String(shown[0]), { options: shown.map(i => [String(i), list[i][0]]) });
     const boxes = list.map(([t], i) => h('div', { class: 'labsec', hidden: i !== shown[0] }, h('h3', { text: t }))), sel = pick.querySelector('select');
-    const more = shown.length < list.length ? button('Show parts for higher grades', () => { const now = sel.value; sel.replaceChildren(...list.map((p, i) => opt(i))); sel.value = now; more.remove(); }) : '';
+    const more = shown.length < list.length ? button(WORDS['genome.4090'], () => { const now = sel.value; sel.replaceChildren(...list.map((p, i) => opt(i))); sel.value = now; more.remove(); }) : '';
     body.append(title ? h('h3', { text: title }) : '', pick, more, ...boxes);
     list.forEach(([, fn], i) => fn(boxes[i]));
     sel.onchange = () => boxes.forEach((d, i) => { d.hidden = String(i) !== sel.value; if (!d.hidden && d._show) d._show(); }); // charts redraw at the width they now have
   }
   function steps(box, list, onStep) {
     let at = 0; const o = h('div', { class: 'out', 'aria-live': 'polite' });
-    const back = button('Back', () => go(at - 1)), next = button('Next step', () => go((at + 1) % list.length));
-    const go = i => { at = Math.max(0, i); back.disabled = !at; next.textContent = at === list.length - 1 ? 'Start again' : 'Next step'; o.replaceChildren(h('p', {}, h('b', { text: 'Step ' + (at + 1) + ' of ' + list.length + ': ' + list[at][0] })), h('p', { text: list[at][1] })); if (onStep) onStep(at, list[at]); };
+    const back = button('Back', () => go(at - 1)), next = button(WORDS['genome.4091'], () => go((at + 1) % list.length));
+    const go = i => { at = Math.max(0, i); back.disabled = !at; next.textContent = at === list.length - 1 ? WORDS['genome.4092'] : WORDS['genome.4091']; o.replaceChildren(h('p', {}, h('b', { text: 'Step ' + (at + 1) + ' of ' + list.length + ': ' + list[at][0] })), h('p', { text: list[at][1] })); if (onStep) onStep(at, list[at]); };
     box.append(h('div', { class: 'row' }, back, next), o); go(0);
   }
   function choose(box, id, label, opts, render) {

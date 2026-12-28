@@ -1,19 +1,19 @@
 CL.lab({ id: 'fuels', area: 'carbon', title: 'Fuels',
-  about: 'Split crude oil by boiling point. Burn a fuel with plenty of air or too little.',
-  safety: 'A heater or fire in a closed room makes carbon monoxide, which kills without warning. Never make or heat fuels yourself.', haz: ['carbon monoxide', 'hexane', 'methanol'],
-  leaves: 'soot and other products; exact fraction temperatures',
-  in: [['do', 'What to do', ['split crude oil', 'burn a fuel', 'biodiesel']], ['n', 'Carbons in the fuel', 3, 1, 20, 1], ['air', 'Air supply', ['plenty', 'too little']]],
-  only: { n: ['burn a fuel'], air: ['burn a fuel'] },
-  run: v => { if (v.do === 'split crude oil') return { say: ['Fractional distillation: oil is heated and the vapour rises up a tower that is cooler at the top.', 'Small molecules with low boiling points come off at the top.'], table: { head: ['Fraction (top first)', 'Use'], rows: [['refinery gas', 'bottled gas for cooking'], ['petrol (gasoline)', 'cars'], ['naphtha', 'making chemicals'], ['paraffin (kerosene)', 'jet fuel, lamps'], ['diesel (gas oil)', 'trucks'], ['fuel oil', 'ships, heating'], ['lubricating oil', 'oils and waxes'], ['bitumen', 'roads']] } };
-    if (v.do === 'biodiesel') return { say: ['Vegetable oil + methanol → biodiesel (esters) + glycerol, with an alkali catalyst. Industry does this; methanol is a poison.', 'It comes from plants, which took in carbon dioxide as they grew. Farming them uses land and water.'] };
+  about: WORDS['chemistry.1469'],
+  safety: WORDS['chemistry.1470'], haz: [WORDS['chemistry.1062'], 'hexane', 'methanol'],
+  leaves: WORDS['chemistry.1471'],
+  in: [['do', WORDS['chemistry.207'], ['split crude oil', WORDS['chemistry.1472'], 'biodiesel']], ['n', WORDS['chemistry.1473'], 3, 1, 20, 1], ['air', WORDS['chemistry.1474'], ['plenty', WORDS['chemistry.1475']]]],
+  only: { n: [WORDS['chemistry.1472']], air: [WORDS['chemistry.1472']] },
+  run: v => { if (v.do === 'split crude oil') return { say: [WORDS['chemistry.1476'], WORDS['chemistry.1477']], table: { head: [WORDS['chemistry.1478'], 'Use'], rows: [[WORDS['chemistry.1479'], WORDS['chemistry.1480']], [WORDS['chemistry.1481'], 'cars'], ['naphtha', WORDS['chemistry.1482']], [WORDS['chemistry.1483'], WORDS['chemistry.1484']], [WORDS['chemistry.1485'], 'trucks'], [WORDS['chemistry.1486'], WORDS['chemistry.1487']], [WORDS['chemistry.1488'], WORDS['chemistry.1489']], ['bitumen', 'roads']] } };
+    if (v.do === 'biodiesel') return { say: [WORDS['chemistry.1490'], WORDS['chemistry.1491']] };
     const n = Math.round(v.n), H = 2 * n + 2, f = 'C' + (n > 1 ? n : '') + 'H' + H;
-    return { say: v.air === 'plenty' ? [CL.chem.balance(f + ' + O2 -> CO2 + H2O').text, 'Complete burning: carbon dioxide and water. One molecule of fuel needs ' + CL.u.f(n + H / 4) + ' molecules of O₂.'] : [CL.chem.balance(f + ' + O2 -> CO + H2O').text, 'Incomplete burning: carbon monoxide (poisonous) or soot forms, with less heat.'] };
+    return { say: v.air === 'plenty' ? [CL.chem.balance(f + ' + O2 -> CO2 + H2O').text, WORDS['chemistry.1492'] + CL.u.f(n + H / 4) + WORDS['chemistry.1493']] : [CL.chem.balance(f + ' + O2 -> CO + H2O').text, WORDS['chemistry.1494']] };
   },
-  steps: ['Coal, natural gas and petroleum are fossil fuels. Natural gas is mainly methane.', 'Petroleum is a mixture of hydrocarbons, split by fractional distillation.', 'Complete burning gives carbon dioxide and water. Burning in little air gives carbon monoxide and soot.', 'For CₓHᵧ, the oxygen molecules needed are x + y ÷ 4.', 'Biofuels such as ethanol and biodiesel come from plants.'],
-  cp: [['Which fraction comes off at the top of the tower?', ['refinery gas', 'bitumen', 'diesel', 'fuel oil']], ['Burning fuel in little air can make', ['carbon monoxide', 'oxygen', 'nitrogen only', 'hydrogen peroxide']]],
-  qs: ['fuels.oil|12 E I|What method splits crude oil?|fractional distillation|By boiling point',
-    'fuels.oil|12 E I|Give the main compound in natural gas.|methane|CH₄',
-    'fuels.oil|12 E I|Give one use of bitumen.|making roads|It is the heaviest fraction',
-    'fuels.burn|12 I|How many O₂ molecules burn one C₃H₈ completely?|5|3 + 8 ÷ 4',
-    'fuels.burn|12 I|Name the poisonous gas from incomplete burning.|carbon monoxide|It has no smell',
-    'fuels.burn|12 I|What is biodiesel made from?|vegetable oil|It reacts with an alcohol'] });
+  steps: [WORDS['chemistry.1495'], WORDS['chemistry.1496'], WORDS['chemistry.1497'], WORDS['chemistry.1498'], WORDS['chemistry.1499']],
+  cp: [[WORDS['chemistry.1500'], [WORDS['chemistry.1479'], 'bitumen', 'diesel', WORDS['chemistry.1486']]], [WORDS['chemistry.1501'], [WORDS['chemistry.1062'], 'oxygen', WORDS['chemistry.1502'], WORDS['chemistry.1503']]]],
+  qs: [WORDS['chemistry.1504'],
+    WORDS['chemistry.1505'],
+    WORDS['chemistry.1506'],
+    WORDS['chemistry.1507'],
+    WORDS['chemistry.1508'],
+    WORDS['chemistry.1509']] });

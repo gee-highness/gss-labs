@@ -1,7 +1,7 @@
 (function () {
   const { h, canvas, table } = window.GEO, M = window.GEO_MODEL;
-  const KINDS = ['Line graph', 'Bar graph', 'Compound bar graph', 'Histogram', 'Pie chart', 'Doughnut graph', 'Pictogram', 'Scatter graph', 'Dispersion graph', 'Triangular graph', 'Radial graph', 'Kite graph', 'Choropleth map', 'Isoline map', 'Flow line map', 'Desire line map', 'Sphere of influence map'];
-  const USE = [['change over time', 'monthly temperature'], ['separate items', 'rainfall in five towns'], ['parts of each total, side by side', 'jobs by sector in three countries'], ['how often values fall in equal classes; bars touch', 'slope angles measured along a line'], ['shares of one total', 'land use of one farm'], ['shares of one total, with a space for a label', 'water use'], ['counts shown with repeated pictures', 'houses in villages'], ['whether two things are linked', 'river width and depth'], ['the spread of single values', 'pebble sizes at one site'], ['three shares that add to 100%', 'sand, silt and clay in soils'], ['values by direction or time of day', 'wind direction, a wind rose'], ['how abundance changes along a transect', 'plants across a dune'], ['a rate shaded by area', 'people per km² by district'], ['places of equal value joined by lines', 'isobars or rainfall'], ['amount moving along a route; width shows size', 'traffic on roads'], ['journeys from origins to one place, as straight lines', 'where shoppers come from'], ['the area a service draws people from', 'the reach of a hospital']];
+  const KINDS = ['Line graph', 'Bar graph', 'Compound bar graph', 'Histogram', 'Pie chart', 'Doughnut graph', 'Pictogram', 'Scatter graph', 'Dispersion graph', 'Triangular graph', 'Radial graph', 'Kite graph', 'Choropleth map', 'Isoline map', 'Flow line map', 'Desire line map', WORDS['geography.2044']];
+  const USE = [[WORDS['geography.2045'], WORDS['geography.13']], [WORDS['geography.2046'], WORDS['geography.2047']], [WORDS['geography.2048'], WORDS['geography.2049']], [WORDS['geography.2050'], WORDS['geography.2051']], [WORDS['geography.2052'], WORDS['geography.2053']], [WORDS['geography.2054'], WORDS['geography.2055']], [WORDS['geography.2056'], WORDS['geography.2057']], [WORDS['geography.2058'], WORDS['geography.2059']], [WORDS['geography.2060'], WORDS['geography.2061']], [WORDS['geography.2062'], WORDS['geography.2063']], [WORDS['geography.2064'], WORDS['geography.2065']], [WORDS['geography.2066'], WORDS['geography.2067']], [WORDS['geography.2068'], WORDS['geography.2069']], [WORDS['geography.2070'], WORDS['geography.2071']], [WORDS['geography.2072'], WORDS['geography.2073']], [WORDS['geography.2074'], WORDS['geography.2075']], [WORDS['geography.2076'], WORDS['geography.2077']]];
   function sketch(cv, k) {
     const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 300, 200); x.strokeStyle = '#333'; x.lineWidth = 2; x.fillStyle = '#2f7de1';
     const axes = () => { x.beginPath(); x.moveTo(30, 10); x.lineTo(30, 175); x.lineTo(285, 175); x.stroke(); }, line = p => { x.beginPath(); p.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); }, box = (a, b, c, d, f) => { x.fillStyle = f || '#2f7de1'; x.fillRect(a, b, c, d); }, dot = (a, b, r, f) => { x.fillStyle = f || '#2f7de1'; x.beginPath(); x.arc(a, b, r || 4, 0, 7); x.fill(); };
@@ -23,30 +23,30 @@
     else { x.fillStyle = '#cfe0fb'; x.beginPath(); [[60, 50], [160, 20], [255, 70], [230, 160], [120, 185], [40, 130]].forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.fill(); dot(150, 100, 10, '#c0392b'); }
   }
   geoExtend('graphs', {
-    title: 'Choose the right graph or map',
+    title: WORDS['geography.2078'],
     model: body => {
-      const cv = canvas('gr2-cv', 300, 200, 'Example graph'), say = h('p', { role: 'status' }), s = h('select', { id: 'gr2-kind' }, ...KINDS.map((k, i) => h('option', { value: i, text: k })));
-      const draw = () => { const i = +s.value; sketch(cv, KINDS[i]); cv.setAttribute('aria-label', 'Sketch of a ' + KINDS[i].toLowerCase()); say.textContent = KINDS[i] + ' shows ' + USE[i][0] + '. Example: ' + USE[i][1] + '.'; };
+      const cv = canvas('gr2-cv', 300, 200, WORDS['geography.2079']), say = h('p', { role: 'status' }), s = h('select', { id: 'gr2-kind' }, ...KINDS.map((k, i) => h('option', { value: i, text: k })));
+      const draw = () => { const i = +s.value; sketch(cv, KINDS[i]); cv.setAttribute('aria-label', WORDS['geography.2080'] + KINDS[i].toLowerCase()); say.textContent = KINDS[i] + ' shows ' + USE[i][0] + '. Example: ' + USE[i][1] + '.'; };
       s.onchange = draw; body.append(h('label', {}, 'Type ', h('br'), s), h('div', { class: 'mapwrap' }, cv), say); draw();
-      body.append(h('h4', { text: 'Angle for a pie chart' }));
-      geoCalc(body, [['gr2-part', 'Part', 25, 0, 1000000], ['gr2-all', 'Total', 100, 1, 1000000]], (p, t) => p > t ? 'The part cannot be larger than the total.' : `Angle: ${M.graphAngle(p, t).toFixed(1)}°.`);
+      body.append(h('h4', { text: WORDS['geography.2081'] }));
+      geoCalc(body, [['gr2-part', 'Part', 25, 0, 1000000], ['gr2-all', 'Total', 100, 1, 1000000]], (p, t) => p > t ? WORDS['geography.2082'] : `Angle: ${M.graphAngle(p, t).toFixed(1)}°.`);
     },
     cards: [
-      ["More graphs and GIS", ["A block bar graph stacks one block for each item counted.", "A labelled field sketch records what you see, with notes.", "A GIS stores map layers and data on a computer.", "Uses: planning, disasters, services. Advantages: fast searching and overlay.", "Disadvantages of GIS: cost, training, power and poor data."]],
-      ['All the types side by side', KINDS.map((k, i) => k + ': ' + USE[i][0] + '.')],
-      ['Also named in syllabuses', ['A pictograph is another name for a pictogram. A pie graph is a pie chart.', 'A rose diagram is a kind of radial graph.', 'A climate graph joins a temperature line to rainfall bars.', 'A population pyramid is two bar graphs, males and females, by age.']],
-      ['Drawing and describing', ['Give a title, label both axes with units, and add a key if needed.', 'A choropleth map needs rates or densities, not totals.', 'To describe: state the trend, quote figures, and name any exception.']],
-      ['Conclusions and recommendations', ['A conclusion answers the question and quotes the evidence.', 'Evaluate the method: say what may make the result wrong.', 'Recommendations say what should be done next, and why the data support it.']]
+      [WORDS['geography.2083'], [WORDS['geography.2084'], WORDS['geography.2085'], WORDS['geography.2086'], WORDS['geography.2087'], WORDS['geography.2088']]],
+      [WORDS['geography.2089'], KINDS.map((k, i) => k + ': ' + USE[i][0] + '.')],
+      [WORDS['geography.2090'], [WORDS['geography.2091'], WORDS['geography.2092'], WORDS['geography.2093'], WORDS['geography.2094']]],
+      [WORDS['geography.2095'], [WORDS['geography.2096'], WORDS['geography.2097'], WORDS['geography.2098']]],
+      [WORDS['geography.2099'], [WORDS['geography.2100'], WORDS['geography.2101'], WORDS['geography.2102']]]
     ],
-    lesson: { title: 'Graphs and thematic maps', both: 1, notes: ['Line graphs show change; bar graphs compare items.', 'Histograms have touching bars.', 'Choropleth maps shade rates by area.'], quiz: [['25% of a pie chart is', '90°', ['25°', '45°', '120°']], ['Width of the line shows amount on a', 'flow line map', ['desire line map', 'choropleth map', 'kite graph']], ['Bars touch in a', 'histogram', ['bar graph', 'pictogram', 'pie chart']]] },
+    lesson: { title: WORDS['geography.2103'], both: 1, notes: [WORDS['geography.2104'], WORDS['geography.2105'], WORDS['geography.2106']], quiz: [['25% of a pie chart is', '90°', ['25°', '45°', '120°']], [WORDS['geography.2107'], WORDS['geography.2108'], [WORDS['geography.2109'], WORDS['geography.2110'], WORDS['geography.2111']]], [WORDS['geography.2112'], 'histogram', [WORDS['geography.2113'], 'pictogram', WORDS['geography.2114']]]] },
     exams: [
-      ['x-gp1', 3, ['EG Presenting data', 'IG Geographical skills and investigation'], 'Choosing a graph', 'Name a suitable graph for (a) temperature over a year, (b) shares of land use on a farm, (c) river width against depth.', ['(a) Line graph (1)', '(b) Pie chart, doughnut or compound bar (1)', '(c) Scatter graph (1)']],
-      ['x-gp2', 3, ['EG Presenting data'], 'Pie chart', 'A farm has 200 hectares, of which 50 grow maize. Calculate the angle for maize on a pie chart.', ['50 ÷ 200 = one quarter (1)', 'One quarter of 360° (1)', '= 90° (1)']],
-      ['x-gp3', 3, ['EG Presenting data'], 'Thematic maps', 'Explain the difference between a choropleth map and an isoline map.', ['A choropleth shades whole areas by value (1)', 'It should use rates or densities (1)', 'An isoline map joins places of equal value with lines (1)']],
-      ['x-gp4', 3, ['EG Interpreting data'], 'Conclusion', 'What makes a good conclusion to an investigation?', ['It answers the question or hypothesis (1)', 'It quotes data as evidence (1)', 'It notes exceptions or limits (1)']],
-      ['x-gp5', 3, ['EG Interpreting data'], 'Evaluate', 'A traffic count was made for ten minutes on one Sunday. Evaluate the method.', ['One short count may not be typical (1)', 'Sunday traffic differs from weekdays (1)', 'Count at several times and days, and repeat (1)']],
-      ['x-gp6', 3, ['EG Interpreting data'], 'Recommendations', 'A survey shows most accidents near a school happen at home time. Make two recommendations and justify one.', ['First sensible action, such as a crossing patrol (1)', 'Second sensible action, such as speed humps (1)', 'Justified by the data on time and place (1)']],
-      ['x-gp7', 3, ['IG Geographical skills and investigation'], 'Spread and flows', 'State what a dispersion graph, a desire line map and a sphere of influence show.', ['Spread of single values (1)', 'Journeys from origins to a place (1)', 'The area served by a place or service (1)']]
+      ['x-gp1', 3, [WORDS['geography.2115'], WORDS['geography.1878']], WORDS['geography.2116'], WORDS['geography.2117'], [WORDS['geography.2118'], WORDS['geography.2119'], WORDS['geography.2120']]],
+      ['x-gp2', 3, [WORDS['geography.2115']], 'Pie chart', WORDS['geography.2121'], [WORDS['geography.2122'], WORDS['geography.2123'], '= 90° (1)']],
+      ['x-gp3', 3, [WORDS['geography.2115']], WORDS['geography.2124'], WORDS['geography.2125'], [WORDS['geography.2126'], WORDS['geography.2127'], WORDS['geography.2128']]],
+      ['x-gp4', 3, [WORDS['geography.2129']], 'Conclusion', WORDS['geography.2130'], [WORDS['geography.2131'], WORDS['geography.2132'], WORDS['geography.2133']]],
+      ['x-gp5', 3, [WORDS['geography.2129']], 'Evaluate', WORDS['geography.2134'], [WORDS['geography.2135'], WORDS['geography.2136'], WORDS['geography.2137']]],
+      ['x-gp6', 3, [WORDS['geography.2129']], 'Recommendations', WORDS['geography.2138'], [WORDS['geography.2139'], WORDS['geography.2140'], WORDS['geography.2141']]],
+      ['x-gp7', 3, [WORDS['geography.1878']], WORDS['geography.2142'], WORDS['geography.2143'], [WORDS['geography.2144'], WORDS['geography.2145'], WORDS['geography.2146']]]
     ]
   });
 })();

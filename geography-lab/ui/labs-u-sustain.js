@@ -1,27 +1,27 @@
 (function () {
-  geoLab('sustain', 'Sustainable development', { eswatini: 'economic development: sustainable development', caps: 'resources and sustainability' }, geoUnit('sustain', {
-    intro: 'A project must work for money, for people and for nature. Test a plan against all three.',
-    model: body => geoPick(body, 'su-p', 'Plan', [['Dam for irrigation', 'Economic: more crops and jobs. Social: farmers gain, but families may move. Environmental: river life changes.'], ['Solar mini-grid', 'Economic: cost to build, cheap to run. Social: light for homes and clinics. Environmental: little pollution.'], ['New open cast mine', 'Economic: income and jobs. Social: health risks and moving. Environmental: land and water damage. It ends when the mineral runs out.'], ['Community ecotourism', 'Economic: local income. Social: local people decide. Environmental: a reason to protect nature.']], ([, t]) => window.GEO.h('p', { text: t })),
+  geoLab('sustain', WORDS['geography.3384'], { eswatini: WORDS['geography.3385'], caps: WORDS['geography.3386'] }, geoUnit('sustain', {
+    intro: WORDS['geography.3387'],
+    model: body => geoPick(body, 'su-p', 'Plan', [[WORDS['geography.3388'], WORDS['geography.3389']], [WORDS['geography.3390'], WORDS['geography.3391']], [WORDS['geography.3392'], WORDS['geography.3393']], [WORDS['geography.3394'], WORDS['geography.3395']]], ([, t]) => window.GEO.h('p', { text: t })),
     cards: [
-      ['Meaning', ['Sustainable development meets the needs of today without stopping future generations from meeting theirs.', 'Its three pillars are economic, social and environmental.']],
-      ['Threats', ['Pollution, resource depletion, habitat destruction and climate change, both local and global.']],
-      ['Strategies', ['Social: education and awareness, community involvement and inclusive policies.', 'Economic: a green economy, renewable energy, fair trade and support for local business.', 'Environmental: conserve resources, cut waste and use renewable energy.']],
-      ['Benefits', ['Less climate change, resources that last, lower costs, equity, better health and less poverty.']],
-      ['Case study: Lower Usuthu, Eswatini', ['The Lower Usuthu project takes river water to small farms near Siphofaneni.', 'Farmers grow sugar cane and food crops together in companies.', 'Judge it on all three pillars: income, who gains, and effects on soil and water.']]
+      ['Meaning', [WORDS['geography.3396'], WORDS['geography.3397']]],
+      ['Threats', [WORDS['geography.3398']]],
+      ['Strategies', [WORDS['geography.3399'], WORDS['geography.3400'], WORDS['geography.3401']]],
+      ['Benefits', [WORDS['geography.3402']]],
+      [WORDS['geography.3403'], [WORDS['geography.3404'], WORDS['geography.3405'], WORDS['geography.3406']]]
     ],
-    source: 'Definition: World Commission on Environment and Development (1987). Project: Eswatini Water and Agricultural Development Enterprise.',
-    check: [['The three pillars are economic, social and', ['environmental', 'electrical', 'educational', 'equal']], ['Sustainable development thinks about', ['future generations too', 'this year only', 'mining only', 'the past only']]],
-    lesson: { title: 'Sustainable development', notes: ['Three pillars.', 'Threats and strategies.', 'Judge a project on all three.'], quiz: [['Using up a mineral is', 'resource depletion', ['recycling', 'equity', 'awareness']], ['Fairness between people is', 'equity', ['depletion', 'leakage', 'adit']], ['Clearing a wetland is', 'habitat destruction', ['conservation', 'fair trade', 'mitigation']]] },
+    source: WORDS['geography.3407'],
+    check: [[WORDS['geography.3408'], ['environmental', 'electrical', 'educational', 'equal']], [WORDS['geography.3409'], [WORDS['geography.3410'], WORDS['geography.3411'], WORDS['geography.3412'], WORDS['geography.3413']]]],
+    lesson: { title: WORDS['geography.3384'], notes: [WORDS['geography.3414'], WORDS['geography.3415'], WORDS['geography.3416']], quiz: [[WORDS['geography.3417'], WORDS['geography.3418'], ['recycling', 'equity', 'awareness']], [WORDS['geography.3419'], 'equity', ['depletion', 'leakage', 'adit']], [WORDS['geography.3420'], WORDS['geography.3421'], ['conservation', WORDS['geography.3422'], 'mitigation']]] },
     exams: [
-      ['x-su1', 4, ['EG Sustainable development'], 'Meaning', 'Define sustainable development and name its three pillars.', ['Meets present needs without harming those of future generations (1)', 'Economic (1)', 'Social (1)', 'Environmental (1)']],
-      ['x-su2', 4, ['EG Sustainable development'], 'Strategies', 'Describe two social and two economic or environmental strategies.', ['A first social strategy, such as education (1)', 'A second, such as community involvement (1)', 'An economic or environmental one, such as renewable energy (1)', 'Another, such as cutting waste or fair trade (1)']],
-      ['x-su3', 8, ['EG Sustainable development'], 'A project', 'Evaluate a named sustainable development project.', ['Names a real project and its place (1)', 'Says what it does (1)', 'An economic benefit (1)', 'A social benefit (1)', 'An environmental effect (1)', 'A problem or cost (1)', 'How the problem could be reduced (1)', 'A judgement of how sustainable it is (1)']],
-      ['x-mn1', 4, ['EG Mining'], 'Methods', 'Describe two surface and two underground mining methods.', ['Open cast or strip mining (1)', 'Quarrying or panning (1)', 'Shaft mining (1)', 'Adit or drift mining (1)']],
-      ['x-mn2', 4, ['EG Mining'], 'Impacts', 'Give two benefits and two harms of mining for people and environment.', ['Jobs (1)', 'Better roads or services (1)', 'Displacement or health harm (1)', 'Damaged land, water or air (1)']],
-      ['x-mn3', 3, ['EG Mining'], 'Factors', 'Explain three factors that decide whether a mineral is mined.', ['Geology or depth (1)', 'Ore content and quantity (1)', 'Price and market (1)']],
-      ['x-mp1', 4, ['EG Marine processes'], 'Stacks', 'Explain how a cave becomes a stack and then a stump.', ['Waves enlarge the cave (1)', 'It breaks through as an arch (1)', 'The roof collapses, leaving a stack (1)', 'The stack wears to a stump (1)']],
-      ['x-mp2', 3, ['EG Marine processes'], 'Longshore drift', 'Explain the movement of sand by longshore drift.', ['Waves arrive at an angle (1)', 'Swash carries sand up the beach at that angle (1)', 'Backwash runs straight down (1)']],
-      ['x-mp3', 4, ['EG Marine processes'], 'Protection', 'Describe two ways to manage coastal erosion with a drawback of each.', ['Sea wall or rock armour (1)', 'Its drawback: cost or appearance (1)', 'Groynes (1)', 'Their drawback: less sand further along (1)']]
+      ['x-su1', 4, [WORDS['geography.3423']], 'Meaning', WORDS['geography.3424'], [WORDS['geography.3425'], 'Economic (1)', 'Social (1)', 'Environmental (1)']],
+      ['x-su2', 4, [WORDS['geography.3423']], 'Strategies', WORDS['geography.3426'], [WORDS['geography.3427'], WORDS['geography.3428'], WORDS['geography.3429'], WORDS['geography.3430']]],
+      ['x-su3', 8, [WORDS['geography.3423']], 'A project', WORDS['geography.3431'], [WORDS['geography.3432'], WORDS['geography.3433'], WORDS['geography.3434'], WORDS['geography.3435'], WORDS['geography.3436'], WORDS['geography.3437'], WORDS['geography.3438'], WORDS['geography.3439']]],
+      ['x-mn1', 4, [WORDS['geography.3440']], 'Methods', WORDS['geography.3441'], [WORDS['geography.3442'], WORDS['geography.3443'], WORDS['geography.3444'], WORDS['geography.3445']]],
+      ['x-mn2', 4, [WORDS['geography.3440']], 'Impacts', WORDS['geography.3446'], ['Jobs (1)', WORDS['geography.3447'], WORDS['geography.3448'], WORDS['geography.3449']]],
+      ['x-mn3', 3, [WORDS['geography.3440']], 'Factors', WORDS['geography.3450'], [WORDS['geography.3451'], WORDS['geography.3452'], WORDS['geography.3453']]],
+      ['x-mp1', 4, [WORDS['geography.3454']], 'Stacks', WORDS['geography.3455'], [WORDS['geography.3456'], WORDS['geography.3457'], WORDS['geography.3458'], WORDS['geography.3459']]],
+      ['x-mp2', 3, [WORDS['geography.3454']], WORDS['geography.3460'], WORDS['geography.3461'], [WORDS['geography.3462'], WORDS['geography.3463'], WORDS['geography.3464']]],
+      ['x-mp3', 4, [WORDS['geography.3454']], 'Protection', WORDS['geography.3465'], [WORDS['geography.3466'], WORDS['geography.3467'], 'Groynes (1)', WORDS['geography.3468']]]
     ]
   }));
 })();

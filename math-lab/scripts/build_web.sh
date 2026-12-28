@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."; OUT=site/math/app
 rm -rf "$OUT"; mkdir -p "$OUT"; cp -r math-lab/ui/. "$OUT/"
+node scripts/words.mjs math "$OUT"       # the words, from content/math.json
 node scripts/sign_off.mjs math --write "$OUT"   # only sign-offs whose words are unchanged
 python3 - "$OUT" <<'P'
 import sys,glob,os,json,hashlib

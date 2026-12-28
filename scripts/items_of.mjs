@@ -1,5 +1,6 @@
 // Every item of a lab that needs checking: id -> { lab, kind, text, answer, recalculated }.
 // recalculated = the answer is a sum that scripts/test_answers.mjs works again on its own.
+import { expand } from './words.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
@@ -27,6 +28,6 @@ export async function itemsOf(dir) {
   (K.extra || []).forEach((x, i) => x.parts.forEach((p, j) => add(`paper:${x.id}:${hash(p.q + '|' + p.g.join(';'))}`, x.title, 'long question', `${x.intro} ${p.q}`, p.g.at(-1).replace(/^Answer: /, ''), worked(papers?.[i]?.[j]))));
   // screens of the youngest level (explorers)
   const sets = join(dir, 'ui/explorers/sets.js');
-  if (existsSync(sets)) { const win = {}; win.window = win; win.XLAB = (id, title, pic, list) => { for (const [k, name, , screens] of list) for (const s of screens) add(`x:${id}.${k}:${hash(JSON.stringify(s))}`, `${title}: ${name}`, 'ages 5 to 9', `${s[1]} Grown-up: ${s[2]} Choices: ${(s[4] || []).join(', ')}`, s[5] || ''); }; vm.runInNewContext(readFileSync(sets, 'utf8'), win); }
+  if (existsSync(sets)) { const win = {}; win.window = win; win.XLAB = (id, title, pic, list) => { for (const [k, name, , screens] of list) for (const s of screens) add(`x:${id}.${k}:${hash(JSON.stringify(s))}`, `${title}: ${name}`, 'ages 5 to 9', `${s[1]} Grown-up: ${s[2]} Choices: ${(s[4] || []).join(', ')}`, s[5] || ''); }; vm.runInNewContext(expand(readFileSync(sets, 'utf8')), win); }
   return out;
 }

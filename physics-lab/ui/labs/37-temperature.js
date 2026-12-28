@@ -1,17 +1,17 @@
-PL.lab({ id: 'temperature', area: 'energy', title: 'Temperature and expansion',
-  about: 'Mark a thermometer from ice and steam. Heat a bar and watch a bridge gap close.',
-  safety: 'Steam and boiling water burn badly.',
-  leaves: 'the small change of expansion with temperature',
-  in: [['l0', 'Liquid length in ice in cm', 2, 0, 50, 0.1], ['l100', 'Liquid length in steam in cm', 22, 1, 100, 0.1], ['l', 'Length now in cm', 7.4, 0, 120, 0.1], ['mat', 'Heat a 30 m bar of', ['steel', 'aluminium', 'concrete', 'glass']], ['rise', 'Temperature rise for the bar in °C', 30, 0, 200, 1]],
-  run: v => { const { f, need } = PL.u; need(v.l100 > v.l0, 'The length in steam must be longer than in ice.'); const t = (v.l - v.l0) / (v.l100 - v.l0) * 100, a = { steel: 12e-6, aluminium: 23e-6, concrete: 12e-6, glass: 9e-6 }[v.mat], dL = a * 30 * v.rise;
-    return { say: ['Temperature = (length − ice length) ÷ (steam length − ice length) × 100 = ' + f(t, 1) + ' °C.', 'In kelvin: T = t + 273 = ' + f(t + 273, 1) + ' K.', 'The ' + v.mat + ' bar grows ' + f(dL * 1000, 2) + ' mm. A bridge needs a gap at least that wide.', 'Sensitivity here: ' + f((v.l100 - v.l0) / 100, 3) + ' cm for each degree.'] };
+PL.lab({ id: 'temperature', area: 'energy', title: WORDS['physics.1323'],
+  about: WORDS['physics.1324'],
+  safety: WORDS['physics.1325'],
+  leaves: WORDS['physics.1326'],
+  in: [['l0', WORDS['physics.1327'], 2, 0, 50, 0.1], ['l100', WORDS['physics.1328'], 22, 1, 100, 0.1], ['l', WORDS['physics.1329'], 7.4, 0, 120, 0.1], ['mat', WORDS['physics.1330'], ['steel', 'aluminium', 'concrete', 'glass']], ['rise', WORDS['physics.1331'], 30, 0, 200, 1]],
+  run: v => { const { f, need } = PL.u; need(v.l100 > v.l0, WORDS['physics.1332']); const t = (v.l - v.l0) / (v.l100 - v.l0) * 100, a = { steel: 12e-6, aluminium: 23e-6, concrete: 12e-6, glass: 9e-6 }[v.mat], dL = a * 30 * v.rise;
+    return { say: [WORDS['physics.1333'] + f(t, 1) + ' °C.', WORDS['physics.1334'] + f(t + 273, 1) + ' K.', 'The ' + v.mat + WORDS['physics.1335'] + f(dL * 1000, 2) + WORDS['physics.1336'], WORDS['physics.1337'] + f((v.l100 - v.l0) / 100, 3) + WORDS['physics.1338']] };
   },
-  steps: ['Temperature tells how hot something is. Heat is energy that moves from hot to cold.', 'A thermometer uses a property that changes: liquid length, resistance or voltage.', 'Fixed points: melting ice (0 °C) and steam above boiling water (100 °C) at normal air pressure.', 'Kelvin: T = t + 273. 0 K is absolute zero.', 'Most things expand when heated: gases most, solids least. Bridges and rails have gaps. A bimetallic strip bends.', 'A thermocouple measures high and quickly changing temperatures.'],
-  cp: [['0 K is', ['absolute zero', 'melting ice', 'boiling water', 'room temperature']], ['Gaps are left in bridges because', ['solids expand when heated', 'steel shrinks when hot', 'cars are heavy', 'water freezes']]],
-  qs: ['temperature.scales|10 E I|Change 27 °C to kelvin.|300 K|T = t + 273',
-    'temperature.scales|10 E I|A thermometer column is 2 cm in ice and 22 cm in steam. What temperature is 7 cm?|25 °C|(7 − 2) ÷ 20 × 100',
-    'temperature.scales|10 E I|Name the two fixed points of the Celsius scale.|melting ice and boiling water|The lower point;The upper point',
-    'temperature.scales|10 E I|Define heat.|energy that flows from a hotter body to a colder one|It is energy;It moves because of a temperature difference',
-    'temperature.expansion|E I|Which expands most for the same heating: a solid, a liquid or a gas?|gas|Its particles are free',
-    'temperature.expansion|E I|Why does a bimetallic strip bend when heated?|the two metals expand by different amounts|One grows more;The strip curves',
-    'temperature.expansion|E I|Why are rails laid with small gaps?|to give room to expand on hot days|The metal grows;Without a gap it buckles'] });
+  steps: [WORDS['physics.1339'], WORDS['physics.1340'], WORDS['physics.1341'], WORDS['physics.1342'], WORDS['physics.1343'], WORDS['physics.1344']],
+  cp: [['0 K is', [WORDS['physics.1345'], WORDS['physics.1346'], WORDS['physics.1347'], WORDS['physics.1348']]], [WORDS['physics.1349'], [WORDS['physics.1350'], WORDS['physics.1351'], WORDS['physics.1352'], WORDS['physics.1353']]]],
+  qs: [WORDS['physics.1354'],
+    WORDS['physics.1355'],
+    WORDS['physics.1356'],
+    WORDS['physics.1357'],
+    WORDS['physics.1358'],
+    WORDS['physics.1359'],
+    WORDS['physics.1360']] });

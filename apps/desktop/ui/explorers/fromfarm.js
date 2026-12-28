@@ -1,18 +1,18 @@
-XLAB('fromfarm', 'From farm to me', '🚜', [
+XLAB('fromfarm', WORDS['genome.7604'], '🚜', [
 ['R.dairy-farming', 'Milk', '🥛', [
-  ['1', 'Milk to your cup', 'Read each step. Name a dairy food you have at home.', '🐄', ['>🐄 A cow eats grass', '>🪣 The cow is milked', '>🚚 A truck takes the milk', '>🏭 It is heated to be safe', '>🥛 You drink it'], 'Goats give milk too.'],
-  ['1', 'Touch a food made from milk', 'Ask which animals give milk. Never drink milk straight from the animal.', '🐄', ['🧀 Cheese*', '🍞 Bread', '🍎 Apple'], 'Cheese, yoghurt and butter are made from milk.'],
-  ['2', 'How is butter made?', 'Try it: shake a little cream in a closed jar for some minutes.', '🫙', ['>🥛 Cream from milk', '>🫙 Shake it and shake it', '>🧈 Butter'], 'The liquid left over is buttermilk.'],
+  ['1', WORDS['genome.7605'], WORDS['genome.7606'], '🐄', [WORDS['genome.7607'], WORDS['genome.7608'], WORDS['genome.7609'], WORDS['genome.7610'], WORDS['genome.7611']], WORDS['genome.7612']],
+  ['1', WORDS['genome.7613'], WORDS['genome.7614'], '🐄', ['🧀 Cheese*', '🍞 Bread', '🍎 Apple'], WORDS['genome.7615']],
+  ['2', WORDS['genome.7616'], WORDS['genome.7617'], '🫙', [WORDS['genome.7618'], WORDS['genome.7619'], '>🧈 Butter'], WORDS['genome.7620']],
 ]],
 ['R.wool-farming', 'Wool', '🧶', [
-  ['1 2', 'Who gives us wool?', 'Look at a picture of a sheep farm: sheep, fields, fence, shed and farmer.', '🌾', ['🐑 Sheep*', '🐄 Cow', '🐔 Hen'], 'Sheep on a sheep farm grow wool.'],
-  ['2', 'From sheep to jersey', 'Explain that the wool grows back, like hair.', '🐑', ['>🐑 The sheep grows wool', '>✂️ A shearer cuts it', '>🧼 The wool is washed', '>🧵 It is spun into yarn', '>🧶 Yarn is knitted'], 'Then we have something warm.'],
-  ['3', 'Touch a thing made of wool', 'Feel wool and cotton and compare.', '🧶', ['🧣 Scarf*', '🥄 Spoon', '🪟 Window'], 'Jerseys, blankets, scarves and carpets can be wool.'],
+  ['1 2', WORDS['genome.7297'], WORDS['genome.7621'], '🌾', ['🐑 Sheep*', '🐄 Cow', '🐔 Hen'], WORDS['genome.7622']],
+  ['2', WORDS['genome.7623'], WORDS['genome.7624'], '🐑', [WORDS['genome.7625'], WORDS['genome.7626'], WORDS['genome.7627'], WORDS['genome.7628'], WORDS['genome.7629']], WORDS['genome.7630']],
+  ['3', WORDS['genome.7631'], WORDS['genome.7632'], '🧶', ['🧣 Scarf*', '🥄 Spoon', '🪟 Window'], WORDS['genome.7633']],
 ]],
-['3.products-and-processes', 'How things are made', '🏭', [
-  ['1', 'Sugar cane to sugar', 'Name other things from plants: paper, cotton, wood, maize meal.', '\uE006', ['>\uE006 Sugar cane grows', '>✂️ It is cut', '>🏭 A mill crushes out the juice', '>🔥 The juice is boiled', '>🧂 Sugar crystals'], 'Much sugar cane grows in KwaZulu-Natal.'],
-  ['1', 'Maize to pap', 'Cook together: the grown-up does the hot part.', '🌽', ['>🌱 A farmer plants maize', '>🌽 The cobs ripen', '>🏭 A mill grinds the maize', '>🍲 We cook pap'], 'Maize meal comes from a plant.'],
-  ['2', 'Clay to brick', 'Make small clay or mud bricks and dry them in the sun. Wash hands.', '🧱', ['>🟫 Clay is dug from the earth', '>🧱 It is shaped', '>☀️ It dries', '>🔥 It is baked very hot', '>🏠 We build'], 'The earth gives clay, stone, sand and metals.'],
-  ['1', 'Where does meat come from?', 'Be honest and gentle: farmers raise animals for meat, and some families do not eat it. Both are all right.', '🍽️', ['🐔 From animals*', '🌳 From trees'], 'Meat comes from animals. We treat animals kindly.'],
+['3.products-and-processes', WORDS['genome.7634'], '🏭', [
+  ['1', WORDS['genome.7635'], WORDS['genome.7636'], '\uE006', [WORDS['genome.7637'], WORDS['genome.7638'], WORDS['genome.7639'], WORDS['genome.7640'], WORDS['genome.7641']], WORDS['genome.7642']],
+  ['1', WORDS['genome.7643'], WORDS['genome.7644'], '🌽', [WORDS['genome.7645'], WORDS['genome.7646'], WORDS['genome.7647'], WORDS['genome.7648']], WORDS['genome.7649']],
+  ['2', WORDS['genome.7650'], WORDS['genome.7651'], '🧱', [WORDS['genome.7652'], WORDS['genome.7653'], WORDS['genome.7654'], WORDS['genome.7655'], WORDS['genome.7656']], WORDS['genome.7657']],
+  ['1', WORDS['genome.7658'], WORDS['genome.7659'], '🍽️', [WORDS['genome.7660'], WORDS['genome.7661']], WORDS['genome.7662']],
 ]],
 ]);

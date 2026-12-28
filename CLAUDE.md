@@ -6,6 +6,7 @@
 
 - Web build: `SKIP_WASM=1 bash scripts/build_web.sh` (writes `site/app`; leave out `SKIP_WASM=1` if `site/genome.wasm` is missing)
 - Test: `node scripts/test_ui.cjs [name]`, `node scripts/test_family.mjs`, `node scripts/test_protein.mjs`, `node scripts/test_data.mjs`, `node scripts/test_cell_model.mjs`, `node --experimental-vm-modules scripts/check_js.mjs`, `node scripts/check_syllabus.mjs`, `node scripts/check_plan.mjs`, `node scripts/check_reading.cjs`, `cargo test`
+- Words live in `content/<lab>.json` (`WORDS['math.12']` in code). After adding content with words in the code, run `node scripts/move_words.mjs && node scripts/words.mjs all` (needs `npm i --no-save acorn acorn-walk`).
 - Content: follow the gates in `docs/BUILD_PLAN.md`; ratings come only from `check_syllabus.mjs`.
 - Rust core in `crates/`, app in `apps/desktop/`, website in `site/`. `main` publishes to GitHub Pages.
 - This repository is public. No private GSS LMS details here.

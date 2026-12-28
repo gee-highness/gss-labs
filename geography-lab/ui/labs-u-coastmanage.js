@@ -1,25 +1,25 @@
 (function () {
   const M = window.GEO_MODEL;
-  geoLab('coastmanage', 'Coastal landforms and management', { eswatini: 'coasts: processes, landforms and management', caps: 'geomorphology: coastal processes and management' }, geoUnit('coastmanage', {
-    intro: 'Sand moves along a beach. A groyne traps it on one side and starves the other.',
+  geoLab('coastmanage', WORDS['geography.1334'], { eswatini: WORDS['geography.1335'], caps: WORDS['geography.1336'] }, geoUnit('coastmanage', {
+    intro: WORDS['geography.1337'],
     model: body => {
-      geoCalc(body, [['cm-w', 'Beach width before (m)', 40, 0, 1000], ['cm-g', 'Sand trapped, as width gained (m)', 10, 0, 1000]], (w, g) => { const r = M.groyne(w, g); return [`Side the sand comes from: ${r.updrift} m.`, `Other side: ${r.downdrift} m.`]; });
-      geoPick(body, 'cm-s', 'Stage of a headland', [['1 Crack', 'Waves attack joints in the headland.'], ['2 Cave', 'The crack widens into a cave.'], ['3 Arch', 'Caves break right through.'], ['4 Stack', 'The arch roof falls, leaving a pillar.'], ['5 Stump', 'The stack wears down to a stump.']], ([, t]) => window.GEO.h('p', { text: t }));
+      geoCalc(body, [['cm-w', WORDS['geography.1338'], 40, 0, 1000], ['cm-g', WORDS['geography.1339'], 10, 0, 1000]], (w, g) => { const r = M.groyne(w, g); return [`Side the sand comes from: ${r.updrift} m.`, `Other side: ${r.downdrift} m.`]; });
+      geoPick(body, 'cm-s', WORDS['geography.1340'], [['1 Crack', WORDS['geography.1341']], ['2 Cave', WORDS['geography.1342']], ['3 Arch', WORDS['geography.1343']], ['4 Stack', WORDS['geography.1344']], ['5 Stump', WORDS['geography.1345']]], ([, t]) => window.GEO.h('p', { text: t }));
     },
     cards: [
-      ['Waves', ['Constructive waves are low with a strong swash; they build beaches.', 'Destructive waves are tall with a strong backwash; they remove them.', 'Wave refraction bends waves to the shape of the coast, focusing energy on headlands.', 'Longshore drift moves sand along the shore.']],
-      ['Erosion and deposition', ['A wave-cut platform is left as a cliff retreats.', 'A spit is a finger of sand joined at one end. A sand bar crosses a bay.', 'Sand dunes form where wind piles dry sand and grasses trap it.']],
-      ['Coast types', ['A discordant coast has rock bands meeting the sea at an angle, making headlands and bays.', 'On a concordant coast the bands run along the shore.']],
-      ['Living coasts', ['A coral reef needs warm, clear, shallow sea. Mangrove trees grow in tropical tidal mud. Both break waves.']],
-      ['Management', ['Hard engineering: sea walls, groynes, rock armour. It works but is costly and can move the problem.', 'Soft engineering: beach nourishment, dune planting, managed retreat.']]
+      ['Waves', [WORDS['geography.1346'], WORDS['geography.1347'], WORDS['geography.1348'], WORDS['geography.1349']]],
+      [WORDS['geography.1350'], [WORDS['geography.1351'], WORDS['geography.1352'], WORDS['geography.1353']]],
+      [WORDS['geography.1354'], [WORDS['geography.1355'], WORDS['geography.1356']]],
+      [WORDS['geography.1357'], [WORDS['geography.1358']]],
+      ['Management', [WORDS['geography.1359'], WORDS['geography.1360']]]
     ],
-    source: 'Sand budget: what one stretch gains, another loses.',
-    check: [['A spit on a coast is', ['a ridge of sand joined at one end', 'a sea cave', 'a cliff', 'a coral']], ['Planting dunes is', ['soft engineering', 'hard engineering', 'mining', 'refraction']]],
-    lesson: { title: 'Coasts', both: 1, notes: ['Two wave types.', 'Cave, arch, stack, stump.', 'Hard and soft engineering.'], quiz: [['A strong backwash belongs to', 'destructive waves', ['constructive waves', 'tides only', 'dunes']], ['Waves bend towards', 'headlands', ['bays only', 'rivers', 'clouds']], ['Adding sand to a beach is', 'nourishment', ['a groyne', 'a sea wall', 'refraction']]] },
+    source: WORDS['geography.1361'],
+    check: [[WORDS['geography.1362'], [WORDS['geography.1363'], WORDS['geography.1364'], 'a cliff', 'a coral']], [WORDS['geography.1365'], [WORDS['geography.1366'], WORDS['geography.1367'], 'mining', 'refraction']]],
+    lesson: { title: 'Coasts', both: 1, notes: [WORDS['geography.1368'], WORDS['geography.1369'], WORDS['geography.1370']], quiz: [[WORDS['geography.1371'], WORDS['geography.1372'], [WORDS['geography.1373'], WORDS['geography.1374'], 'dunes']], [WORDS['geography.1375'], 'headlands', [WORDS['geography.1376'], 'rivers', 'clouds']], [WORDS['geography.1377'], 'nourishment', ['a groyne', WORDS['geography.1378'], 'refraction']]] },
     exams: [
-      ['x-cm1', 4, ['IG 2 Changing coastal environments'], 'Spit', 'Explain how a spit forms.', ['Longshore drift carries sand (1)', 'The coast changes direction (1)', 'Sand is deposited into open water (1)', 'Wind or waves may curve the end (1)']],
-      ['x-cm2', 3, ['IG 2 Changing coastal environments'], 'Engineering', 'Compare hard and soft engineering with one example each.', ['Hard: built structure such as a sea wall (1)', 'Soft: works with nature, such as dune planting (1)', 'A cost or benefit of one (1)']],
-      ['x-cm3', 3, ['IG 2 Changing coastal environments'], 'Reefs and mangroves', 'Give two benefits of mangroves or reefs and one threat.', ['Break waves and protect the shore (1)', 'Nursery for fish or tourism (1)', 'Clearing, pollution or warming sea (1)']]
+      ['x-cm1', 4, [WORDS['geography.1379']], 'Spit', WORDS['geography.1380'], [WORDS['geography.1381'], WORDS['geography.1382'], WORDS['geography.1383'], WORDS['geography.1384']]],
+      ['x-cm2', 3, [WORDS['geography.1379']], 'Engineering', WORDS['geography.1385'], [WORDS['geography.1386'], WORDS['geography.1387'], WORDS['geography.1388']]],
+      ['x-cm3', 3, [WORDS['geography.1379']], WORDS['geography.1389'], WORDS['geography.1390'], [WORDS['geography.1391'], WORDS['geography.1392'], WORDS['geography.1393']]]
     ]
   }));
 })();

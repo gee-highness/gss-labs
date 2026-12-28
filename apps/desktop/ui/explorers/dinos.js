@@ -1,12 +1,12 @@
 XLAB('dinos', 'Dinosaurs', '🦕', [
 ['R.dinosaurs', 'Dinosaurs', '🦕', [
-  ['1', 'Touch the dinosaur with a very long neck', 'Say the names slowly. Draw your own dinosaur.', '🦴', ['🦕 Long neck*', '🦖 Big teeth', '🐘 Elephant'], 'Some had long necks. Some walked on two legs with sharp teeth.'],
-  ['1', 'A dinosaur from here', 'Massospondylus lived in southern Africa. Its eggs with babies inside were found at Golden Gate in the Free State.', '🥚', ['🦕 Massospondylus*', '🐧 Penguin'], 'It was about as long as a minibus, and ate mostly plants.'],
-  ['1', 'How many big steps long?', 'Measure 4 metres on the floor. One child step is about half a metre.', '🦕 👣', [`👣 ${XM.steps(4, 0.5)} steps*`, '👣 2 steps'], '4 metres is about 8 child steps.'],
-  ['2', 'What did dinosaurs eat?', 'Flat teeth and sharp teeth give clues.', '🦷', ['🌿 Some ate plants*', '🍖 Some ate meat*', '🍕 Pizza'], 'Some ate plants, some ate animals.'],
-  ['2', 'How did baby dinosaurs start?', 'Compare with a bird\'s egg. Birds are living dinosaurs.', '🪺', ['🥚 In an egg*', '🌱 From a seed'], 'Dinosaurs laid eggs.'],
-  ['2', 'Did people ever meet these dinosaurs?', 'Make a long line with string: dinosaurs at one end, people at the other.', '🧒 🦕', ['🚫 No*', '✅ Yes'], 'They died out about 66 million years ago, long before people.'],
-  ['3', 'How do we know about them?', 'Press a shell or a hand into clay to make a print like a fossil.', '🔍', ['🦴 Fossils*', '📺 Cartoons'], 'Fossil bones, eggs and footprints are clues.'],
-  ['3', 'Dig up a dinosaur', 'Hide clean sticks in sand and dig them out gently with a brush.', '⛏️', ['>🟫 Rock and soil', '>🖌️ Brush gently', '>🦴 A bone!', '>🦴 More bones', '>🦕 Put it together'], 'Scientists work slowly and carefully.'],
+  ['1', WORDS['genome.7570'], WORDS['genome.7571'], '🦴', [WORDS['genome.7572'], WORDS['genome.7573'], '🐘 Elephant'], WORDS['genome.7574']],
+  ['1', WORDS['genome.7575'], WORDS['genome.7576'], '🥚', ['🦕 Massospondylus*', '🐧 Penguin'], WORDS['genome.7577']],
+  ['1', WORDS['genome.7578'], WORDS['genome.7579'], '🦕 👣', [`👣 ${XM.steps(4, 0.5)} steps*`, '👣 2 steps'], WORDS['genome.7580']],
+  ['2', WORDS['genome.7581'], WORDS['genome.7582'], '🦷', [WORDS['genome.7583'], WORDS['genome.7584'], '🍕 Pizza'], WORDS['genome.7585']],
+  ['2', WORDS['genome.7586'], WORDS['genome.7587'], '🪺', [WORDS['genome.7588'], WORDS['genome.7589']], WORDS['genome.7590']],
+  ['2', WORDS['genome.7591'], WORDS['genome.7592'], '🧒 🦕', ['🚫 No*', '✅ Yes'], WORDS['genome.7593']],
+  ['3', WORDS['genome.7594'], WORDS['genome.7595'], '🔍', ['🦴 Fossils*', '📺 Cartoons'], WORDS['genome.7596']],
+  ['3', WORDS['genome.7597'], WORDS['genome.7598'], '⛏️', [WORDS['genome.7599'], WORDS['genome.7600'], '>🦴 A bone!', WORDS['genome.7601'], WORDS['genome.7602']], WORDS['genome.7603']],
 ]],
 ]);

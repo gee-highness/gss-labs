@@ -1,8 +1,9 @@
 // Every exam question: marks add up, topics are real, ids differ; every calculated answer is worked out again here from the figures in the question.
 // Run: node scripts/test_answers.mjs [--topics]   --topics lists topics with fewer than three questions; --all-topics makes that a failure
+import { expand } from '../../scripts/words.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 const ui = new URL('../ui/', import.meta.url), win = {};
-const read = f => readFileSync(new URL(f, ui), 'utf8');
+const read = f => expand(readFileSync(new URL(f, ui), 'utf8'));
 const noop = () => ({}), labs = [];
 win.window = win; win.GEO = { svg: (tag, a, ...k) => ({ tag, a, k }), h: noop, $: noop, note: noop, field: noop, num: noop, out: noop }; win.GEO_CHECKPOINTS = {}; win.GEO_LABS = labs;
 win.geoLab = (id, title, syl, build) => labs.push({ id, title, build });

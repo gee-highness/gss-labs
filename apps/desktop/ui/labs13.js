@@ -8,166 +8,166 @@
   const rate = (t, q10) => q10 ** ((t - 37) / 10) / (1 + Math.exp((t - 45) / 2.5));
   M.enzyme = { rate };
   G.deepen('enzyme', body => G.parts(body, 'ez-part', [
-    ['Collisions and shape', box => {
-      box.append(p('An enzyme is a protein that works as a biological catalyst. A catalyst speeds up a reaction and is not used up.'));
-      const pic = h('div'); box.append(pic); G.steps(box, [['Moving', 'Enzyme and substrate molecules move about. Warmer molecules have more kinetic energy.'], ['Collision', 'They must collide. An effective collision brings the substrate into the active site.'], ['Fit', 'The active site has a complementary shape to the substrate. Together they form an enzyme-substrate complex.'], ['Product', 'The reaction happens and the products leave. The enzyme is free to work again.']], i => pic.replaceChildren(GLART('enzyme', { v: i })));
-      box.append(p('This is specificity: each enzyme acts on only one substrate, or a few very similar ones.'));
+    [WORDS['genome.5404'], box => {
+      box.append(p(WORDS['genome.5405']));
+      const pic = h('div'); box.append(pic); G.steps(box, [['Moving', WORDS['genome.5406']], ['Collision', WORDS['genome.5407']], ['Fit', WORDS['genome.5408']], ['Product', WORDS['genome.5409']]], i => pic.replaceChildren(GLART('enzyme', { v: i })));
+      box.append(p(WORDS['genome.5410']));
     }],
     ['Temperature', box => {
       box.append(field('ez-t', 'Temperature (°C)', 'number', 37, { min: 0, max: 80, step: 1 }));
-      const o = out(), pic = h('div'), cv = canvas('ez-cv', 700, 220, 'Model reaction rate against temperature');
+      const o = out(), pic = h('div'), cv = canvas('ez-cv', 700, 220, WORDS['genome.5411']);
       const run = () => { const t = num('ez-t'), r = rate(t, 2) / rate(37, 2), xs = Array.from({ length: 81 }, (_, i) => i);
-        o.replaceChildren(p(f(100 * r, 0) + '% of the rate at 37 °C. ' + (t < 30 ? 'Cold: slow movement and few collisions. The enzyme is not harmed.' : t <= 42 ? 'Warm: many effective collisions.' : 'Hot: the active site changes shape. The enzyme is denatured, and the substrate no longer fits.')));
+        o.replaceChildren(p(f(100 * r, 0) + WORDS['genome.5412'] + (t < 30 ? WORDS['genome.5413'] : t <= 42 ? WORDS['genome.5414'] : WORDS['genome.5415'])));
         pic.replaceChildren(GLART('enzyme', { v: t > 42 ? 'hot' : t < 30 ? 1 : 2 })); lineChart(cv, [{ name: 'rate (% of rate at 37 °C)', color: C.red, xs, ys: xs.map(x => 100 * rate(x, 2) / rate(37, 2)), width: 2 }], { ymin: 0, xmax: 80, xlabel: '°C' }); };
-      box.append(GLH.button('Run the reaction', run), o, pic, cv, note('A model of a human enzyme. Some enzymes work best at much higher temperatures.')); box._show = run; run();
+      box.append(GLH.button(WORDS['genome.5416'], run), o, pic, cv, note(WORDS['genome.5417'])); box._show = run; run();
     }],
-    ['Washing powder', box => {
-      box.append(p('A biological washing powder contains enzymes that digest stains. Proteases digest protein, lipases digest fat and amylases digest starch.'));
-      box.append(h('div', { class: 'row' }, field('ez-s', 'Stain', 'select', 'egg', { options: [['egg', 'Egg or blood'], ['oil', 'Grease'], ['pap', 'Porridge']] }), field('ez-w', 'Water temperature (°C)', 'number', 40, { min: 0, max: 100, step: 5 }), field('ez-b', 'Biological powder', 'check', true)));
+    [WORDS['genome.5418'], box => {
+      box.append(p(WORDS['genome.5419']));
+      box.append(h('div', { class: 'row' }, field('ez-s', 'Stain', 'select', 'egg', { options: [['egg', WORDS['genome.5420']], ['oil', 'Grease'], ['pap', 'Porridge']] }), field('ez-w', WORDS['genome.5421'], 'number', 40, { min: 0, max: 100, step: 5 }), field('ez-b', WORDS['genome.5422'], 'check', true)));
       const o = out(), run = () => { const t = num('ez-w'), en = { egg: 'protease', oil: 'lipase', pap: 'amylase' }[GLH.val('ez-s')];
-        o.replaceChildren(p(!GLH.val('ez-b') ? 'With no enzymes, the powder relies on detergent and heat alone.' : t >= 60 ? 'Too hot: the ' + en + ' is denatured and does not help.' : t < 25 ? 'The ' + en + ' works, but slowly in cold water.' : 'The ' + en + ' breaks the stain into small soluble pieces that wash away.')); };
-      box.append(GLH.button('Wash', run), o, note('For a fair test, use the same stain, amount of powder, water and time.')); run();
+        o.replaceChildren(p(!GLH.val('ez-b') ? WORDS['genome.5423'] : t >= 60 ? WORDS['genome.5424'] + en + WORDS['genome.5425'] : t < 25 ? 'The ' + en + WORDS['genome.5426'] : 'The ' + en + WORDS['genome.5427'])); };
+      box.append(GLH.button('Wash', run), o, note(WORDS['genome.5428'])); run();
     }],
-    ['Uses of enzymes and microbes', box => box.append(table(['Product', 'How it is made'], [['Fruit juice', 'pectinase breaks cell walls, giving more and clearer juice'], ['Lactose-free milk', 'lactase splits lactose'], ['Beer and bread (brewing and baking)', 'yeast respires without oxygen'], ['Mycoprotein', 'a fungus grown in a fermenter gives a protein food'], ['Penicillin', 'a mould grown in a fermenter']]),
-      p('A fermenter is a large tank. Temperature, pH, oxygen and food are controlled so the microbes grow well. Sterile conditions keep other microbes out.'))],
-  ], 'Enzymes at work'));
+    [WORDS['genome.5429'], box => box.append(table(['Product', WORDS['genome.5430']], [[WORDS['genome.5431'], WORDS['genome.5432']], [WORDS['genome.5433'], WORDS['genome.5434']], [WORDS['genome.5435'], WORDS['genome.5436']], ['Mycoprotein', WORDS['genome.5437']], ['Penicillin', WORDS['genome.5438']]]),
+      p(WORDS['genome.5439']))],
+  ], WORDS['genome.5440']));
   G.deepen('biotech', body => G.parts(body, 'bt-part', [
-    ['Cut and join DNA', box => G.steps(box, [['Cut', 'A restriction enzyme cuts out the wanted gene. It leaves short single-stranded ends called sticky ends.'], ['Open the plasmid', 'The same enzyme cuts a plasmid, a small ring of bacterial DNA. Its sticky ends match the gene’s.'], ['Join', 'DNA ligase joins them. This is recombinant DNA.'], ['Into bacteria', 'The plasmid is put into bacteria.'], ['Grow', 'The bacteria multiply in a fermenter and make the protein, such as human insulin.']])],
-    ['Changed crops', box => box.append(table(['Change', 'Why', 'Worry'], [['Insect-resistant crops (such as Bt maize and cotton)', 'the plant makes a protein that kills some insect pests, so less spraying', 'pests may become resistant'], ['Herbicide-resistant crops', 'weeds can be sprayed without killing the crop', 'resistant weeds, heavy spraying'], ['Golden rice: better nutrition', 'the grain makes beta-carotene, which the body turns into vitamin A', 'acceptance, cost, and rules for growing it']]))],
-  ], 'Genetic modification'));
+    [WORDS['genome.5441'], box => G.steps(box, [['Cut', WORDS['genome.5442']], [WORDS['genome.5443'], WORDS['genome.5444']], ['Join', WORDS['genome.5445']], [WORDS['genome.4350'], WORDS['genome.5446']], ['Grow', WORDS['genome.5447']]])],
+    [WORDS['genome.5448'], box => box.append(table(['Change', 'Why', 'Worry'], [[WORDS['genome.5449'], WORDS['genome.5450'], WORDS['genome.5451']], [WORDS['genome.5452'], WORDS['genome.5453'], WORDS['genome.5454']], [WORDS['genome.5455'], WORDS['genome.5456'], WORDS['genome.5457']]]))],
+  ], WORDS['genome.5458']));
 
   // chemdeep
   G.deepen('chemlife', body => G.parts(body, 'ch-part', [
-    ['Sugars and chains', box => G.choose(box, 'ch-s', 'Join', [['g', 'One glucose'], ['m', 'Glucose + glucose'], ['s', 'Glucose + fructose'], ['l', 'Glucose + galactose'], ['st', 'Very many glucose']], k => {
-      const d = { g: ['monosaccharide (single sugar)', 'glucose', 'none'], m: ['disaccharide (double sugar)', 'maltose', 'one water released'], s: ['disaccharide', 'sucrose', 'one water released'], l: ['disaccharide', 'lactose', 'one water released'], st: ['polysaccharide', 'starch (plants), glycogen (animals) or cellulose (cell walls)', 'one water for each join'] }[k];
+    [WORDS['genome.5459'], box => G.choose(box, 'ch-s', 'Join', [['g', WORDS['genome.5460']], ['m', WORDS['genome.5461']], ['s', WORDS['genome.5462']], ['l', WORDS['genome.5463']], ['st', WORDS['genome.5464']]], k => {
+      const d = { g: [WORDS['genome.5465'], 'glucose', 'none'], m: [WORDS['genome.5466'], 'maltose', WORDS['genome.5467']], s: ['disaccharide', 'sucrose', WORDS['genome.5467']], l: ['disaccharide', 'lactose', WORDS['genome.5467']], st: ['polysaccharide', WORDS['genome.5468'], WORDS['genome.5469']] }[k];
       return table(['Type', 'Name', 'Water'], [d]); })],
-    ['Fats and minerals', box => box.append(table(['Fat', 'Bonds', 'Usually', 'Examples'], [['Saturated', 'no double bonds between carbon atoms', 'solid at room temperature', 'butter, meat fat'], ['Unsaturated', 'one or more double bonds', 'liquid at room temperature', 'sunflower oil, fish oil']]),
-      h('h4', { text: 'Minerals' }), table(['Kind', 'Needed in', 'Examples'], [['Macro elements', 'larger amounts', 'calcium, phosphorus, magnesium, potassium, sodium'], ['Micro elements (trace elements)', 'very small amounts', 'iron, iodine, zinc, fluorine']]))],
-    ['Five food tests', box => {
-      const tube = GLART('tube', { label: 'A test tube that shows the colour of the test result' }), liq = tube.piece('liq').firstChild;
+    [WORDS['genome.5470'], box => box.append(table(['Fat', 'Bonds', 'Usually', 'Examples'], [['Saturated', WORDS['genome.5471'], WORDS['genome.5472'], WORDS['genome.5473']], ['Unsaturated', WORDS['genome.5474'], WORDS['genome.5475'], WORDS['genome.5476']]]),
+      h('h4', { text: 'Minerals' }), table(['Kind', WORDS['genome.5477'], 'Examples'], [[WORDS['genome.5478'], WORDS['genome.5479'], WORDS['genome.5480']], [WORDS['genome.5481'], WORDS['genome.5482'], WORDS['genome.5483']]]))],
+    [WORDS['genome.5484'], box => {
+      const tube = GLART('tube', { label: WORDS['genome.5485'] }), liq = tube.piece('liq').firstChild;
       box.append(tube);
-      box.append(h('div', { class: 'row' }, field('ch-t', 'Test', 'select', 'i', { options: [['i', 'Iodine (starch)'], ['b', 'Benedict’s (reducing sugar)'], ['u', 'Biuret (protein)'], ['e', 'Ethanol emulsion (fat)'], ['d', 'DCPIP (vitamin C)']] }), field('ch-y', 'The food contains it', 'check', true)));
+      box.append(h('div', { class: 'row' }, field('ch-t', 'Test', 'select', 'i', { options: [['i', WORDS['genome.5486']], ['b', WORDS['genome.5487']], ['u', WORDS['genome.5488']], ['e', WORDS['genome.5489']], ['d', WORDS['genome.5490']]] }), field('ch-y', WORDS['genome.5491'], 'check', true)));
       const o = out(), run = () => { const k = GLH.val('ch-t'), y = GLH.val('ch-y');
-        const d = { i: ['Add iodine solution. No heat.', 'blue-black', '#1f1b4d', 'orange-brown', '#c98a2b'], b: ['Add Benedict’s solution and heat.', 'green, orange or brick red', '#b4532a', 'stays blue', '#3f8fd2'], u: ['Add biuret solution. No heat.', 'purple', '#7d3c98', 'stays blue', '#3f8fd2'], e: ['Shake with ethanol, then pour into water.', 'milky white emulsion', '#f4f4f4', 'stays clear', '#dbeef7'], d: ['Add the food juice drop by drop to blue DCPIP.', 'DCPIP turns colourless', '#f7f3e3', 'stays blue', '#1f4fd2'] }[k];
+        const d = { i: [WORDS['genome.5492'], 'blue-black', '#1f1b4d', 'orange-brown', '#c98a2b'], b: [WORDS['genome.5493'], WORDS['genome.5494'], '#b4532a', WORDS['genome.5495'], '#3f8fd2'], u: [WORDS['genome.5496'], 'purple', '#7d3c98', WORDS['genome.5495'], '#3f8fd2'], e: [WORDS['genome.5497'], WORDS['genome.2922'], '#f4f4f4', WORDS['genome.4922'], '#dbeef7'], d: [WORDS['genome.5498'], WORDS['genome.5499'], '#f7f3e3', WORDS['genome.5495'], '#1f4fd2'] }[k];
         liq.setAttribute('fill', y ? d[2] : d[4]); o.replaceChildren(p(d[0]), p('Result: ' + (y ? d[1] : d[3]) + '.')); };
       box.querySelectorAll('select,input').forEach(e => e.onchange = run); box.append(o); run();
-      box.append(p('Sucrose gives no colour change with Benedict’s solution. Wear eye protection and heat in a water bath.'));
+      box.append(p(WORDS['genome.5500']));
     }],
-  ], 'Food chemistry'));
+  ], WORDS['genome.5501']));
 
   // celldeep
   const magnification = (imageMm, realMm) => imageMm / realMm;
   M.cell = { magnification };
   G.deepen('cellbasics', body => G.parts(body, 'ce-part', [
-    ['Under two microscopes', box => {
+    [WORDS['genome.5502'], box => {
       const look = c => pic.replaceChildren(GLART(c || GLH.val('ce-a'), { v: box.querySelector('#ce-m') ? GLH.val('ce-m') : 'light' }));
-      const pic = h('div'); box.append(pic); G.choose(box, 'ce-a', 'Cell', [['animalcell', 'Animal cell'], ['plantcell', 'Plant cell']], k => { look(k); return ''; });
-      G.choose(box, 'ce-m', 'Microscope', [['light', 'Light microscope'], ['em', 'Electron microscope']], k => { look();
-        return p(k === 'light' ? 'Uses light and magnifies up to about 1500 times. It shows the nucleus, vacuole and chloroplasts. Living cells can be seen.' : 'Uses a beam of electrons and magnifies hundreds of thousands of times. Shows ribosomes and membranes. The specimen must be dead.'); });
-      box.append(table(['Organelle', 'Job'], [['Nucleus', 'holds DNA'], ['Nucleolus', 'makes ribosomes'], ['Mitochondria', 'aerobic respiration, in plant and animal cells'], ['Endoplasmic reticulum', 'membranes that move substances; rough ER carries ribosomes'], ['Ribosomes', 'make proteins'], ['Golgi body', 'packages and sends proteins'], ['Lysosome', 'digests worn-out parts'], ['Plastids', 'in plants: chloroplasts, chromoplasts (colour), leucoplasts (stores)'], ['Vacuole', 'large in plants, holds cell sap'], ['Centrioles', 'in animal cells; help in cell division']]),
-        note('Drawings are not to scale.'));
+      const pic = h('div'); box.append(pic); G.choose(box, 'ce-a', 'Cell', [['animalcell', WORDS['genome.5503']], ['plantcell', WORDS['genome.5504']]], k => { look(k); return ''; });
+      G.choose(box, 'ce-m', 'Microscope', [['light', WORDS['genome.5505']], ['em', WORDS['genome.5506']]], k => { look();
+        return p(k === 'light' ? WORDS['genome.5507'] : WORDS['genome.5508']); });
+      box.append(table(['Organelle', 'Job'], [['Nucleus', WORDS['genome.5509']], ['Nucleolus', WORDS['genome.5510']], ['Mitochondria', WORDS['genome.5511']], [WORDS['genome.5512'], WORDS['genome.5513']], ['Ribosomes', WORDS['genome.138']], [WORDS['genome.5514'], WORDS['genome.5515']], ['Lysosome', WORDS['genome.5516']], ['Plastids', WORDS['genome.5517']], ['Vacuole', WORDS['genome.5518']], ['Centrioles', WORDS['genome.5519']]]),
+        note(WORDS['genome.5520']));
     }],
     ['Magnification', box => {
-      box.append(p('Magnification = image size ÷ real size. Use the same unit for both.'), h('div', { class: 'row' }, field('ce-i', 'Image size (mm)', 'number', 40, { min: 1, max: 500, step: 1 }), field('ce-r', 'Real size (mm)', 'number', 0.05, { min: 0.001, max: 100, step: 0.001 })));
-      const o = out(), run = () => o.replaceChildren(p('Magnification: ' + f(magnification(num('ce-i'), num('ce-r')), 1) + ' times.')); box.append(GLH.button('Work it out', run), o); run();
+      box.append(p(WORDS['genome.5521']), h('div', { class: 'row' }, field('ce-i', WORDS['genome.5522'], 'number', 40, { min: 1, max: 500, step: 1 }), field('ce-r', WORDS['genome.5523'], 'number', 0.05, { min: 0.001, max: 100, step: 0.001 })));
+      const o = out(), run = () => o.replaceChildren(p('Magnification: ' + f(magnification(num('ce-i'), num('ce-r')), 1) + ' times.')); box.append(GLH.button(WORDS['genome.4688'], run), o); run();
     }],
-    ['History and cell theory', box => box.append(table(['When', 'What happened'], [['1665', 'Robert Hooke saw boxes in cork and called them cells'], ['1670s', 'Antonie van Leeuwenhoek saw living microbes with his own lenses'], ['1838–1839', 'Matthias Schleiden and Theodor Schwann: plants and animals are made of cells'], ['1855', 'Rudolf Virchow: cells come from other cells'], ['1930s', 'the first electron microscopes']]), p('Cell theory says all living things are made of cells. The cell is the basic unit of life. New cells come from existing cells.'))],
-    ['Special cells and stem cells', box => box.append(table(['Cell', 'Suited to its job'], [['Liver cell', 'many mitochondria and much endoplasmic reticulum; stores glycogen'], ['Goblet cell', 'makes and releases mucus; many Golgi bodies'], ['Red blood cell', 'no nucleus, full of haemoglobin'], ['Root hair cell', 'long hair gives a large surface']]),
-      p('Stem cells are cells that can divide many times and can become other kinds of cell. They are found in embryos, in cord blood and, in smaller numbers, in adult bone marrow. Bone marrow transplants use them. Using embryo stem cells raises ethical questions.'))],
-  ], 'Inside the cell'));
+    [WORDS['genome.5524'], box => box.append(table(['When', WORDS['genome.5525']], [['1665', WORDS['genome.5526']], ['1670s', WORDS['genome.5527']], ['1838–1839', WORDS['genome.5528']], ['1855', WORDS['genome.5529']], ['1930s', WORDS['genome.5530']]]), p(WORDS['genome.5531']))],
+    [WORDS['genome.5532'], box => box.append(table(['Cell', WORDS['genome.5533']], [[WORDS['genome.5534'], WORDS['genome.5535']], [WORDS['genome.2979'], WORDS['genome.5536']], [WORDS['genome.5537'], WORDS['genome.5538']], [WORDS['genome.5539'], WORDS['genome.5540']]]),
+      p(WORDS['genome.5541']))],
+  ], WORDS['genome.2932']));
   G.deepen('mitosis', body => G.parts(body, 'mi-part', [
-    ['Words of division', box => box.append(table(['Word', 'Meaning'], [['Chromatid', 'one of the two identical copies of a chromosome'], ['Centromere', 'where two chromatids are joined'], ['Mitosis', 'division of the nucleus'], ['Cytokinesis', 'division of the cytoplasm into two cells']]), p('When chromatids are pulled apart, each is called a chromosome. In animals the cell pinches in. In plants a new cell wall forms.'))],
-    ['Cancer treatments', box => box.append(p('Cancer is cell division out of control, which forms a tumour. Treatments aim to remove or kill the dividing cells.'), table(['Treatment', 'What it does', 'Side effects'], [['Surgery', 'cuts out the tumour', 'pain, healing time'], ['Radiotherapy', 'radiation damages the DNA of cancer cells', 'tiredness, sore skin'], ['Chemotherapy', 'medicines kill fast-dividing cells', 'hair loss, sickness, infections']]))],
-  ], 'Division in more detail'));
+    [WORDS['genome.5542'], box => box.append(table(['Word', 'Meaning'], [['Chromatid', WORDS['genome.5543']], ['Centromere', WORDS['genome.5544']], ['Mitosis', WORDS['genome.5545']], ['Cytokinesis', WORDS['genome.5546']]]), p(WORDS['genome.5547']))],
+    [WORDS['genome.5548'], box => box.append(p(WORDS['genome.5549']), table(['Treatment', WORDS['genome.4558'], WORDS['genome.5550']], [['Surgery', WORDS['genome.5551'], WORDS['genome.5552']], ['Radiotherapy', WORDS['genome.5553'], WORDS['genome.5554']], ['Chemotherapy', WORDS['genome.5555'], WORDS['genome.5556']]]))],
+  ], WORDS['genome.5557']));
 
   // movementdeep
   const netMove = (left, right) => left - right;
   M.osmosis = { netMove };
   G.deepen('osmosis', body => G.parts(body, 'mv-part', [
-    ['Particles and heat', box => {
-      box.append(h('div', { class: 'row' }, field('mv-l', 'Particles on the left', 'number', 20, { min: 0, max: 40, step: 1 }), field('mv-r', 'Particles on the right', 'number', 5, { min: 0, max: 40, step: 1 }), field('mv-t', 'Temperature (°C)', 'number', 20, { min: 0, max: 60, step: 5 })));
+    [WORDS['genome.5558'], box => {
+      box.append(h('div', { class: 'row' }, field('mv-l', WORDS['genome.5559'], 'number', 20, { min: 0, max: 40, step: 1 }), field('mv-r', WORDS['genome.5560'], 'number', 5, { min: 0, max: 40, step: 1 }), field('mv-t', 'Temperature (°C)', 'number', 20, { min: 0, max: 60, step: 5 })));
       const pic = h('div'), o = out(); box.append(pic);
       const run = () => { const l = num('mv-l'), r = num('mv-r'), t = num('mv-t');
         pic.replaceChildren(GLART('bilayer', { l, r }));
-        const n = netMove(l, r); o.replaceChildren(p((n === 0 ? 'No net movement. Particles still move both ways in equal numbers.' : 'Net diffusion to the ' + (n > 0 ? 'right' : 'left') + ', from higher to lower concentration.')), p('At ' + t + ' °C diffusion is ' + (t > 30 ? 'faster: particles have more kinetic energy.' : t < 10 ? 'slower: particles have less kinetic energy.' : 'at an ordinary speed.'))); };
-      box.append(GLH.button('Check the movement', run), o, p('Diffusion needs no energy from respiration.')); run();
+        const n = netMove(l, r); o.replaceChildren(p((n === 0 ? WORDS['genome.5561'] : WORDS['genome.5562'] + (n > 0 ? 'right' : 'left') + WORDS['genome.5563'])), p('At ' + t + WORDS['genome.5564'] + (t > 30 ? WORDS['genome.5565'] : t < 10 ? WORDS['genome.5566'] : WORDS['genome.5567']))); };
+      box.append(GLH.button(WORDS['genome.5568'], run), o, p(WORDS['genome.5569'])); run();
     }],
-    ['Dialysis tubing', box => box.append(p('Dialysis tubing is a partially permeable membrane. It has tiny holes.'), G.list(['Fill a bag of tubing with starch and glucose solution. Put it in water with iodine.', 'Glucose molecules are small: they pass out into the water.', 'Iodine is small: it passes in, and the starch inside turns blue-black.', 'Starch molecules are too big to pass out.', 'With sugar solution inside and water outside, water moves in by osmosis. The bag swells.'], 'ol'))],
-    ['Carrier proteins', box => {
-      box.append(p('Active transport moves particles from low to high concentration. A carrier protein in the membrane does it, using energy from respiration.'));
-      G.steps(box, [['Join', 'A particle outside joins a carrier protein with a matching shape.'], ['Change shape', 'Energy from respiration changes the shape of the carrier.'], ['Release', 'The particle is let go on the other side, where there is already more of it.']]);
-      box.append(p('Root hair cells take in mineral ions this way. The gut takes in glucose this way.'));
+    [WORDS['genome.5570'], box => box.append(p(WORDS['genome.5571']), G.list([WORDS['genome.5572'], WORDS['genome.5573'], WORDS['genome.5574'], WORDS['genome.5575'], WORDS['genome.5576']], 'ol'))],
+    [WORDS['genome.5577'], box => {
+      box.append(p(WORDS['genome.5578']));
+      G.steps(box, [['Join', WORDS['genome.5579']], [WORDS['genome.5580'], WORDS['genome.5581']], ['Release', WORDS['genome.5582']]]);
+      box.append(p(WORDS['genome.5583']));
     }],
-  ], 'Movement in more detail'));
+  ], WORDS['genome.5584']));
 
   // photodeep: light 0 to 10. Gas balance = photosynthesis (rises with light, levels off) minus respiration.
   const gas = light => 3 * light / (light + 2) - 1;
   M.photosynthesis = { gas };
   G.deepen('photosynthesis', body => G.parts(body, 'ph-part', [
-    ['Pondweed in an indicator', box => {
-      const tube = GLART('tube', { weed: true, label: 'A tube of hydrogencarbonate indicator with pondweed' }), liq = tube.piece('liq').firstChild;
-      box.append(tube, field('phd-l', 'Light (0 dark to 10 bright)', 'number', 10, { min: 0, max: 10, step: 1 }));
+    [WORDS['genome.5585'], box => {
+      const tube = GLART('tube', { weed: true, label: WORDS['genome.5586'] }), liq = tube.piece('liq').firstChild;
+      box.append(tube, field('phd-l', WORDS['genome.5587'], 'number', 10, { min: 0, max: 10, step: 1 }));
       const o = out(), run = () => { const l = num('phd-l'), g = gas(l); liq.setAttribute('fill', g > 0.3 ? '#d7bde2' : g < -0.3 ? '#f9e79f' : '#f5b7b1');
-        o.replaceChildren(p(g > 0.3 ? 'Purple: photosynthesis takes in more carbon dioxide than respiration gives out.' : g < -0.3 ? 'Yellow: respiration gives out more carbon dioxide than photosynthesis takes in.' : 'Red: the two are in balance.'), p('The plant respires all the time, in light and in dark.')); };
-      box.append(GLH.button('Check the tube', run), o, note('Start with red indicator. A model: real tubes take time to change.')); run();
+        o.replaceChildren(p(g > 0.3 ? WORDS['genome.5588'] : g < -0.3 ? WORDS['genome.5589'] : WORDS['genome.5590']), p(WORDS['genome.5591'])); };
+      box.append(GLH.button(WORDS['genome.5592'], run), o, note(WORDS['genome.5593'])); run();
     }],
-    ['Two stages', box => box.append(GLART('leaf'), table(['Stage', 'Where', 'What happens'], [['Light phase (light-dependent)', 'membranes (grana) of the chloroplast', 'light energy splits water, oxygen is given off, ATP and hydrogen carriers are made'], ['Dark phase (light-independent)', 'stroma of the chloroplast', 'carbon dioxide is built into glucose using that ATP and hydrogen']]), p('The dark phase does not need darkness. It just does not use light directly.'), p('Some of the sugar is used to make nectar, which attracts pollinators.'))],
-    ['Testing a leaf for starch', box => G.steps(box, [['Destarch', 'Keep the plant in the dark for two days so its starch is used up.'], ['Light', 'Put it in light for several hours.'], ['Boil', 'Boil a leaf in water to stop reactions.'], ['Remove green', 'Warm the leaf in ethanol in a water bath, with no flame near.'], ['Rinse and test', 'Rinse in warm water and add iodine. Blue-black shows starch.']])],
+    [WORDS['genome.5594'], box => box.append(GLART('leaf'), table(['Stage', 'Where', WORDS['genome.4886']], [[WORDS['genome.5595'], WORDS['genome.5596'], WORDS['genome.5597']], [WORDS['genome.5598'], WORDS['genome.5599'], WORDS['genome.5600']]]), p(WORDS['genome.5601']), p(WORDS['genome.5602']))],
+    [WORDS['genome.5603'], box => G.steps(box, [['Destarch', WORDS['genome.5604']], ['Light', WORDS['genome.5605']], ['Boil', WORDS['genome.5606']], [WORDS['genome.5607'], WORDS['genome.5608']], [WORDS['genome.5609'], WORDS['genome.5610']]])],
   ], 'Experiments'));
 
   // plantdeep: potometer volume = pi x radius squared x distance
   const water = (boreMm, distMm) => Math.PI * (boreMm / 2) ** 2 * distMm;
   M.transpiration = { water };
   G.deepen('transpiration', body => G.parts(body, 'pl-part', [
-    ['Pulling water up', box => {
-      G.steps(box, [['Evaporation', 'Water evaporates from the walls of mesophyll cells and diffuses out through the stomata.'], ['Transpiration pull', 'Leaf cells draw water from the xylem to replace it. This pulls on the water below.'], ['Cohesion', 'Water molecules stick to each other (cohesion), so the column does not break. They also stick to the xylem walls.'], ['Roots', 'The pull draws water across the root cortex into the xylem. Root hairs take in more from the soil by osmosis.']]);
-      box.append(table(['Force', 'Size of effect'], [['Transpiration pull', 'does most of the lifting'], ['Root pressure', 'small: the root pushes water up a little'], ['Capillarity', 'small: water creeps up narrow tubes']]), p('Xylem walls are strengthened with lignin, so the tubes do not collapse.'), p('Guttation is drops of liquid water pushed out at leaf edges, often on cool humid mornings. Transpiration loses water vapour.'));
+    [WORDS['genome.5611'], box => {
+      G.steps(box, [['Evaporation', WORDS['genome.5612']], [WORDS['genome.5613'], WORDS['genome.5614']], ['Cohesion', WORDS['genome.5615']], ['Roots', WORDS['genome.5616']]]);
+      box.append(table(['Force', WORDS['genome.5617']], [[WORDS['genome.5613'], WORDS['genome.5618']], [WORDS['genome.5619'], WORDS['genome.5620']], ['Capillarity', WORDS['genome.5621']]]), p(WORDS['genome.5622']), p(WORDS['genome.5623']));
     }],
     ['Potometer', box => {
-      box.append(GLART('potometer'), p('A potometer measures how fast a shoot takes up water, from the movement of an air bubble.'), h('div', { class: 'row' }, field('pl-b', 'Width inside the tube (mm)', 'number', 1, { min: 0.2, max: 5, step: 0.1 }), field('pl-d', 'Distance the bubble moved (mm)', 'number', 50, { min: 0, max: 500, step: 1 }), field('pl-m', 'Minutes', 'number', 5, { min: 1, max: 60, step: 1 })));
-      const o = out(), run = () => { const v = water(num('pl-b'), num('pl-d')); o.replaceChildren(p('Water taken up: ' + f(v, 1) + ' mm³, or ' + f(v / num('pl-m'), 1) + ' mm³ a minute. Volume = π × radius² × distance.')); };
-      box.append(GLH.button('Work it out', run), o, note('Uptake is close to the water lost, but not the same: some is kept by the plant.')); run();
+      box.append(GLART('potometer'), p(WORDS['genome.5624']), h('div', { class: 'row' }, field('pl-b', WORDS['genome.5625'], 'number', 1, { min: 0.2, max: 5, step: 0.1 }), field('pl-d', WORDS['genome.5626'], 'number', 50, { min: 0, max: 500, step: 1 }), field('pl-m', 'Minutes', 'number', 5, { min: 1, max: 60, step: 1 })));
+      const o = out(), run = () => { const v = water(num('pl-b'), num('pl-d')); o.replaceChildren(p(WORDS['genome.5627'] + f(v, 1) + WORDS['genome.5628'] + f(v / num('pl-m'), 1) + WORDS['genome.5629'])); };
+      box.append(GLH.button(WORDS['genome.4688'], run), o, note(WORDS['genome.5630'])); run();
     }],
-    ['Source to sink', box => G.choose(box, 'pl-s', 'Season', [['sum', 'Summer'], ['spr', 'Spring']], k => [p(k === 'sum' ? 'Leaves are the source: they make sugar. Sugar travels in the phloem to the sinks, such as roots, fruits and growing tips.' : 'Stores in roots or stems are now the source. Sugar travels up in the phloem to the buds and young leaves, which are the sinks.'), p('This movement is translocation. A systemic pesticide is taken into the plant and carried in its tubes, so insects that feed on it are poisoned.')])],
-    ['Wood and support', box => box.append(GLART('trunk'), p('Secondary thickening is growth in width. A layer of dividing cells, the cambium, adds new xylem inside and new phloem outside.'), p('Wide pale wood grows in a wet season and narrow dark wood in a dry one. Each pair is one annual ring, so rings tell the age and the good and bad years.'), p('Young stems are held up mainly by turgid cells. Woody stems are held up by lignified xylem.'))],
-  ], 'Transport and support'));
+    [WORDS['genome.5631'], box => G.choose(box, 'pl-s', 'Season', [['sum', 'Summer'], ['spr', 'Spring']], k => [p(k === 'sum' ? WORDS['genome.5632'] : WORDS['genome.5633']), p(WORDS['genome.5634'])])],
+    [WORDS['genome.5635'], box => box.append(GLART('trunk'), p(WORDS['genome.5636']), p(WORDS['genome.5637']), p(WORDS['genome.5638']))],
+  ], WORDS['genome.5639']));
   G.deepen('tissues', body => G.parts(body, 'ti-part', [
-    ['Plant and animal tissues', box => box.append(GLART('leaf'), p('This slice of a leaf shows several tissues working together.'), table(['Plant tissue', 'Job'], [['Parenchyma', 'thin-walled cells for storage and filling'], ['Collenchyma', 'living support with thicker corners'], ['Sclerenchyma', 'dead, thick walls for strength'], ['Meristem', 'cells that divide, at tips and in the cambium']]), table(['Animal tissue', 'Job'], [['Epithelium', 'covers and lines'], ['Connective', 'joins and supports; blood, bone, cartilage'], ['Muscle', 'contracts'], ['Nerve', 'carries impulses']]))],
-    ['Tissues in use', box => box.append(table(['Use', 'What happens', 'Points to discuss'], [['Stem cell research', 'cells that can become many tissues are studied to repair damage', 'use of embryos; most treatments are still research'], ['IVF', 'egg and sperm join in a laboratory', 'cost, extra embryos'], ['Blood transfusion', 'blood or blood parts from a donor are given', 'blood must match and be tested for infections'], ['Traditional healers', 'many people use plant and animal materials with their knowledge', 'respect this knowledge; safety and doses need testing, and some species are over-collected']]), note('For learning only. No claim is made that any remedy cures.'))],
-  ], 'More on tissues'));
+    [WORDS['genome.1699'], box => box.append(GLART('leaf'), p(WORDS['genome.5640']), table([WORDS['genome.5641'], 'Job'], [['Parenchyma', WORDS['genome.5642']], ['Collenchyma', WORDS['genome.5643']], ['Sclerenchyma', WORDS['genome.5644']], ['Meristem', WORDS['genome.5645']]]), table([WORDS['genome.5646'], 'Job'], [['Epithelium', WORDS['genome.5647']], ['Connective', WORDS['genome.5648']], ['Muscle', 'contracts'], ['Nerve', WORDS['genome.5649']]]))],
+    [WORDS['genome.5650'], box => box.append(table(['Use', WORDS['genome.4886'], WORDS['genome.5651']], [[WORDS['genome.5652'], WORDS['genome.5653'], WORDS['genome.5654']], ['IVF', WORDS['genome.5655'], WORDS['genome.5656']], [WORDS['genome.5657'], WORDS['genome.5658'], WORDS['genome.5659']], [WORDS['genome.5660'], WORDS['genome.5661'], WORDS['genome.5662']]]), note(WORDS['genome.5663']))],
+  ], WORDS['genome.5664']));
 
   // flowers
   G.deepen('plantrepro', body => G.parts(body, 'fl-part', [
-    ['Take a flower apart', box => {
+    [WORDS['genome.5665'], box => {
       const d = GLART('flower'); box.append(d);
-      G.choose(box, 'fl-p', 'Part', [['pet', 'Petals'], ['sep', 'Sepals'], ['sta', 'Stamens'], ['car', 'Carpel'], ['ovu', 'Ovule']], k => { d.focus({ sta: ['sta', 'ant'], car: ['sti', 'sty', 'ova'] }[k] || [k]); return p({ pet: 'Petals attract pollinators with colour, scent and nectar.', sep: 'Sepals protect the flower bud.', sta: 'Stamens are the male parts. The anther makes pollen; the filament holds it up.', car: 'The carpel is the female part: stigma catches pollen, the style joins it to the ovary.', ovu: 'The ovule holds the female gamete. After fertilisation it becomes a seed, and the ovary becomes the fruit.' }[k]); });
+      G.choose(box, 'fl-p', 'Part', [['pet', 'Petals'], ['sep', 'Sepals'], ['sta', 'Stamens'], ['car', 'Carpel'], ['ovu', 'Ovule']], k => { d.focus({ sta: ['sta', 'ant'], car: ['sti', 'sty', 'ova'] }[k] || [k]); return p({ pet: WORDS['genome.5666'], sep: WORDS['genome.5667'], sta: WORDS['genome.5668'], car: WORDS['genome.5669'], ovu: WORDS['genome.5670'] }[k]); });
     }],
     ['Pollination', box => {
-      box.append(table(['', 'Wind-pollinated', 'Insect-pollinated', 'Bird-pollinated'], [['Petals', 'small, dull or none', 'large, coloured, scented', 'strong tubes, often red or orange'], ['Pollen', 'much, light, smooth', 'less, sticky or spiky', 'sticky'], ['Stigma', 'feathery, hangs out', 'inside, sticky', 'inside, firm'], ['Nectar', 'none', 'yes', 'a lot'], ['Example', 'maize, grasses', 'sunflower', 'aloe, protea (sunbirds)']]),
-        p('A grass flower hangs its anthers outside and has no bright petals, so the wind can carry its pollen.'));
-      G.choose(box, 'fl-s', 'Pollen moves', [['same', 'on the same flower'], ['plant', 'to another flower on the same plant'], ['other', 'to a flower on another plant of the species']], k => p(k === 'other' ? 'Cross-pollination. It mixes genes, giving more variation.' : 'Self-pollination. It works with one plant, but gives less variation.'));
+      box.append(table(['', 'Wind-pollinated', 'Insect-pollinated', 'Bird-pollinated'], [['Petals', WORDS['genome.5671'], WORDS['genome.5672'], WORDS['genome.5673']], ['Pollen', WORDS['genome.5674'], WORDS['genome.5675'], 'sticky'], ['Stigma', WORDS['genome.5676'], WORDS['genome.5677'], WORDS['genome.5678']], ['Nectar', 'none', 'yes', 'a lot'], ['Example', WORDS['genome.5679'], 'sunflower', WORDS['genome.5680']]]),
+        p(WORDS['genome.5681']));
+      G.choose(box, 'fl-s', WORDS['genome.5682'], [['same', WORDS['genome.5683']], ['plant', WORDS['genome.5684']], ['other', WORDS['genome.5685']]], k => p(k === 'other' ? WORDS['genome.5686'] : WORDS['genome.5687']));
     }],
-    ['From pollen to seed', box => {
-      G.steps(box, [['Pollination', 'Pollen lands on the stigma.'], ['Pollen tube', 'A tube grows down the style to the ovule.'], ['Fertilisation', 'The male nucleus travels down the tube and joins the female nucleus.'], ['Seed and fruit', 'The ovule becomes the seed and the ovary becomes the fruit.']]);
-      box.append(GLART('seed'), table(['Seed part', 'Job'], [['Testa (seed coat)', 'protects'], ['Radicle', 'becomes the root'], ['Plumule', 'becomes the shoot'], ['Cotyledons', 'food store'], ['Endosperm', 'a food store in seeds such as maize']]));
+    [WORDS['genome.5688'], box => {
+      G.steps(box, [['Pollination', WORDS['genome.5689']], [WORDS['genome.5690'], WORDS['genome.5691']], ['Fertilisation', WORDS['genome.5692']], [WORDS['genome.5693'], WORDS['genome.5694']]]);
+      box.append(GLART('seed'), table([WORDS['genome.5695'], 'Job'], [[WORDS['genome.5696'], 'protects'], ['Radicle', WORDS['genome.5697']], ['Plumule', WORDS['genome.5698']], ['Cotyledons', WORDS['genome.657']], ['Endosperm', WORDS['genome.5699']]]));
     }],
-    ['Plant groups', box => box.append(table(['Group', 'Leaves and roots', 'Makes', 'Examples'], [['Bryophytes (mosses)', 'no true leaves or roots', 'spores', 'moss'], ['Pteridophytes (ferns)', 'true leaves and roots', 'spores', 'ferns'], ['Gymnosperms', 'true leaves and roots', 'seeds in cones, not in fruit', 'pine, cycad, yellowwood'], ['Angiosperms (flowering plants)', 'true leaves and roots', 'flowers, and seeds inside fruit', 'maize, protea']]),
-      p('An endemic species lives in only one area and nowhere else. Many fynbos plants are endemic to South Africa.'))],
-  ], 'Flowers, seeds and groups'));
+    [WORDS['genome.1844'], box => box.append(table(['Group', WORDS['genome.5700'], 'Makes', 'Examples'], [[WORDS['genome.5701'], WORDS['genome.5702'], 'spores', 'moss'], [WORDS['genome.5703'], WORDS['genome.5704'], 'spores', 'ferns'], ['Gymnosperms', WORDS['genome.5704'], WORDS['genome.5705'], WORDS['genome.5706']], [WORDS['genome.5707'], WORDS['genome.5704'], WORDS['genome.5708'], WORDS['genome.5709']]]),
+      p(WORDS['genome.5710']))],
+  ], WORDS['genome.5711']));
 
   // tropismdeep
   G.deepen('tropism', body => G.parts(body, 'tr-part', [
     ['Klinostat', box => {
       const pic = h('div');
       box.append(pic);
-      G.choose(box, 'tr-k', 'The klinostat is', [['off', 'switched off'], ['on', 'slowly turning']], k => { pic.replaceChildren(GLART('seedling', { v: k }));
-        return p(k === 'off' ? 'Gravity acts from one side all the time. Auxin gathers on the lower side. The shoot bends up and the root bends down.' : 'Each side is down for the same time, so auxin stays even. Root and shoot grow straight. A klinostat removes the one-sided effect of gravity.'); });
-      box.append(p('This response to gravity is gravitropism, which CAPS calls geotropism.'));
+      G.choose(box, 'tr-k', WORDS['genome.5712'], [['off', WORDS['genome.1464']], ['on', WORDS['genome.5713']]], k => { pic.replaceChildren(GLART('seedling', { v: k }));
+        return p(k === 'off' ? WORDS['genome.5714'] : WORDS['genome.5715']); });
+      box.append(p(WORDS['genome.5716']));
     }],
-    ['Auxin and the tip', box => G.choose(box, 'tr-t', 'Treatment of the shoot tip', [['whole', 'Whole tip, light from one side'], ['cut', 'Tip cut off'], ['cap', 'Tip covered with foil'], ['bud', 'Top bud of a plant pinched off']], k => p({
-      whole: 'Auxin from the tip moves to the shaded side. Cells there grow longer, so the shoot bends to the light.', cut: 'No tip, so no auxin from it. The shoot grows very little and does not bend.', cap: 'The tip cannot sense the light, so the shoot grows straight.',
-      bud: 'The top bud makes auxin that holds back the side buds: apical dominance. Without it, side branches grow and the plant gets bushy.' }[k]))],
-    ['Hormones in farming', box => box.append(table(['Use', 'How'], [['Weed killer (weed control)', 'a synthetic auxin makes broad-leaved weeds grow out of control and die, while grass crops such as maize are less affected'], ['Rooting powder', 'auxin helps cuttings grow roots'], ['Ripening fruit', 'ethene gas ripens bananas and tomatoes after transport'], ['Seedless fruit', 'hormones make fruit grow without fertilisation']]), p('Using hormones in food production saves waste and money. Some people worry about their effect on health and wildlife, so their use is controlled by law.'))],
-    ['Defences', box => box.append(table(['Defence', 'Example'], [['Thorns and spines', 'acacia thorns, aloe spines stop animals eating them'], ['Chemicals', 'bitter or poisonous substances such as tannins'], ['Hairs and waxy layers', 'make it hard for insects to feed']]))],
-  ], 'Plant responses'));
+    [WORDS['genome.5717'], box => G.choose(box, 'tr-t', WORDS['genome.5718'], [['whole', WORDS['genome.5719']], ['cut', WORDS['genome.5720']], ['cap', WORDS['genome.5721']], ['bud', WORDS['genome.5722']]], k => p({
+      whole: WORDS['genome.5723'], cut: WORDS['genome.5724'], cap: WORDS['genome.5725'],
+      bud: WORDS['genome.5726'] }[k]))],
+    [WORDS['genome.5727'], box => box.append(table(['Use', 'How'], [[WORDS['genome.5728'], WORDS['genome.5729']], [WORDS['genome.5730'], WORDS['genome.5731']], [WORDS['genome.5732'], WORDS['genome.5733']], [WORDS['genome.5734'], WORDS['genome.5735']]]), p(WORDS['genome.5736']))],
+    ['Defences', box => box.append(table(['Defence', 'Example'], [[WORDS['genome.5737'], WORDS['genome.5738']], ['Chemicals', WORDS['genome.5739']], [WORDS['genome.5740'], WORDS['genome.5741']]]))],
+  ], WORDS['genome.781']));
 })();

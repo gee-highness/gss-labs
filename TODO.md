@@ -12,7 +12,8 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [~] Android share menu (`shared/lab-share`): the test app builds for Android (arm64) with it; not run on a phone.
 - [x] Task 14 (shell side): class server and `class_fetch`, tested over this computer only, never between two devices
 - [x] Task 9: `scripts/sign_off.mjs` and the label in every lab; no lab is signed off yet
-- [ ] Task 12: text apart from code; Task 13: sentence keys
+- [x] Task 12: 21 201 texts in `content/<lab>.json` (`scripts/move_words.mjs`); every screen and item reads the same as before
+- [ ] Task 13: tap to fix uses those keys
 - [x] Task 8: build, sign, publish (workflows written; never run: they need the owner keys and Vercel)
 - [~] Task 10: `docs/UPDATES.md` written; privacy, changelogs and final review to do
 - [~] Task 13: `scripts/apply_fixes.mjs` and its workflow done; `fix.js`, the review page and "Your fix is in" wait for the mock-up approval and the text split

@@ -1,34 +1,34 @@
 (function () {
   const M = window.GEO_MODEL;
-  geoLab('industry', 'Where industry locates', { eswatini: 'industry: types, location and multinationals', caps: 'economic geography: secondary and tertiary sectors and industrial development' }, geoUnit('industry', {
-    intro: 'Should a factory sit beside its raw material or beside its buyers? Test it with the weights.',
+  geoLab('industry', WORDS['geography.2147'], { eswatini: WORDS['geography.2148'], caps: WORDS['geography.2149'] }, geoUnit('industry', {
+    intro: WORDS['geography.2150'],
     model: body => {
-      geoCalc(body, [['in-r', 'Tonnes of raw material carried', 2, 0, 1000000], ['in-p', 'Tonnes of product made', 1, 0, 1000000], ['in-k', 'Distance to market (km)', 100, 0, 20000]], (r, p, k) => { const t = M.transport(r, p, k); return [`Built at the raw material: ${t.atRaw.toLocaleString()} tonne-kilometres.`, `Built at the market: ${t.atMarket.toLocaleString()} tonne-kilometres.`, t.atRaw < t.atMarket ? 'Build at the raw material.' : t.atRaw > t.atMarket ? 'Build at the market.' : 'Both cost the same.']; });
-      geoPick(body, 'in-z', 'South African industrial region', [['Gauteng (PWV)', 'The largest: mining nearby, a big market and many links.'], ['Durban-Pinetown', 'A busy harbour, sugar, textiles, chemicals and oil refining.'], ['Port Elizabeth-Uitenhage (Gqeberha-Kariega)', 'Harbours and motor vehicle assembly.'], ['South-western Cape', 'Food, wine, clothing and services round Cape Town.']], ([, t]) => window.GEO.h('p', { text: t }));
+      geoCalc(body, [['in-r', WORDS['geography.2151'], 2, 0, 1000000], ['in-p', WORDS['geography.2152'], 1, 0, 1000000], ['in-k', WORDS['geography.2153'], 100, 0, 20000]], (r, p, k) => { const t = M.transport(r, p, k); return [`Built at the raw material: ${t.atRaw.toLocaleString()} tonne-kilometres.`, `Built at the market: ${t.atMarket.toLocaleString()} tonne-kilometres.`, t.atRaw < t.atMarket ? WORDS['geography.2154'] : t.atRaw > t.atMarket ? WORDS['geography.2155'] : WORDS['geography.2156']]; });
+      geoPick(body, 'in-z', WORDS['geography.2157'], [[WORDS['geography.2158'], WORDS['geography.2159']], ['Durban-Pinetown', WORDS['geography.2160']], [WORDS['geography.2161'], WORDS['geography.2162']], [WORDS['geography.2163'], WORDS['geography.2164']]], ([, t]) => window.GEO.h('p', { text: t }));
     },
     cards: [
-      ["The industrial system", ["An industrial system has inputs, processes and outputs. Outputs include products and waste."]],
-      ['Sectors and employment', ['Primary jobs take from nature: farming, mining, fishing. Secondary jobs make goods.', 'Tertiary jobs give services. Quaternary jobs deal in research and information.', 'Employment structure is the share of workers in each sector. As countries grow richer, primary jobs usually shrink.']],
-      ['Location factors', ['Physical location factors: land, water, power, raw materials, relief and climate.', 'Human location factors: labour, market, transport, money and government policy.']],
-      ['Kinds of industry', ['Heavy industry uses bulky materials, such as steel. Light industry makes small goods.', 'Raw material orientated industry sits near inputs that lose weight. Market orientated industry sits near buyers.', 'A footloose industry is not tied to raw materials. A ubiquitous industry, such as baking, is found almost everywhere.', 'A bridge industry turns a raw material into something other factories use.', 'Craft industry makes goods by hand, as in many Eswatini workshops. High-tech industry needs skilled people and research.', 'Science and business parks group such firms near universities and good roads.']],
-      ['Going global', ['A transnational corporation, or multinational company, works in several countries.', 'It brings jobs and skills. Profits may leave, and it may move away.', 'Containerisation puts goods in standard boxes that move easily from ship to truck.', 'Globalisation is the growing link between countries through trade, money and information.']],
-      ['Planning industry', ['Centralisation gathers industry in core areas. Decentralisation moves it to other areas.', 'Apartheid strategies put factories near the homelands to keep Black workers out of white cities. Many failed when support ended.', 'Spatial Development Initiatives (SDIs) improve a corridor to attract investment.', 'The Maputo Corridor links Gauteng to Maputo harbour. The West Coast SDI is built round Saldanha.', 'Industrial Development Zones (IDZs) sit near ports and airports. Under a 2014 law they are one kind of special economic zone.']]
+      [WORDS['geography.2165'], [WORDS['geography.2166']]],
+      [WORDS['geography.2167'], [WORDS['geography.2168'], WORDS['geography.2169'], WORDS['geography.2170']]],
+      [WORDS['geography.2171'], [WORDS['geography.2172'], WORDS['geography.2173']]],
+      [WORDS['geography.2174'], [WORDS['geography.2175'], WORDS['geography.2176'], WORDS['geography.2177'], WORDS['geography.2178'], WORDS['geography.2179'], WORDS['geography.2180']]],
+      [WORDS['geography.2181'], [WORDS['geography.2182'], WORDS['geography.2183'], WORDS['geography.2184'], WORDS['geography.2185']]],
+      [WORDS['geography.2186'], [WORDS['geography.2187'], WORDS['geography.2188'], WORDS['geography.2189'], WORDS['geography.2190'], WORDS['geography.2191']]]
     ],
-    cardsTitle: 'What to know',
-    source: 'Weber’s least-cost idea (1909), simplified to equal transport rates. South African zones: Special Economic Zones Act 16 of 2014.',
-    check: [['Research and information jobs are', ['quaternary', 'primary', 'secondary', 'mining']], ['A footloose industry', ['is not tied to raw materials', 'moves every week', 'makes shoes only', 'must be at a mine']]],
-    lesson: { title: 'Industry', both: 1, notes: ['Four sectors.', 'Weight loss pulls a factory to the raw material.', 'South Africa: four regions, corridors and zones.'], quiz: [['Sugar mills sit near cane because', 'cane is bulky and loses weight', ['buyers live there', 'it is high-tech', 'of containers']], ['The Maputo Corridor links Gauteng to', 'Maputo', ['Durban', 'Cape Town', 'Windhoek']], ['Standard steel boxes are', 'containerisation', ['globalisation only', 'a zone', 'craft']]] },
+    cardsTitle: WORDS['geography.1255'],
+    source: WORDS['geography.2192'],
+    check: [[WORDS['geography.2193'], ['quaternary', 'primary', 'secondary', 'mining']], [WORDS['geography.2194'], [WORDS['geography.2195'], WORDS['geography.2196'], WORDS['geography.2197'], WORDS['geography.2198']]]],
+    lesson: { title: 'Industry', both: 1, notes: [WORDS['geography.2199'], WORDS['geography.2200'], WORDS['geography.2201']], quiz: [[WORDS['geography.2202'], WORDS['geography.2203'], [WORDS['geography.2204'], WORDS['geography.2205'], WORDS['geography.2206']]], [WORDS['geography.2207'], 'Maputo', ['Durban', WORDS['geography.740'], 'Windhoek']], [WORDS['geography.2208'], 'containerisation', [WORDS['geography.2209'], 'a zone', 'craft']]] },
     exams: [
-      ['x-in1', 4, ['IG 9 Changing economies', 'EG Industry'], 'Sectors', 'Give an example of a primary, secondary, tertiary and quaternary job.', ['Primary example (1)', 'Secondary example (1)', 'Tertiary example (1)', 'Quaternary example (1)']],
-      ['x-in2', 4, ['IG 9 Changing economies'], 'Transnationals', 'Give two benefits and two problems of a transnational corporation for a country.', ['Jobs (1)', 'Skills, investment or tax (1)', 'Profits sent abroad (1)', 'Low pay, pollution or closure risk (1)']],
-      ['x-in3', 3, ['EG Industry'], 'Location', 'Explain two physical and one human factor that place a factory.', ['A physical factor explained (1)', 'A second physical factor (1)', 'A human factor explained (1)']],
-      ['x-in4', 3, ['EG Industry'], 'Craft and high-tech', 'Contrast craft industry with high-tech industry.', ['Craft: hand skills, little machinery (1)', 'High-tech: research and advanced equipment (1)', 'High-tech often in science parks near universities (1)']],
-      ['x-in5', 3, ['C12 Secondary and tertiary sectors'], 'Orientation', 'Explain raw material orientated, market orientated and bridge industries.', ['Near inputs that are bulky or lose weight (1)', 'Near buyers when the product is heavy or perishable (1)', 'Bridge: makes inputs for other industries (1)']],
-      ['x-in6', 3, ['C12 Secondary and tertiary sectors'], 'Regions', 'Name a South African industrial region and give two reasons for its growth.', ['A named region (1)', 'First reason (1)', 'Second reason (1)']],
-      ['x-in7', 3, ['C12 Secondary and tertiary sectors'], 'Services', 'What is the tertiary sector, and why is it growing?', ['It provides services (1)', 'Rising incomes increase demand (1)', 'Trade, finance, tourism or technology create jobs (1)']],
-      ['x-in8', 3, ['C12 Industrial development'], 'SDI', 'Explain how a Spatial Development Initiative such as the Maputo Corridor works.', ['Roads, rail or ports are improved (1)', 'Investors are attracted along the corridor (1)', 'Jobs and regional trade increase (1)']],
-      ['x-in9', 3, ['C12 Industrial development'], 'Decentralisation', 'Give two reasons to decentralise and one problem.', ['Jobs for poorer areas (1)', 'Less crowding in core areas (1)', 'Firms face higher costs far from markets (1)']],
-      ['x-in10', 3, ['C12 Industrial development'], 'Zones', 'What is an industrial development zone, and what did apartheid decentralisation try to do?', ['An area with special support near a port or airport (1)', 'To encourage export industry (1)', 'Apartheid policy tried to keep Black workers near homelands (1)']]
+      ['x-in1', 4, [WORDS['geography.2210'], WORDS['geography.2211']], 'Sectors', WORDS['geography.2212'], [WORDS['geography.2213'], WORDS['geography.2214'], WORDS['geography.2215'], WORDS['geography.2216']]],
+      ['x-in2', 4, [WORDS['geography.2210']], 'Transnationals', WORDS['geography.2217'], ['Jobs (1)', WORDS['geography.2218'], WORDS['geography.2219'], WORDS['geography.2220']]],
+      ['x-in3', 3, [WORDS['geography.2211']], 'Location', WORDS['geography.2221'], [WORDS['geography.2222'], WORDS['geography.2223'], WORDS['geography.2224']]],
+      ['x-in4', 3, [WORDS['geography.2211']], WORDS['geography.2225'], WORDS['geography.2226'], [WORDS['geography.2227'], WORDS['geography.2228'], WORDS['geography.2229']]],
+      ['x-in5', 3, [WORDS['geography.2230']], 'Orientation', WORDS['geography.2231'], [WORDS['geography.2232'], WORDS['geography.2233'], WORDS['geography.2234']]],
+      ['x-in6', 3, [WORDS['geography.2230']], 'Regions', WORDS['geography.2235'], [WORDS['geography.2236'], WORDS['geography.2237'], WORDS['geography.2238']]],
+      ['x-in7', 3, [WORDS['geography.2230']], 'Services', WORDS['geography.2239'], [WORDS['geography.2240'], WORDS['geography.2241'], WORDS['geography.2242']]],
+      ['x-in8', 3, [WORDS['geography.2243']], 'SDI', WORDS['geography.2244'], [WORDS['geography.2245'], WORDS['geography.2246'], WORDS['geography.2247']]],
+      ['x-in9', 3, [WORDS['geography.2243']], 'Decentralisation', WORDS['geography.2248'], [WORDS['geography.2249'], WORDS['geography.2250'], WORDS['geography.2251']]],
+      ['x-in10', 3, [WORDS['geography.2243']], 'Zones', WORDS['geography.2252'], [WORDS['geography.2253'], WORDS['geography.2254'], WORDS['geography.2255']]]
     ]
   }));
 })();

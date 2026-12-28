@@ -1,21 +1,21 @@
 (function () {
-  geoLab('cyclonedeep', 'Tropical cyclones in full', { eswatini: 'weather hazards: tropical cyclones', caps: 'climatology: tropical cyclones' }, geoUnit('cyclonedeep', {
-    intro: 'Follow the stages of development of a cyclone, then plan for its landfall.',
-    model: body => geoPick(body, 'cd-s', 'Stage', [['1 Formation', 'Thunderstorms cluster over a sea of at least about 26.5 °C, well away from the equator, with little wind shear.'], ['2 Immature', 'Pressure falls and winds spiral in, clockwise in the south. It gets a name once winds reach gale force.'], ['3 Mature', 'At the mature stage there is a clear calm eye, ringed by the eye wall with the strongest wind and rain. Spiral rain bands stretch for hundreds of kilometres.'], ['4 Decaying', 'Over land or cold water it loses its heat supply. Wind drops but floods can continue.']], ([, t]) => window.GEO.h('p', { text: t })),
+  geoLab('cyclonedeep', WORDS['geography.1462'], { eswatini: WORDS['geography.1463'], caps: WORDS['geography.1464'] }, geoUnit('cyclonedeep', {
+    intro: WORDS['geography.1465'],
+    model: body => geoPick(body, 'cd-s', 'Stage', [['1 Formation', WORDS['geography.1466']], ['2 Immature', WORDS['geography.1467']], ['3 Mature', WORDS['geography.1468']], ['4 Decaying', WORDS['geography.1469']]], ([, t]) => window.GEO.h('p', { text: t })),
     cards: [
-      ['Structure', ['Eye: calm, sinking air, lowest pressure.', 'Eye wall: tall cloud, fiercest wind and rain.']],
-      ['Names in other regions', ['The same storm is a hurricane in the Atlantic, a typhoon in the north-west Pacific and a cyclone in the Indian Ocean.']],
-      ['Hazards', ['Strong wind, torrential rain, river floods and landslides.', 'Storm surge: sea water pushed ashore by wind and low pressure.', 'In the south the strongest side of a storm moving west is on its left, the southern side.']],
-      ['Warning and response', ['Track with satellites and issue warnings in stages.', 'Secure roofs, store water and food, move from low ground.', 'After: rescue, clean water, disease control and rebuilding.']],
-      ['Case study: Idai, 2019', ['Tropical Cyclone Idai struck near Beira, Mozambique, in March 2019.', 'Wind, storm surge and river floods killed many hundreds of people in Mozambique, Zimbabwe and Malawi. Totals differ by source.']]
+      ['Structure', [WORDS['geography.1470'], WORDS['geography.1471']]],
+      [WORDS['geography.1472'], [WORDS['geography.1473']]],
+      ['Hazards', [WORDS['geography.1474'], WORDS['geography.1475'], WORDS['geography.1476']]],
+      [WORDS['geography.1477'], [WORDS['geography.1478'], WORDS['geography.1479'], WORDS['geography.1480']]],
+      [WORDS['geography.1481'], [WORDS['geography.1482'], WORDS['geography.1483']]]
     ],
-    source: 'Regional names: World Meteorological Organization. Idai: UN OCHA reports, 2019.',
-    check: [['The calmest part of a mature cyclone is the', ['eye', 'eye wall', 'rain band', 'front']], ['A typhoon is', ['the same kind of storm as a cyclone', 'a tornado', 'a winter front', 'a sea current']]],
-    lesson: { title: 'Cyclones', both: 1, notes: ['Warm sea, spin and calm eye.', 'Storm surge and floods kill most.', 'Warnings save lives.'], quiz: [['A cyclone weakens over', 'land', ['warm sea', 'the eye', 'humid air']], ['Sea water pushed ashore is', 'storm surge', ['upwelling', 'runoff', 'backwash']], ['Near the equator cyclones rarely form because', 'there is too little spin', ['sea is cold', 'no water', 'too many mountains']]] },
+    source: WORDS['geography.1484'],
+    check: [[WORDS['geography.1485'], ['eye', WORDS['geography.1486'], WORDS['geography.1487'], 'front']], [WORDS['geography.1488'], [WORDS['geography.1489'], 'a tornado', WORDS['geography.1490'], WORDS['geography.1491']]]],
+    lesson: { title: 'Cyclones', both: 1, notes: [WORDS['geography.1492'], WORDS['geography.1493'], WORDS['geography.1494']], quiz: [[WORDS['geography.1495'], 'land', [WORDS['geography.1496'], WORDS['geography.1497'], WORDS['geography.1498']]], [WORDS['geography.1499'], WORDS['geography.1500'], ['upwelling', 'runoff', 'backwash']], [WORDS['geography.1501'], WORDS['geography.1502'], [WORDS['geography.1503'], WORDS['geography.1504'], WORDS['geography.1505']]]] },
     exams: [
-      ['x-cd1', 4, ['C12 Tropical cyclones'], 'Formation', 'Give four conditions needed for a tropical cyclone to form.', ['Sea of about 26.5 °C or more (1)', 'Away from the equator (1)', 'Moist rising air (1)', 'Little wind shear (1)']],
-      ['x-cd2', 3, ['C12 Tropical cyclones'], 'Structure', 'Contrast the eye and the eye wall.', ['Eye: calm and clear (1)', 'Air sinks in the eye (1)', 'Eye wall: strongest wind and rain (1)']],
-      ['x-cd3', 3, ['C12 Tropical cyclones'], 'Management', 'Give three ways to reduce harm from a cyclone.', ['Early warning (1)', 'Evacuation and shelters (1)', 'Stronger buildings or flood defences (1)']]
+      ['x-cd1', 4, [WORDS['geography.1506']], 'Formation', WORDS['geography.1507'], [WORDS['geography.1508'], WORDS['geography.1509'], WORDS['geography.1510'], WORDS['geography.1511']]],
+      ['x-cd2', 3, [WORDS['geography.1506']], 'Structure', WORDS['geography.1512'], [WORDS['geography.1513'], WORDS['geography.1514'], WORDS['geography.1515']]],
+      ['x-cd3', 3, [WORDS['geography.1506']], 'Management', WORDS['geography.1516'], [WORDS['geography.1517'], WORDS['geography.1518'], WORDS['geography.1519']]]
     ]
   }));
 })();

@@ -8,101 +8,101 @@
 
   // classifydeep
   G.deepen('classify', body => G.parts(body, 'cy-part', [
-    ['Seven levels for a lion', box => {
-      G.steps(box, [['Kingdom: Animalia', 'Animals: many cells, no cell walls, eat other things.'], ['Phylum: Chordata', 'Has a notochord at some stage; most have a backbone.'], ['Class: Mammalia', 'Hair or fur; young feed on milk.'], ['Order: Carnivora', 'Teeth suited to eating meat.'], ['Family: Felidae', 'The cats.'], ['Genus: Panthera', 'Big cats that are close relatives.'], ['Species: Panthera leo', 'The lion. A species can breed to give fertile young.']]);
-      box.append(p('The order is kingdom, phylum, class, order, family, genus, species.'), p('Order comes before family. Carl Linnaeus began two-part names in the 1700s.'));
+    [WORDS['genome.5974'], box => {
+      G.steps(box, [[WORDS['genome.5975'], WORDS['genome.5976']], [WORDS['genome.5977'], WORDS['genome.5978']], [WORDS['genome.5979'], WORDS['genome.5980']], [WORDS['genome.5981'], WORDS['genome.5982']], [WORDS['genome.5983'], WORDS['genome.5984']], [WORDS['genome.5985'], WORDS['genome.5986']], [WORDS['genome.5987'], WORDS['genome.5988']]]);
+      box.append(p(WORDS['genome.5989']), p(WORDS['genome.5990']));
     }],
-    ['Animal groups', box => G.choose(box, 'cy-g', 'Group', [['porifera', 'Sponges'], ['cnid', 'Cnidarians (jellyfish)'], ['platy', 'Flatworms'], ['nema', 'Nematodes (roundworms)'], ['anne', 'Annelids (earthworm)'], ['mol', 'Molluscs (snail)'], ['arth', 'Arthropods (insect)'], ['ech', 'Echinoderms (starfish)'], ['chor', 'Chordates']], k => {
-      const d = { porifera: ['no true tissues', 'none', 'none', 'none'], cnid: ['two layers', 'one opening', 'radial', 'none'], platy: ['three layers', 'one opening', 'bilateral, with a head', 'none'], nema: ['three layers', 'mouth and anus', 'bilateral', 'none'], anne: ['three layers', 'mouth and anus', 'bilateral, with a head', 'closed blood system'], mol: ['three layers', 'mouth and anus', 'bilateral', 'mostly open blood system'], arth: ['three layers', 'mouth and anus', 'bilateral, with a head', 'open blood system'], ech: ['three layers', 'mostly mouth and anus', 'radial as adults', 'no true heart'], chor: ['three layers', 'mouth and anus', 'bilateral, with a head', 'closed blood system in vertebrates'] }[k];
-      return [table(['Tissue layers', 'Gut', 'Symmetry', 'Blood system'], [d]), p({ arth: 'Exoskeleton and jointed legs.', mol: 'Soft body, often with a shell.', ech: 'Spiny skin and tube feet.', chor: 'Includes fish, amphibians, reptiles, birds and mammals.', porifera: 'Filter food from water.', cnid: 'Stinging cells.', platy: 'Flat bodies; some are parasites.', nema: 'Thin round worms; some are parasites.', anne: 'Body made of rings.' }[k])];
+    [WORDS['genome.5991'], box => G.choose(box, 'cy-g', 'Group', [['porifera', 'Sponges'], ['cnid', WORDS['genome.5992']], ['platy', 'Flatworms'], ['nema', WORDS['genome.5993']], ['anne', WORDS['genome.5994']], ['mol', WORDS['genome.5995']], ['arth', WORDS['genome.5996']], ['ech', WORDS['genome.5997']], ['chor', 'Chordates']], k => {
+      const d = { porifera: [WORDS['genome.5998'], 'none', 'none', 'none'], cnid: [WORDS['genome.5999'], WORDS['genome.6000'], 'radial', 'none'], platy: [WORDS['genome.6001'], WORDS['genome.6000'], WORDS['genome.6002'], 'none'], nema: [WORDS['genome.6001'], WORDS['genome.6003'], 'bilateral', 'none'], anne: [WORDS['genome.6001'], WORDS['genome.6003'], WORDS['genome.6002'], WORDS['genome.6004']], mol: [WORDS['genome.6001'], WORDS['genome.6003'], 'bilateral', WORDS['genome.6005']], arth: [WORDS['genome.6001'], WORDS['genome.6003'], WORDS['genome.6002'], WORDS['genome.6006']], ech: [WORDS['genome.6001'], WORDS['genome.6007'], WORDS['genome.6008'], WORDS['genome.6009']], chor: [WORDS['genome.6001'], WORDS['genome.6003'], WORDS['genome.6002'], WORDS['genome.6010']] }[k];
+      return [table([WORDS['genome.6011'], 'Gut', 'Symmetry', WORDS['genome.6012']], [d]), p({ arth: WORDS['genome.6013'], mol: WORDS['genome.6014'], ech: WORDS['genome.6015'], chor: WORDS['genome.6016'], porifera: WORDS['genome.6017'], cnid: WORDS['genome.6018'], platy: WORDS['genome.6019'], nema: WORDS['genome.6020'], anne: WORDS['genome.6021'] }[k])];
     })],
-    ['Words for where and what', box => box.append(table(['Word', 'Meaning'], [['Vertebrate', 'has a backbone'], ['Invertebrate', 'has no backbone'], ['Cephalisation', 'sense organs and nerves gathered in a head'], ['Indigenous', 'belongs naturally in this area'], ['Endemic', 'lives only here and nowhere else'], ['Gymnosperms', 'plants with seeds in cones'], ['Bacteria', 'Cambridge calls them prokaryotes; CAPS also uses Monera'], ['Protoctists', 'CAPS calls them Protista']]))],
-  ], 'Groups in more detail'));
-  G.deepen('animals', body => G.parts(body, 'an-part', [['Bones or no bones', box => box.append(p('A vertebrate has a backbone. An invertebrate has no backbone.'), p('Indigenous plants and animals belong here by nature. The aloe and the springbok are indigenous to southern Africa.'))]], 'More about animals'));
-  G.deepen('parts', body => G.parts(body, 'pa-part', [['What covers the body', box => box.append(table(['Body covering', 'Animal'], [['fur or hair', 'dog'], ['feathers', 'bird'], ['scales', 'fish or snake'], ['moist skin', 'frog'], ['hard shell', 'beetle or crab']]))]], 'Skin, fur and feathers'));
+    [WORDS['genome.6022'], box => box.append(table(['Word', 'Meaning'], [['Vertebrate', WORDS['genome.6023']], ['Invertebrate', WORDS['genome.6024']], ['Cephalisation', WORDS['genome.6025']], ['Indigenous', WORDS['genome.6026']], ['Endemic', WORDS['genome.6027']], ['Gymnosperms', WORDS['genome.6028']], ['Bacteria', WORDS['genome.6029']], ['Protoctists', WORDS['genome.6030']]]))],
+  ], WORDS['genome.6031']));
+  G.deepen('animals', body => G.parts(body, 'an-part', [[WORDS['genome.6032'], box => box.append(p(WORDS['genome.6033']), p(WORDS['genome.6034']))]], WORDS['genome.6035']));
+  G.deepen('parts', body => G.parts(body, 'pa-part', [[WORDS['genome.6036'], box => box.append(table([WORDS['genome.6037'], 'Animal'], [[WORDS['genome.6038'], 'dog'], ['feathers', 'bird'], ['scales', WORDS['genome.6039']], [WORDS['genome.6040'], 'frog'], [WORDS['genome.6041'], WORDS['genome.6042']]]))]], WORDS['genome.6043']));
 
   // lifehistorydeep: age = half-life x log2(1 / share left)
   const age = (share, half) => half * Math.log2(1 / share);
   M.lifehistory = { age };
   G.deepen('lifehistory', body => G.parts(body, 'lh-part', [
-    ['The eras', box => { const d = GLART('eras'); box.append(d); G.choose(box, 'lhd-e', 'Era', [['pre', 'Before the Palaeozoic'], ['pal', 'Palaeozoic'], ['mes', 'Mesozoic'], ['cen', 'Cenozoic']], k => { d.focus([k]);
-      const t = { pre: ['about 4600 to 539 million years ago', 'first cells, then simple many-celled life'], pal: ['539 to 252 million years ago', 'shells and fish, then land plants, insects and amphibians; ends with the largest mass extinction'], mes: ['252 to 66 million years ago', 'dinosaurs, first mammals, birds and flowering plants; ends with a mass extinction'], cen: ['66 million years ago to now', 'mammals and birds spread; humans appear late'] }[k];
-      return [table(['When', 'Life'], [t]), note('CAPS prints 250 and 65 million years ago. Present measurements give 252 and 66.')]; }); }],
+    [WORDS['genome.6044'], box => { const d = GLART('eras'); box.append(d); G.choose(box, 'lhd-e', 'Era', [['pre', WORDS['genome.6045']], ['pal', 'Palaeozoic'], ['mes', 'Mesozoic'], ['cen', 'Cenozoic']], k => { d.focus([k]);
+      const t = { pre: [WORDS['genome.6046'], WORDS['genome.6047']], pal: [WORDS['genome.6048'], WORDS['genome.6049']], mes: [WORDS['genome.6050'], WORDS['genome.6051']], cen: [WORDS['genome.6052'], WORDS['genome.6053']] }[k];
+      return [table(['When', 'Life'], [t]), note(WORDS['genome.6054'])]; }); }],
     ['Dating', box => {
-      box.append(table(['Method', 'How'], [['Relative dating', 'lower rock layers are older than the ones above'], ['Radiometric dating', 'measure how much of a radioactive element has decayed']]), p('Carbon-14 has a half-life of 5730 years. It only dates things that were alive, up to about 50,000 years. Dinosaur ages come from other elements in volcanic rock.'), field('lh-s', 'Carbon-14 left (%)', 'number', 25, { min: 0.2, max: 100, step: 0.1 }));
-      const o = out(), run = () => { const a = age(num('lh-s') / 100, 5730); o.replaceChildren(p(a > 50000 ? 'So little is left that the age is beyond what carbon-14 can measure.' : 'Age: about ' + f(a, 0) + ' years.')); }; box.append(GLH.button('Date the sample', run), o); run();
+      box.append(table(['Method', 'How'], [[WORDS['genome.6055'], WORDS['genome.6056']], [WORDS['genome.6057'], WORDS['genome.6058']]]), p(WORDS['genome.6059']), field('lh-s', WORDS['genome.6060'], 'number', 25, { min: 0.2, max: 100, step: 0.1 }));
+      const o = out(), run = () => { const a = age(num('lh-s') / 100, 5730); o.replaceChildren(p(a > 50000 ? WORDS['genome.6061'] : WORDS['genome.6062'] + f(a, 0) + ' years.')); }; box.append(GLH.button(WORDS['genome.6063'], run), o); run();
     }],
-    ['Moving continents', box => {
-      G.steps(box, [['Pangaea', 'About 300 million years ago the land was joined in one supercontinent, Pangaea.'], ['Gondwana', 'It split. The southern part, Gondwana, held Africa, South America, India, Antarctica and Australia.'], ['Apart', 'Gondwana broke up, and the continents drifted to where they are now.']]);
-      box.append(p('This is continental drift. Biogeography is the study of where living things are found. The same fossils on continents now far apart show they were once joined.'));
+    [WORDS['genome.6064'], box => {
+      G.steps(box, [['Pangaea', WORDS['genome.6065']], ['Gondwana', WORDS['genome.6066']], ['Apart', WORDS['genome.6067']]]);
+      box.append(p(WORDS['genome.6068']));
     }],
-    ['South African fossils', box => box.append(table(['Fossil', 'What it is', 'Where and about when'], [['Glossopteris', 'a seed plant with tongue-shaped leaves', 'Karoo rocks, about 300 to 250 million years ago'], ['Lystrosaurus', 'a plant eater related to mammals’ ancestors, not a dinosaur', 'Karoo, about 252 million years ago; also in India and Antarctica'], ['Thrinaxodon', 'a small burrowing relative of mammals', 'Karoo, about 250 million years ago'], ['Coelacanth', 'a lobe-finned fish thought extinct until caught in 1938', 'off East London; its relatives are fossils']]),
-      p('A transitional fossil has features of two groups, such as Archaeopteryx, with feathers and teeth. Fossil tourism brings visitors and money to places like the Karoo, but fossils are protected by law and may not be taken.'), p('A sixth extinction, a new mass extinction, may be under way. People drive it through habitat loss, hunting, pollution and climate change.'))],
-  ], 'Deep time'));
+    [WORDS['genome.6069'], box => box.append(table(['Fossil', WORDS['genome.4993'], WORDS['genome.6070']], [['Glossopteris', WORDS['genome.6071'], WORDS['genome.6072']], ['Lystrosaurus', WORDS['genome.6073'], WORDS['genome.6074']], ['Thrinaxodon', WORDS['genome.6075'], WORDS['genome.6076']], ['Coelacanth', WORDS['genome.6077'], WORDS['genome.6078']]]),
+      p(WORDS['genome.6079']), p(WORDS['genome.6080']))],
+  ], WORDS['genome.3390']));
 
   // humanevodeep
   G.deepen('humanevo', body => G.parts(body, 'he2-part', [
-    ['Skulls compared', box => G.choose(box, 'he2-s', 'Skull', [['ape', 'Chimpanzee (a living ape)'], ['aus', 'Australopithecus'], ['homo', 'Homo sapiens']], k => {
-      const d = { ape: ['about 275 to 500 cm³', 'jaws stick far out', 'heavy brow ridge, large canines', 'towards the back'], aus: ['about 400 to 550 cm³', 'jaws stick out', 'smaller canines', 'further forward: walked upright'], homo: ['about 1300 cm³', 'flat face', 'small brow, has a chin', 'under the middle: head balanced'] }[k];
-      return [GLART('skull', { v: k }), table(['Brain size', 'Face', 'Brow and teeth', 'Hole for the spinal cord'], [d]), note('Drawings of typical shapes, not to scale. Jaws that stick out show prognathism. Humans did not come from chimpanzees; both share an ancestor.')];
+    [WORDS['genome.6081'], box => G.choose(box, 'he2-s', 'Skull', [['ape', WORDS['genome.6082']], ['aus', 'Australopithecus'], ['homo', WORDS['genome.6083']]], k => {
+      const d = { ape: [WORDS['genome.6084'], WORDS['genome.6085'], WORDS['genome.6086'], WORDS['genome.6087']], aus: [WORDS['genome.6088'], WORDS['genome.6089'], WORDS['genome.6090'], WORDS['genome.6091']], homo: [WORDS['genome.6092'], WORDS['genome.6093'], WORDS['genome.6094'], WORDS['genome.6095']] }[k];
+      return [GLART('skull', { v: k }), table([WORDS['genome.6096'], 'Face', WORDS['genome.6097'], WORDS['genome.6098']], [d]), note(WORDS['genome.6099'])];
     })],
-    ['Fossils of southern Africa', box => box.append(table(['Site', 'Find and finder', 'About when'], [["Taung", "Taung child, Australopithecus africanus. Found 1924; described by Raymond Dart, 1925", "2 to 3 million years"], ["Sterkfontein", "“Mrs Ples” (A. africanus). Robert Broom and John Robinson, 1947", "about 2 to 3.5 million years"], ["Sterkfontein", "“Little Foot”, a nearly whole skeleton. Ron Clarke, 1990s", "about 3.67 million years (debated)"], ["Kromdraai", "First Paranthropus robustus. Broom, 1938", "about 2 million years"], ["Swartkrans", "Paranthropus and early Homo. Broom and others", "1 to 2 million years"], ["Malapa", "Australopithecus sediba. Lee Berger’s team, 2008", "about 2 million years"], ["Rising Star cave", "Homo naledi. Lee Berger’s team, 2013", "335,000 to 236,000 years"], ["Border Cave and Blombos", "Homo sapiens tools, beads and marked ochre", "within 200,000 years"]]),
-      p('Phillip Tobias, also of South Africa, helped to name Homo habilis in 1964. Part of this area is the Cradle of Humankind.'))],
-    ['Timeline and the Rift Valley', box => box.append(table(['Species or find', 'About when', 'Where'], [['Ardipithecus ramidus', '4.4 million years', 'Ethiopia'], ['Laetoli footprints', '3.6 million years', 'Tanzania'], ['“Lucy” (A. afarensis), Hadar', '3.2 million years', 'Ethiopia'], ['Homo habilis, Olduvai', '2.4 to 1.4 million years', 'East and southern Africa'], ['Homo erectus', '1.9 million to about 110,000 years', 'Africa and Asia'], ['Homo sapiens', 'about 300,000 years to now', 'first in Africa']]),
-      p('These Rift Valley sites are in East Africa. The dates overlap. Human evolution is a bush with many branches, not a ladder.'))],
-    ['Views on origins', box => box.append(p('The evidence comes from fossils, dating and DNA. Scientists explain it by evolution.'), p('There are also different views on origins. Creationism holds that life was made as a religious text describes. Intelligent design holds that a designer shaped living things.'), p('These ideas are not tested as science is. Many religious people also accept evolution. Respect one another’s views.'))],
-  ], 'Evidence in Africa'));
+    [WORDS['genome.3414'], box => box.append(table(['Site', WORDS['genome.6100'], WORDS['genome.6101']], [["Taung", WORDS['genome.6102'], WORDS['genome.6103']], ["Sterkfontein", WORDS['genome.6104'], WORDS['genome.6105']], ["Sterkfontein", WORDS['genome.6106'], WORDS['genome.6107']], ["Kromdraai", WORDS['genome.6108'], WORDS['genome.6109']], ["Swartkrans", WORDS['genome.6110'], WORDS['genome.6111']], ["Malapa", WORDS['genome.6112'], WORDS['genome.6109']], [WORDS['genome.6113'], WORDS['genome.6114'], WORDS['genome.6115']], [WORDS['genome.6116'], WORDS['genome.6117'], WORDS['genome.6118']]]),
+      p(WORDS['genome.6119']))],
+    [WORDS['genome.6120'], box => box.append(table([WORDS['genome.6121'], WORDS['genome.6101'], 'Where'], [[WORDS['genome.6122'], WORDS['genome.6123'], 'Ethiopia'], [WORDS['genome.6124'], WORDS['genome.6125'], 'Tanzania'], [WORDS['genome.6126'], WORDS['genome.6127'], 'Ethiopia'], [WORDS['genome.6128'], WORDS['genome.6129'], WORDS['genome.6130']], [WORDS['genome.4330'], WORDS['genome.6131'], WORDS['genome.6132']], [WORDS['genome.6083'], WORDS['genome.6133'], WORDS['genome.6134']]]),
+      p(WORDS['genome.6135']))],
+    [WORDS['genome.3530'], box => box.append(p(WORDS['genome.6136']), p(WORDS['genome.6137']), p(WORDS['genome.6138']))],
+  ], WORDS['genome.6139']));
 
   // selectiondeep
   G.deepen('selection', body => G.parts(body, 'sl-part', [
-    ['A barrier makes two species', box => G.steps(box, [['One population', 'All can breed with each other.'], ['Barrier', 'A river, mountain or sea splits it. This is geographic isolation.'], ['Differences build', 'Each side has its own mutations and conditions. Natural selection favours different features. Galápagos finches got different beaks on different islands.'], ['Two species', 'If they meet again and cannot give fertile offspring, they are separate species.']])],
-    ['What keeps species apart', box => box.append(table(['Barrier', 'How it works'], [['Breeding at different times', 'they flower or mate in different seasons'], ['Courtship behaviour', 'calls or dances that the other does not answer'], ['Different pollinators', 'each flower is visited by its own animal'], ['Body parts do not fit', 'mating or pollen transfer fails'], ['Infertile hybrids', 'a mule, from a horse and a donkey, is sterile']]))],
-    ['Ideas about change', box => box.append(table(['Idea', 'Says'], [['Lamarck', 'features gained in life are passed on. Evidence does not support this for changes made by use.'], ['Darwin: gradual change', 'small changes add up slowly by natural selection'], ['Punctuated equilibrium', 'long times of little change, broken by short times of fast change']]), p('A theory in science is a well tested explanation. It is not a guess.'))],
-    ['Evidence', box => box.append(table(['Evidence', 'What it shows'], [['Fossils', 'forms change over time'], ['Modification by descent', 'a whale flipper and a human arm have the same bones, changed'], ['Biogeography', 'island species are like those on the nearest mainland'], ['DNA', 'close relatives have more alike sequences']]), p('An adaptive feature is an inherited feature that helps a living thing survive and breed where it lives.'))],
-  ], 'Species and evidence'));
+    [WORDS['genome.6140'], box => G.steps(box, [[WORDS['genome.6141'], WORDS['genome.6142']], ['Barrier', WORDS['genome.6143']], [WORDS['genome.6144'], WORDS['genome.6145']], [WORDS['genome.6146'], WORDS['genome.6147']]])],
+    [WORDS['genome.6148'], box => box.append(table(['Barrier', WORDS['genome.5298']], [[WORDS['genome.6149'], WORDS['genome.6150']], [WORDS['genome.6151'], WORDS['genome.6152']], [WORDS['genome.6153'], WORDS['genome.6154']], [WORDS['genome.6155'], WORDS['genome.6156']], [WORDS['genome.6157'], WORDS['genome.6158']]]))],
+    [WORDS['genome.6159'], box => box.append(table(['Idea', 'Says'], [['Lamarck', WORDS['genome.6160']], [WORDS['genome.6161'], WORDS['genome.6162']], [WORDS['genome.6163'], WORDS['genome.6164']]]), p(WORDS['genome.6165']))],
+    ['Evidence', box => box.append(table(['Evidence', WORDS['genome.6166']], [['Fossils', WORDS['genome.6167']], [WORDS['genome.6168'], WORDS['genome.6169']], ['Biogeography', WORDS['genome.6170']], ['DNA', WORDS['genome.6171']]]), p(WORDS['genome.6172']))],
+  ], WORDS['genome.6173']));
 
   // dnadeep: ways to share out chromosome pairs, before crossing over
   const mixes = pairs => 2 ** pairs;
   M.dna = { mixes };
   G.deepen('dna', body => G.parts(body, 'dn-part', [
-    ['Build a nucleotide', box => {
+    [WORDS['genome.6174'], box => {
       const pic = h('div');
       box.append(pic);
-      G.choose(box, 'dn-b', 'Base', [['A', 'Adenine'], ['T', 'Thymine'], ['G', 'Guanine'], ['C', 'Cytosine']], k => { pic.replaceChildren(GLART('nucleotide', { v: k })); return p('In double-stranded DNA, ' + k + ' pairs with ' + { A: 'T', T: 'A', G: 'C', C: 'G' }[k] + '.'); });
-      box.append(p('Much of our DNA does not code for proteins. This non-coding DNA includes switches that control genes, so it is not useless.'));
+      G.choose(box, 'dn-b', 'Base', [['A', 'Adenine'], ['T', 'Thymine'], ['G', 'Guanine'], ['C', 'Cytosine']], k => { pic.replaceChildren(GLART('nucleotide', { v: k })); return p(WORDS['genome.6175'] + k + WORDS['genome.6176'] + { A: 'T', T: 'A', G: 'C', C: 'G' }[k] + '.'); });
+      box.append(p(WORDS['genome.6177']));
     }],
-    ['Who found the shape', box => G.steps(box, [['Franklin', 'Rosalind Franklin took sharp X-ray pictures of DNA in London. They showed a helix.'], ['Wilkins', 'Maurice Wilkins worked in the same laboratory. He showed one of her pictures to Watson without her knowing.'], ['Watson and Crick', 'James Watson and Francis Crick built the double helix model in 1953, using this and other data.'], ['The prize', 'Watson, Crick and Wilkins shared a Nobel Prize in 1962. Franklin had died in 1958, and the prize is not given after death. Her part is now widely credited.']])],
-    ['Paternity testing', box => {
+    [WORDS['genome.6178'], box => G.steps(box, [['Franklin', WORDS['genome.6179']], ['Wilkins', WORDS['genome.6180']], [WORDS['genome.6181'], WORDS['genome.6182']], [WORDS['genome.6183'], WORDS['genome.6184']]])],
+    [WORDS['genome.6185'], box => {
       box.append(GLART('gel'));
-      box.append(p('Every band of a child comes from the mother or the father. This family is invented.'));
-      G.choose(box, 'dn-f', 'Check', [['1', 'Man 1'], ['2', 'Man 2']], k => p(k === '1' ? 'Two bands of the child do not come from the mother. Man 1 has both, so he could be the father.' : 'Man 2 has neither of those bands, so he is not the father.'));
+      box.append(p(WORDS['genome.6186']));
+      G.choose(box, 'dn-f', 'Check', [['1', 'Man 1'], ['2', 'Man 2']], k => p(k === '1' ? WORDS['genome.6187'] : WORDS['genome.6188']));
     }],
-    ['Mixing and inheritance', box => {
-      box.append(field('dn-n', 'Pairs of chromosomes', 'number', 23, { min: 1, max: 40, step: 1 }));
-      const o = out(), run = () => o.replaceChildren(p('Ways to share them into one egg or sperm: ' + f(mixes(num('dn-n')), 0) + '. Crossing over adds more.')); box.append(GLH.button('Count the mixes', run), o); run();
-      box.append(p('A pure-breeding organism has two identical alleles, so its offspring keep the feature.'), p('Some genes raise the risk of cancers such as prostate cancer. Age and family history matter too. A health worker can advise on testing.'));
+    [WORDS['genome.6189'], box => {
+      box.append(field('dn-n', WORDS['genome.6190'], 'number', 23, { min: 1, max: 40, step: 1 }));
+      const o = out(), run = () => o.replaceChildren(p(WORDS['genome.6191'] + f(mixes(num('dn-n')), 0) + '. Crossing over adds more.')); box.append(GLH.button(WORDS['genome.6192'], run), o); run();
+      box.append(p(WORDS['genome.6193']), p(WORDS['genome.6194']));
     }],
-  ], 'DNA story and parts'));
+  ], WORDS['genome.6195']));
 
   // foodkeeping
-  G.deepen('foodprocess', body => G.parts(body, 'fk-part', [['Make food last', box => {
-    box.append(p('Germs make food go bad. They like warmth and water.'));
-    G.choose(box, 'fk-m', 'How to keep it', [['none', 'Leave it out, warm'], ['fridge', 'Fridge'], ['fr', 'Freezing'], ['dry', 'Drying'], ['salt', 'Salting'], ['pick', 'Pickling'], ['fer', 'Fermenting']], k => table(['Lasts about', 'Why'], [{ none: ['less than a day', 'Germs grow fast.'], fridge: ['a few days', 'Cold slows germs.'], fr: ['months', 'Freezing stops most germs growing. It does not kill them all.'], dry: ['months', 'Germs need water. Mealies and biltong are dried.'], salt: ['weeks or months', 'Salt draws water out of germs.'], pick: ['months', 'Vinegar is acid. Atchar is one example.'], fer: ['some days', 'Good germs make acid. Emasi is made this way.'] }[k]]));
-    box.append(p('Biltong, dried beans and emasi are local ways to keep food.'), note('Times are rough. Throw away food that smells or looks bad.'));
-  }]], 'Keeping food'));
+  G.deepen('foodprocess', body => G.parts(body, 'fk-part', [[WORDS['genome.6196'], box => {
+    box.append(p(WORDS['genome.6197']));
+    G.choose(box, 'fk-m', WORDS['genome.6198'], [['none', WORDS['genome.6199']], ['fridge', 'Fridge'], ['fr', 'Freezing'], ['dry', 'Drying'], ['salt', 'Salting'], ['pick', 'Pickling'], ['fer', 'Fermenting']], k => table([WORDS['genome.6200'], 'Why'], [{ none: [WORDS['genome.6201'], WORDS['genome.6202']], fridge: [WORDS['genome.6203'], WORDS['genome.6204']], fr: ['months', WORDS['genome.6205']], dry: ['months', WORDS['genome.6206']], salt: [WORDS['genome.6207'], WORDS['genome.6208']], pick: ['months', WORDS['genome.6209']], fer: [WORDS['genome.6210'], WORDS['genome.6211']] }[k]]));
+    box.append(p(WORDS['genome.6212']), note(WORDS['genome.6213']));
+  }]], WORDS['genome.3512']));
 
   // healthnews: what a risk headline really says
   M.healthnews = { risk: (base, rel, people) => ({ before: base / 100 * people, after: base / 100 * rel * people }) };
-  lab('healthnews', 'Reading health news: what does the risk mean?', 'Beyond the syllabus: for adults', body => {
-    body.append(p('A headline says a risk went up or down. Ask: from what, to what? All numbers here are made up. This is not medical advice.'),
-      h('div', { class: 'row' }, field('hn-b', 'Risk before, out of 100', 'number', 2, { min: 0, max: 100, step: 0.1 }), field('hn-r', 'Headline: times the risk', 'number', 1.5, { min: 0, max: 100, step: 0.1 })));
-    const o = out(), c = canvas('hn-c', 520, 220, 'Number of people affected in 1000, before and after');
+  lab('healthnews', WORDS['genome.6214'], WORDS['genome.6215'], body => {
+    body.append(p(WORDS['genome.6216']),
+      h('div', { class: 'row' }, field('hn-b', WORDS['genome.6217'], 'number', 2, { min: 0, max: 100, step: 0.1 }), field('hn-r', WORDS['genome.6218'], 'number', 1.5, { min: 0, max: 100, step: 0.1 })));
+    const o = out(), c = canvas('hn-c', 520, 220, WORDS['genome.6219']);
     const run = () => {
       const b = num('hn-b'), r = num('hn-r'), x = M.healthnews.risk(b, r, 1000), after = Math.min(1000, x.after);
-      o.replaceChildren(p('Before: ' + f(x.before, 1) + ' in 1000 people. After: ' + f(after, 1) + ' in 1000.'), p('The difference is ' + f(Math.abs(after - x.before), 1) + ' people in 1000.' + (x.after > 1000 ? ' A risk cannot be more than 1000 in 1000.' : '')));
-      KIT.bars(c, ['Before', 'After'], [{ name: 'People in 1000', values: [x.before, after], color: C.teal }], { label: 'People affected in 1000' });
+      o.replaceChildren(p('Before: ' + f(x.before, 1) + WORDS['genome.6220'] + f(after, 1) + ' in 1000.'), p(WORDS['genome.6221'] + f(Math.abs(after - x.before), 1) + WORDS['genome.6222'] + (x.after > 1000 ? WORDS['genome.6223'] : '')));
+      KIT.bars(c, ['Before', 'After'], [{ name: 'People in 1000', values: [x.before, after], color: C.teal }], { label: WORDS['genome.6224'] });
     };
-    body.append(GLH.button('Compare the risks', run), o, c, note('Also ask: who was studied, how many, and was it people or animals? A link is not proof of a cause. Speak to a health worker about your own health.'));
+    body.append(GLH.button(WORDS['genome.6225'], run), o, c, note(WORDS['genome.6226']));
     run();
   });
 })();

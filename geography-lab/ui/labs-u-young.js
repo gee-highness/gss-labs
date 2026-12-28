@@ -3,122 +3,122 @@
   const { h, canvas, button } = window.GEO, M = window.GEO_MODEL;
   const pick = (id, label, items) => body => geoPick(body, id, label, items, ([, t]) => h('p', { text: t }));
 
-  geoLab('placesgr4', 'Places, food and water', { eswatini: 'our surroundings: places, maps, food and water', caps: 'Grade 4: places, map skills, food and water' }, geoUnit('placesgr4', {
-    intro: 'Find each place on the grid. Say the letter first, then the number.',
+  geoLab('placesgr4', WORDS['geography.4359'], { eswatini: WORDS['geography.4360'], caps: WORDS['geography.4361'] }, geoUnit('placesgr4', {
+    intro: WORDS['geography.4362'],
     model: body => {
-      const cv = canvas('p4-cv', 300, 250, 'Village on a grid'), say = h('p', { role: 'status', text: 'Choose a place to find.' });
+      const cv = canvas('p4-cv', 300, 250, WORDS['geography.4363']), say = h('p', { role: 'status', text: WORDS['geography.4364'] });
       const AT = { School: [0, 0], Clinic: [2, 0], Shop: [1, 2], Farm: [3, 3], River: [4, 1] };
       const draw = name => { const x = cv.getContext('2d'); x.fillStyle = '#eef5e6'; x.fillRect(0, 0, 300, 250); x.strokeStyle = '#555'; x.lineWidth = 1; x.fillStyle = '#111'; x.font = '14px sans-serif';
         for (let i = 0; i <= 5; i++) { x.beginPath(); x.moveTo(25 + i * 54, 10); x.lineTo(25 + i * 54, 226); x.stroke(); if (i < 5) x.fillText('ABCDE'[i], 47 + i * 54, 244); } for (let j = 0; j <= 4; j++) { x.beginPath(); x.moveTo(25, 10 + j * 54); x.lineTo(295, 10 + j * 54); x.stroke(); if (j < 4) x.fillText(String(j + 1), 8, 202 - j * 54); }
         for (const [n, [c, r]] of Object.entries(AT)) { x.fillStyle = n === name ? '#c0392b' : '#333'; x.fillRect(38 + c * 54, 182 - r * 54, 28, 20); x.fillText(n, 30 + c * 54, 218 - r * 54); } };
       body.append(h('div', { class: 'row' }, ...Object.entries(AT).map(([n, [c, r]]) => button(n, () => { draw(n); say.textContent = `The ${n.toLowerCase()} is in block ${'ABCDE'[c]}${r + 1}.`; }))), h('div', { class: 'mapwrap' }, cv), say); draw();
-      pick('p4-s', 'Learn about', [['Places', 'A farm, a village, a town and a city. Each is bigger than the last.'], ['Water', 'Rain fills rivers and dams. Water is cleaned and piped to us.'], ['Food', 'Farms grow plants and keep animals.']])(body);
+      pick('p4-s', WORDS['geography.4365'], [['Places', WORDS['geography.4366']], ['Water', WORDS['geography.4367']], ['Food', WORDS['geography.4368']]])(body);
     },
     cards: [
-      ['Places where people live', ['People need water, food and shelter.', 'A village is small. A city is very big.', 'People do different jobs: farmer, nurse, teacher, driver.', 'Buildings have uses: a clinic, a school, a shop.', 'A landmark is a thing that helps you find your way.', 'Explain the way like this: go straight, then turn left.']],
-      ['Map skills', ['A side view shows a thing from the side. A plan view shows it from above.', 'A key shows what each symbol means.', 'An alpha-numeric grid uses a letter and a number.', 'Compass points: north, south, east and west.', 'South Africa has nine provinces.', 'They are Eastern Cape, Free State, Gauteng and KwaZulu-Natal.', 'Also Limpopo, Mpumalanga, North West, Northern Cape and Western Cape.', 'The world has seven continents and large oceans, such as the Indian Ocean.']],
-      ['Food and farming', ['We get food from plants and animals.', 'Subsistence farming feeds a family. Commercial farming sells food.', 'People can grow food in towns, in a food garden.', 'Crop farming grows maize. Fruit farming grows oranges and apples.', 'Stock farming keeps cattle and sheep. Poultry farming keeps chickens.', 'Unprocessed food is as it was picked. Processed food has been changed.', 'Wheat to bread: grow it, mill it into flour, bake it.']],
-      ['Water', ['Uses of water: drinking, cooking, washing, farming.', 'Most water is salty. We need fresh water.', 'The water cycle: water rises, makes clouds and falls as rain.', 'Wetlands clean and hold water.', 'We store water in dams and tanks. Boreholes and wells reach water underground.', 'Purification makes water safe. Pollution makes it dirty.', 'Wastewater and sewage must be cleaned before going back to rivers.']]
+      [WORDS['geography.4369'], [WORDS['geography.4370'], WORDS['geography.4371'], WORDS['geography.4372'], WORDS['geography.4373'], WORDS['geography.4374'], WORDS['geography.4375']]],
+      [WORDS['geography.4376'], [WORDS['geography.4377'], WORDS['geography.4378'], WORDS['geography.4379'], WORDS['geography.4380'], WORDS['geography.4381'], WORDS['geography.4382'], WORDS['geography.4383'], WORDS['geography.4384']]],
+      [WORDS['geography.4385'], [WORDS['geography.4386'], WORDS['geography.4387'], WORDS['geography.4388'], WORDS['geography.4389'], WORDS['geography.4390'], WORDS['geography.4391'], WORDS['geography.4392']]],
+      ['Water', [WORDS['geography.4393'], WORDS['geography.4394'], WORDS['geography.4395'], WORDS['geography.4396'], WORDS['geography.4397'], WORDS['geography.4398'], WORDS['geography.4399']]]
     ],
-    source: 'The village is invented.',
-    check: [['In block B3, you find the letter', ['first', 'last', 'never', 'after the number']], ['Poultry means', ['chickens and other farm birds', 'sheep', 'maize', 'fruit']]],
-    lesson: { title: 'Grade 4: places, food and water', notes: ['Letter first, then number.', 'Food comes from plants and animals.', 'Keep water clean.'], quiz: [['A plan view is seen from', 'above', ['the side', 'below', 'inside']], ['Water from under the ground comes from a', 'borehole', ['tank', 'cloud', 'key']], ['Bread is', 'processed food', ['unprocessed food', 'a crop', 'an animal']]] },
+    source: WORDS['geography.4400'],
+    check: [[WORDS['geography.4401'], ['first', 'last', 'never', WORDS['geography.4402']]], [WORDS['geography.4403'], [WORDS['geography.4404'], 'sheep', 'maize', 'fruit']]],
+    lesson: { title: WORDS['geography.4405'], notes: [WORDS['geography.4406'], WORDS['geography.4407'], WORDS['geography.4408']], quiz: [[WORDS['geography.4409'], 'above', [WORDS['geography.4410'], 'below', 'inside']], [WORDS['geography.4411'], 'borehole', ['tank', 'cloud', 'key']], [WORDS['geography.4412'], WORDS['geography.4413'], [WORDS['geography.4414'], 'a crop', WORDS['geography.4415']]]] },
     exams: [
-      ['x-g41', 2, ['C4 Places where people live'], 'Needs', 'Name two things people need where they live.', ['Water or food (1)', 'Shelter or another need (1)']],
-      ['x-g42', 2, ['C4 Places where people live'], 'Jobs', 'Name one job in a village and one in a city.', ['A village job, such as farmer (1)', 'A city job, such as bus driver (1)']],
-      ['x-g43', 2, ['C4 Places where people live'], 'The way', 'Tell a friend the way to your door. Use two direction words.', ['A first word, such as left (1)', 'A second word, such as straight (1)']],
-      ['x-g44', 2, ['C4 Map skills'], 'Views', 'What is a plan view? Why do maps use it?', ['A view from above (1)', 'It shows where things are (1)']],
-      ['x-g45', 2, ['C4 Map skills'], 'Grid', 'A shop is in block C2. What do C and 2 tell you?', ['C is the column (1)', '2 is the row (1)']],
-      ['x-g46', 3, ['C4 Map skills'], 'Provinces', 'Name three provinces of South Africa.', ['One province (1)', 'A second (1)', 'A third (1)']],
-      ['x-g47', 2, ['C4 Food and farming in South Africa'], 'Kinds', 'What is the difference between subsistence and commercial farming?', ['Subsistence: for the family (1)', 'Commercial: to sell (1)']],
-      ['x-g48', 3, ['C4 Food and farming in South Africa'], 'Bread', 'Put these in order and name the food: flour, wheat, baking.', ['Wheat comes first (1)', 'Then flour (1)', 'Then baking makes bread (1)']],
-      ['x-g49', 2, ['C4 Food and farming in South Africa'], 'Animals', 'Name two foods we get from animals.', ['Milk or meat (1)', 'Eggs or another (1)']],
-      ['x-g410', 2, ['C4 Water in South Africa'], 'Saving', 'Give two ways to save water.', ['Close the tap (1)', 'Fix leaks or reuse water (1)']],
-      ['x-g411', 3, ['C4 Water in South Africa'], 'Cycle', 'How does water get into the clouds and back?', ['Sun heats water and it rises as vapour (1)', 'It cools into clouds (1)', 'It falls as rain (1)']],
-      ['x-g412', 2, ['C4 Water in South Africa'], 'Dirty water', 'Why must dirty water be cleaned?', ['It can carry disease (1)', 'It harms rivers and living things (1)']]
+      ['x-g41', 2, [WORDS['geography.4416']], 'Needs', WORDS['geography.4417'], [WORDS['geography.4418'], WORDS['geography.4419']]],
+      ['x-g42', 2, [WORDS['geography.4416']], 'Jobs', WORDS['geography.4420'], [WORDS['geography.4421'], WORDS['geography.4422']]],
+      ['x-g43', 2, [WORDS['geography.4416']], WORDS['geography.4423'], WORDS['geography.4424'], [WORDS['geography.4425'], WORDS['geography.4426']]],
+      ['x-g44', 2, [WORDS['geography.4427']], 'Views', WORDS['geography.4428'], [WORDS['geography.4429'], WORDS['geography.4430']]],
+      ['x-g45', 2, [WORDS['geography.4427']], 'Grid', WORDS['geography.4431'], [WORDS['geography.4432'], WORDS['geography.4433']]],
+      ['x-g46', 3, [WORDS['geography.4427']], 'Provinces', WORDS['geography.4434'], [WORDS['geography.4435'], 'A second (1)', 'A third (1)']],
+      ['x-g47', 2, [WORDS['geography.4436']], 'Kinds', WORDS['geography.4437'], [WORDS['geography.4438'], WORDS['geography.4439']]],
+      ['x-g48', 3, [WORDS['geography.4436']], 'Bread', WORDS['geography.4440'], [WORDS['geography.4441'], WORDS['geography.4442'], WORDS['geography.4443']]],
+      ['x-g49', 2, [WORDS['geography.4436']], 'Animals', WORDS['geography.4444'], [WORDS['geography.4445'], WORDS['geography.4446']]],
+      ['x-g410', 2, [WORDS['geography.4447']], 'Saving', WORDS['geography.4448'], [WORDS['geography.4449'], WORDS['geography.4450']]],
+      ['x-g411', 3, [WORDS['geography.4447']], 'Cycle', WORDS['geography.4451'], [WORDS['geography.4452'], WORDS['geography.4453'], WORDS['geography.4454']]],
+      ['x-g412', 2, [WORDS['geography.4447']], WORDS['geography.4455'], WORDS['geography.4456'], [WORDS['geography.4457'], WORDS['geography.4458']]]
     ]
   }));
 
-  geoLab('sagr5', 'Africa and South Africa', { eswatini: 'Africa and southern Africa', caps: 'Grade 5: map skills and physical features' }, geoUnit('sagr5', {
-    intro: 'Choose a feature and find out about it.',
-    model: pick('g5-f', 'Feature', [['Kilimanjaro', 'Africa’s highest mountain, in Tanzania.'], ['Lake Victoria', 'Africa’s largest lake, shared by Uganda, Kenya and Tanzania.'], ['Victoria Falls', 'A great waterfall on the Zambezi River.'], ['Sahara', 'A very large hot desert in the north.'], ['Drakensberg', 'High mountains along the Great Escarpment.'], ['Augrabies Falls', 'A waterfall on the Orange River.'], ['Lake St Lucia', 'An estuary in KwaZulu-Natal, where river meets sea.'], ['Table Mountain', 'A flat-topped mountain above Cape Town.']]),
+  geoLab('sagr5', WORDS['geography.4459'], { eswatini: WORDS['geography.4460'], caps: WORDS['geography.4461'] }, geoUnit('sagr5', {
+    intro: WORDS['geography.4462'],
+    model: pick('g5-f', 'Feature', [['Kilimanjaro', WORDS['geography.4463']], [WORDS['geography.4464'], WORDS['geography.4465']], [WORDS['geography.4466'], WORDS['geography.4467']], ['Sahara', WORDS['geography.4468']], ['Drakensberg', WORDS['geography.4469']], [WORDS['geography.4470'], WORDS['geography.4471']], [WORDS['geography.4472'], WORDS['geography.4473']], [WORDS['geography.4474'], WORDS['geography.4475']]]),
     cards: [
-      ['Africa', ['The equator crosses Africa. The North Pole and South Pole are far away.', 'Eight compass points: N, NE, E, SE, S, SW, W and NW.', 'Countries have borders and capital cities.', 'A landlocked country has no coast, like Eswatini.', 'Big rivers: the Nile, Niger, Congo and Zambezi.']],
-      ['South Africa’s land', ['A low coastal plain lies along the sea.', 'The escarpment rises to a high plateau.', 'The Highveld is high and cool. The Lowveld is low and hot.', 'The Karoo is dry. Table Mountain and the Drakensberg are high.', 'Tributaries are small rivers that join a bigger one. All that land is a catchment.', 'People change the land with a dam, farms, towns and road building.']],
-      ['Weather', ['Weather has temperature, wind, cloud cover and rainfall.', 'A thermometer measures temperature. A rain gauge measures rain.', 'Wind direction is where the wind comes from.', 'Keep a weather diary for two weeks.']],
-      ['Climate and plants', ['Weather is one day. There is a difference between weather and climate.', 'Some places get summer rain. The south-west gets winter rain.', 'Savanna grassland has grass and some trees.', 'Plants adapt to climate. An aloe stores water.']],
-      ['Minerals and mining', ['Minerals are non-renewable. They can run out.', 'South Africa mines gold, platinum and diamonds.', 'It also mines iron ore, chrome, copper and manganese.', 'Coal formed from plants buried long ago.', 'Open pit mining digs from the top. Shaft mining goes deep down.', 'Mining leaves waste and can cause pollution.', 'Miners need ventilation and support against rock fall.', 'Mine dust can cause silicosis, a lung disease.']]
+      ['Africa', [WORDS['geography.4476'], WORDS['geography.4477'], WORDS['geography.4478'], WORDS['geography.4479'], WORDS['geography.4480']]],
+      [WORDS['geography.4481'], [WORDS['geography.4482'], WORDS['geography.4483'], WORDS['geography.4484'], WORDS['geography.4485'], WORDS['geography.4486'], WORDS['geography.4487']]],
+      ['Weather', [WORDS['geography.4488'], WORDS['geography.4489'], WORDS['geography.4490'], WORDS['geography.4290']]],
+      [WORDS['geography.4491'], [WORDS['geography.4492'], WORDS['geography.4493'], WORDS['geography.4494'], WORDS['geography.4495']]],
+      [WORDS['geography.4496'], [WORDS['geography.4497'], WORDS['geography.4498'], WORDS['geography.4499'], WORDS['geography.4500'], WORDS['geography.4501'], WORDS['geography.4502'], WORDS['geography.4503'], WORDS['geography.4504']]]
     ],
-    source: 'Heights and places as in school atlases.',
-    check: [['A landlocked country has', ['no coast', 'no rivers', 'no capital', 'no land']], ['Victoria Falls is on the', ['Zambezi', 'Nile', 'Niger', 'Orange']]],
-    lesson: { title: 'Grade 5: Africa', notes: ['Find rivers, lakes and mountains.', 'South Africa has coast, escarpment and plateau.'], quiz: [['Kilimanjaro is in', 'Tanzania', ['Egypt', 'Ghana', 'Angola']], ['Augrabies Falls is on the', 'Orange River', ['Nile', 'Congo', 'Niger']], ['A small river joining a big one is a', 'tributary', ['delta', 'border', 'plateau']]] },
+    source: WORDS['geography.4505'],
+    check: [[WORDS['geography.4506'], [WORDS['geography.4507'], WORDS['geography.4508'], WORDS['geography.4509'], WORDS['geography.4510']]], [WORDS['geography.4511'], ['Zambezi', 'Nile', 'Niger', 'Orange']]],
+    lesson: { title: WORDS['geography.4512'], notes: [WORDS['geography.4513'], WORDS['geography.4514']], quiz: [[WORDS['geography.4515'], 'Tanzania', ['Egypt', 'Ghana', 'Angola']], [WORDS['geography.4516'], WORDS['geography.4517'], ['Nile', 'Congo', 'Niger']], [WORDS['geography.4518'], 'tributary', ['delta', 'border', 'plateau']]] },
     exams: [
-      ['x-g51', 3, ['C5 Map skills: Africa'], 'Rivers', 'Name three big African rivers.', ['One river (1)', 'A second (1)', 'A third (1)']],
-      ['x-g52', 2, ['C5 Map skills: Africa'], 'Landlocked', 'What does landlocked mean? Give one example.', ['No coast (1)', 'Eswatini, Lesotho or another (1)']],
-      ['x-g53', 2, ['C5 Map skills: Africa'], 'Compass', 'Which point is between north and east? Which is opposite it?', ['North-east (1)', 'South-west (1)']],
-      ['x-g54', 3, ['C5 Physical features of South Africa'], 'Land', 'Name the three parts of the land from the sea inland.', ['Coastal plain (1)', 'Escarpment (1)', 'Plateau (1)']],
-      ['x-g55', 2, ['C5 Physical features of South Africa'], 'Dams', 'Give one good and one bad effect of a dam.', ['Stores water (1)', 'Floods land or moves people (1)']],
-      ['x-g56', 2, ['C5 Physical features of South Africa'], 'Catchment', 'What is a catchment?', ['An area of land (1)', 'Its water drains to one river (1)']]
+      ['x-g51', 3, [WORDS['geography.4519']], 'Rivers', WORDS['geography.4520'], [WORDS['geography.4521'], 'A second (1)', 'A third (1)']],
+      ['x-g52', 2, [WORDS['geography.4519']], 'Landlocked', WORDS['geography.4522'], [WORDS['geography.4523'], WORDS['geography.4524']]],
+      ['x-g53', 2, [WORDS['geography.4519']], 'Compass', WORDS['geography.4525'], [WORDS['geography.4526'], WORDS['geography.4527']]],
+      ['x-g54', 3, [WORDS['geography.4528']], 'Land', WORDS['geography.4529'], [WORDS['geography.4530'], 'Escarpment (1)', 'Plateau (1)']],
+      ['x-g55', 2, [WORDS['geography.4528']], 'Dams', WORDS['geography.4531'], [WORDS['geography.4532'], WORDS['geography.4533']]],
+      ['x-g56', 2, [WORDS['geography.4528']], 'Catchment', WORDS['geography.4534'], [WORDS['geography.4535'], WORDS['geography.4536']]]
     ]
   }));
 
-  geoLab('worldgr6', 'The world and trade', { eswatini: 'the world: maps and trade', caps: 'Grade 6: world map skills and trade' }, geoUnit('worldgr6', {
-    intro: 'Measure on the map, then follow things we buy.',
+  geoLab('worldgr6', WORDS['geography.4537'], { eswatini: WORDS['geography.4538'], caps: WORDS['geography.4539'] }, geoUnit('worldgr6', {
+    intro: WORDS['geography.4540'],
     model: body => {
-      geoCalc(body, [['g6-c', 'Distance on the map (cm)', 3, 0, 1000], ['g6-k', 'Kilometres for each cm', 200, 1, 10000]], (c, k) => `Real distance: ${M.wordScale(c, k).toLocaleString()} km in a straight line.`);
-      pick('g6-t', 'Follow the goods', [['Cocoa to chocolate', 'Farmers pick pods. Beans are dried and shipped. Factories make chocolate.'], ['Gold to jewellery', 'Ore is mined and crushed. Gold is refined, then shaped into rings.'], ['Fair trade', 'Growers get a fair minimum price and extra money for their community.']])(body);
+      geoCalc(body, [['g6-c', WORDS['geography.754'], 3, 0, 1000], ['g6-k', WORDS['geography.4541'], 200, 1, 10000]], (c, k) => `Real distance: ${M.wordScale(c, k).toLocaleString()} km in a straight line.`);
+      pick('g6-t', WORDS['geography.4542'], [[WORDS['geography.4543'], WORDS['geography.4544']], [WORDS['geography.4545'], WORDS['geography.4546']], [WORDS['geography.4547'], WORDS['geography.4548']]])(body);
     },
     cards: [
-      ['World maps', ['Latitude and longitude fix places. The equator and the Greenwich Meridian make hemispheres.', 'A word scale says 1 cm is so many kilometres. A line scale is a ruler.', 'A large-scale map shows a small area. A small-scale map shows a large area.', 'The longest river is usually given as the Nile; some studies say the Amazon.', 'Longest three: Nile, Amazon, Yangtze. Highest mountain: Everest, then K2 and Kangchenjunga.', 'Biggest countries by area: Russia, Canada, then the USA or China.']],
-      ['Trade', ['People once used barter, swapping goods. Money makes exchange easier.', 'Imports come in. Exports go out.', 'Raw materials are turned into manufactured goods.', 'The maker of the final good usually earns more than the farmer or miner.']],
-      ['Climates of the world', ['There are hot, mild and cold climate zones. Near the poles is a cold climate.', 'Maps show January and July temperatures.', 'A tropical rainforest is hot and wet all year.', 'Deforestation is cutting forests down.', 'A hot desert is very dry. Some San and nomad people live in deserts.', 'A coniferous forest has cone trees. It grows where winters are cold.']],
-      ['Where people live', ['Population distribution shows where people live.', 'Population density is people per square kilometre.', 'Each province has its own density. Gauteng is crowded.', 'Rural places are farms and villages. Urban places are towns.', 'Many move from rural to urban areas to find work.', 'Climate, water and minerals affect where people settle.', 'Cape Town grew by a harbour.']]
+      [WORDS['geography.4549'], [WORDS['geography.4550'], WORDS['geography.4551'], WORDS['geography.4552'], WORDS['geography.4553'], WORDS['geography.4554'], WORDS['geography.4555']]],
+      ['Trade', [WORDS['geography.4556'], WORDS['geography.4557'], WORDS['geography.4558'], WORDS['geography.4559']]],
+      [WORDS['geography.4560'], [WORDS['geography.4561'], WORDS['geography.4562'], WORDS['geography.4563'], WORDS['geography.4564'], WORDS['geography.4565'], WORDS['geography.4566']]],
+      [WORDS['geography.4567'], [WORDS['geography.4568'], WORDS['geography.4569'], WORDS['geography.4570'], WORDS['geography.4571'], WORDS['geography.4572'], WORDS['geography.4573'], WORDS['geography.4574']]]
     ],
-    source: 'Ranks as in school atlases; measures of length and area differ a little.',
-    check: [['An export is', ['sold to another country', 'bought from abroad', 'a map', 'a price']], ['Barter means', ['swapping goods', 'using coins', 'mining', 'shipping']]],
-    lesson: { title: 'Grade 6: the world and trade', notes: ['Use the scale.', 'Raw goods become made goods.'], quiz: [['At 1 cm for 200 km, 3 cm is', '600 km', ['200 km', '60 km', '6 000 km']], ['Cocoa is used to make', 'chocolate', ['rings', 'bread', 'petrol']], ['The highest mountain is', 'Everest', ['Kilimanjaro', 'K2', 'Table Mountain']]] },
+    source: WORDS['geography.4575'],
+    check: [[WORDS['geography.4576'], [WORDS['geography.4577'], WORDS['geography.4578'], 'a map', 'a price']], [WORDS['geography.4579'], [WORDS['geography.4580'], WORDS['geography.4581'], 'mining', 'shipping']]],
+    lesson: { title: WORDS['geography.4582'], notes: [WORDS['geography.4583'], WORDS['geography.4584']], quiz: [[WORDS['geography.4585'], '600 km', ['200 km', '60 km', '6 000 km']], [WORDS['geography.4586'], 'chocolate', ['rings', 'bread', 'petrol']], [WORDS['geography.4587'], 'Everest', ['Kilimanjaro', 'K2', WORDS['geography.4474']]]] },
     exams: [
-      ['x-g61', 2, ['C6 Map skills: world'], 'Scale', 'A map uses 1 cm for 500 km. How far is 4 cm?', ['4 × 500 (1)', '2 000 km (1)']],
-      ['x-g62', 2, ['C6 Map skills: world'], 'Hemispheres', 'Which lines divide the world north and south, and east and west?', ['The equator (1)', 'The Greenwich Meridian with 180° (1)']],
-      ['x-g63', 2, ['C6 Map skills: world'], 'Scales', 'What is the difference between a large-scale and a small-scale map?', ['Large shows a small area in detail (1)', 'Small shows a big area (1)']],
-      ['x-g64', 2, ['C6 Trade'], 'Imports', 'What are imports and exports?', ['Imports are bought in (1)', 'Exports are sold out (1)']],
-      ['x-g65', 3, ['C6 Trade'], 'Chocolate', 'Describe how cocoa becomes chocolate.', ['Pods are picked (1)', 'Beans are dried and shipped (1)', 'A factory makes chocolate (1)']],
-      ['x-g66', 2, ['C6 Trade'], 'Fair trade', 'How can fair trade help a farmer?', ['A fair minimum price (1)', 'Extra money for the community (1)']]
+      ['x-g61', 2, [WORDS['geography.4588']], 'Scale', WORDS['geography.4589'], ['4 × 500 (1)', '2 000 km (1)']],
+      ['x-g62', 2, [WORDS['geography.4588']], 'Hemispheres', WORDS['geography.4590'], [WORDS['geography.4591'], WORDS['geography.4592']]],
+      ['x-g63', 2, [WORDS['geography.4588']], 'Scales', WORDS['geography.4593'], [WORDS['geography.4594'], WORDS['geography.4595']]],
+      ['x-g64', 2, ['C6 Trade'], 'Imports', WORDS['geography.4596'], [WORDS['geography.4597'], WORDS['geography.4598']]],
+      ['x-g65', 3, ['C6 Trade'], 'Chocolate', WORDS['geography.4599'], [WORDS['geography.4600'], WORDS['geography.4601'], WORDS['geography.4602']]],
+      ['x-g66', 2, ['C6 Trade'], WORDS['geography.4547'], WORDS['geography.4603'], [WORDS['geography.4604'], WORDS['geography.4605']]]
     ]
   }));
 
-  geoLab('resourcesgr7', 'Natural resources and conservation', { eswatini: 'environment: conservation of resources', caps: 'Grade 7: natural resources and conservation' }, geoUnit('resourcesgr7', {
-    intro: 'Fish breed, but only so fast. Choose how many to catch each year.',
-    model: body => geoCalc(body, [['g7-c', 'Tonnes caught each year', 20, 0, 1000]], c => { const s = M.fishStock(500, 20, c, 1000, 20); return [`Fish start at 500 tonnes. After 20 years: ${Math.round(s)} tonnes.`, s === 0 ? 'The fish are gone.' : s < 500 ? 'The stock is shrinking.' : 'The stock is holding or growing.']; }),
+  geoLab('resourcesgr7', WORDS['geography.4606'], { eswatini: WORDS['geography.4607'], caps: WORDS['geography.4608'] }, geoUnit('resourcesgr7', {
+    intro: WORDS['geography.4609'],
+    model: body => geoCalc(body, [['g7-c', WORDS['geography.4610'], 20, 0, 1000]], c => { const s = M.fishStock(500, 20, c, 1000, 20); return [`Fish start at 500 tonnes. After 20 years: ${Math.round(s)} tonnes.`, s === 0 ? WORDS['geography.4611'] : s < 500 ? WORDS['geography.4612'] : WORDS['geography.4613']]; }),
     cards: [
-      ['Looking after nature', ['Conservation means using nature wisely so it lasts.', 'Marine reserves protect parts of the sea so fish can breed.', 'In community conservation, local people share the care and the gains.', 'Eco-tourism brings visitors who help pay for protection.']],
-      ['Water and rivers', ['In South Africa irrigation uses the most water. Towns and industry use much of the rest.', 'River health is judged by water quality, plants, insects and fish.', 'Wetlands filter water and soak up floods.']]
+      [WORDS['geography.4614'], [WORDS['geography.4615'], WORDS['geography.4616'], WORDS['geography.4617'], WORDS['geography.4618']]],
+      [WORDS['geography.4619'], [WORDS['geography.4620'], WORDS['geography.4621'], WORDS['geography.4622']]]
     ],
-    source: 'The fish model is a teaching model with invented numbers.',
-    check: [['A marine reserve helps fish to', ['breed in safety', 'be caught faster', 'leave the sea', 'eat plastic']], ['The largest water user in South Africa is', ['irrigation', 'homes', 'schools', 'sport']]],
-    lesson: { title: 'Grade 7: conservation', notes: ['Use, but do not use up.', 'Healthy rivers need care.'], quiz: [['Fish taken faster than they breed', 'run out', ['grow more', 'stay the same', 'move inland']], ['A filter for dirty water in nature is a', 'wetland', ['road', 'desert', 'mine']], ['Visitors who help protect nature are doing', 'eco-tourism', ['mining', 'over-fishing', 'grazing']]] },
+    source: WORDS['geography.4623'],
+    check: [[WORDS['geography.4624'], [WORDS['geography.4625'], WORDS['geography.4626'], WORDS['geography.4627'], WORDS['geography.4628']]], [WORDS['geography.4629'], ['irrigation', 'homes', 'schools', 'sport']]],
+    lesson: { title: WORDS['geography.4630'], notes: [WORDS['geography.4631'], WORDS['geography.4632']], quiz: [[WORDS['geography.4633'], WORDS['geography.4634'], [WORDS['geography.4635'], WORDS['geography.4636'], WORDS['geography.4637']]], [WORDS['geography.4638'], 'wetland', ['road', 'desert', 'mine']], [WORDS['geography.4639'], 'eco-tourism', ['mining', 'over-fishing', 'grazing']]] },
     exams: [
-      ['x-g71', 3, ['C7 Natural resources and conservation'], 'Reserves', 'Explain how a marine reserve can help people who fish.', ['Fish breed inside safely (1)', 'Numbers grow (1)', 'Fish move out to where people catch them (1)']],
-      ['x-g72', 3, ['C7 Natural resources and conservation'], 'River health', 'Name three things that show a river is healthy.', ['Clear, clean water (1)', 'Many kinds of insects or fish (1)', 'Plants on the banks (1)']],
-      ['x-g73', 2, ['C7 Natural resources and conservation'], 'Community', 'Give two benefits of community conservation.', ['Local people gain income (1)', 'They have a reason to protect nature (1)']]
+      ['x-g71', 3, [WORDS['geography.4640']], 'Reserves', WORDS['geography.4641'], [WORDS['geography.4642'], WORDS['geography.4643'], WORDS['geography.4644']]],
+      ['x-g72', 3, [WORDS['geography.4640']], WORDS['geography.4645'], WORDS['geography.4646'], [WORDS['geography.4647'], WORDS['geography.4648'], WORDS['geography.4649']]],
+      ['x-g73', 2, [WORDS['geography.4640']], 'Community', WORDS['geography.4650'], [WORDS['geography.4651'], WORDS['geography.4652']]]
     ]
   }));
 
-  geoLab('transportgr8', 'Transport and trade', { eswatini: 'transport and its importance', caps: 'Grade 8: transport and trade' }, geoUnit('transportgr8', {
-    intro: 'Pick the load. Which way should it travel?',
-    model: pick('g8-l', 'Load', [['Iron ore to another continent', 'Sea: a bulk ship carries huge heavy loads cheaply.'], ['Cut flowers to Europe', 'Air: fast, but costly.'], ['Parcels to many shops', 'Road: a truck goes door to door.'], ['Coal to a harbour', 'Rail: heavy loads over long land distances.'], ['Fuel inland', 'Pipeline: carries liquids and gas all day.'], ['Workers into a city', 'Public transport: trains, buses and minibus taxis.']]),
+  geoLab('transportgr8', WORDS['geography.4653'], { eswatini: WORDS['geography.4654'], caps: WORDS['geography.4655'] }, geoUnit('transportgr8', {
+    intro: WORDS['geography.4656'],
+    model: pick('g8-l', 'Load', [[WORDS['geography.4657'], WORDS['geography.4658']], [WORDS['geography.4659'], WORDS['geography.4660']], [WORDS['geography.4661'], WORDS['geography.4662']], [WORDS['geography.4663'], WORDS['geography.4664']], [WORDS['geography.4665'], WORDS['geography.4666']], [WORDS['geography.4667'], WORDS['geography.4668']]]),
     cards: [
-      ['Modes', ['Sea, air, road, rail and pipeline. Each differs in cost, speed and weight.', 'Container ships carry steel boxes. Tankers carry oil.', 'Road is flexible. Rail moves heavy loads with less road damage.']],
-      ['Harbour case study: Durban', ['Durban is one of the busiest container harbours in Africa.', 'Goods move by road, rail and pipeline to Gauteng.', 'Problems include truck queues and delays.']],
-      ['City traffic', ['Too many cars cause traffic congestion.', 'Public transport carries more people in less space. Minibus taxis carry most commuters in South Africa.', 'Bus lanes, bus rapid transit and park and ride help.']]
+      ['Modes', [WORDS['geography.4669'], WORDS['geography.4670'], WORDS['geography.4671']]],
+      [WORDS['geography.4672'], [WORDS['geography.4673'], WORDS['geography.4674'], WORDS['geography.4675']]],
+      [WORDS['geography.4676'], [WORDS['geography.4677'], WORDS['geography.4678'], WORDS['geography.4679']]]
     ],
-    source: 'Durban: Transnet. Commuting: Statistics South Africa household travel surveys.',
-    check: [['Which carries gas?', ['pipeline', 'bicycle', 'canoe', 'taxi']], ['Park and ride means', ['leave your car and take a bus or train', 'park on the road', 'drive all the way', 'ride a horse']]],
-    lesson: { title: 'Grade 8: transport', notes: ['Choose by load, speed and cost.', 'Public transport eases traffic.'], quiz: [['Fastest for flowers is', 'air', ['sea', 'rail', 'pipeline']], ['Boxes on big ships are', 'containers', ['tankers', 'lanes', 'wagons']], ['Most South African commuters on public transport use', 'minibus taxis', ['ships', 'planes', 'pipelines']]] },
+    source: WORDS['geography.4680'],
+    check: [[WORDS['geography.4681'], ['pipeline', 'bicycle', 'canoe', 'taxi']], [WORDS['geography.4682'], [WORDS['geography.4683'], WORDS['geography.4684'], WORDS['geography.4685'], WORDS['geography.4686']]]],
+    lesson: { title: WORDS['geography.4687'], notes: [WORDS['geography.4688'], WORDS['geography.4689']], quiz: [[WORDS['geography.4690'], 'air', ['sea', 'rail', 'pipeline']], [WORDS['geography.4691'], 'containers', ['tankers', 'lanes', 'wagons']], [WORDS['geography.4692'], WORDS['geography.4693'], ['ships', 'planes', 'pipelines']]] },
     exams: [
-      ['x-g81', 3, ['C8 Transport and trade'], 'Modes', 'Choose a mode for oil, flowers and ore overseas, with reasons implied.', ['Oil: pipeline or tanker (1)', 'Flowers: air (1)', 'Ore: ship (1)']],
-      ['x-g82', 3, ['C8 Transport and trade'], 'Road or rail', 'Give two advantages of rail and one of road.', ['Carries heavy loads cheaply (1)', 'Less road damage and congestion (1)', 'Road goes door to door (1)']],
-      ['x-g83', 3, ['C8 Transport and trade'], 'Traffic', 'Suggest three ways to cut city traffic.', ['Better public transport (1)', 'Bus lanes (1)', 'Park and ride or car sharing (1)']]
+      ['x-g81', 3, [WORDS['geography.4694']], 'Modes', WORDS['geography.4695'], [WORDS['geography.4696'], WORDS['geography.4697'], WORDS['geography.4698']]],
+      ['x-g82', 3, [WORDS['geography.4694']], WORDS['geography.4699'], WORDS['geography.4700'], [WORDS['geography.4701'], WORDS['geography.4702'], WORDS['geography.4703']]],
+      ['x-g83', 3, [WORDS['geography.4694']], 'Traffic', WORDS['geography.4704'], [WORDS['geography.4705'], WORDS['geography.4706'], WORDS['geography.4707']]]
     ]
   }));
 })();
@@ -126,29 +126,29 @@
 (function () {
   const { h } = window.GEO;
   const pick = (id, label, items) => body => geoPick(body, id, label, items, ([, t]) => h('p', { text: t }));
-  geoLab('earthgr7', 'Maps, earth hazards and people', { eswatini: 'map reading, earth hazards and population', caps: 'Grade 7: local maps, earthquakes, volcanoes, floods, population' }, geoUnit('earthgr7', {
-    intro: 'Choose a topic. Read one idea at a time.',
+  geoLab('earthgr7', WORDS['geography.4708'], { eswatini: WORDS['geography.4709'], caps: WORDS['geography.4710'] }, geoUnit('earthgr7', {
+    intro: WORDS['geography.4711'],
     model: body => {
-      pick('g7-s', 'What happens', [['An earthquake', 'Rock breaks deep down. The ground shakes. The point above is the epicentre.'], ['A volcano', 'Hot melted rock is called magma. When it comes out, it is called lava.'], ['A flood', 'Water covers land that is usually dry. Heavy rain can cause it.']])(body);
-      body.append(h('h4', { text: 'Population sum' }));
-      geoCalc(body, [['g7-b', 'Births in a year', 30, 0, 100000000], ['g7-d', 'Deaths in a year', 10, 0, 100000000]], (b, d) => 'Natural change: ' + (b - d) + '. ' + (b > d ? 'The population grows.' : b < d ? 'The population gets smaller.' : 'It stays the same.'));
+      pick('g7-s', WORDS['geography.427'], [[WORDS['geography.4712'], WORDS['geography.4713']], ['A volcano', WORDS['geography.4714']], ['A flood', WORDS['geography.4715']]])(body);
+      body.append(h('h4', { text: WORDS['geography.4716'] }));
+      geoCalc(body, [['g7-b', WORDS['geography.2746'], 30, 0, 100000000], ['g7-d', WORDS['geography.2747'], 10, 0, 100000000]], (b, d) => WORDS['geography.4717'] + (b - d) + '. ' + (b > d ? WORDS['geography.4718'] : b < d ? WORDS['geography.4719'] : WORDS['geography.4720']));
     },
     cards: [
-      ['Local map skills', ['A street map shows roads and buildings.', 'A symbol stands for a thing. The key tells you which.', 'A grid reference uses letters and numbers.', 'Scale tells you how far it is on the ground.', 'A compass bearing is an angle from north. East is 90 degrees.']],
-      ['Earthquakes and volcanoes', ['The crust of the Earth is in big plates.', 'Most earthquakes happen where plates meet.', 'Seismic waves carry the shaking.', 'In an eruption, a volcano throws out lava and ash.', 'Drop, cover and hold on when the ground shakes.']],
-      ['Floods', ['Rivers can flood after heavy rain.', 'A warning gives people time to move to high ground.', 'Never walk or drive through flood water.']],
-      ['Population', ['Birth rate is births for each 1000 people in a year.', 'Death rate is deaths for each 1000 people in a year.', 'Population growth is fast when births are far more than deaths.', 'Migration is people moving to live somewhere else.', 'Life expectancy is how long people live on average.', 'Family planning helps people choose when to have children.']],
-      ['Map skills', ['An atlas index gives a grid for each place.', 'A sketch map is a quick simple drawing.', 'A line scale is a marked bar. A word scale uses words.', 'Use string to measure a road that bends. Then estimate the distance.', 'When places are in the news, find their latitude and longitude.']],
-      ['Inside the Earth', ['The Earth has a crust, mantle and core.', 'Effects of earthquakes include fallen buildings and a tsunami.', 'Poor areas can be at higher risk.', 'Prepare with a drill and an emergency bag.', 'South Africa had a bad flood in KwaZulu-Natal in 2022.']],
-      ['People through time', ['The world had few people in year 1. Now there are billions.', 'Food production, medicine and sanitation helped numbers grow.', 'Infant mortality is the death of babies.', 'Malaria, HIV and TB raise death rates.', 'Long ago the Black Death and smallpox killed many.', 'China had a one child policy.']]
+      [WORDS['geography.4721'], [WORDS['geography.4722'], WORDS['geography.4723'], WORDS['geography.4724'], WORDS['geography.4725'], WORDS['geography.4726']]],
+      [WORDS['geography.4727'], [WORDS['geography.4728'], WORDS['geography.4729'], WORDS['geography.4730'], WORDS['geography.4731'], WORDS['geography.4732']]],
+      ['Floods', [WORDS['geography.4733'], WORDS['geography.4734'], WORDS['geography.4735']]],
+      ['Population', [WORDS['geography.4736'], WORDS['geography.4737'], WORDS['geography.4738'], WORDS['geography.4739'], WORDS['geography.4740'], WORDS['geography.4741']]],
+      [WORDS['geography.4376'], [WORDS['geography.4742'], WORDS['geography.4743'], WORDS['geography.4744'], WORDS['geography.4745'], WORDS['geography.4746']]],
+      [WORDS['geography.4747'], [WORDS['geography.4748'], WORDS['geography.4749'], WORDS['geography.4750'], WORDS['geography.4751'], WORDS['geography.4752']]],
+      [WORDS['geography.4753'], [WORDS['geography.4754'], WORDS['geography.4755'], WORDS['geography.4756'], WORDS['geography.4757'], WORDS['geography.4758'], WORDS['geography.4759']]]
     ],
-    source: 'Source: CAPS Social Sciences Geography, Grade 7. Not checked by a teacher.',
-    check: [['The point above where an earthquake starts is the', ['epicentre', 'crater', 'delta', 'equator']], ['Melted rock that comes out of a volcano is', ['lava', 'silt', 'coal', 'hail']]],
-    lesson: { title: 'Earth hazards and population', notes: ['An earthquake shakes the ground.', 'Magma that comes out is lava.', 'Floods can follow heavy rain.', 'Population grows when births are more than deaths.'], quiz: [['Melted rock on the surface is', 'lava', ['ash', 'silt', 'coal']], ['People moving to live elsewhere is', 'migration', ['erosion', 'eruption', 'irrigation']], ['A line scale is', 'a marked bar', ['a key', 'a grid', 'a compass']]] },
+    source: WORDS['geography.4760'],
+    check: [[WORDS['geography.4761'], ['epicentre', 'crater', 'delta', 'equator']], [WORDS['geography.4762'], ['lava', 'silt', 'coal', 'hail']]],
+    lesson: { title: WORDS['geography.4763'], notes: [WORDS['geography.4764'], WORDS['geography.4765'], WORDS['geography.4766'], WORDS['geography.4767']], quiz: [[WORDS['geography.4768'], 'lava', ['ash', 'silt', 'coal']], [WORDS['geography.4769'], 'migration', ['erosion', 'eruption', 'irrigation']], [WORDS['geography.4770'], WORDS['geography.4771'], ['a key', 'a grid', 'a compass']]] },
     exams: [
-      ['x-g7a', 2, ['C7 Earthquakes, volcanoes, floods'], 'Staying safe', 'Give two ways to stay safe in an earthquake or flood.', ['Drop, cover and hold on (1)', 'Move to high ground in a flood (1)']],
-      ['x-g7b', 2, ['C7 Population growth'], 'Why numbers change', 'Name two things that change the number of people in a place.', ['Births or deaths (1)', 'Migration (1)']],
-      ['x-g7c', 2, ['C7 Local maps'], 'Scale', 'Name two kinds of scale.', ['Line scale (1)', 'Word scale (1)']]
+      ['x-g7a', 2, [WORDS['geography.3100']], WORDS['geography.4772'], WORDS['geography.4773'], [WORDS['geography.4774'], WORDS['geography.4775']]],
+      ['x-g7b', 2, [WORDS['geography.2823']], WORDS['geography.4776'], WORDS['geography.4777'], [WORDS['geography.4778'], 'Migration (1)']],
+      ['x-g7c', 2, [WORDS['geography.2578']], 'Scale', WORDS['geography.4779'], [WORDS['geography.4780'], WORDS['geography.4781']]]
     ]
   }));
 })();

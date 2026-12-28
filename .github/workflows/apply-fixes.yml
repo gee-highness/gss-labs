@@ -16,9 +16,10 @@ jobs:
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           subjects=$(node scripts/apply_fixes.mjs)
+          node scripts/words.mjs all
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A fixes content
+          git add -A fixes content "*/words.js"
           git diff --cached --quiet && exit 0
           git commit -m "Apply reviewed fixes"
           git push

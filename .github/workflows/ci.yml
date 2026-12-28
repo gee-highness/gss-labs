@@ -30,6 +30,12 @@ jobs:
       - run: node scripts/test_updates_site.mjs
       - run: node scripts/test_fixes.mjs
       - run: node scripts/test_sign_off.mjs
+      - name: Words move to content/*.json, and the apps' copies are current
+        run: |
+          npm i --no-save acorn acorn-walk
+          node scripts/test_words.mjs
+          node scripts/words.mjs all
+          git diff --exit-code -- '*/words.js'
       - name: Genome Lab's list of checked labs is current
         run: node scripts/sign_off.mjs genome --write apps/desktop/ui && git diff --exit-code apps/desktop/ui/checked-data.js
       - run: cargo test && cargo clippy --all-targets -- -D warnings

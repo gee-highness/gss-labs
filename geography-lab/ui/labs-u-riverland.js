@@ -1,55 +1,55 @@
 (function () {
   const { h } = window.GEO, M = window.GEO_MODEL;
-  geoLab('riverland', 'River landforms, drainage and management', { eswatini: 'river processes, landforms, floods and water quality', caps: 'geomorphology: drainage systems, fluvial processes and catchment management' }, geoUnit('riverland', {
-    intro: 'Follow a river from its source to its mouth. Pick a stretch, then measure a drainage basin.',
+  geoLab('riverland', WORDS['geography.2913'], { eswatini: WORDS['geography.2914'], caps: WORDS['geography.2915'] }, geoUnit('riverland', {
+    intro: WORDS['geography.2916'],
     model: body => {
-      geoPick(body, 'rl-s', 'Stretch of the river', [
-        ['Upper course', ['Steep, narrow valley with interlocking spurs.', 'Vertical erosion makes potholes, rapids and waterfalls.', 'The bed has large, angular stones.']],
-        ['Middle course', ['Wider valley with meanders.', 'The fast outer bank is an undercut slope. The slow inner bank builds a slip-off slope.', 'A meander neck may break, leaving an oxbow lake.']],
-        ['Lower course', ['Flat floodplain with natural levees.', 'The load is fine mud and silt.', 'A braided stream splits round bars. A delta may form at the mouth.']]], ([, a]) => h('ul', {}, ...a.map(t => h('li', { text: t }))));
-      body.append(h('h4', { text: 'Measure the basin and the channel' }));
-      geoCalc(body, [['rl-l', 'Total stream length (km)', 24, 0, 100000], ['rl-a', 'Basin area (km²)', 8, 0.1, 1000000]], (l, a) => `Drainage density: ${M.drainageDensity(l, a).toFixed(2)} km of stream per km².`);
-      geoCalc(body, [['rl-o1', 'Order of first stream', 2, 1, 10, 1], ['rl-o2', 'Order of second stream', 2, 1, 10, 1]], (a, b) => `Where they join, the stream is order ${M.strahler(a, b)} (Strahler).`);
-      geoCalc(body, [['rl-r', 'Hydraulic radius (m)', 1, 0.05, 30], ['rl-sl', 'Slope (m per m)', 0.001, 0.00001, 0.5], ['rl-n', 'Roughness (Manning n)', 0.03, 0.01, 0.2]], (r, s, n) => [`Average speed: ${M.manning(r, s, n).toFixed(2)} m/s.`, 'Hydraulic radius is cross-section area divided by wetted perimeter.']);
+      geoPick(body, 'rl-s', WORDS['geography.2917'], [
+        [WORDS['geography.2918'], [WORDS['geography.2919'], WORDS['geography.2920'], WORDS['geography.2921']]],
+        [WORDS['geography.2922'], [WORDS['geography.2923'], WORDS['geography.2924'], WORDS['geography.2925']]],
+        [WORDS['geography.2926'], [WORDS['geography.2927'], WORDS['geography.2928'], WORDS['geography.2929']]]], ([, a]) => h('ul', {}, ...a.map(t => h('li', { text: t }))));
+      body.append(h('h4', { text: WORDS['geography.2930'] }));
+      geoCalc(body, [['rl-l', WORDS['geography.2931'], 24, 0, 100000], ['rl-a', WORDS['geography.2932'], 8, 0.1, 1000000]], (l, a) => `Drainage density: ${M.drainageDensity(l, a).toFixed(2)} km of stream per km².`);
+      geoCalc(body, [['rl-o1', WORDS['geography.2933'], 2, 1, 10, 1], ['rl-o2', WORDS['geography.2934'], 2, 1, 10, 1]], (a, b) => `Where they join, the stream is order ${M.strahler(a, b)} (Strahler).`);
+      geoCalc(body, [['rl-r', WORDS['geography.2935'], 1, 0.05, 30], ['rl-sl', WORDS['geography.2936'], 0.001, 0.00001, 0.5], ['rl-n', WORDS['geography.2937'], 0.03, 0.01, 0.2]], (r, s, n) => [`Average speed: ${M.manning(r, s, n).toFixed(2)} m/s.`, WORDS['geography.2938']]);
     },
     cards: [
-      ['Water moving through a basin', ['Interception: leaves catch rain. Infiltration: water soaks into the soil.', 'Percolation: water sinks into the rock. Throughflow moves sideways in the soil.', 'Groundwater flow moves slowly through rock. The water table is the top of the saturated rock.', 'Transpiration is water given off by plants. Surface runoff flows over the land.']],
-      ['Parts of a drainage basin', ['The watershed is the high edge of the basin. An interfluve is the high land between two streams.', 'A confluence is where two streams join.', 'Permanent rivers flow all year. Periodic rivers flow in the wet season.', 'Episodic rivers flow only after rare rain. An exotic river, like the lower Orange, rises in a wet area and crosses a dry one.']],
-      ['Drainage patterns', ['Dendritic: like tree branches, on rock that resists evenly.', 'Trellis: parallel main streams with short right-angle branches, on folded rock.', 'Rectangular: sharp right-angle bends along joints and faults.', 'Radial: flows outwards from a dome or volcano. Centripetal: flows inwards to a basin.', 'Parallel: streams side by side on a steep slope. Deranged: no clear pattern, as after glaciers.']],
-      ['Erosion, transport and load', ['Hydraulic action: water forces into cracks. Corrasion, or abrasion: the load scrapes bed and banks.', 'Corrosion, or solution: water dissolves rock. Attrition: stones knock each other smaller.', 'Traction rolls the biggest stones. Saltation bounces pebbles. Suspension carries fine mud. Solution carries dissolved matter.', 'Laminar flow is smooth and in layers. Turbulent flow swirls and is usual in rivers.']],
-      ['Profiles and the Bradshaw model', ['The long profile runs from source to mouth, steep at first and then gentle.', 'The cross or transverse profile goes from bank to bank.', 'The Bradshaw model says that downstream, discharge, width, depth and speed usually increase.', 'Load size and slope usually decrease. The wetted perimeter is the bed and banks touched by water.', 'A graded river has a smooth profile with erosion and deposition in balance. Base level is the lowest level it can cut to.']],
-      ['Waterfalls and deposition landforms', ['A hard rock band over soft rock makes a waterfall. It retreats upstream and leaves a gorge.', 'Floods drop coarse material first, building levees beside the channel.', 'A delta forms where a river drops its load into still water.']],
-      ['Rejuvenation', ['Rejuvenation happens when land rises or sea level falls. The river cuts down again.', 'It leaves a knickpoint, paired river terraces and incised or entrenched meanders.']],
-      ['River capture', ['Headward erosion lets one stream cut back into another basin.', 'The captor stream takes the water of the captured stream. The taking is called abstraction.', 'The bend where it turns is the elbow of capture. The dry valley beyond is a wind gap.', 'The shrunken stream left in the old valley is a misfit stream.']],
-      ['Superimposed and antecedent drainage', ['A superimposed river keeps its old course while cutting down into different rock below.', 'An antecedent river is older than the uplift and cuts through as the land rises.']],
-      ['Floods and hydrographs', ['A hydrograph shows discharge over time. Lag time is from peak rain to peak flow.', 'Physical causes: long heavy rain, steep slopes, thin or full soils.', 'Human causes: paved urban land, cut forests, drained wetlands, building on floodplains.', 'Towns with drains flood fast. Informal settlements on riverbanks are badly exposed. Rural areas lose crops, stock and crossings.', 'Benefits of rivers: water, fertile soil, fish, transport and power.']],
-      ['Preparing for and managing floods', ['Flood preparedness: warnings, evacuation routes, drills and emergency kits.', 'Flood management: dams, levees, channel work, wetlands, tree planting and zoning the floodplain.']],
-      ['Pollution and catchment care', ['River pollution comes from sewage, industry, mines and farm runoff.', 'Extra nutrients cause eutrophication: algae grow, then oxygen runs out.', 'Overgrazing and deforestation add silt. Wetlands and a buffer zone of plants along banks filter water.', 'South Africa uses catchment management agencies to plan each catchment.']],
-      ['Case study: KwaZulu-Natal floods, April 2022', ['Very heavy rain fell round Durban on 11 and 12 April 2022.', 'Hundreds of people died, and many homes, roads and water works were lost.', 'Causes included the extreme rain, steep land, blocked drains and homes on unstable slopes and riverbanks.', 'Responses included rescue, shelters, water tankers and repair.']],
-      ['Case study: the Vaal River', ['Sewage from failing works has polluted the Vaal River in Gauteng.', 'The South African Human Rights Commission reported on it in 2021.', 'Responses include repairing works, monitoring water and holding municipalities to account.']]
+      [WORDS['geography.2939'], [WORDS['geography.2940'], WORDS['geography.2941'], WORDS['geography.2942'], WORDS['geography.2943']]],
+      [WORDS['geography.2944'], [WORDS['geography.2945'], WORDS['geography.2946'], WORDS['geography.2947'], WORDS['geography.2948']]],
+      [WORDS['geography.2949'], [WORDS['geography.2950'], WORDS['geography.2951'], WORDS['geography.2952'], WORDS['geography.2953'], WORDS['geography.2954']]],
+      [WORDS['geography.2955'], [WORDS['geography.2956'], WORDS['geography.2957'], WORDS['geography.2958'], WORDS['geography.2959']]],
+      [WORDS['geography.2960'], [WORDS['geography.2961'], WORDS['geography.2962'], WORDS['geography.2963'], WORDS['geography.2964'], WORDS['geography.2965']]],
+      [WORDS['geography.2966'], [WORDS['geography.2967'], WORDS['geography.2968'], WORDS['geography.2969']]],
+      ['Rejuvenation', [WORDS['geography.2970'], WORDS['geography.2971']]],
+      [WORDS['geography.2972'], [WORDS['geography.2973'], WORDS['geography.2974'], WORDS['geography.2975'], WORDS['geography.2976']]],
+      [WORDS['geography.2977'], [WORDS['geography.2978'], WORDS['geography.2979']]],
+      [WORDS['geography.2980'], [WORDS['geography.2981'], WORDS['geography.2982'], WORDS['geography.2983'], WORDS['geography.2984'], WORDS['geography.2985']]],
+      [WORDS['geography.2986'], [WORDS['geography.2987'], WORDS['geography.2988']]],
+      [WORDS['geography.2989'], [WORDS['geography.2990'], WORDS['geography.2991'], WORDS['geography.2992'], WORDS['geography.2993']]],
+      [WORDS['geography.2994'], [WORDS['geography.2995'], WORDS['geography.2996'], WORDS['geography.2997'], WORDS['geography.2998']]],
+      [WORDS['geography.2999'], [WORDS['geography.3000'], WORDS['geography.3001'], WORDS['geography.3002']]]
     ],
-    cardsTitle: 'What to know',
-    source: 'Strahler (1957) stream order; Manning’s equation. KwaZulu-Natal 2022: reports of the South African government and Weather Service. Vaal: SAHRC inquiry report, 2021.',
-    check: [['On the outer bank of a meander there is mainly', ['erosion', 'deposition', 'no flow', 'a delta']], ['Lag time is the time between', ['peak rain and peak flow', 'two floods', 'source and mouth', 'sunrise and the flood']]],
-    lesson: { title: 'Rivers, landforms and floods', both: 1, notes: ['Erosion dominates upstream; deposition grows downstream.', 'Paving and cutting trees shorten lag time.', 'Capture: headward erosion takes another stream.'], quiz: [['Pebbles bouncing along the bed move by', 'saltation', ['traction', 'suspension', 'solution']], ['A dry valley left after capture is a', 'wind gap', ['knickpoint', 'levee', 'delta']], ['Downstream, discharge usually', 'increases', ['falls to nothing', 'stays equal', 'reverses']]] },
+    cardsTitle: WORDS['geography.1255'],
+    source: WORDS['geography.3003'],
+    check: [[WORDS['geography.3004'], ['erosion', 'deposition', WORDS['geography.3005'], 'a delta']], [WORDS['geography.3006'], [WORDS['geography.3007'], WORDS['geography.3008'], WORDS['geography.3009'], WORDS['geography.3010']]]],
+    lesson: { title: WORDS['geography.3011'], both: 1, notes: [WORDS['geography.3012'], WORDS['geography.3013'], WORDS['geography.3014']], quiz: [[WORDS['geography.3015'], 'saltation', ['traction', 'suspension', 'solution']], [WORDS['geography.3016'], WORDS['geography.3017'], ['knickpoint', 'levee', 'delta']], [WORDS['geography.3018'], 'increases', [WORDS['geography.3019'], WORDS['geography.3020'], 'reverses']]] },
     exams: [
-      ['x-rl1', 4, ['IG 1 Changing river environments'], 'Meander', 'Explain how a meander may become an oxbow lake.', ['Fast water erodes the outer bank (1)', 'Deposition builds the inner bank (1)', 'The neck narrows and breaks in a flood (1)', 'Deposits seal off the old loop (1)']],
-      ['x-rl2', 3, ['IG 1 Changing river environments', 'EG River processes and landforms'], 'Transport', 'Describe three ways a river carries its load.', ['Traction: rolling large stones (1)', 'Saltation: bouncing pebbles (1)', 'Suspension or solution: fine or dissolved matter (1)']],
-      ['x-rl3', 3, ['IG 1 Changing river environments'], 'Drainage density', 'A basin of 15 km² has 45 km of streams. Calculate its drainage density and say what a high value suggests.', ['45 ÷ 15 (1)', '3 km per km² (1)', 'Water reaches channels quickly, such as on impermeable rock (1)']],
-      ['x-rl4', 4, ['EG River processes and landforms'], 'Waterfall', 'Explain how a waterfall forms and changes.', ['Hard rock lies over soft rock (1)', 'The soft rock wears faster, making a step (1)', 'A plunge pool undercuts the hard rock, which collapses (1)', 'The fall retreats upstream, leaving a gorge (1)']],
-      ['x-rl5', 3, ['EG River processes and landforms'], 'Floods and pollution', 'Give one benefit of rivers, one way to prepare for floods and one cause of pollution.', ['Benefit: water, fertile soil, fish, transport or power (1)', 'Preparation: warnings, evacuation plan or drills (1)', 'Cause: sewage, industry, mining or farm runoff (1)']],
-      ['x-rl6', 4, ['C10 Floods'], 'Flood hydrograph', 'Explain why a flood peak comes sooner in a town than in a forest.', ['Town surfaces do not let water soak in (1)', 'Drains carry water straight to the river (1)', 'Forest intercepts rain and soils absorb it (1)', 'So lag time is shorter and peak higher in town (1)']],
-      ['x-rl7', 3, ['C10 Floods'], 'Case study', 'For a South African flood, give one physical cause, one human cause and one response.', ['Physical: extreme rain, as in KwaZulu-Natal in April 2022 (1)', 'Human: homes on riverbanks or blocked drains (1)', 'Response: rescue, shelters, water tankers or repair (1)']],
-      ['x-rl8', 3, ['C10 Floods'], 'Settlements at risk', 'Why are some informal settlements badly hit by floods?', ['Often built on floodplains or steep slopes (1)', 'Weak homes and poor drainage (1)', 'Little money or insurance to recover (1)']],
-      ['x-rl9', 3, ['C12 Drainage systems'], 'Patterns', 'Name the drainage pattern on a dome, on folded rock and on uniform rock.', ['Dome: radial (1)', 'Folded rock: trellis (1)', 'Uniform rock: dendritic (1)']],
-      ['x-rl10', 3, ['C12 Drainage systems'], 'Stream order', 'Two first-order streams join, then meet a third first-order stream. Give the order after each junction and explain.', ['After the first junction: order 2 (1)', 'After the second: still order 2 (1)', 'Order rises only when two of the same order meet (1)']],
-      ['x-rl11', 3, ['C12 Drainage systems'], 'River types', 'Explain permanent, episodic and exotic rivers.', ['Permanent flows all year (1)', 'Episodic flows only after occasional rain (1)', 'Exotic flows through a dry area from a wetter source (1)']],
-      ['x-rl12', 4, ['C12 Fluvial processes'], 'River capture', 'Describe river capture and two features it leaves.', ['One stream erodes headward (1)', 'It breaks into and diverts another stream (1)', 'Elbow of capture (1)', 'Wind gap or misfit stream (1)']],
-      ['x-rl13', 3, ['C12 Fluvial processes'], 'Rejuvenation', 'What causes rejuvenation, and which landforms show it?', ['Land rises or base level falls (1)', 'Knickpoint (1)', 'Terraces or incised meanders (1)']],
-      ['x-rl14', 3, ['C12 Fluvial processes'], 'Profiles', 'Contrast superimposed and antecedent drainage, and define a graded river.', ['Superimposed: the river keeps its course while cutting into new structures below (1)', 'Antecedent: the river is older than the uplift (1)', 'Graded: a smooth profile with erosion and deposition balanced (1)']],
-      ['x-rl15', 3, ['C12 Catchment and river management'], 'Eutrophication', 'Explain eutrophication.', ['Nutrients from fertiliser or sewage enter the water (1)', 'Algae grow fast (1)', 'Decay uses up oxygen and fish die (1)']],
-      ['x-rl16', 3, ['C12 Catchment and river management'], 'Buffer zones', 'Explain how wetlands and a buffer zone protect a river.', ['Plants trap silt (1)', 'They take up nutrients and pollutants (1)', 'They slow runoff and lower flood peaks (1)']],
-      ['x-rl17', 3, ['C12 Catchment and river management', 'C7 Earthquakes, volcanoes, floods'], 'Managing a flood risk', 'Give three ways to reduce flood damage in a catchment.', ['Keep wetlands and plant cover (1)', 'Do not build on the floodplain (1)', 'Warnings, dams or levees (1)']]
+      ['x-rl1', 4, [WORDS['geography.3021']], 'Meander', WORDS['geography.3022'], [WORDS['geography.3023'], WORDS['geography.3024'], WORDS['geography.3025'], WORDS['geography.3026']]],
+      ['x-rl2', 3, [WORDS['geography.3021'], WORDS['geography.3027']], 'Transport', WORDS['geography.3028'], [WORDS['geography.3029'], WORDS['geography.3030'], WORDS['geography.3031']]],
+      ['x-rl3', 3, [WORDS['geography.3021']], WORDS['geography.3032'], WORDS['geography.3033'], ['45 ÷ 15 (1)', WORDS['geography.3034'], WORDS['geography.3035']]],
+      ['x-rl4', 4, [WORDS['geography.3027']], 'Waterfall', WORDS['geography.3036'], [WORDS['geography.3037'], WORDS['geography.3038'], WORDS['geography.3039'], WORDS['geography.3040']]],
+      ['x-rl5', 3, [WORDS['geography.3027']], WORDS['geography.3041'], WORDS['geography.3042'], [WORDS['geography.3043'], WORDS['geography.3044'], WORDS['geography.3045']]],
+      ['x-rl6', 4, ['C10 Floods'], WORDS['geography.3046'], WORDS['geography.3047'], [WORDS['geography.3048'], WORDS['geography.3049'], WORDS['geography.3050'], WORDS['geography.3051']]],
+      ['x-rl7', 3, ['C10 Floods'], WORDS['geography.3052'], WORDS['geography.3053'], [WORDS['geography.3054'], WORDS['geography.3055'], WORDS['geography.3056']]],
+      ['x-rl8', 3, ['C10 Floods'], WORDS['geography.3057'], WORDS['geography.3058'], [WORDS['geography.3059'], WORDS['geography.3060'], WORDS['geography.3061']]],
+      ['x-rl9', 3, [WORDS['geography.3062']], 'Patterns', WORDS['geography.3063'], [WORDS['geography.3064'], WORDS['geography.3065'], WORDS['geography.3066']]],
+      ['x-rl10', 3, [WORDS['geography.3062']], WORDS['geography.3067'], WORDS['geography.3068'], [WORDS['geography.3069'], WORDS['geography.3070'], WORDS['geography.3071']]],
+      ['x-rl11', 3, [WORDS['geography.3062']], WORDS['geography.3072'], WORDS['geography.3073'], [WORDS['geography.3074'], WORDS['geography.3075'], WORDS['geography.3076']]],
+      ['x-rl12', 4, [WORDS['geography.3077']], WORDS['geography.2972'], WORDS['geography.3078'], [WORDS['geography.3079'], WORDS['geography.3080'], WORDS['geography.3081'], WORDS['geography.3082']]],
+      ['x-rl13', 3, [WORDS['geography.3077']], 'Rejuvenation', WORDS['geography.3083'], [WORDS['geography.3084'], 'Knickpoint (1)', WORDS['geography.3085']]],
+      ['x-rl14', 3, [WORDS['geography.3077']], 'Profiles', WORDS['geography.3086'], [WORDS['geography.3087'], WORDS['geography.3088'], WORDS['geography.3089']]],
+      ['x-rl15', 3, [WORDS['geography.3090']], 'Eutrophication', WORDS['geography.3091'], [WORDS['geography.3092'], WORDS['geography.3093'], WORDS['geography.3094']]],
+      ['x-rl16', 3, [WORDS['geography.3090']], WORDS['geography.3095'], WORDS['geography.3096'], [WORDS['geography.3097'], WORDS['geography.3098'], WORDS['geography.3099']]],
+      ['x-rl17', 3, [WORDS['geography.3090'], WORDS['geography.3100']], WORDS['geography.3101'], WORDS['geography.3102'], [WORDS['geography.3103'], WORDS['geography.3104'], WORDS['geography.3105']]]
     ]
   }));
 })();

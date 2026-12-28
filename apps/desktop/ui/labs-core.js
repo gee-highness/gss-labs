@@ -38,7 +38,7 @@
   async function api(op, params) {
     const raw = await invoke('api', { request: JSON.stringify(Object.assign({ op }, params || {})) });
     const r = JSON.parse(raw);
-    if (r.error) throw new Error(/^bad request/.test(r.error) ? 'One of the numbers above is not allowed. Use whole numbers of 0 or more, then try again.' : r.error[0].toUpperCase() + r.error.slice(1) + (/[.!?]$/.test(r.error) ? '' : '.'));
+    if (r.error) throw new Error(/^bad request/.test(r.error) ? WORDS['genome.4088'] : r.error[0].toUpperCase() + r.error.slice(1) + (/[.!?]$/.test(r.error) ? '' : '.'));
     return r.ok;
   }
 

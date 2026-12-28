@@ -9,6 +9,7 @@ if [ -z "${SKIP_WASM:-}" ]; then
   cp target/wasm32-unknown-unknown/release/genome_wasm.wasm site/genome.wasm
 fi
 cp -r apps/desktop/ui/. "$OUT/"
+node scripts/words.mjs genome "$OUT"       # the words, from content/genome.json
 node scripts/sign_off.mjs genome --write "$OUT"   # only sign-offs whose words are unchanged
 cp site/genome.wasm site/genome-wasm.js "$OUT/"
 cp crates/genome-data/data/genes.json "$OUT/genes.json"

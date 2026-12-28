@@ -1,11 +1,12 @@
 // Loads the engine and every lab into Node (no screen), and reads the syllabus points and the plan.
+import { expand } from '../../scripts/words.mjs';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 globalThis.window = globalThis;
-const run = f => vm.runInThisContext(readFileSync(f, 'utf8'), { filename: f });
+const run = f => vm.runInThisContext(expand(readFileSync(f, 'utf8')), { filename: f });
 run(join(root, 'ui/engine.js'));
 run(join(root, 'ui/adult.js'));
 run(join(root, 'ui/sim.js'));
