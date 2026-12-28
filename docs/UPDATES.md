@@ -7,9 +7,10 @@ person taps. The design is in `docs/superpowers/specs/2026-12-28-lab-content-upd
 
 ## One-time setup
 1. **Domain.** Pick an address for updates, such as `updates.<your domain>`.
-2. **Two keys**, on your own computer (install [minisign](https://jedisct1.github.io/minisign/)):
-       minisign -G -W -p current.pub -s current.key
-       minisign -G -W -p spare.pub   -s spare.key
+2. **Two keys**, on your own computer (install [minisign](https://jedisct1.github.io/minisign/); `-E` gives the classic
+   key type the apps read, not the newer default):
+       minisign -G -E -W -p current.pub -s current.key
+       minisign -G -E -W -p spare.pub   -s spare.key
    - Put the second line of each `.pub` file into `shared/lab-shell/keys.txt`, current first.
    - Keep `spare.key` offline (a USB stick in a safe place). **Never commit either `.key` file.**
 3. **Vercel.** Make a new, empty project for the static files (not the LMS project) and give it the domain.
