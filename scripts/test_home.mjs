@@ -6,6 +6,8 @@ const pool = 'abcdefghij'.split(''), pick = (...a) => JSON.parse(JSON.stringify(
 const one = pick('high', new Set(), '2026-1-1', pool);
 assert.deepEqual(one, pick('high', new Set(), '2026-1-1', pool), 'same day and choice, same result');
 assert.equal(new Set([one.main, ...one.next, one.puzzle]).size, 5);
+assert.equal(pick('high', new Set(), '2026-1-1', pool, ['g']).main, 'g', 'a lab with a mission leads');
+assert.notEqual(pick('high', new Set(), '2026-1-1', pool, ['zz']).main, 'zz', 'only if it suits the choice');
 assert.ok(!pick('high', new Set(['a', 'b', 'c']), '2026-1-1', pool).next.includes('a'), 'tried labs come last');
 assert.equal(pick('high', new Set(), '2026-1-1', []).main, null);
 

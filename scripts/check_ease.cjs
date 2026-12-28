@@ -13,7 +13,7 @@ srv.listen(0, async () => {
   const now = await p.evaluate(() => ({ gradeTaps: document.getElementById('who') ? 2 : 99, places: [...document.querySelectorAll('.bar [role=tab], .bar #more > summary')].filter(e => e.offsetParent).length, openScreens: +(document.documentElement.scrollHeight / innerHeight).toFixed(1) }));
   const ids = await p.$$eval('#lab-pick option', o => o.map(x => x.value)); Object.assign(now, { labs: ids.length, pictureFirst: 0, touch: 0, missions: 0, long: 0 });
   for (const id of ids) {
-    await p.evaluate(id => openLab(id), id); await p.waitForTimeout(400); // sooner gives false results: labs draw and settle after opening
+    await p.evaluate(id => openLab(id), id); await p.waitForTimeout(800); // sooner gives false results: labs draw, settle and tuck long parts after opening
     const m = await p.evaluate(() => {
       scrollTo(0, 0); const body = document.getElementById('lab-body'), seen = e => e.offsetParent !== null || e.getClientRects().length > 0;
       return {

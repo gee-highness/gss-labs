@@ -108,7 +108,7 @@
 
   const labs = () => [...$('lab-pick').options].map(o => { const [t, ...r] = o.textContent.split(': '), s = r.join(': '); return { id: o.value, full: o.textContent, title: t, sub: s && s[0].toUpperCase() + s.slice(1), hidden: o.disabled }; });
   const LEAD = /^(run|check|test|cross\b(?! pred)|breed|build|draw|align|analyse|compare|cut|replicate|show\b(?! (the )?answer)|transcribe|predict|find|fetch|start\b(?! again)|ask|open|search|download the)\b/i;
-  function rank(root) { for (const b of root.querySelectorAll('button:not([data-rk])')) { b.dataset.rk = '1'; const box = b.closest('.labsec,#cp-box,#lab-body') || root; if (LEAD.test(b.textContent) && !b.classList.contains('opt') && ![...box.querySelectorAll('button.primary')].some(p => (p.closest('.labsec,#cp-box,#lab-body') || root) === box)) b.classList.add('primary'); } }
+  function rank(root) { for (const b of root.querySelectorAll('button:not([data-rk]):not(.tuck)')) { b.dataset.rk = '1'; const box = b.closest('.labsec,#cp-box,#lab-body') || root; if (LEAD.test(b.textContent) && !b.classList.contains('opt') && ![...box.querySelectorAll('button.primary')].some(p => (p.closest('.labsec,#cp-box,#lab-body') || root) === box)) b.classList.add('primary'); } }
 
   // does this lab suit the chosen grade or age? Nothing is locked: it only decides what the list shows first
   function forMe(id) {
@@ -132,6 +132,39 @@
       box.replaceChildren(...[...groups].map(([t, l]) => fold(t, null, l.map(x => el('li', {}, row(x))), groups.size === 1, 'foldlist'))); };
     fill(); return box;
   }
+  // A long lab tucks its later parts behind a button with the part's name. Safety words and the first screen are left alone.
+  const PARTS = '#lab-body .labsec, #lab-body section, #lab-body ul.keywords, #lab-body ul, #lab-body ol, #lab-body table, #lab-body .timeline, #lab-body #sg-list, #lab-body .out, #lab-body .row, #lab-body label';
+  const TITLES = { TABLE: 'Show the table', UL: 'Show the list', OL: 'Show the list' };
+  function tuck() {
+    if (window.KIT_ALL_OPEN || $('lab-view').hidden) return;
+    const page = document.documentElement, long = () => page.scrollHeight > innerHeight * 3;
+    for (const part of [...document.querySelectorAll(PARTS)].reverse()) {
+      if (!long()) return;
+      const r = part.getBoundingClientRect();
+      if (part.dataset.tuck || r.height < 150 || r.top + scrollY < innerHeight || part.closest('.tucked,#mission') || /safety:|never (touch|test|do)/i.test(part.textContent)) continue;
+      const head = part.querySelector('h3,h4,caption,legend') || (part.tagName === 'LABEL' ? part.querySelector('span') : null), name = head ? head.textContent.trim() : part.classList.contains('keywords') ? 'Show the key words' : TITLES[part.tagName] || 'Show more of this lab';
+      const b = el('button', { type: 'button', class: 'tuck', 'aria-expanded': 'false', text: name });
+      b.onclick = () => { const open = !part.classList.toggle('tucked'); b.setAttribute('aria-expanded', String(open)); };
+      part.dataset.tuck = '1'; part.classList.add('tucked'); part.before(b);
+    }
+    // still long: show the first three settings of a long row, and scroll a very long list or table in its own box
+    for (const row of document.querySelectorAll('#lab-body .row')) {
+      if (!long()) return; const extra = [...row.children].filter(c => c.tagName === 'LABEL').slice(3); if (!extra.length || row.dataset.more) continue;
+      const b = el('button', { type: 'button', class: 'tuck', 'aria-expanded': 'false', text: 'More settings' });
+      b.onclick = () => { const open = b.getAttribute('aria-expanded') !== 'true'; extra.forEach(c => c.classList.toggle('tucked', !open)); b.setAttribute('aria-expanded', String(open)); };
+      row.dataset.more = '1'; extra.forEach(c => c.classList.add('tucked')); row.after(b);
+    }
+    const cards = [...document.querySelectorAll('#lab-body > details')].slice(3);
+    if (cards.length > 2 && long() && !cards[0].dataset.more) {
+      const b = el('button', { type: 'button', class: 'tuck', 'aria-expanded': 'false', text: 'More to read (' + cards.length + ')' });
+      b.onclick = () => { const open = b.getAttribute('aria-expanded') !== 'true'; cards.forEach(c => c.classList.toggle('tucked', !open)); b.setAttribute('aria-expanded', String(open)); };
+      cards[0].dataset.more = '1'; cards.forEach(c => c.classList.add('tucked')); cards[0].before(b);
+    }
+    for (const part of document.querySelectorAll('#lab-body .timeline, #lab-body #sg-list, #lab-body table, #lab-body .out, #lab-body ol, #lab-body ul')) {
+      if (!long()) return; if (part.getBoundingClientRect().height < 500 || part.closest('.boxed,.tucked') || /safety:|never (touch|test|do)/i.test(part.textContent)) continue;
+      const box = el('div', { class: 'boxed', tabindex: '0', role: 'region', 'aria-label': 'Long list: scroll inside this box' }); part.before(box); box.append(part);
+    }
+  }
   function catalogue() {
     const C = window.KIT_CFG, pane = $('pane-labs'), pick = $('lab-pick'), body = $('lab-body'), syl = $('lab-syl').closest('p'), solo = !!C.solo;
     const home = el('div', { id: 'lab-home' }), view = el('div', { id: 'lab-view', hidden: true }), title = el('h2', { id: 'lab-title', tabindex: '-1' }), side = el('aside', { id: 'lab-side', 'aria-label': 'More labs on this topic' });
@@ -151,6 +184,7 @@
       if (short) box.append(el('p', {}, el('button', { id: 'lab-all', text: 'Show all ' + on.length + ' labs', onclick: () => { every = true; list(); box.querySelector('summary').focus(); } })));
     }
     function see(id, focus) {
+      if (id && window.GSS_WHO) GSS_WHO.hush();
       document.body.dataset.view = id ? 'lab' : 'home'; home.hidden = !!id || solo; view.hidden = !id && !solo;
       if (!id) { list(); return; }
       const all = labs(), l = all.find(x => x.id === id); if (!l) return; title.textContent = l.full; try { localStorage.setItem('kit-last-' + C.key, JSON.stringify(id)); } catch (e) { }
@@ -164,7 +198,7 @@
     pick.addEventListener('change', () => { push(pick.value); see(pick.value, false); });
     window.addEventListener('popstate', e => { const id = (e.state || {}).lab; if (id && !pane.hidden) { see(id); open(id); see(id, true); } else see(null); });
     const tab = document.querySelector('[data-tab=labs]'); let was = false; if (tab) { tab.addEventListener('pointerdown', () => { was = !pane.hidden; }); tab.addEventListener('keydown', () => { was = !pane.hidden; }); tab.addEventListener('click', () => { if (was && document.body.dataset.view === 'lab') go(null); else if (document.body.dataset.view !== 'lab') list(); was = false; }); }
-    let due = 0; new MutationObserver(() => { if (!due) due = requestAnimationFrame(() => { due = 0; rank(body); if (window.KIT_TOUCH) KIT_TOUCH.attach(body); }); }).observe(body, { childList: true, subtree: true });
+    let tucking = 0, due = 0; new MutationObserver(() => { if (!due) due = requestAnimationFrame(() => { due = 0; rank(body); if (window.KIT_TOUCH) KIT_TOUCH.attach(body); clearTimeout(tucking); tucking = setTimeout(tuck, 250); }); }).observe(body, { childList: true, subtree: true });
     if (window.GSS_COURSE) GSS_COURSE.on(() => { every = false; if (!home.hidden) list(); });
     if (solo) see(pick.value); else see(null);
     KIT.home = () => go(null);

@@ -45,10 +45,15 @@
     else if (!m[2] !== !card.dataset.cp) { card.dataset.cp = m[2] ? '1' : ''; draw(); }
   }
   const soon = () => { if (!due) due = setTimeout(check, 350); };
+  function fold(body) {
+    const p = body.querySelector(':scope > p'); if (!p || p.closest('.about-lab') || /safety/i.test(p.textContent)) return;
+    const d = el('details', { class: 'about-lab' }, el('summary', { text: 'About this lab' })); p.before(d); d.append(p); if (window.KIT_ALL_OPEN) d.open = true;
+    const more = d.nextElementSibling; if (more && more.classList.contains('more-intro')) d.append(more);
+  }
   function open() {
     const pick = $('lab-pick'), body = $('lab-body'); if (!pick || !body) return;
     const id = pick.value; if (card) card.remove(); now = null; if (!all[id]) return;
-    now = id; delete seen[id]; card = el('section', { id: 'mission', class: 'mission', 'aria-label': 'Mission' }); card.dataset.cp = marks(id)[2] ? '1' : ''; body.before(card); draw(); soon();
+    now = id; delete seen[id]; card = el('section', { id: 'mission', class: 'mission', 'aria-label': 'Mission' }); card.dataset.cp = marks(id)[2] ? '1' : ''; body.before(card); draw(); fold(body); soon();
   }
   function start() {
     const body = $('lab-body'); if (!body || !window.openLab) return;

@@ -19,7 +19,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Task 7: no install banner on the first screen (now under Settings); "Start again" beside every lab title; "not yet checked" once per lab; safety words never folded
 - [x] Task 8: `scripts/check_ease.cjs` records today's numbers in `docs/ease.json` and fails in CI if one gets worse (not yet run on GitHub)
 - [~] Task 9: activity, Family, Display, Teacher and the Little Explorers engine are one shared copy (`shared/ui`, per-app values in `ui/app.js`). Not moved: `learn.js` (the five copies behave differently)
-- [ ] The Genome "labels:" browser test failed now and then with "Cannot read properties of null (reading 'value')" under load; cause not found
+- [x] The "labels:" test failures: two Genome labs read a control after another lab had opened (fixed). 16 runs under load passed after that
 - [x] Task 10: the menu is Home, Labs, Practise, Me in all five apps; other pages open from Labs or Me; `?lab=` works everywhere; Back works
 - [x] Task 11: first question, then Home (moving picture, Play, Next for you, Today's puzzle, "Not you? Change")
 - [x] Task 12: Me page; each person on a shared device keeps their own grade and marks; the parent PIN stays with the device
@@ -31,6 +31,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Task 16: the ten showpiece labs (two per subject), goals and science checked by tests. **Waiting on people: nobody has tried them**
 - [ ] Stage 4: the game
 - [~] Task 17: missions fill a garden under Me, one bed per topic; opening a lab grows nothing; "days this week" replaces the streak; Quiet rewards switch. Not done: fact cards (only 4 checkpoint facts are marked confirmed in docs/CHECKS.tsv, too few)
+- [x] Review of the branch: Home leads with a mission lab and asks its goal; each card shows a picture; pictures on the age choice; lab introductions fold under missions; Undo message goes when you move on; no lab is longer than three screens
 - [ ] Task 18: today's puzzle is on Home (chosen by date). Not done: challenge codes ("make your own"), two players
 - [ ] Task 19: missions for the other 327 labs, one subject at a time (Chemistry first), each with a `solve` in `ui/missions.js` so `check_missions` can reach it
 - [ ] Task 20: more picture topics for ages 5 to 9 (Geography has one), adults' everyday missions, parent and teacher views, website pictures and words, LMS packages

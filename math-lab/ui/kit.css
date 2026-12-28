@@ -132,7 +132,7 @@ table.t td,table.t th,main table th,main table td{padding:7px 12px 7px 0;text-al
 /* sliders beside number boxes (touch.js) */
 #lab-body label:has(>.slide){flex:1 1 260px;max-width:360px}input.slide{display:inline-block;width:calc(100% - 8rem);max-width:240px;vertical-align:middle;margin-right:10px}.slide+input{width:7rem}
 #lab-body .result svg.fig{max-height:300px;width:100%}#lab-body .result>p{margin:4px 0}
-@media (max-width:600px){#lab-body .result svg.fig,#lab-body .result canvas{max-height:184px;width:auto;max-width:100%!important;margin-inline:auto;display:block}}
+@media (max-width:600px){#lab-body .result svg.fig,#lab-body .result canvas{max-height:165px;width:auto;max-width:100%!important;margin-inline:auto;display:block}}
 /* the grade button (who.js) */
 .bar-in #who{margin-left:auto;min-height:var(--tap);white-space:nowrap}.bar-in #who+.prefs{margin-left:0}#who::after{content:" \25BE"}
 .bar #who{background:transparent;color:inherit;border-color:rgb(255 255 255/.5);padding:8px 10px}
@@ -150,7 +150,7 @@ table.t td,table.t th,main table th,main table td{padding:7px 12px 7px 0;text-al
 [data-tab=me]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1-5 15-5 16 0'/%3E%3C/svg%3E")}
 .picks{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.pick{display:block;width:100%;height:100%;min-height:56px;text-align:left}.pick span{display:block;font-weight:400;font-size:.9rem}.pick[aria-pressed=true]{outline:3px solid currentColor;outline-offset:-3px}
 .hero{border:1px solid var(--edge);border-radius:12px;padding:12px 16px 16px;margin:8px 0 16px;background:var(--surface);max-width:640px}.hero h3{margin:8px 0 4px}.hero p{margin:0 0 10px}#home-play{min-width:160px;min-height:56px}
-.home-art svg{width:100%;max-height:150px;stroke:var(--accent);stroke-width:3;fill:var(--accent)}.home-art [fill=none]{fill:none}
+.home-art:not(.drawn) svg{width:100%;max-height:150px;stroke:var(--accent);stroke-width:3;fill:var(--accent)}.home-art:not(.drawn) [fill=none]{fill:none}.home-art.drawn svg,.home-art.drawn canvas{width:100%;height:auto;background:#fff;border-radius:8px}
 .home-art .sway{animation:sway 4s ease-in-out infinite alternate}.home-art .swing{transform-origin:160px 10px;animation:swing 2s ease-in-out infinite alternate}.home-art .spin{transform-origin:160px 60px;animation:spin 6s linear infinite}.home-art .turn{transform-origin:160px 60px;animation:turn 5s linear infinite}.home-art .late{animation-delay:-2.5s}.home-art .ride{offset-path:path("M20 105 Q160 -75 300 105");animation:ride 4s ease-in-out infinite alternate}
 @keyframes sway{from{transform:translateX(-6px)}to{transform:translateX(6px)}}@keyframes swing{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes turn{0%{transform:scaleX(1)}50%{transform:scaleX(.02)}100%{transform:scaleX(1)}}@keyframes ride{to{offset-distance:100%}}
 @media (prefers-reduced-motion:reduce){.home-art *{animation:none!important}}body[data-mode=lowend] .home-art *,body.lowend .home-art *{animation:none!important}
@@ -164,3 +164,7 @@ body[data-view=lab] #more-labs{display:none}
 .way-map{position:relative;height:230px;border:1px solid var(--edge);border-radius:12px;margin:6px 0;max-width:420px}.way-place{position:absolute;transform:translate(-20%,-50%)}.way-grid{display:block;width:100%;max-width:220px;touch-action:none;background:#fff;border-radius:8px}.way-grid .g{stroke:#e3e0ea}.way-grid .l{stroke:#5b2d91;stroke-width:3}.way-grid .p{fill:#5b2d91}.way-grid .star{font-size:26px;fill:#b06d00}
 .way-parts button{padding:4px 10px}.mission .way-parts{margin:4px 0}
 .garden svg{height:40px;max-width:100%;stroke:var(--accent);stroke-width:3;fill:var(--accent)}.garden>div{margin:0 0 6px}body.quiet .marks{display:none}.strip-none{display:none}
+.tucked{display:none!important}.tuck{display:block;width:100%;min-height:44px;margin:6px 0;text-align:left}.tuck::after{content:" \25B8"}.tuck[aria-expanded=true]::after{content:" \25BE"}.tuck:has(+[hidden]){display:none}
+.who-band{display:flex!important;gap:12px;align-items:center}.who-pic svg{width:36px;height:38px;display:block}.card-pick .home-art{margin:0 0 6px}.card-pick .home-art svg,.card-pick .home-art canvas{width:100%;max-height:74px;animation:none}.card-pick .home-art *{animation:none}.hero .home-art.drawn svg,.hero .home-art.drawn canvas{max-height:170px}.about-lab summary{min-height:44px;padding:10px 0;cursor:pointer}
+.card-pick .swatch{height:56px;display:flex;align-items:center}.card-pick .swatch .key{display:block;width:100%;height:48px;background-size:48px 48px;margin:0}
+.boxed{max-height:55vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:0 8px;margin:8px 0}.boxed>*{margin-top:0}

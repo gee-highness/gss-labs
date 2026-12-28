@@ -3,6 +3,10 @@
   if (new URLSearchParams(location.search).get('scorm') === '1') return;
   const h = (t, a, ...kids) => { const e = document.createElement(t); for (const k in a || {}) if (a[k] != null) k === 'text' ? e.textContent = a[k] : k.startsWith('on') ? e[k] = a[k] : e.setAttribute(k, a[k]); e.append(...kids.filter(x => x != null)); return e; };
   const BANDS = [['young', 'Ages 5 to 9'], ['primary', 'Grades 4 to 7'], ['high', 'Grades 8 to 12, Form 1 to 5'], ['adult', 'Adult'], ['all', 'Just let me look around']];
+  const PIC = { young: '<circle cx="16" cy="11" r="7"/><path d="M6 30c0-8 4-11 10-11s10 3 10 11"/><circle cx="13" cy="10" r="1"/><circle cx="19" cy="10" r="1"/><path d="M13 13q3 3 6 0"/>',
+    primary: '<circle cx="16" cy="8" r="5"/><path d="M4 18l12 4 12-4v10l-12 4-12-4zM16 22v10"/>', high: '<path d="M2 11l14-7 14 7-14 7zM8 14v8c4 4 12 4 16 0v-8M29 12v10"/>',
+    adult: '<circle cx="16" cy="8" r="6"/><path d="M5 31V22c0-4 4-6 11-6s11 2 11 6v9M16 16v8"/>', all: '<circle cx="13" cy="13" r="9"/><path d="M20 20l10 10"/>' };
+  const pic = k => { const s = document.createElement('span'); s.className = 'who-pic'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = '<svg viewBox="0 0 32 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + PIC[k] + '</svg>'; return s; };
   const SHORT = { young: 'Ages 5 to 9', primary: 'Grades 4 to 7', high: 'Grades 8 to 12', adult: 'Adult', all: 'All ages' };
   const G = () => window.GSS_COURSE;
   function label() {
@@ -13,9 +17,11 @@
   const go = t => { if (!t || !window.showTab) return; const b = document.querySelector('[role=tab][data-tab=' + t + ']'); if (b) window.showTab(t); };
   let btn, sheet, toast, timer;
   const paint = () => { const t = label(); btn.textContent = t; btn.setAttribute('aria-label', 'Who is learning: ' + t + '. Change.'); };
+  let undoing = false;
   function said(text, was, tab) {
+    undoing = !!was;
     clearTimeout(timer); toast.hidden = false;
-    toast.replaceChildren(h('span', { text }), was ? h('button', { type: 'button', text: 'Undo', onclick: () => { G().restore(was); go(tab); toast.hidden = true; btn.focus(); } }) : null);
+    toast.replaceChildren(h('span', { text }), was ? h('button', { type: 'button', text: 'Undo', onclick: () => { undoing = false; G().restore(was); go(tab); toast.hidden = true; btn.focus(); } }) : null);
     timer = setTimeout(() => { toast.hidden = true; }, 30000);
   }
   function pick(change, words) {
@@ -36,7 +42,7 @@
   function open() {
     const now = G().chosen() ? G().band() : null;
     sheet.replaceChildren(h('h2', { id: 'who-title', text: 'Who is learning?' }),
-      ...BANDS.map(([k, t]) => h('button', { type: 'button', class: 'who-band', 'data-band': k, 'aria-pressed': String(k === now), onclick: () => choose(k) }, h('span', { text: t }))),
+      ...BANDS.map(([k, t]) => h('button', { type: 'button', class: 'who-band', 'data-band': k, 'aria-pressed': String(k === now), onclick: () => choose(k) }, pic(k), h('span', { text: t }))),
       exact(), h('p', { class: 'hint', text: 'You can change this any time, with the button at the top.' }), h('button', { type: 'button', class: 'who-close', text: 'Close', onclick: () => { sheet.close(); btn.focus(); } }));
     sheet.showModal();
   }
@@ -48,6 +54,6 @@
     G().on(paint); paint();
     try { localStorage.setItem('gss-try', '1'); localStorage.removeItem('gss-try'); } catch (e) { toast.hidden = false; toast.replaceChildren(h('span', { text: 'Progress cannot be saved in this window.' }), h('button', { type: 'button', text: 'OK', onclick: () => { toast.hidden = true; } })); }
   }
-  window.GSS_WHO = { open: () => open(), label, bands: BANDS, choose: b => choose(b) };
+  window.GSS_WHO = { open: () => open(), label, hush: () => { if (undoing && toast) { toast.hidden = true; undoing = false; } }, bands: BANDS, pic, choose: b => choose(b) };
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', start) : start();
 })();
