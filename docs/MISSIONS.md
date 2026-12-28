@@ -114,14 +114,14 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `fractions` | Build it | Make two fractions that fill one whole | Which is bigger: two thirds or three quarters? |
 | `fracops` | Build it | Add two fractions to make exactly one half | Divide 3 by one half. Is the answer bigger or smaller than 3? |
 | `decimals` | Move the point | Land between 0.4 and 0.5 | Which is bigger: 0.45 or 0.5? |
-| `percent` | Turn and watch | Find a sale price of 120 | Take 20% off 150. What is left? |
-| `ratio` | Build it | Share 60 so that the parts are 20 and 40 | In direct proportion y = 12x, x doubles. What does y do? |
-| `money` | Turn and watch | Sell at a profit of 100% | Cost 200, sold at 250. What is the profit? |
-| `growth` | Turn and watch | Make 1 000 at least triple with compound growth | Which grows faster over many years? |
-| `annuity` | Turn and watch | Save enough to reach at least 5 000 | You repay a loan over more months. What happens to the total paid? |
-| `powers` | Build it | Write three million in standard form | What is 2³ × 2⁴? |
-| `surds` | Next move | Find a square root that simplifies to 4√3 | What is √50 in simplest form? |
-| `bounds` | Turn and watch | Find a rectangle whose smallest perimeter is 40 | A length is 7 to the nearest 1. What is its lowest possible value? |
+| `percent` | Turn and watch | Turn 150 into 180 with one percentage change | A price goes up 20%, then down 20%. Is it back where it began? |
+| `ratio` | Build it | Share 40 counters so that Ana gets 15 | The total doubles and the ratio stays. What happens to each share? |
+| `money` | Turn and watch | Set a selling price that makes exactly 40% profit | Cost 200, sold at 250. What is the profit as a percentage of cost? |
+| `growth` | Turn and watch | At 7% compound interest, find the first year the money has doubled | After 30 years at 10%, which is more: simple or compound? |
+| `annuity` | Turn and watch | Borrow 100 000 at 12%: find the fewest months with payments under 10 000 | Over more months, is the total paid back more or less? |
+| `powers` | Build it | Write 64 as a power in three different ways | What is any number (not 0) to the power 0? |
+| `surds` | Next move | Simplify √50, one move at a time | Which square number is hidden in 72, the biggest one? |
+| `bounds` | Turn and watch | Choose whole sides whose area could be 100, or under 60 | A length is 7 to the nearest 1. What is the smallest it can be? |
 | `sets` | Sort it | Leave nobody outside both sets | With A = 18, B = 12 and 5 in both, how many are in A or B? |
 | `patterns` | Build it | Make a pattern whose sixth term is 33 | In 3, 7, 11, 15, what comes next? |
 | `sequences` | Move the point | Make the second difference 4 | A second difference stays the same. What kind of pattern is it? |

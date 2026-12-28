@@ -13,22 +13,6 @@ MISSION.add('equations', { goal: 'Get x alone in four moves.', way: { name: 'nex
 // the other labs: the goal is reached by setting the lab's own controls
 const M = (id, goal, reached, solve, ask, options, answer, why) => MISSION.add(id, { goal, reached: s => !!reached(s.v, s.text, s.seen), solve, ask, options, answer, why });
 const near = (a, b) => Math.abs(a - b) < 1e-9;
-M('percent', 'Find a sale price of 120.', (v, t) => /New amount:[^\n]*= 120\b/.test(t) && v.a !== 150, { a: 200, p: 40 },
-  'Take 20% off 150. What is left?', ['120', '130'], 0, 'The multiplier is 0.8 and 150 × 0.8 = 120.');
-M('ratio', 'Share 60 so that the parts are 20 and 40.', v => v.total === 60 && v.b === 2 * v.a, { total: 60, a: 1, b: 2 },
-  'In direct proportion y = 12x, x doubles. What does y do?', ['Doubles', 'Halves'], 0, 'y is always 12 times x.');
-M('money', 'Sell at a profit of 100%.', v => v.c > 0 && v.s === 2 * v.c, { s: 400 },
-  'Cost 200, sold at 250. What is the profit?', ['50', '25'], 0, '250 − 200 = 50, which is 25% of the cost.');
-M('growth', 'Make 1 000 at least triple with compound growth.', v => v.how === 'compound growth' && v.P === 1000 && 1000 * Math.pow(1 + v.r / 100 / +v.m, v.n * +v.m) >= 3000 && v.r <= 10, { n: 12 },
-  'Which grows faster over many years?', ['Simple growth', 'Compound growth'], 1, 'Compound growth earns on the growth too.');
-M('annuity', 'Save enough to reach at least 5 000.', (v, t) => { const m = t.match(/gives ([\d ,.]+)\./); return !!m && +m[1].replace(/[ ,]/g, '') >= 5000; }, { n: 48 },
-  'You repay a loan over more months. What happens to the total paid?', ['More', 'Less'], 0, 'Smaller payments for longer add more interest.');
-M('powers', 'Write three million in standard form.', v => v.x === 3000000, { x: 3000000 },
-  'What is 2³ × 2⁴?', ['2⁷', '2¹²'], 0, 'With the same base, add the powers.');
-M('surds', 'Find a square root that simplifies to 4√3.', v => v.n === 48, { n: 48 },
-  'What is √50 in simplest form?', ['5√2', '2√5'], 0, '50 = 25 × 2, and √25 = 5.');
-M('bounds', 'Find a rectangle whose smallest perimeter is 40.', v => v.u === '1' && 2 * ((v.a - 0.5) + (v.b - 0.5)) === 40, { a: 12, b: 9 },
-  'A length is 7 to the nearest 1. What is its lowest possible value?', ['6.5', '7'], 0, 'Anything from 6.5 up to 7.5 rounds to 7.');
 M('sets', 'Leave nobody outside both sets.', v => v.n > 0 && v.a + v.b - v.ab === v.n && v.ab <= Math.min(v.a, v.b), { a: 23 },
   'With A = 18, B = 12 and 5 in both, how many are in A or B?', ['30', '25'], 1, 'Count the 5 in both only once.');
 M('patterns', 'Make a pattern whose sixth term is 33.', (v, t) => v.rule === 'add the step each time' && v.start + 5 * v.step === 33, { step: 6 },
@@ -216,3 +200,49 @@ G('decimals', 'Land between 0.4 and 0.5.', move('Any number such as 0.45 fits be
   draw: (p, X) => numline(0, 1, 0.1)(p, X), say: p => 'Marker at ' + p[0].x }, p => p[0].x > 0.4 && p[0].x < 0.5, [{ name: 'the marker', x: 0.45, y: 1 }]),
   'Which is bigger: 0.45 or 0.5?', ['0.45', '0.5'], 1, '0.5 is 0.50, and 50 hundredths is more than 45.', () => 0.5 > 0.45,
   '<path d="M30 70h260M60 62v16M160 62v16M260 62v16" fill="none"/><circle cx="185" cy="55" r="9"/>');
+
+// ---------- batch 2: money, powers and bounds ----------
+// lessons played with the lab's own sliders: the goal is a result to work out, and a picture follows
+const T = (id, goal, won, reached, solve, pic, ask, options, answer, why, proof) => MISSION.add(id, { goal, won, reached: s => !!reached(s.v, s.text), solve, pic: s => pic(s.v), ask, options, answer, why, proof });
+const hbar = (i, label, value, max, cls) => [txt(150, 20 + i * 46, label + ': ' + +(+value).toFixed(2)), rect(20, 26 + i * 46, Math.max(2, Math.min(260, value / max * 260)), 18, cls)];
+const changed = v => v.how.startsWith('increase') ? v.a * (1 + v.p / 100) : v.how.startsWith('decrease') ? v.a * (1 - v.p / 100) : v.how.startsWith('find the percentage') ? v.a * v.p / 100 : null;
+T('percent', 'Turn 150 into 180 with one percentage change.', 'Adding 20% of 150 is adding 30, which gives 180.', v => v.a === 150 && changed(v) !== null && near(changed(v), 180), { how: 'increase by the percentage', p: 20 },
+  v => W().plate(300, 100, 'Before and after', hbar(0, 'start', v.a, 300, 'block'), hbar(1, 'after', changed(v) || 0, 300, 'block alt')),
+  'A price goes up 20%, then down 20%. Is it back where it began?', ['Yes', 'No'], 1, 'The 20% taken off is from the bigger price, so it ends lower.', () => 100 * 1.2 * 0.8 < 100);
+T('money', 'Set a selling price that makes exactly 40% profit.', 'Profit ÷ cost = 0.4: 40 out of every 100 spent.', v => v.c > 0 && near((v.s - v.c) / v.c, 0.4), { c: 200, s: 280 },
+  v => W().plate(300, 100, 'Cost and selling price', hbar(0, 'cost', v.c, 400, 'block'), hbar(1, 'selling price', v.s, 400, 'block alt')),
+  'Cost 200, sold at 250. What is the profit as a percentage of cost?', ['25%', '20%'], 0, '50 ÷ 200 = 25%.', () => (250 - 200) / 200 === 0.25);
+const grown = (v, n) => v.how === 'compound growth' ? v.P * Math.pow(1 + v.r / 100 / +v.m, n * +v.m) : v.P * (1 + v.r / 100 * n);
+T('growth', 'At 7% compound interest, find the first year the money has doubled.', 'After 11 years it has passed double; after 10 it had not.', v => v.how === 'compound growth' && v.r === 7 && v.m === '1' && v.n === 11, { r: 7, n: 11 },
+  v => W().plate(300, 150, 'Money over the years', line(20, 130, 290, 130), line(20, 130 - 50, 290, 130 - 50, 'ghost'), txt(260, 74, 'double'), count(Math.min(30, v.n) + 1, i => rect(22 + i * 8.6, 130 - Math.min(120, grown(v, i) / v.P * 40), 6, Math.min(120, grown(v, i) / v.P * 40)))),
+  'After 30 years at 10%, which is more: simple or compound?', ['Simple', 'Compound'], 1, 'Compound interest also earns on the interest.', () => Math.pow(1.1, 30) > 1 + 30 * 0.1);
+const pay = (L, r, n) => L * (r / 1200) / (1 - Math.pow(1 + r / 1200, -n));
+T('annuity', 'Borrow 100 000 at 12%: find the fewest months with payments under 10 000.', '11 months needs about 9 645 a month; 10 months would need over 10 000.', v => v.loan === 100000 && v.r === 12 && v.n === 11, { n: 11 },
+  v => W().plate(300, 100, 'Monthly payment against the limit', hbar(0, 'payment', pay(v.loan, v.r, v.n), 20000, pay(v.loan, v.r, v.n) <= 10000 ? 'block' : 'block alt'), line(150, 26, 150, 80, 'ghost'), txt(150, 94, 'limit 10 000')),
+  'Over more months, is the total paid back more or less?', ['More', 'Less'], 0, 'Interest has longer to build up.', () => pay(100000, 12, 24) * 24 > pay(100000, 12, 12) * 12);
+T('bounds', 'Choose whole sides whose area could be 100, or under 60.', '40 by 2 could be as big as 101 or as small as 59: long thin shapes are touchy.', v => v.u === '1' && (v.a + 0.5) * (v.b + 0.5) >= 100 && (v.a - 0.5) * (v.b - 0.5) < 60, { a: 40, b: 2 },
+  v => W().plate(300, 100, 'Smallest and largest area', hbar(0, 'smallest area', (v.a - v.u / 2) * (v.b - v.u / 2), 150, 'block'), hbar(1, 'largest area', (v.a + +v.u / 2) * (v.b + +v.u / 2), 150, 'block alt')),
+  'A length is 7 to the nearest 1. What is the smallest it can be?', ['6.5', '6.9'], 0, 'Anything from 6.5 up to 7.5 rounds to 7.', () => Math.round(6.5) === 7 && Math.round(6.4999) === 6);
+
+const SHARE = 'Share 40 counters so that Ana gets 15.';
+G('ratio', SHARE, build('3 : 5 means 8 equal parts of 5 counters: 15 and 25.', [['a', 'parts for Ana', 1, 9, 1], ['b', 'parts for Ben', 1, 9, 1]],
+  s => { const A = 40 * s.a / (s.a + s.b); return [count(40, i => dot(28 + (i % 10) * 27, 26 + Math.floor(i / 10) * 24, 9, i < A ? 'dot' : 'block alt')), txt(150, 136, 'Ana ' + +A.toFixed(1) + ', Ben ' + +(40 - A).toFixed(1)), txt(150, 158, 'ratio ' + s.a + ' : ' + s.b)]; }, s => near(40 * s.a / (s.a + s.b), 15), { a: 3, b: 5 }),
+  'The total doubles and the ratio stays. What happens to each share?', ['It doubles', 'It stays the same'], 0, 'Each part is twice as big.', () => 80 * 3 / 8 === 2 * 15,
+  '<circle cx="80" cy="60" r="14"/><circle cx="115" cy="60" r="14"/><circle cx="150" cy="60" r="14"/><circle cx="185" cy="60" r="14" fill="none"/><circle cx="220" cy="60" r="14" fill="none"/>');
+
+G('powers', 'Write 64 as a power in three different ways.', { name: 'build', won: '2⁶, 4³ and 8² are all 64. (64¹ counts too.)', options: { start: { b: 2, e: 1, got: [] }, scene: (s, change) => {
+  const v = Math.pow(s.b, s.e), name = s.b + '^' + s.e, row = (k, label, list) => W().el('div', { class: 'way-parts', role: 'group', 'aria-label': label }, W().el('span', { text: label }), list.map(x => W().el('button', { type: 'button', 'data-k': k + x, 'aria-pressed': String(s[k] === x), text: String(x), onclick: () => change({ [k]: x }) })));
+  return [W().plate(300, 90, s.b + ' to the power ' + s.e + ' is ' + v, txt(130, 56, String(s.b), 'huge'), txt(160, 36, String(s.e), 'big'), txt(225, 56, '= ' + v, 'big')), row('b', 'base', [2, 4, 8, 16, 64]), row('e', 'power', [1, 2, 3, 4, 5, 6]),
+    W().el('button', { type: 'button', class: 'primary', 'data-k': 'keep', text: 'Keep it', onclick: () => { if (v === 64 && !s.got.includes(name)) change({ got: s.got.concat(name) }); else change({ say: v === 64 ? 'You have that one already.' : 'That makes ' + v + ', not 64.' }); } }),
+    W().el('p', { role: 'status', text: 'Kept: ' + (s.got.join(', ') || 'none') + '. ' + (s.say || '') })];
+} }, reached: s => s.got.length >= 3, solve: { got: ['2^6', '4^3', '8^2'] } },
+  'What is any number (not 0) to the power 0?', ['1', '0'], 0, '2³ ÷ 2³ is 2⁰, and it is also 1.', () => [2, 7, 100].every(x => Math.pow(x, 0) === 1),
+  '<rect x="110" y="30" width="60" height="60"/><rect x="190" y="30" width="25" height="25"/>');
+
+const squares = d => { const n = d > 1 ? 5 : 10; return W().plate(300, 130, d > 1 ? 'A square of area 50 is 25 small squares of area 2' : 'A square of area 50', d < 1 ? [rect(100, 10, 100, 100, 'block off'), txt(150, 65, 'area 50')] : count(d > 1 ? 25 : 2, i => d > 1 ? rect(100 + (i % 5) * 20, 10 + Math.floor(i / 5) * 20, 19, 19) : rect(100 + i * 50, 10, 48, 100, i ? 'block alt' : 'block')), txt(150, 126, d > 2 ? 'side 5 × √2' : 'side √50')); };
+G('surds', 'Simplify √50, one move at a time.', next('√50 = √25 × √2 = 5√2.', squares, '√50 = 5√2.', [
+  step('√50', 'Which split helps?', '√(25 × 2)', ['√(10 × 5)', 'Neither 10 nor 5 is a square number.'], ['√(40 + 10)', 'A root does not split over adding.']),
+  step('√(25 × 2)', 'Split the root.', '√25 × √2', ['√25 + √2', 'Roots split over multiplying, not adding.']),
+  step('√25 × √2', 'Finish it.', '5√2', ['25√2', 'Take the root of 25.'])]),
+  'Which square number is hidden in 72, the biggest one?', ['36', '9'], 0, '72 = 36 × 2, so √72 = 6√2.', () => Math.max(...[4, 9, 16, 25, 36, 49, 64].filter(q => 72 % q === 0)) === 36,
+  '<rect x="60" y="20" width="90" height="90" fill="none"/><path d="M90 20v90M120 20v90M60 50h90M60 80h90" fill="none"/>');
