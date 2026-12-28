@@ -3,7 +3,7 @@
 // The folder packed is the one the subject's installer is made from, so build the web app first.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -20,10 +20,16 @@ export function source(subject) {
   return resolve(tauri, JSON.parse(readFileSync(join(tauri, 'tauri.conf.json'), 'utf8')).build.frontendDist);
 }
 
+/** Ids of the suggested fixes already in this subject's words. */
+function appliedFixes(subject) {
+  const file = join(root, 'fixes/applied', subject + '.json');
+  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
+}
+
 const list = (dir, under = '') => readdirSync(join(dir, under), { withFileTypes: true })
   .flatMap(e => (e.isDirectory() ? list(dir, under + e.name + '/') : [under + e.name]));
 
-export function buildPack({ subject, channel, number: n = number(), src, out, changes = '', fixes = [] }) {
+export function buildPack({ subject, channel, number: n = number(), src, out, changes = '', fixes = appliedFixes(subject) }) {
   if (!Object.hasOwn(SHELLS, subject)) throw new Error('unknown subject ' + subject);
   if (!['test', 'live'].includes(channel)) throw new Error('unknown channel ' + channel);
   src ||= source(subject);

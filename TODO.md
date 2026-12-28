@@ -12,7 +12,8 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Task 14 (shell side): class server and `class_fetch`, tested over this computer only, never between two devices; screens come with Task 6
 - [ ] Tasks 7, 9, 12, 13: other labs, sign-off, text apart from code, fixes
 - [x] Task 8: build, sign, publish (workflows written; never run: they need the owner keys and Vercel)
-- [ ] Task 10: docs and finish
+- [~] Task 10: `docs/UPDATES.md` written; privacy, changelogs and final review to do
+- [~] Task 13: `scripts/apply_fixes.mjs` and its workflow done; `fix.js`, the review page and "Your fix is in" wait for the mock-up approval and the text split
 - [owner] Update domain, two signing keys, `CONTENT_SIGNING_KEY` and `VERCEL_TOKEN` secrets, Vercel project; try the APK on Android
 
 ## Lab patches (27 December 2026 assessment)
