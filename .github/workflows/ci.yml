@@ -128,3 +128,8 @@ jobs:
           for f in index.html sw.js manifest.webmanifest data.js chem.js engine.js papers.js icon-192.png; do test -s site/chemistry/app/$f || { echo "missing $f"; exit 1; }; done
           node chemistry-lab/scripts/test_ui.cjs
           node chemistry-lab/scripts/check_reading.cjs
+      - name: Download site matches the labs, fits a small phone and passes the access scan
+        run: |
+          bash geography-lab/scripts/build_web.sh
+          mkdir -p site/geography && rm -rf site/geography/app && cp -r geography-lab/dist site/geography/app
+          node scripts/check_site.cjs

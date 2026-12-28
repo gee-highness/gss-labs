@@ -31,20 +31,25 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Geography Lab moved into this repository, `geography-lab/` (owner, 27 December 2026)
 - [x] Little Explorers is offered on the opening screen (27 December 2026)
 - [ ] After all labs are built: also package one app for each age band (Little Explorers, primary, high school, adult), beside the subject apps (owner, 27 December 2026)
-- [ ] LAST, only after every lab and every age app is built: redo the website download page as well as it can be done, using the design references the owner forked on GitHub (`.claude/skills/gss-design/references/repos.md`) (owner, 27 December 2026)
+- [x] Website download page redone (owner asked for it now, 28 December 2026); update it when new labs come. `node scripts/check_site.cjs` checks its counts, links, layout and access. Earlier note: redo the website download page as well as it can be done, using the design references the owner forked on GitHub (`.claude/skills/gss-design/references/repos.md`) (owner, 27 December 2026)
 - [~] Little Explorers (Grades R to 3): a tab in Genome Lab (`apps/desktop/ui/explorers/`), plan in `docs/explorers/`; no voices, a parent reads to the child
   - [x] Tab, engine and pictures (Twemoji, CC BY 4.0)
   - [x] CAPS Life Skills points copied word for word (`docs/explorers/CAPS_POINTS.txt`, 306 points)
   - [x] `mysenses`  [x] `growfood`  [x] `weather`  [x] `animalsort`  [x] `animalhomes`  [x] `daysmaps`
   - [x] `helpers`  [x] `fromfarm`  [x] `nightday`  [x] `dinos`  [x] `waste`  [x] `watersoil`  [x] `longago`
   - [x] All 306 CAPS points have a screen (tested in `scripts/test_ui.cjs`); "covered" means a screen touches the point, not that a teacher judged it well taught
-  - [~] Facts: 110 of 330 screen records confirmed against two opened pages (`docs/CHECKS.tsv`). The rest are unconfirmed: many have no outside fact (manners, choices, class routines), others need an official source not yet found (plants, farming processes, some animals, flag and anthem, months of the seasons)
+  - [~] Facts: 58 of 330 screen records confirmed (`docs/CHECKS.tsv`): two opened pages, one primary, that state the screen's facts. A syllabus listing a topic does not count (rechecked 28 December 2026; this cut 110 to 58). The other 272 are unconfirmed
   - [ ] "Little Explorers" is under More; decide whether it needs a front-page button for parents
   - [owner] Try paper or phone pictures with five children aged 5 to 7 (the plan asked for this before code; not done)
   - [owner] A Grade R teacher reads the screens; Eswatini primary syllabuses not obtained
 - [ ] All labs have content for all ages, Grade R to adult (owner, 27 December 2026)
 - [x] Chemistry Lab: 51 labs, lessons, questions and papers in `chemistry-lab/`; open items in `chemistry-lab/TODO.md` (teacher check, merge, installers)
 - [x] Physics Lab: 55 labs, papers, website and CI built (not released, no teacher check); open items in `physics-lab/TODO.md`
+
+## Website
+- [ ] Publish: merge to `main` and check the live page (the push was blocked in the build session; needs the owner's approval)
+- [owner] Give dates for the Now / Next / Later roadmap, and confirm its order
+- [ ] Geography Lab's own about page does not yet list the installers of the other labs
 
 ## Source checks, all labs (stage 1)
 - [x] Record file and CI check for Math, Physics and Chemistry (`scripts/check_sources.mjs`)

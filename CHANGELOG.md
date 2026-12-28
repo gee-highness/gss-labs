@@ -1,5 +1,9 @@
 # Changelog
 
+## Website (28 December 2026)
+- New GSS Labs home and download page: all five labs with counts checked against the code, every age group, installers that are really on a release, what is coming next (no dates), a clear "not checked by teachers" notice and how to report a mistake.
+- Geography Lab is now built into this site, not linked to the copy elsewhere.
+
 ## Geography Lab (unreleased)
 - An ages 5 to 9 level and an Adults course.
 - CAPS Grades 4 to 8: topics, a Grade 7 lab and the missing points.

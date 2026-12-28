@@ -15,7 +15,7 @@ XLAB('nightday', 'Day, night and space', '🌙', [
   ['1', 'What does Earth look like from space?', 'Find the Earth picture: blue sea, brown and green land, white cloud.', '🛰️', ['🌍 Blue, with land and clouds*', '🟥 A red square'], 'Most of the Earth is covered by sea.'],
   ['2', 'Which one gives its own light?', 'A planet goes round a star. It shines because the star lights it.', '🌌', ['⭐ A star*', '🌍 A planet', '🌙 The Moon'], 'Stars make light. Planets reflect it.'],
   ['3', 'The planets, from the Sun', 'Say the names together. There are eight planets.', '☀️', ['>\uE011 1. Mercury', '>\uE012 2. Venus', '>\uE013 3. Earth', '>\uE014 4. Mars', '>\uE015 5. Jupiter', '>\uE016 6. Saturn', '>\uE017 7. Uranus', '>\uE018 8. Neptune'], 'Eight planets go round the Sun.'],
-  ['3', 'What do we use to see far away?', 'South Africa has big telescopes near Sutherland. Never point any lens at the Sun.', '🌌', ['🔭 Telescope*', '🥄 Spoon'], 'A telescope makes far things look bigger.'],
+  ['3', 'What do we use to see far away?', 'Never point any lens at the Sun.', '🌌', ['🔭 Telescope*', '🥄 Spoon'], 'A telescope makes far things look bigger.'],
   ['4', 'Who travels into space?', 'Pretend to float in space.', '🚀', ['🧑‍🚀 Astronaut*', '🧑‍🌾 Farmer'], 'Astronauts ride rockets and work in space.'],
   ['5', 'What do satellites help with?', 'Talk about weather maps and phone maps.', '🛰️', ['⛅ Weather pictures*', '📱 Phone maps*', '🥪 Making lunch'], 'Satellites go round the Earth and send information.'],
 ]],

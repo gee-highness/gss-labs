@@ -101,7 +101,7 @@ XLAB('helpers', 'Home and people', '🏠', [
   ['5', 'How can we talk without sound?', 'Learn one sign in South African Sign Language together.', '🤫', ['🤟 Signs and gestures*', '👄 Lip reading*', '🚪 A shut door'], 'Signs, lips and faces talk too.'],
 ]],
 ['3.rights-and-responsibilities', 'Rights and duties', '⚖️', [
-  ['1', 'Which is a child\'s right?', 'A right is what every child should have. A duty is what we do.', '🧒', ['🏫 To go to school*', '🍭 To eat only sweets'], 'Children have rights: care, food, school and safety.'],
+  ['1', 'Which is a child\'s right?', 'A right is what every child should have. A duty is what we do.', '🧒', ['🏫 To go to school*', '🍭 To eat only sweets'], 'Children have rights, like school.'],
   ['2', 'At school, what is your duty?', 'Name one duty at home, at school and outside.', '🏫', ['👂 Let others learn*', '📢 Shout all day'], 'My rights go with respect for other people\'s rights.'],
   ['2', 'How can you care for nature?', 'Pick one job: water a plant or pick up paper with gloves.', '🌳', ['🚰 Close the tap*', '🌿 Break branches'], 'We have duties to our community and nature.'],
 ]],

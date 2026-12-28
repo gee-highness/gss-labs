@@ -71,7 +71,7 @@ Flat. Only menus have a shadow. Space and thin rules separate sections.
 - **Charts** (`KIT.lineChart`, `KIT.bars`). Round axis numbers, legend above the plot, no colliding labels, negative bars below zero. Use `KIT.ctx` when a drawing can lay itself out from the width; use `KIT.fit` for fixed scenes. A canvas stays hidden until something is drawn.
 - **Answers.** The question stays on screen, the right answer is marked, and the next step is a button.
 - **Errors.** Say what is wrong and what to do about it. Never show raw engine text.
-- **Landing pages** (`land.css`). Open with a working piece of the lab.
+- **Landing pages** (`land.css`). Open with a working piece of the lab. The GSS Labs home page also says, near the top and for each lab, that teachers have not checked the content. Its roadmap says Now, Next, Later, with no dates the owner did not give. Run `node scripts/check_site.cjs` after changing it or adding a lab.
 
 - **Report a mistake** (`report.js`). Every learning page ends with it. It writes an email; it never sends by itself.
 
