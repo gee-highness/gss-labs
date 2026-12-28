@@ -79,7 +79,12 @@ pub fn update_check(lab: State<Lab>, channel: String) -> Result<Vec<Available>, 
     let base = base()?;
     let mut found = Vec::new();
     for store in lab.stores() {
-        found.extend(client::check(&base, &channel, store, &keys(), &fetch)?);
+        match client::check(&base, &channel, store, &keys(), &fetch) {
+            Ok(one) => found.extend(one),
+            // no lessons published for this subject yet
+            Err(e) if e == client::NOT_THERE => {}
+            Err(e) => return Err(e),
+        }
     }
     Ok(found)
 }
@@ -423,7 +428,7 @@ pub fn class_fetch<R: Runtime>(
                 }
             }
             // the teacher may not have this subject
-            Err(e) if e == client::NO_NET => continue,
+            Err(e) if e == client::NO_NET || e == client::NOT_THERE => continue,
             Err(e) => return Err(e),
         };
         reached = true;

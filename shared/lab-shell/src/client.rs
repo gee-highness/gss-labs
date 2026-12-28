@@ -7,6 +7,8 @@ use std::collections::HashMap;
 pub const SHELL_API: u32 = 1;
 pub const NOT_SET: &str = "Updates are not set up yet.";
 pub const NO_NET: &str = "Could not reach the update site. Check the internet and try again.";
+/// The site answered, and has nothing there yet.
+pub const NOT_THERE: &str = "There is nothing there yet.";
 pub const CANCELLED: &str = "Stopped. You still have the lessons you had.";
 
 /// `url`, largest size to accept.
@@ -26,7 +28,10 @@ pub fn http_fetch(url: &str, max: u64) -> Result<Vec<u8>, String> {
         .build()
         .get(url)
         .call()
-        .map_err(|_| NO_NET.to_string())?;
+        .map_err(|e| match e {
+            ureq::Error::Status(404, _) => NOT_THERE.to_string(),
+            _ => NO_NET.to_string(),
+        })?;
     let mut data = Vec::new();
     response
         .into_reader()
@@ -74,7 +79,7 @@ fn manifest(
         subject: store.subject(),
         channel,
         shell: SHELL_API,
-        have: store.number(),
+        have: store.have_for(channel),
         keys,
     };
     Ok(verify_manifest(&json, &sig, &rules).map(|m| (m, json, sig)))

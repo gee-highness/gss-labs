@@ -2,7 +2,7 @@
 // Nothing is checked or downloaded until a person taps. Spec: docs/superpowers/specs/2026-12-28-lab-content-updates-design.md
 (function () {
   const T = window.__TAURI__;
-  if (!T) return;
+  if (!T || T.web) return; // the website has a shim of its own: nothing to update there
   const I = (cmd, args) => T.core.invoke(cmd, args);
   const NAMES = { genome: 'Genome', geography: 'Geography', math: 'Maths', physics: 'Physics', chemistry: 'Chemistry' };
   const name = s => NAMES[s] || s;
@@ -25,8 +25,9 @@
 
   const check = () => run(async () => {
     busy = { check: true }; render();
+    // the app's own version is asked first and on its own: neither answer is lost when the other fails
+    try { app = await I('app_check'); } catch (e) { app = null; }
     const list = await I('update_check', { channel: channel() });
-    try { app = await I('app_check'); } catch (e) { app = null; } // the app's own version is extra: never lose the lessons over it
     found = list; save('upd-checked', Date.now()); busy = null; render();
   }, check);
 
@@ -183,8 +184,8 @@
     document.body.append(dialog);
     const home = document.querySelector('[data-pane="labs"]') || document.querySelector('main');
     home.append(el('p', { class: 'upd-open' }, button('Updates and sharing', show)));
-    // the first screen is drawn: this version works
-    requestAnimationFrame(() => requestAnimationFrame(() => I('update_confirm', { subject: null }).catch(() => { })));
+    // the first screen is drawn and no script failed (words.js counts): this version works. Otherwise it rolls back.
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (!window.GSS_ERRORS) I('update_confirm', { subject: null }).catch(() => { }); }));
     run(async () => {
       [status, info] = await Promise.all([I('update_status'), I('lab_info')]);
       window.GSS_UPDATE = status.map(s => s.subject + ' ' + s.number).join(', ');

@@ -203,3 +203,26 @@ fn subjects_do_not_touch_each_other() {
         Err(StoreError::Damaged)
     );
 }
+
+#[test]
+fn a_test_copy_gives_way_to_live() {
+    let (d, k) = (dir(), Key::new());
+    let s = Store::open(d.path(), "math", 1);
+    install(&s, &pack(&k, "math", "test", 5, &[("a", "tried")])).unwrap();
+    assert_eq!(s.have_for("test"), 5);
+    // the same number, now promoted
+    install(&s, &pack(&k, "math", "live", 5, &[("a", "tried")])).unwrap();
+    assert_eq!(
+        (
+            s.installed().unwrap().0.channel.as_str(),
+            s.have_for("live")
+        ),
+        ("live", 5)
+    );
+    assert!(install(&s, &pack(&k, "math", "live", 4, &[("a", "older")])).is_err());
+    // a rejected test copy: any live lessons newer than the installer replace it
+    install(&s, &pack(&k, "math", "test", 9, &[("a", "rejected")])).unwrap();
+    assert_eq!(s.have_for("live"), 1);
+    install(&s, &pack(&k, "math", "live", 5, &[("a", "tried")])).unwrap();
+    assert_eq!((s.number(), text(&s, "a").unwrap().as_str()), (5, "tried"));
+}

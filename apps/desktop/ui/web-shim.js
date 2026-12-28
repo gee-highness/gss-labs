@@ -68,6 +68,6 @@
     gl_log: async () => null,
     fetch_gene: desk, structure: desk, fold: desk, cancer_studies: desk, gene_mutations: desk, known_drugs: desk, clinvar: desk,
   };
-  window.__TAURI__ = { core: { invoke: (c, a) => H[c] ? Promise.resolve().then(() => H[c](a || {})) : Promise.reject('unknown command ' + c) } };
+  window.__TAURI__ = { web: true, core: { invoke: (c, a) => H[c] ? Promise.resolve().then(() => H[c](a || {})) : Promise.reject('unknown command ' + c) } };
   window.GL_WEB = true;
 })();

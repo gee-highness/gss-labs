@@ -27,7 +27,8 @@ export function expand(source) {
   return source.replace(/WORDS\['([a-z]+\.\d+)'\]/g, (whole, k) => (k in all ? "'" + all[k].replace(/[\\']/g, '\\$&').replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029') + "'" : whole));
 }
 
-export const script = subject => `window.WORDS = ${JSON.stringify(words(subject)).replace(/</g, '\\u003c')};\n`;
+// it loads first, so it also counts script errors: a downloaded version with any is not kept (updates.js)
+export const script = subject => `window.GSS_ERRORS = 0; addEventListener('error', () => window.GSS_ERRORS++);\nwindow.WORDS = ${JSON.stringify(words(subject)).replace(/</g, '\\u003c')};\n`;
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [subject, folder] = process.argv.slice(2);

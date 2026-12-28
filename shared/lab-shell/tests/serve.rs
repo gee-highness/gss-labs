@@ -172,3 +172,13 @@ fn only_addresses_on_the_local_network_are_followed() {
     }
     assert!(serve::local_base("10.0.0.2:80", "../..").is_err());
 }
+
+#[test]
+fn nothing_published_is_not_a_lost_connection() {
+    let r = room();
+    let missing = format!("{}/physics/live/manifest.json", base(&r, &r.class.code));
+    assert_eq!(
+        client::http_fetch(&missing, 1 << 20),
+        Err(client::NOT_THERE.to_string())
+    );
+}

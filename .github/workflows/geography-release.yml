@@ -7,6 +7,8 @@ on:
     branches: ["ccr-*"]
     paths: [".github/workflows/geography-release.yml", "geography-lab/src-tauri/**"]
   workflow_dispatch:
+env:
+  LAB_UPDATE_URL: ${{ vars.LAB_UPDATE_URL }}
 jobs:
   desktop:
     permissions: { contents: write }

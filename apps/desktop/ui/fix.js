@@ -2,7 +2,7 @@
 // types it right and sends the small file it makes. Nothing is sent by the app itself, and no name is added.
 // The words come from content/<subject>.json (window.WORDS), so the fix names the sentence's key.
 (function () {
-  if (!window.__TAURI__) return;
+  if (!window.__TAURI__ || window.__TAURI__.web) return;
   const el = (t, a, ...k) => { const e = document.createElement(t); for (const n in a) n === 'text' ? e.textContent = a[n] : n.startsWith('on') ? e[n] = a[n] : e.setAttribute(n, a[n]); e.append(...k); return e; };
   const button = (text, onclick, cls) => el('button', { type: 'button', text, onclick, ...(cls ? { class: cls } : {}) });
   let status = [], bar, watch;

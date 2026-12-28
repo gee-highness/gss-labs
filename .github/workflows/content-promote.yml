@@ -9,6 +9,7 @@ jobs:
     permissions: { contents: write, actions: write }
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y minisign
       - env:
           TAG: ${{ inputs.release }}
@@ -18,7 +19,13 @@ jobs:
           [[ "$TAG" =~ ^content-[a-z]+-[0-9]+$ ]] || { echo "::error::Not a lessons release."; exit 1; }
           [ -n "$CONTENT_SIGNING_KEY" ] || { echo "::error::Add the CONTENT_SIGNING_KEY secret first (docs/UPDATES.md)."; exit 1; }
           umask 077; printf '%s\n' "$CONTENT_SIGNING_KEY" > "$RUNNER_TEMP/key"
-          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p test.manifest.json
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p test.manifest.json -p test.manifest.json.sig
+          # only sign what was signed before: a file swapped on the release must not get the live signature
+          ok=
+          for pub in $(grep -v '^#' shared/lab-shell/keys.txt); do
+            minisign -V -P "$pub" -m test.manifest.json -x test.manifest.json.sig && ok=1 && break
+          done
+          [ -n "$ok" ] || { echo "::error::The test copy's signature does not match shared/lab-shell/keys.txt."; exit 1; }
           jq -c '.channel = "live"' test.manifest.json > live.manifest.json
           minisign -S -s "$RUNNER_TEMP/key" -m live.manifest.json -x live.manifest.json.sig
           rm "$RUNNER_TEMP/key"

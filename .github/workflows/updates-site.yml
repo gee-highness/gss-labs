@@ -7,9 +7,9 @@ on:
     inputs:
       tag: { description: "New app release tag (leave empty for lessons)", required: false }
       lab: { description: "Its folder: apps/desktop or <name>-lab/desktop", required: false }
-concurrency: { group: updates-site, cancel-in-progress: false }
 jobs:
-  site:
+  record:
+    if: inputs.tag != ''
     permissions: { contents: write }
     runs-on: ubuntu-24.04
     env:
@@ -24,7 +24,6 @@ jobs:
         with: { node-version: 22 }
       - run: sudo apt-get update && sudo apt-get install -y minisign
       - name: Record a new app release
-        if: inputs.tag != ''
         env: { TAG: "${{ inputs.tag }}", LAB: "${{ inputs.lab }}" }
         run: |
           [ -n "$CONTENT_SIGNING_KEY" ] || { echo "::warning::No signing key yet: apps will not be told about this release."; exit 0; }
@@ -35,6 +34,24 @@ jobs:
           rm "$RUNNER_TEMP/key"
           gh release view apps-latest -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create apps-latest -R "$GITHUB_REPOSITORY" --prerelease --title "Newest app versions" --notes "Read by the apps' update check."
           gh release upload apps-latest "$f" "$f.sig" -R "$GITHUB_REPOSITORY" --clobber
+  site:
+    needs: record
+    if: ${{ !cancelled() }}
+    # a waiting run may be replaced by a newer one; it rebuilds from the releases, so nothing is lost
+    concurrency: { group: updates-site, cancel-in-progress: false }
+    permissions: { contents: read }
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CONTENT_SIGNING_KEY: ${{ secrets.CONTENT_SIGNING_KEY }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update && sudo apt-get install -y minisign
       - name: Put the site together
         run: |
           mkdir -p releases site

@@ -108,7 +108,7 @@ fn load(zip: &mut Zip, store: &Store, keys: &[&str], shell: u32) -> Result<Loade
             subject: s,
             channel: "live",
             shell,
-            have: store.number(),
+            have: store.have_for("live"),
             keys,
         },
     )?;

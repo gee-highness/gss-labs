@@ -17,9 +17,10 @@ jobs:
         run: |
           subjects=$(node scripts/apply_fixes.mjs)
           node scripts/words.mjs all
+          node scripts/sign_off.mjs genome --write apps/desktop/ui   # a changed word removes a sign-off
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A fixes content "*/words.js"
+          git add -A fixes content "*/words.js" apps/desktop/ui/checked-data.js
           git diff --cached --quiet && exit 0
           git commit -m "Apply reviewed fixes"
           git push

@@ -201,6 +201,7 @@ pub fn attach<R: Runtime>(
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(lab_share::init())
         .plugin(plugin);
     (builder, context)
 }

@@ -19,6 +19,7 @@ const srv = http.createServer((q, r) => {
 // The pretend app. `opts` change its answers; every call is recorded in window.calls.
 function fake(opts) {
   window.calls = [];
+  if (opts.broken) window.GSS_ERRORS = 1;
   const state = JSON.parse(sessionStorage.fake || 'null') || { number: 1 };
   const one = { subject: 'physics', number: 202601030000, date: '2026-01-03', shareable: true, size: 2200000, changes: 'Fixes in forces.', fixes: [] };
   const status = opts.status || [one];
@@ -63,6 +64,10 @@ const show = (p, id) => p.evaluate(id => { document.getElementById('lab-pick').v
 test('unsigned lab says Not yet checked by a teacher, on the web too', async p => { await show(p, 'forces'); await p.waitForSelector('text=Not yet checked by a teacher'); assert.equal(await p.locator('.checked-mark').count(), 1); }, { web: true });
 test('signed lab shows the date', async p => { await show(p, 'forces'); await show(p, 'waves'); await p.waitForSelector('text=Checked by a teacher, 5 January 2026'); assert.equal(await p.locator('.checked-mark').count(), 1); });
 test('hidden on the web', async p => { assert.equal(await p.locator('button:has-text("Updates and sharing")').count(), 0); assert.equal(await p.locator('dialog').count(), 0); }, { web: true });
+test('hidden where the web shim pretends to be the app', async p => { assert.equal(await p.locator('button:has-text("Updates and sharing")').count(), 0); }, { web: true, shim: true });
+test('a page with a script error is not confirmed, so it rolls back', async p => { await p.waitForTimeout(400); assert.equal((await called(p, 'update_confirm')).length, 0); }, { opts: { broken: true } });
+test('a newer app is offered even when the lessons check fails', async p => { await open(p); await p.click('#upd button:has-text("Check for updates")'); await p.waitForSelector('#upd button:text-is("Get it")'); assert.match(await text(p), /Check the internet/); },
+  { opts: { offline: true, app: { version: '2', size: 18000000, url: 'https://x' } } });
 test('the first screen is confirmed', async p => { await p.waitForFunction(() => window.calls.some(c => c[0] === 'update_confirm')); });
 test('online update is shown first and file tools are closed', async p => {
   await open(p); const t = await text(p); assert.match(t, /Best: update here yourself, over the internet\./); assert.ok(t.indexOf('Check for updates') < t.indexOf('No internet?'));
@@ -165,6 +170,7 @@ test('works by keyboard at 320px with no sideways scroll', async p => {
     const ctx = await browser.newContext({ viewport: { width: opt.width || 900, height: opt.height || 800 }, acceptDownloads: true }), page = await ctx.newPage(), errors = [];
     page.base = base; page.on('pageerror', e => errors.push(e.message)); page.setDefaultTimeout(5000);
     if (!opt.web) await page.addInitScript(fake, opt.opts || {});
+    if (opt.shim) await page.addInitScript(() => { window.__TAURI__ = { web: true, core: { invoke: async () => { throw 'unknown command'; } } }; });
     try {
       await page.goto(base); await fn(page); assert.deepEqual(errors, []);
       if (axe) { await page.addScriptTag({ content: axe }); const bad = await page.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] }).then(r => r.violations.map(v => v.id + ' ' + v.nodes.map(n => n.target).join()))); assert.deepEqual(bad, []); }
