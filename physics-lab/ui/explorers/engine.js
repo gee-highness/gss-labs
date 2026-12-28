@@ -1,15 +1,14 @@
 'use strict';
-// Little Explorers (ages 5 to 9). A parent or older child reads; the child touches pictures. Plan: docs/explorers/. Engine copied from Genome Lab.
+// Little Explorers (ages 5 to 9). A parent or older child reads; the child touches pictures. Plan: docs/explorers/.
 // A lab: XLAB(id, title, picture, [[capsTopic, title, picture, [screen, ...]], ...]).
 // A screen: [points, big words, line for the grown-up, picture, choices, reply].
-//   points: numbers of the CAPS Foundation Phase topics ("1.1 1.2"), see docs/explorers/CAPS_POINTS.txt.
+//   points: numbers of the CAPS points of that topic ("1 2"), see docs/explorers/CAPS_POINTS.txt.
 //   choices: "picture Word", "*" marks a right one (none marked: every choice is fine).
 //   choices starting with ">" are steps the child taps through; "+" counts taps (a tally).
 // Nothing is saved but which sets were seen.
 (() => {
-  const labs = [], KEY = 'pl-explorers';
+  const labs = [], KEY = window.KIT_APP.key + '-explorers';
   window.XLAB = (id, title, pic, sets) => labs.push({ id, title, pic, sets });
-  window.XM = { total: a => a.reduce((x, y) => x + y, 0) };
   const seen = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const seg = new Intl.Segmenter();

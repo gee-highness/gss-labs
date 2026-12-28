@@ -18,6 +18,8 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Task 6: the choice shortens the Labs list, with "Show all N labs"; search looks everywhere; tools placed in bands by hand in `scripts/lab_ages.mjs`
 - [x] Task 7: no install banner on the first screen (now under Settings); "Start again" beside every lab title; "not yet checked" once per lab; safety words never folded
 - [x] Task 8: `scripts/check_ease.cjs` records today's numbers in `docs/ease.json` and fails in CI if one gets worse (not yet run on GitHub)
+- [~] Task 9: activity, Family, Display, Teacher and the Little Explorers engine are one shared copy (`shared/ui`, per-app values in `ui/app.js`). Not moved: `learn.js` (the five copies behave differently)
+- [ ] The Genome "labels:" browser test failed now and then with "Cannot read properties of null (reading 'value')" under load; cause not found
 - [ ] Stage 2: one menu and a new Home in all apps, one shared copy of the front-end files
 - [ ] Stage 3: ten showpiece labs, tried by five people before going on
 - [ ] Stage 4: the game

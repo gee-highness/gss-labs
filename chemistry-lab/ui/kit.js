@@ -73,7 +73,7 @@
   // ---------- numbers ----------
   // An empty or out-of-range number is replaced by the nearest allowed one, and the field says so.
   function num(id) {
-    const e = typeof id === 'string' ? $(id) : id; if (e.type !== 'number') return +e.value;
+    const e = typeof id === 'string' ? $(id) : id; if (!e) return 0; if (e.type !== 'number') return +e.value;
     const lo = e.min === '' ? -Infinity : +e.min, hi = e.max === '' ? Infinity : +e.max, whole = !e.step || (+e.step === 1), d = e.defaultValue === '' ? (isFinite(lo) ? lo : 0) : +e.defaultValue;
     let v = e.value === '' || !isFinite(+e.value) ? d : +e.value, why = e.value === '' ? 'Empty' : ''; const raw = v;
     v = Math.min(hi, Math.max(lo, v)); if (whole && Number.isInteger(d)) v = Math.round(v);

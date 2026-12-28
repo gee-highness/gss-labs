@@ -7,10 +7,8 @@
 //   choices starting with ">" are steps the child taps through; "+" counts taps (a tally).
 // Nothing is saved but which sets were seen.
 (() => {
-  const labs = [], KEY = 'gl-explorers';
+  const labs = [], KEY = window.KIT_APP.key + '-explorers';
   window.XLAB = (id, title, pic, sets) => labs.push({ id, title, pic, sets });
-  // Small models, kept apart from the screen so a test can call them (cases from the build plan).
-  window.XM = { waterings: (days, every) => days / every, total: a => a.reduce((x, y) => x + y, 0), steps: (metres, step) => metres / step, drops: (perMinute, minutes) => perMinute * minutes, years: (now, then) => now - then };
   const seen = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const seg = new Intl.Segmenter();
