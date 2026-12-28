@@ -15,4 +15,4 @@
 - Geography Lab is in `geography-lab/` (moved here on 27 December 2026). Build from inside that folder; its to-do list is `geography-lab/TODO.md`.
 - Math Lab is in `math-lab/` (see `math-lab/CLAUDE.md`). Physics Lab is in `physics-lab/`; Chemistry Lab is in `chemistry-lab/` (see `chemistry-lab/CLAUDE.md`).
 
-- Sources: `docs/CHECKS.tsv` records every item; `node scripts/check_sources.mjs . [--add|--online]`. Mark `confirmed` only for pages you opened. `recalculated` (a sum a test re-works) and `advice` (a house rule) are set by `node scripts/sort_checks.mjs <lab>`. Teacher tick sheets: `node scripts/teacher_sheet.mjs` (writes `docs/teacher/`).
+- Sources: `docs/CHECKS.tsv` records every item; `node scripts/check_sources.mjs . [--add|--online]`. Mark `confirmed` only for pages you opened. `recalculated` (a sum a test re-works) and `advice` (a house rule) are set by `node scripts/sort_checks.mjs <lab>`. `activity` marks an explorers screen with no claim to source; set it by hand, one screen at a time, never for a safety line. Teacher tick sheets: `node scripts/teacher_sheet.mjs` (writes `docs/teacher/`).
