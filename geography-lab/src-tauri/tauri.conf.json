@@ -5,6 +5,7 @@
   "identifier": "com.gsslms.geographylab",
   "build": { "frontendDist": "../dist" },
   "app": {
+    "withGlobalTauri": true,
     "windows": [{ "title": "Geography Lab", "width": 1200, "height": 800, "minWidth": 360, "minHeight": 480 }],
     "security": { "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' ipc: http://ipc.localhost https://power.larc.nasa.gov https://gss-lms.vercel.app" }
   },
@@ -12,6 +13,7 @@
     "active": true,
     "targets": "all",
     "category": "Education",
+    "fileAssociations": [{ "ext": ["labupdate"], "name": "Lessons file", "mimeType": "application/octet-stream" }],
     "publisher": "G Solutions Squared",
     "copyright": "Copyright (c) G Solutions Squared",
     "shortDescription": "Offline geography practice for EGCSE and CAPS",

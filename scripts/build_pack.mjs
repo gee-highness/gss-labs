@@ -8,7 +8,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const SHELL_API = 1;
-export const SHELLS = { genome: 'apps/desktop', geography: 'geography-lab/desktop', math: 'math-lab/desktop', physics: 'physics-lab/desktop', chemistry: 'chemistry-lab/desktop' };
+export const SHELLS = { genome: 'apps/desktop', geography: 'geography-lab', math: 'math-lab/desktop', physics: 'physics-lab/desktop', chemistry: 'chemistry-lab/desktop' };
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 export function number(at = new Date()) {

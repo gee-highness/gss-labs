@@ -14,6 +14,11 @@ tauri-build = { version = "2", features = [] }
 [dependencies]
 tauri = { version = "2", features = [] }
 tauri-plugin-opener = "2"
+lab-shell = { path = "../../../shared/lab-shell" }
+# Listed here too: Android only picks up a plugin's native part from the app's own dependencies.
+lab-share = { path = "../../../shared/lab-share" }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
 
 # Not part of the root workspace: it needs platform GUI libraries.
 [workspace]

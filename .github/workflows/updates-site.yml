@@ -28,7 +28,7 @@ jobs:
         env: { TAG: "${{ inputs.tag }}", LAB: "${{ inputs.lab }}" }
         run: |
           [ -n "$CONTENT_SIGNING_KEY" ] || { echo "::warning::No signing key yet: apps will not be told about this release."; exit 0; }
-          [[ "$LAB" =~ ^(apps/desktop|[a-z]+-lab/desktop)$ ]] || { echo "::error::Unknown lab folder."; exit 1; }
+          [[ "$LAB" =~ ^(apps/desktop|[a-z]+-lab/desktop|geography-lab)$ ]] || { echo "::error::Unknown lab folder."; exit 1; }
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets | node scripts/latest_json.mjs "$LAB" latest
           umask 077; printf '%s\n' "$CONTENT_SIGNING_KEY" > "$RUNNER_TEMP/key"
           f=$(ls latest/latest-*.json); minisign -S -s "$RUNNER_TEMP/key" -m "$f" -x "$f.sig"

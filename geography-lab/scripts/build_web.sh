@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 GF=$(mktemp)
 OUT=dist; rm -rf "$OUT"; mkdir -p "$OUT"; cp -r ui/. "$OUT/"
+node ../scripts/sign_off.mjs geography --write "$OUT"   # only sign-offs whose words are unchanged
 python3 - "$OUT/index.html" <<'P'
 import sys
 p=sys.argv[1]; s=open(p,encoding='utf-8').read()

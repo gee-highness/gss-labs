@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."; OUT=site/physics/app
 rm -rf "$OUT"; mkdir -p "$OUT"; cp -r physics-lab/ui/. "$OUT/"
+node scripts/sign_off.mjs physics --write "$OUT"   # only sign-offs whose words are unchanged
 python3 - "$OUT" <<'P'
 import sys,glob,os,json,hashlib
 out=sys.argv[1]; p=out+'/index.html'; s=open(p,encoding='utf-8').read()

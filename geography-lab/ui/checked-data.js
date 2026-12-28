@@ -1,0 +1,1 @@
+window.GSS_CHECKED = {};

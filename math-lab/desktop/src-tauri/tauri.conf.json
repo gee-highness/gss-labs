@@ -5,6 +5,7 @@
   "identifier": "org.gsslabs.mathlab",
   "build": { "frontendDist": "../../../site/math/app" },
   "app": {
+    "withGlobalTauri": true,
     "windows": [{ "title": "Math Lab", "width": 1100, "height": 800, "minWidth": 360, "minHeight": 480 }],
     "security": { "csp": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' ipc: http://ipc.localhost" }
   },
@@ -12,6 +13,7 @@
     "active": true,
     "targets": "all",
     "category": "Education",
+    "fileAssociations": [{ "ext": ["labupdate"], "name": "Lessons file", "mimeType": "application/octet-stream" }],
     "publisher": "G Solutions Squared",
     "copyright": "Copyright (c) G Solutions Squared",
     "shortDescription": "School maths you can change and see",

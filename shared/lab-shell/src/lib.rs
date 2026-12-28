@@ -7,10 +7,12 @@
 //! `tauri-plugin-opener` itself, or the Android build leaves their native parts out.
 pub mod client;
 pub mod cmd;
+mod csp;
 pub mod serve;
 
 use lab_update::Store;
 use std::borrow::Cow;
+use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Mutex, OnceLock};
@@ -70,6 +72,8 @@ pub(crate) fn built() -> u64 {
 struct Over<R: Runtime> {
     builtin: Arc<Box<dyn Assets<R>>>,
     lab: Lab,
+    /// Script hashes seen so far. Tauri wants them borrowed; there are a handful per installed version.
+    hashes: Mutex<HashMap<String, &'static str>>,
 }
 
 impl<R: Runtime> Assets<R> for Over<R> {
@@ -83,12 +87,20 @@ impl<R: Runtime> Assets<R> for Over<R> {
         self.builtin.iter()
     }
     fn csp_hashes(&self, key: &AssetKey) -> Box<dyn Iterator<Item = CspHash<'_>> + '_> {
-        // the installer's script hashes would block the scripts of a replaced page
-        if self.lab.file(key.as_ref()).is_some() {
-            Box::new(std::iter::empty())
-        } else {
-            self.builtin.csp_hashes(key)
-        }
+        // the installer's script hashes are for its own pages: a replaced page gets its own
+        let Some(page) = self.lab.file(key.as_ref()) else {
+            return self.builtin.csp_hashes(key);
+        };
+        let mut seen = self.hashes.lock().unwrap_or_else(|e| e.into_inner());
+        let list: Vec<&'static str> = csp::inline_script_hashes(&String::from_utf8_lossy(&page))
+            .into_iter()
+            .map(|h| {
+                *seen
+                    .entry(h)
+                    .or_insert_with_key(|h| Box::leak(h.clone().into_boxed_str()))
+            })
+            .collect();
+        Box::new(list.into_iter().map(CspHash::Script))
     }
 }
 
@@ -162,6 +174,7 @@ pub fn attach<R: Runtime>(
     context.set_assets(Box::new(Over {
         builtin: builtin.clone(),
         lab: lab.clone(),
+        hashes: Default::default(),
     }));
     let plugin = tauri::plugin::Builder::<R>::new("lab-shell")
         .setup(move |app, _| {
