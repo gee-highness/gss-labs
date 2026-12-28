@@ -1,32 +1,18 @@
 // Missions of the showpiece labs (docs/MISSIONS.md). `solve` is what scripts/check_missions.cjs does to reach the goal.
 MISSION.add('lines', { goal: 'Pass the line through both stars.', way: { name: 'move', options: { min: -2, max: 8, points: [{ name: 'A', x: 1, y: 2 }, { name: 'B', x: 4, y: 6 }], stars: [[0, 1], [3, 7]] },
   sync: s => ({ x1: s.points[0].x, y1: s.points[0].y, x2: s.points[1].x, y2: s.points[1].y }), reached: s => { const [a, b] = s.points; return (a.x !== b.x || a.y !== b.y) && [[0, 1], [3, 7]].every(([x, y]) => (b.x - a.x) * (y - a.y) === (b.y - a.y) * (x - a.x)); }, solve: { points: [{ name: 'A', x: 0, y: 1 }, { name: 'B', x: 3, y: 7 }] } },
-  ask: 'What is the gradient of a flat line?', options: ['0', '1', 'It has none'], answer: 0, why: 'A flat line does not go up: rise is 0, so the gradient is 0.' });
+  ask: 'What is the gradient of a flat line?', options: ['0', '1', 'It has none'], answer: 0, why: 'A flat line does not go up: rise is 0, so the gradient is 0.', proof: () => (5 - 5) / (4 - 1) === 0 });
 MISSION.add('equations', { goal: 'Get x alone in four moves.', way: { name: 'next', options: { end: 'x = 6, and both sides give 20.', steps: [
   { show: '3x + 2 = x + 14', ask: 'What first?', choices: [{ text: 'Take x from both sides', right: true }, { text: 'Take x from the left only', why: 'The sides stop being equal. Do the same to both.' }, { text: 'Divide by 3', why: 'That is allowed, but x stays on both sides. Get x to one side first.' }] },
   { show: '2x + 2 = 14', ask: 'What next?', choices: [{ text: 'Take 2 from both sides', right: true }, { text: 'Add 2 to both sides', why: 'That gives 2x + 4. We want the 2 to go.' }] },
   { show: '2x = 12', ask: 'What next?', choices: [{ text: 'Divide both sides by 2', right: true }, { text: 'Take 2 from both sides', why: '2x means 2 times x. Undo times with divide.' }] },
   { show: 'x = 6', ask: 'Last move: check it.', choices: [{ text: '3 × 6 + 2 and 6 + 14 are both 20', right: true }, { text: '3 × 6 + 2 is 20, so stop there', why: 'Check both sides.' }] }] },
   reached: s => s.done === 4, solve: { done: 4 } },
-  ask: 'You add 1 to one side only. Does x stay the same?', options: ['Yes', 'No'], answer: 1, why: 'The two sides are only equal when you do the same to both.' });
+  ask: 'You add 1 to one side only. Does x stay the same?', options: ['Yes', 'No'], answer: 1, why: 'The two sides are only equal when you do the same to both.', proof: () => 3 * 7 + 0 === 21 && 7 + 5 === 12 });
 
 // the other labs: the goal is reached by setting the lab's own controls
 const M = (id, goal, reached, solve, ask, options, answer, why) => MISSION.add(id, { goal, reached: s => !!reached(s.v, s.text, s.seen), solve, ask, options, answer, why });
 const near = (a, b) => Math.abs(a - b) < 1e-9;
-M('sets', 'Leave nobody outside both sets.', v => v.n > 0 && v.a + v.b - v.ab === v.n && v.ab <= Math.min(v.a, v.b), { a: 23 },
-  'With A = 18, B = 12 and 5 in both, how many are in A or B?', ['30', '25'], 1, 'Count the 5 in both only once.');
-M('patterns', 'Make a pattern whose sixth term is 33.', (v, t) => v.rule === 'add the step each time' && v.start + 5 * v.step === 33, { step: 6 },
-  'In 3, 7, 11, 15, what comes next?', ['19', '18'], 0, 'Add 4 each time.');
-M('sequences', 'Make the second difference 4.', v => v.a === 2, { a: 2 },
-  'A second difference stays the same. What kind of pattern is it?', ['Quadratic', 'Linear'], 0, 'A constant second difference means an n² term.');
-M('series', 'Find a series whose sum to infinity is 20.', v => v.kind === 'geometric' && Math.abs(v.d) < 1 && near(v.a / (1 - v.d), 20), { a: 10 },
-  'When does a geometric series have a sum to infinity?', ['When the ratio is between −1 and 1', 'Always'], 0, 'The terms must shrink towards zero.');
-M('expressions', 'Make x² + 5x + 6 from two brackets.', v => v.a * v.c === 1 && v.a * v.d + v.b * v.c === 5 && v.b * v.d === 6, { b: 2, d: 3 },
-  'What is (x + 3)(x − 5)?', ['x² − 2x − 15', 'x² + 2x − 15'], 0, '−5x + 3x = −2x.');
-M('factorising', 'Make an expression with factor (x − 4).', v => v.a * 16 + v.b * 4 + v.c === 0, { b: -5, c: 4 },
-  'x² + 5x + 6 = (x + 2)(x + ?)', ['3', '4'], 0, '2 × 3 = 6 and 2 + 3 = 5.');
-M('quadratics', 'Make a quadratic with only one root.', v => v.a !== 0 && v.b * v.b === 4 * v.a * v.c, { b: -4, c: 4 },
-  'The discriminant is negative. How many real roots?', ['None', 'Two'], 0, 'There is no real square root of a negative number.');
 M('simultaneous', 'Change the lines so that they never meet.', v => v.two === 'the straight line' && v.a * v.e === v.b * v.d && v.a * v.g !== v.c * v.d, { e: 1 },
   'x + y = 7 and x − y = 1. What is x?', ['4', '3'], 0, 'Add the two equations: 2x = 8.');
 M('inequalities', 'Make the solution x < 3.', (v, t) => /gives x < 3\b/.test(t), { a: 2 },
@@ -214,7 +200,7 @@ T('money', 'Set a selling price that makes exactly 40% profit.', 'Profit ÷ cost
   'Cost 200, sold at 250. What is the profit as a percentage of cost?', ['25%', '20%'], 0, '50 ÷ 200 = 25%.', () => (250 - 200) / 200 === 0.25);
 const grown = (v, n) => v.how === 'compound growth' ? v.P * Math.pow(1 + v.r / 100 / +v.m, n * +v.m) : v.P * (1 + v.r / 100 * n);
 T('growth', 'At 7% compound interest, find the first year the money has doubled.', 'After 11 years it has passed double; after 10 it had not.', v => v.how === 'compound growth' && v.r === 7 && v.m === '1' && v.n === 11, { r: 7, n: 11 },
-  v => W().plate(300, 150, 'Money over the years', line(20, 130, 290, 130), line(20, 130 - 50, 290, 130 - 50, 'ghost'), txt(260, 74, 'double'), count(Math.min(30, v.n) + 1, i => rect(22 + i * 8.6, 130 - Math.min(120, grown(v, i) / v.P * 40), 6, Math.min(120, grown(v, i) / v.P * 40)))),
+  v => W().plate(300, 92, 'Money over the years', line(20, 88, 290, 88), line(20, 48, 290, 48, 'ghost'), txt(260, 42, 'double'), count(Math.min(30, v.n) + 1, i => rect(22 + i * 8.6, 88 - Math.min(84, grown(v, i) / v.P * 20), 6, Math.min(84, grown(v, i) / v.P * 20)))),
   'After 30 years at 10%, which is more: simple or compound?', ['Simple', 'Compound'], 1, 'Compound interest also earns on the interest.', () => Math.pow(1.1, 30) > 1 + 30 * 0.1);
 const pay = (L, r, n) => L * (r / 1200) / (1 - Math.pow(1 + r / 1200, -n));
 T('annuity', 'Borrow 100 000 at 12%: find the fewest months with payments under 10 000.', '11 months needs about 9 645 a month; 10 months would need over 10 000.', v => v.loan === 100000 && v.r === 12 && v.n === 11, { n: 11 },
@@ -246,3 +232,47 @@ G('surds', 'Simplify √50, one move at a time.', next('√50 = √25 × √2 = 
   step('√25 × √2', 'Finish it.', '5√2', ['25√2', 'Take the root of 25.'])]),
   'Which square number is hidden in 72, the biggest one?', ['36', '9'], 0, '72 = 36 × 2, so √72 = 6√2.', () => Math.max(...[4, 9, 16, 25, 36, 49, 64].filter(q => 72 % q === 0)) === 36,
   '<rect x="60" y="20" width="90" height="90" fill="none"/><path d="M90 20v90M120 20v90M60 50h90M60 80h90" fill="none"/>');
+
+// ---------- batch 3: sets, patterns and algebra ----------
+const NUMS = { 2: 'Only even', 3: 'Only in 3s', 6: 'Both', 7: 'Neither', 9: 'Only in 3s', 10: 'Only even', 12: 'Both' };
+const venn = h => W().plate(300, 120, 'Two circles: even numbers, and numbers in the 3 times table', W().svg('circle', { cx: 120, cy: 62, r: 52, class: 'ghost' }), W().svg('circle', { cx: 180, cy: 62, r: 52, class: 'ghost' }), txt(80, 16, 'even'), txt(225, 16, 'in 3s'), txt(150, 70, h || ''));
+G('sets', 'Drop each number in the right part of the two circles.', sortW('6 and 12 sit in the overlap: they are even and in the 3 times table.', NUMS, ['Only even', 'Only in 3s', 'Both', 'Neither'], venn),
+  'With 30 learners, 25 are in at least one of the two sets. How many in neither?', ['5', '25'], 0, '30 − 25 = 5.', () => 30 - 25 === 5,
+  '<circle cx="130" cy="60" r="48" fill="none"/><circle cx="190" cy="60" r="48" fill="none"/><circle cx="160" cy="55" r="7"/><circle cx="160" cy="78" r="7"/>');
+
+G('patterns', 'Build a rule whose sixth term is 31.', build('Start plus five steps makes 31. Many rules can do it.', [['a', 'start', 0, 20, 3], ['d', 'step', 0, 10, 4]],
+  s => [count(6, i => { const v = s.a + i * s.d; return [rect(20 + i * 46, 130 - Math.min(110, v * 3), 36, Math.min(110, v * 3), i === 5 ? 'block alt' : 'block'), txt(38 + i * 46, 150, String(v))]; }), line(16, 37, 290, 37, 'ghost'), txt(30, 30, '31')], s => s.a + 5 * s.d === 31, { a: 6, d: 5 }),
+  'In 3, 7, 11, 15, what is the tenth number?', ['39', '43'], 0, '3 and nine steps of 4.', () => 3 + 9 * 4 === 39,
+  '<rect x="60" y="80" width="30" height="25"/><rect x="110" y="65" width="30" height="40"/><rect x="160" y="50" width="30" height="55"/><rect x="210" y="35" width="30" height="70"/>');
+
+const squareDots = [1, 2, 3, 4].map(n => ({ name: 'dot ' + n, x: n, y: 1, fixY: false }));
+G('sequences', 'Drag the dots to match the rule n².', move('1, 4, 9, 16: the gaps grow by 2 each time.', { xr: [0, 5], yr: [0, 18], h: 210, label: 'Terms of a sequence', points: squareDots,
+  draw: (p, X, Y) => [axes(X, Y, 0, 5, 0, 18, 1), p.map(q => txt(X(q.x) + 16, Y(q.y) - 8, String(q.y))), txt(230, 24, 'rule: n²')], say: p => 'Your terms: ' + p.map(q => q.y).join(', ') },
+  p => p.every((q, i) => q.x === i + 1 && q.y === (i + 1) * (i + 1)), squareDots.map(q => ({ name: q.name, x: q.x, y: q.x * q.x }))),
+  'In 1, 4, 9, 16, do the second differences stay the same?', ['Yes', 'No'], 0, 'The gaps are 3, 5, 7: each grows by 2.', () => (9 - 4) - (4 - 1) === (16 - 9) - (9 - 4),
+  '<circle cx="60" cy="100" r="6"/><circle cx="110" cy="88" r="6"/><circle cx="160" cy="65" r="6"/><circle cx="210" cy="30" r="6"/>');
+
+T('series', 'Make a series that creeps up to 20 but never passes it.', 'With a ratio below 1 the terms shrink, so the sum closes in on a ÷ (1 − r).', v => v.kind === 'geometric' && v.d > 0 && v.d < 1 && near(v.a / (1 - v.d), 20), { a: 10, d: 0.5 },
+  v => { let sum = 0; const sums = count(10, i => (sum += v.a * Math.pow(v.d, i))); return W().plate(300, 90, 'Running totals', line(16, 26, 290, 26, 'ghost'), txt(276, 20, '20'), sums.map((x, i) => rect(20 + i * 27, 84 - Math.max(0, Math.min(80, x * 2.9)), 20, Math.max(0, Math.min(80, x * 2.9))))); },
+  'If the ratio is bigger than 1, can the series stop growing?', ['No', 'Yes'], 0, 'Each term is bigger than the one before.', () => Math.pow(1.5, 20) > Math.pow(1.5, 19));
+
+const tiles = d => W().plate(300, 130, 'Area model of (x + 3)(x − 5)', rect(60, 20, 90, 60, d > 0 ? 'block' : 'block off'), rect(150, 20, 70, 60, d > 1 ? 'block alt' : 'block off'), rect(60, 80, 90, 36, d > 2 ? 'block alt' : 'block off'), rect(150, 80, 70, 36, d > 3 ? 'block' : 'block off'),
+  txt(105, 14, 'x'), txt(185, 14, '−5'), txt(42, 56, 'x'), txt(42, 102, '+3'), d > 0 ? txt(105, 56, 'x²', 'on-dark') : null, d > 1 ? txt(185, 56, '−5x') : null, d > 2 ? txt(105, 103, '3x') : null, d > 3 ? txt(185, 103, '−15', 'on-dark') : null);
+G('expressions', 'Multiply out (x + 3)(x − 5), one tile at a time.', next('x² − 5x + 3x − 15 = x² − 2x − 15.', tiles, '(x + 3)(x − 5) = x² − 2x − 15', [
+  step('First tile: x × x', 'What goes in it?', 'x²', ['2x', 'x times x is x squared.']), step('Next: x × (−5)', 'What goes in it?', '−5x', ['x − 5', 'These are multiplied.'], ['5x', 'A plus times a minus is a minus.']),
+  step('Next: 3 × x', 'What goes in it?', '3x', ['x + 3', 'These are multiplied.']), step('Last: 3 × (−5)', 'What goes in it?', '−15', ['−2', 'Multiply, do not add.'], ['15', 'A plus times a minus is a minus.'])]),
+  'In (x − 2)(x − 7), what sign has the last term?', ['Plus', 'Minus'], 0, 'A minus times a minus is a plus.', () => -2 * -7 > 0,
+  '<rect x="80" y="20" width="90" height="60"/><rect x="172" y="20" width="60" height="60" fill="none"/><rect x="80" y="82" width="90" height="30" fill="none"/>');
+
+const rectFactors = d => W().plate(300, 100, 'x² + 5x + 6 as a rectangle', d > 1 ? [rect(70, 8, 80, 56), rect(150, 8, 45, 56, 'block alt'), rect(70, 64, 80, 30, 'block alt'), rect(150, 64, 45, 30), txt(230, 40, 'x + 2'), txt(230, 82, 'x + 3')] : txt(150, 55, 'two numbers: add to 5, multiply to 6'));
+G('factorising', 'Find the two numbers that factorise x² + 5x + 6.', next('2 + 3 = 5 and 2 × 3 = 6, so (x + 2)(x + 3).', rectFactors, 'x² + 5x + 6 = (x + 2)(x + 3)', [
+  step('x² + 5x + 6', 'Two numbers must multiply to what?', '6', ['5', 'The last number is the product.']), step('They multiply to 6 and add to 5.', 'Which pair?', '2 and 3', ['1 and 6', '1 + 6 is 7.'], ['1 and 4', '1 × 4 is 4.']),
+  step('2 and 3', 'Write the brackets.', '(x + 2)(x + 3)', ['(x + 5)(x + 6)', 'Use the pair you found.'])]),
+  'Which pair multiplies to 12 and adds to 7?', ['3 and 4', '2 and 6'], 0, '3 × 4 = 12 and 3 + 4 = 7.', () => 3 * 4 === 12 && 3 + 4 === 7,
+  '<rect x="90" y="20" width="80" height="60"/><rect x="172" y="20" width="45" height="60" fill="none"/><rect x="90" y="82" width="80" height="30" fill="none"/>');
+
+G('quadratics', 'Drag the curve until it touches the x-axis exactly once.', move('The lowest point sits on the axis, so both roots are the same: one root.', { xr: [-5, 5], yr: [-6, 8], h: 210, label: 'A parabola', points: [{ name: 'turning point', x: 1, y: -4 }],
+  draw: (p, X, Y) => [axes(X, Y, -5, 5, -6, 8, 1), curve(x => (x - p[0].x) * (x - p[0].x) + p[0].y, -5, 5, X, Y)], say: p => p[0].y < 0 ? 'It crosses the axis twice.' : p[0].y > 0 ? 'It never reaches the axis.' : 'It touches once, at x = ' + p[0].x },
+  p => p[0].y === 0, [{ name: 'turning point', x: 1, y: 0 }]),
+  'A parabola opening upwards floats above the axis. How many real roots?', ['None', 'Two'], 0, 'It never meets the axis.', () => [-5, -1, 0, 2, 5].every(x => x * x + 1 > 0),
+  '<path d="M20 90h280M90 20q70 140 140 0" fill="none"/>');

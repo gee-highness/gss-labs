@@ -122,14 +122,14 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `powers` | Build it | Write 64 as a power in three different ways | What is any number (not 0) to the power 0? |
 | `surds` | Next move | Simplify √50, one move at a time | Which square number is hidden in 72, the biggest one? |
 | `bounds` | Turn and watch | Choose whole sides whose area could be 100, or under 60 | A length is 7 to the nearest 1. What is the smallest it can be? |
-| `sets` | Sort it | Leave nobody outside both sets | With A = 18, B = 12 and 5 in both, how many are in A or B? |
-| `patterns` | Build it | Make a pattern whose sixth term is 33 | In 3, 7, 11, 15, what comes next? |
-| `sequences` | Move the point | Make the second difference 4 | A second difference stays the same. What kind of pattern is it? |
-| `series` | Turn and watch | Find a series whose sum to infinity is 20 | When does a geometric series have a sum to infinity? |
-| `expressions` | Next move | Make x² + 5x + 6 from two brackets | What is (x + 3)(x − 5)? |
-| `factorising` | Next move | Make an expression with factor (x − 4) | x² + 5x + 6 = (x + 2)(x + ?) |
+| `sets` | Sort it | Drop each number in the right part of the two circles | With 30 learners, 25 are in at least one of the two sets. How many in neither? |
+| `patterns` | Build it | Build a rule whose sixth term is 31 | In 3, 7, 11, 15, what is the tenth number? |
+| `sequences` | Move the point | Drag the dots to match the rule n² | In 1, 4, 9, 16, do the second differences stay the same? |
+| `series` | Turn and watch | Make a series that creeps up to 20 but never passes it | If the ratio is bigger than 1, can the series stop growing? |
+| `expressions` | Next move | Multiply out (x + 3)(x − 5), one tile at a time | In (x − 2)(x − 7), what sign has the last term? |
+| `factorising` | Next move | Find the two numbers that factorise x² + 5x + 6 | Which pair multiplies to 12 and adds to 7? |
 | `equations` | Next move | Get x alone in four moves | You add 1 to one side only. Does x stay the same? |
-| `quadratics` | Move the point | Make a quadratic with only one root | The discriminant is negative. How many real roots? |
+| `quadratics` | Move the point | Drag the curve until it touches the x-axis exactly once | A parabola opening upwards floats above the axis. How many real roots? |
 | `simultaneous` | Next move | Change the lines so that they never meet | x + y = 7 and x − y = 1. What is x? |
 | `inequalities` | Move the point | Make the solution x < 3 | You divide by a negative number. What happens to the sign? |
 | `lines` | Move the point | Pass the line through both stars | What is the gradient of a flat line? |
