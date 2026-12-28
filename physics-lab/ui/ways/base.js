@@ -7,7 +7,7 @@
     let s = JSON.parse(JSON.stringify(start)), fns = [];
     const paint = () => { const at = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset.k : null; box.replaceChildren(...[draw(s, change)].flat().filter(Boolean)); if (at) { const f = box.querySelector('[data-k="' + at + '"]'); if (f) f.focus(); } };
     const change = (patch, quiet) => { s = Object.assign({}, s, patch); if (!quiet) paint(); fns.forEach(f => f(s)); };
-    box.classList.add('way'); paint();
+    box.classList.add('way'); box.wayState = () => s; paint();
     return { state: () => s, set: n => change(n), on: f => { fns.push(f); } };
   }
   // pictures the learner acts on: svg parts that answer a tap, Enter and Space

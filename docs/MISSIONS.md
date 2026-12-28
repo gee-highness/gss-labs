@@ -186,39 +186,39 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 
 | Lab | Way to play | Do it | Predict it |
 |---|---|---|---|
-| `measure` | Move the point | Read the caliper to the nearest mark | Why time 10 swings and not one? |
-| `vectors` | Move the point | Balance the arrow with one of your own | Can 6 and 8 add to 10? |
-| `motion` | Move the point | Stop the taxi at the bus stop | What does a flat line on a speed graph mean? |
-| `forces` | Move the point | Push the box so it only just moves | Will it move at 10 N if friction can reach 12 N? |
+| `measure` | Move the point | Read the caliper: put the marker on the length it shows | Why time 10 swings and not one? |
+| `vectors` | Move the point | Forces of 6 N east and 8 N north act. Drag a third force to balance them | Can forces of 6 N and 8 N add to 10 N? |
+| `motion` | Move the point | A taxi at 10 m/s brakes at 2 m/s². Drag the bus stop to where it will stop | What does a flat line on a speed–time graph mean? |
+| `forces` | Move the point | Friction on this box can reach 12 N. Push so it only just moves | Will it move at 10 N if friction can reach 12 N? |
 | `field` | Turn and watch | Lift a bag on the Moon that you cannot lift here | Does its mass change? |
 | `newton` | Run a test | Reach 2 m/s² with both trolleys | What happens to the rope if the back trolley is heavier? |
 | `energycons` | Turn and watch | Drop the ball so it lands at 10 m/s | Does a heavier ball land faster? |
 | `workpower` | Turn and watch | Move the crate with the least work | Does pulling at an angle help or waste? |
 | `ohm` | Turn and watch | Light the lamp without burning it out | Is a hot lamp's resistance higher or lower? |
-| `circuits` | Build it | Wire the lamps so that each one gets the full 12 V | Lamps are in parallel. One breaks. What do the others do? |
+| `circuits` | Build it | Wire the three lamps so that each one gets the full 12 V | Lamps are in parallel. One breaks. What do the others do? |
 | `homepower` | Turn and watch | Cut the bill in half | Which costs more: a geyser or a light left on? |
 | `waves` | Turn and watch | Fit exactly three waves on the rope | If the frequency doubles, what does the wavelength do? |
 | `momentum` | Run a test | Crash the trolleys so both stop | Does a softer stop take more or less time? |
-| `projectile` | Run a test | Land the ball after 5 seconds | You throw it twice as fast. How high does it go now? |
+| `projectile` | Run a test | Throw the ball straight up so it lands after 5 seconds. Work out the speed | You throw it twice as fast. How high does it go now? |
 | `doppler` | Turn and watch | Hear a higher note than the siren makes | What changes as it drives past? |
 | `internalr` | Turn and watch | Get the most power out of the battery | Why does the voltage drop when the load is on? |
 | `induction` | Turn and watch | Light the lamp with the magnet | Does a still magnet make a voltage? |
 | `motorgen` | Turn and watch | Make the motor turn faster in three ways | What does the split ring do? |
 | `photo` | Turn and watch | Knock an electron out of zinc | Will brighter red light do it? |
 | `spectra` | Move the point | Make the red line of hydrogen | Which jump gives more energy: 3 to 2 or 4 to 2? |
-| `refract` | Move the point | Trap the light inside the glass | Does light bend towards or away from the normal in glass? |
-| `lens` | Move the point | Make a sharp image the same size as the candle | What do you see when the candle is very close? |
-| `reflect` | Move the point | Hit the target with the ray | How far behind the mirror is the image? |
+| `refract` | Move the point | Trap the light inside the glass: drag the start of the ray | Going from air into glass, light bends which way? |
+| `lens` | Move the point | Make a sharp image the same size as the candle | What do you see through the lens when the candle is closer than F? |
+| `reflect` | Move the point | Choose where the ray meets the mirror so that it hits the star | How far behind a flat mirror is the image? |
 | `spectrum` | Sort it | Match each wave to its use | Which has the shorter wavelength: radio or X-rays? |
 | `transformer` | Turn and watch | Turn 230 V into 12 V | Why send power at a high voltage? |
-| `magnets` | Move the point | Find a place where the compass points down | What does the field do between like poles? |
+| `magnets` | Move the point | Find a place where the compass needle points straight down | What does the field do between two like poles? |
 | `emfield` | Turn and watch | Make the coil's field twice as strong | Which way do the lines go round the wire? |
-| `nucleus` | Crack the case | Name the hidden radiation by blocking it | What stops alpha? |
+| `nucleus` | Crack the case | A sealed box in this model sends out radiation. Block it to find out which kind | What stops alpha? |
 | `halflife` | Run a test | Find the half-life from the dice | How much is left after three half-lives? |
 | `density` | Turn and watch | Make the block float | Does a bigger block of the same stuff float better? |
-| `incline` | Move the point | Tilt the ramp until the block just slips | Will a heavier block slip sooner? |
+| `incline` | Move the point | Raise the ramp until the block only just slips | Will a heavier block slip sooner on the same ramp? |
 | `gravity` | Turn and watch | Cut the pull to a quarter | Do you pull on the Earth as hard as it pulls you? |
-| `moments` | Move the point | Balance the beam | Can a small weight balance a large one? |
+| `moments` | Move the point | A 300 N child sits 1.5 m from the pivot. Where must a 450 N adult sit to balance? | Can a small weight balance a large one? |
 | `springs` | Turn and watch | Stretch the spring exactly 5 cm | What happens past the limit? |
 | `circular` | Turn and watch | Take the bend without sliding | Which way does the stone fly if the string is cut? |
 | `hydraulics` | Turn and watch | Lift the car with one hand | Where is the pressure greatest in the dam? |
@@ -227,10 +227,10 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `statechange` | Run a test | Turn all the ice to steam | What does the temperature do while the ice melts? |
 | `heatflow` | Turn and watch | Keep the room warm with the thinnest wall | Which is the better insulator: glass or glass wool? |
 | `gaslaws` | Turn and watch | Double the pressure | What happens if you squeeze it to half the volume? |
-| `pulses` | Move the point | Make the two pulses cancel | What happens after they pass? |
+| `pulses` | Move the point | Shape the second pulse so that the two cancel when they meet | What happens to the two pulses after they pass? |
 | `sound` | Turn and watch | Make a high, quiet note | Can you hear a bell in empty space? |
 | `diffraction` | Turn and watch | Spread the wave as wide as it can go | Does a narrower gap spread it more or less? |
-| `charge` | Sort it | Make the two balls push apart | Which way do electrons move when you rub the ruler? |
+| `charge` | Sort it | Sort the pairs: do they push apart or pull together? | You rub a plastic ruler with wool and it becomes negative. Which way did electrons move? |
 | `coulomb` | Turn and watch | Make the push four times stronger | What if one charge changes sign? |
 | `energyforms` | Sort it | Sort where the torch's energy goes | Can more useful energy come out than goes in? |
 | `fuelpower` | Run a test | Keep the lights on for a whole day | When is the demand highest? |
