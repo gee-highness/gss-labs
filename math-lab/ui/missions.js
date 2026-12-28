@@ -276,11 +276,11 @@ G('inequalities', 'Move to the best point: make 3x + 2y as big as you can.', mov
   'You divide both sides of an inequality by a negative. What happens to the sign?', ['It turns round', 'It stays'], 0, '2 < 3, but −2 > −3.', () => 2 < 3 && -2 > -3,
   '<path d="M60 100V20L160 60V100z"/><path d="M40 100h240M60 10v100" fill="none"/>');
 
-const car = [{ name: 'top speed', x: 10, y: 10 }, { name: 'start of braking', x: 30, y: 10 }];
+const car = [{ name: 'top speed', x: 10, y: 10 }, { name: 'start of braking', x: 30, y: 0, fixY: true }];
 const distance = p => { const v = p[0].y, t1 = p[0].x, t2 = Math.max(t1, p[1].x); return v * t1 / 2 + v * (t2 - t1) + v * (40 - t2) / 2; };
 G('travel', 'Shape the speed graph so the car goes exactly 700 m in 40 s.', move('The area under the graph is the distance: 700 m.', { xr: [0, 40], yr: [0, 30], h: 200, label: 'Speed against time', points: car.map(c => Object.assign({ step: 5, stepY: 1 }, c)),
-  draw: (p, X, Y) => { const v = p[0].y; return [axes(X, Y, 0, 40, 0, 30, 5), path('M' + X(0) + ' ' + Y(0) + 'L' + X(p[0].x) + ' ' + Y(v) + 'L' + X(Math.max(p[0].x, p[1].x)) + ' ' + Y(v) + 'L' + X(40) + ' ' + Y(0) + 'Z', 'area')]; }, say: p => 'Top speed ' + p[0].y + ' m/s. Distance ' + distance(p) + ' m.' },
-  p => p[1].x >= p[0].x && near(distance(p), 700), [{ name: 'top speed', x: 10, y: 25 }, { name: 'start of braking', x: 28, y: 25 }]),
+  draw: (p, X, Y) => { const v = p[0].y; return [axes(X, Y, 0, 40, 0, 30, 5), path('M' + X(0) + ' ' + Y(0) + 'L' + X(p[0].x) + ' ' + Y(v) + 'L' + X(Math.max(p[0].x, p[1].x)) + ' ' + Y(v) + 'L' + X(40) + ' ' + Y(0) + 'Z', 'area')]; }, say: p => 'Reaches ' + p[0].y + ' m/s. Distance ' + distance(p) + ' m.' },
+  p => p[1].x >= p[0].x && near(distance(p), 700), [{ name: 'top speed', x: 5, y: 20 }, { name: 'start of braking', x: 35, y: 0 }]),
   'On a speed-time graph, where is the steepest line?', ['Where speed changes fastest', 'Where the car is fastest'], 0, 'Steepness is acceleration.', () => (10 - 0) / 5 > (10 - 0) / 20,
   '<path d="M40 100h250M40 20v80M40 100l50-60h120l60 60" fill="none"/>');
 
