@@ -3,6 +3,15 @@
 Last audit: 2026-12-09 (branch `build/full`). This file is the single tracker. Rules: offline first on every device; online only for updates and optional downloads; safety rules in `docs/UPDATED_PLAN.md` section 5; merge to `main` only when section Z is all ticked (owner items aside).
 Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs the owner's accounts, devices or people · [blocked] needs an input I do not have.
 
+## Lab content updates (plan: docs/superpowers/plans/2026-12-28-lab-content-updates.md)
+- [x] Task 1 spike: desktop gate passes (results in the spec). Android and file association untested.
+- [x] Tasks 2, 3, 4, 11: update crate `crates/lab-update` (31 tests)
+- [ ] Task 5: shell crate and Genome Lab
+- [ ] Task 6: screens (waits for the owner to approve the mock-up)
+- [ ] Tasks 7, 9, 12, 13, 14: other labs, sign-off, text apart from code, fixes, class sharing
+- [ ] Task 8: build, sign, publish; Task 10: docs and finish
+- [owner] Update domain, two signing keys, `CONTENT_SIGNING_KEY` and `VERCEL_TOKEN` secrets, Vercel project; try the APK on Android
+
 ## Lab patches (27 December 2026 assessment)
 - [x] Task 8: completeness gate (scripts/check_labs.cjs) in CI; 16 new lessons; source notes; Beyond the syllabus labels. Lessons and notes are not teacher-checked.
 - [~] Task 9: junior labs now open with a labelled chain that lights up as the learner acts. These are simple box chains, not illustrations (no goat or frog drawings).
