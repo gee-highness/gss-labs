@@ -9,7 +9,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Build plan, 21 tasks (`docs/superpowers/plans/2026-12-28-easy-and-fun-labs.md`)
 - [x] Owner approved: "implement all fixes"
 - [-] Stage 0 (clickable model): skipped on the owner's instruction; stage 1 in the real apps takes its place
-- [~] Stage 1: 182 Math, Physics and Chemistry labs react as you touch them; grade button on every page (today the choice is nearly impossible to change); Maths Literacy in Math Lab clears the grade in other labs and blanks the Learn syllabus box; install banner; "Start again"
+- [x] Stage 1: 182 Math, Physics and Chemistry labs react as you touch them; grade button on every page (today the choice is nearly impossible to change); Maths Literacy in Math Lab clears the grade in other labs and blanks the Learn syllabus box; install banner; "Start again"
 - [x] Task 1: sliders beside number boxes in all five apps (`shared/ui/touch.js`)
 - [x] Task 2: all 182 Math, Physics and Chemistry labs react as you touch them; words and picture above the controls. No lab needed a Run button (all their sums are repeatable)
 - [x] Task 3: 16 calculating Genome labs react without a Run button
@@ -17,6 +17,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Task 5: grade button at the top of all five apps; two taps, Undo, works from Little Explorers; says so when progress cannot be saved; hidden in SCORM
 - [x] Task 6: the choice shortens the Labs list, with "Show all N labs"; search looks everywhere; tools placed in bands by hand in `scripts/lab_ages.mjs`
 - [x] Task 7: no install banner on the first screen (now under Settings); "Start again" beside every lab title; "not yet checked" once per lab; safety words never folded
+- [x] Task 8: `scripts/check_ease.cjs` records today's numbers in `docs/ease.json` and fails in CI if one gets worse (not yet run on GitHub)
 - [ ] Stage 2: one menu and a new Home in all apps, one shared copy of the front-end files
 - [ ] Stage 3: ten showpiece labs, tried by five people before going on
 - [ ] Stage 4: the game

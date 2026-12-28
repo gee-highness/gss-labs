@@ -51,7 +51,9 @@ Bricolage Grotesque for headings, Atkinson Hyperlegible Next for everything else
 ## Layout
 
 - **Labs** opens on a catalogue: strip, search, then topics. A lab is one column, with other labs on the topic beside it on wide screens.
-- At most five places in the navigation. The rest go under More. On phones the bar moves to the bottom.
+- At most five places in the navigation. The rest go under More. On phones the bar moves to the bottom. One menu for all five apps, set by the shared kit (stage 2: Home, Labs, Practise, Me).
+- **Grade button** (`who.js`): in the header of every page, in words. Two taps change it; a message offers Undo. No age group is harder to leave than another. The Labs list shows that grade first, then "Show all". Nothing is locked.
+- **A lab:** the words of the result, then the picture, then the controls. It reacts while a slider moves. A Run button stays only where chance or time is the point. "Start again" sits beside the title. Safety lines are never folded away; "not yet checked" is said once.
 - Nothing scrolls sideways at 320px. Wide tables scroll inside their own box.
 - Inside an LMS (`?scorm=1`) there is one lab and no navigation.
 
@@ -66,6 +68,7 @@ Flat. Only menus have a shadow. Space and thin rules separate sections.
 ## Components
 
 - **Buttons.** One primary per section, the one that does the experiment. The kit picks it by its verb.
+- **Sliders** (`touch.js`): one beside every number box that has limits. Typing an exact value still works.
 - **Number fields** (`KIT.num`). Empty or out-of-range values are replaced by the nearest allowed one, and the field says so.
 - **Drawings** (`GLART(name, options)`, files `labs-art*.js`). One library for labs and exam papers. `svg.focus([parts])` lights parts; `letters` swaps names for exam letters. Check a new one with `node scripts/test_ui.cjs drawings`.
 - **Charts** (`KIT.lineChart`, `KIT.bars`). Round axis numbers, legend above the plot, no colliding labels, negative bars below zero. Use `KIT.ctx` when a drawing can lay itself out from the width; use `KIT.fit` for fixed scenes. A canvas stays hidden until something is drawn.
@@ -79,6 +82,8 @@ Flat. Only menus have a shadow. Space and thin rules separate sections.
 
 - Do try a new lab at 320px, in dark mode, with every field blank, before calling it done.
 - Do name a button by what it does, and keep that name afterwards.
+- Picture cards are allowed on Home and in Labs, nowhere else.
+- A lab's main picture may move gently before the first touch; nothing moves in reduced motion or low-end mode.
 - Don't add a small label above a heading, a grid of matching cards, a big number with a caption, a progress ring or a coloured side stripe.
 - Don't use symbols such as ▲ or ✓ as icons.
 - Don't claim more than the lab does. Say when something is a model.
@@ -98,4 +103,4 @@ One idea in a sentence. Full stops, not semicolons. Use the syllabus term, and e
 
 ## Little Explorers (ages 5 to 9)
 
-One picture, one question, one touch. The question says what to do ("Touch the nose"), and each screen with choices says "Touch a picture to answer". Every screen has a line for the grown-up. Buttons at least 56px. No sound, timers, scores or stars. Pictures sit on a light plate in both themes. Check that a child could name each picture.
+One picture, one question, one touch. The question says what to do ("Touch the nose"), and each screen with choices says "Touch a picture to answer". Every screen has a line for the grown-up. Buttons at least 56px. A sticker for a finished set is allowed; still no scores, timers or sound. No sound, timers, scores or stars. Pictures sit on a light plate in both themes. Check that a child could name each picture.
