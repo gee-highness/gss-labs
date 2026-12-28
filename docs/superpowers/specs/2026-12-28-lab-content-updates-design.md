@@ -8,6 +8,7 @@ Teachers will check the labs while using them and report mistakes. Fixes must re
 ## Goals
 - "Check for updates" in every installed lab, desktop and Android. It covers lessons, questions, drawings and screens.
 - A fix is tried on a test channel before learners get it.
+- A person with the update can pass it to someone without internet as a file.
 - Works offline as before. No accounts, no tracking. Learner progress is kept.
 - Lessons not yet checked say so in the app.
 
@@ -36,6 +37,8 @@ The manifest holds: app id, channel, a number that only goes up, the lowest shel
 
 **In the app.** The Rust shell does the download and all checks, so the web pages get no new network permission. It unpacks to the app's data folder, refusing paths that leave it. Files are served from there when present, otherwise from the files inside the installer. The web address inside the app must not change, or saved progress is lost.
 
+**Sharing without internet.** **Save update to share** writes one file, `<app-id>-<number>.labupdate`, holding the package, its manifest and the signature as downloaded. The receiver taps **Load update from a file**. The app runs exactly the same checks as for a download (signature, app, shell version, hash, newer number), so a changed, damaged or wrong-app file is refused with a message saying which. Only `live` updates can be shared. It carries lessons only: no learner progress or names. The app keeps the last package so it can be saved; before the first update there is nothing to share. The receiver's installed app must already have the updater. An older file can be refused but never replaces newer lessons.
+
 **Safety net.** After a swap, the new screens must report "started" within a few seconds. If not, the app returns to the previous version. A new installer newer than the downloaded package wins over it.
 
 **What the learner sees.** Under Settings or About: "Lessons updated: <date>", a **Check for updates** button, then what changed, the size, and **Update**. Errors say what is wrong and what to do ("No internet. Try again when you are connected."). The test channel is switched on by a teacher setting, not shown to children.
@@ -52,6 +55,7 @@ Genome, Geography, Math, Physics and Chemistry, through one shared updater modul
 ## Prove first (before the rest)
 1. Tauri 2 can serve the app's files from the data folder while keeping the same web address, on desktop and Android.
 2. The content security policy still works for replaced files.
+3. Android can save the update file and open one received by WhatsApp or USB.
 If either fails, come back to the owner before building further.
 
 ## Needed from the owner
