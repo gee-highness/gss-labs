@@ -110,10 +110,10 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `operations` | Build it | Hit 72 using two number tiles and one sign | Without working it out: is 49 × 21 nearer 1 000 or 10 000? |
 | `factors` | Build it | Find a number with exactly three factors | Can a highest common factor be bigger than the smaller number? |
 | `realnums` | Sort it | Put each number in the smallest set it fits | Is the square root of 16 rational? |
-| `integers` | Move the point | Jump from −3 to 5 in one move | Taking away a negative number: which way do you move? |
+| `integers` | Move the point | Start at −3. Land on the number that is 4 less than 9 | Taking away a negative number: which way do you move? |
 | `fractions` | Build it | Make two fractions that fill one whole | Which is bigger: two thirds or three quarters? |
 | `fracops` | Build it | Add two fractions to make exactly one half | Divide 3 by one half. Is the answer bigger or smaller than 3? |
-| `decimals` | Move the point | Land between 0.4 and 0.5 | Which is bigger: 0.45 or 0.5? |
+| `decimals` | Move the point | Find a number between 0.45 and 0.46 | Which is bigger: 0.45 or 0.5? |
 | `percent` | Turn and watch | Turn 150 into 180 with one percentage change | A price goes up 20%, then down 20%. Is it back where it began? |
 | `ratio` | Build it | Share 40 counters so that Ana gets 15 | The total doubles and the ratio stays. What happens to each share? |
 | `money` | Turn and watch | Set a selling price that makes exactly 40% profit | Cost 200, sold at 250. What is the profit as a percentage of cost? |
@@ -146,7 +146,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `similarity` | Move the point | Drag the corner until the area is four times as big | All sides of a shape are doubled. The area is multiplied by? |
 | `circles` | Move the point | Move P until the angle at P is 130° | P is on a circle and AB is a diameter. What is the angle at P? |
 | `circlegeom` | Move the point | Move the circle so it passes through the star | What angle does a tangent make with the radius where they meet? |
-| `transforms` | Move the point | Slide the triangle onto its shadow | Does a reflection change the size of a shape? |
+| `transforms` | Move the point | Translate the triangle by (5 ; 2) | Does a reflection change the size of a shape? |
 | `position` | Move the point | Put the point exactly halfway between A and B | What is the distance from (0 ; 0) to (3 ; 4)? |
 | `vectors` | Move the point | Add the vector b to a. Drag the end to where they finish | What is the length of the vector (6 ; 8)? |
 | `units` | Sort it | Sort the lengths: shorter than a metre, or longer | How many square centimetres are in one square metre? |

@@ -36,17 +36,19 @@ const next = (won, draw, end, steps, extra) => Object.assign({ name: 'next', won
 const note = words => W().plate(300, 50, words, txt(150, 31, words));
 
 // ---------- batch 1: numbers ----------
-const DIGITS = [2, 7, 4, 9, 5];
-G('places', 'Drag the digit cards into the largest possible number.', move('Largest digit first: each place to the left is worth ten times more.',
-  { xr: [0.5, 5.5], yr: [0, 2], h: 130, label: 'Five digit cards in five places', points: DIGITS.map((d, i) => ({ name: 'card ' + d, x: i + 1, y: 0.4, fixY: true })),
+// the lab below shows the same case as the picture, from the start
+const following = (sync, way) => Object.assign(way, { sync, start: sync(way.options.board ? { points: way.options.board.points } : way.options.start || {}) });
+const DIGITS = [2, 7, 4, 9, 5], digits = p => p.map((q, i) => [q.x, DIGITS[i]]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
+G('places', 'Drag the digit cards into the largest possible number.', following(s => (new Set(s.points.map(q => q.x)).size === 5 ? { n: digits(s.points) } : {}), move('Largest digit first: each place to the left is worth ten times more.',
+  { xr: [0.5, 5.5], yr: [0, 2], h: 130, label: 'Five digit cards in five places', swap: true, points: DIGITS.map((d, i) => ({ name: 'card ' + d, x: i + 1, y: 0.4, fixY: true })),
     draw: (p, X) => [count(5, i => [rect(X(i + 1) - 26, 22, 52, 82, 'block off'), txt(X(i + 1), 118, ['10 000', '1 000', '100', '10', '1'][i])]), p.map((q, i) => [rect(X(q.x) - 22, 30 + i * 2, 44, 62), txt(X(q.x), 56 + i * 2, String(DIGITS[i]), 'on-dark big')])],
     say: p => new Set(p.map(q => q.x)).size < 5 ? 'Two cards share a place. Give each its own.' : 'Your number: ' + p.map((q, i) => [q.x, DIGITS[i]]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('') },
-  p => p.map((q, i) => [q.x, DIGITS[i]]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('') === '97542' && new Set(p.map(q => q.x)).size === 5, DIGITS.map(d => ({ name: 'card ' + d, x: [...DIGITS].sort((a, b) => b - a).indexOf(d) + 1, y: 0.4 }))),
+  p => p.map((q, i) => [q.x, DIGITS[i]]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('') === '97542' && new Set(p.map(q => q.x)).size === 5, DIGITS.map(d => ({ name: 'card ' + d, x: [...DIGITS].sort((a, b) => b - a).indexOf(d) + 1, y: 0.4 })))),
   'What does 4 567 round to, to the nearest 100?', ['4 500', '4 600'], 1, '67 is more than half of 100, so round up.', () => Math.round(4567 / 100) * 100 === 4600,
   '<rect x="50" y="30" width="40" height="55"/><rect x="100" y="30" width="40" height="55"/><rect x="150" y="30" width="40" height="55"/><rect x="200" y="30" width="40" height="55"/>');
 
 const OPS = { '+': (a, b) => a + b, '−': (a, b) => a - b, '×': (a, b) => a * b, '÷': (a, b) => a / b };
-G('operations', 'Hit 72 using two number tiles and one sign.', { name: 'build', won: '8 × 9 = 72. Other pairs may work too: any sum that makes 72 counts.', options: { start: { a: 0, o: '', b: 0 }, scene: (s, change) => {
+G('operations', 'Hit 72 using two number tiles and one sign.', { name: 'build', won: '8 × 9 = 72. Other pairs may work too: any sum that makes 72 counts.', sync: s => (s.a && s.o && s.b ? { a: s.a, op: s.o, b: s.b } : {}), options: { start: { a: 0, o: '', b: 0 }, scene: (s, change) => {
   const v = s.a && s.o && s.b ? OPS[s.o](s.a, s.b) : null, tiles = (k, list) => W().el('div', { class: 'way-parts', role: 'group', 'aria-label': k === 'o' ? 'sign' : k === 'a' ? 'first number' : 'second number' }, list.map(x => W().el('button', { type: 'button', 'data-k': k + x, 'aria-pressed': String(s[k] === x), text: String(x), onclick: () => change({ [k]: x }) })));
   return [W().plate(300, 70, 'Your sum', txt(150, 44, (s.a || '?') + ' ' + (s.o || '?') + ' ' + (s.b || '?') + ' = ' + (v == null ? '?' : +v.toFixed(2)))), tiles('a', [6, 8, 12, 24, 36, 100]), tiles('o', Object.keys(OPS)), tiles('b', [2, 3, 6, 9, 28, 30])];
 } }, reached: s => !!(s.a && s.o && s.b) && OPS[s.o](s.a, s.b) === 72, solve: { a: 8, o: '×', b: 9 } },
@@ -54,36 +56,37 @@ G('operations', 'Hit 72 using two number tiles and one sign.', { name: 'build', 
   '<rect x="60" y="30" width="55" height="55" rx="8" fill="none"/><path d="M140 57h30M155 42v30" fill="none"/><rect x="195" y="30" width="55" height="55" rx="8" fill="none"/>');
 
 const factorsOf = n => count(n, i => i + 1).filter(d => n % d === 0);
-G('factors', 'Find a number with exactly three factors.', build('A square of a prime has exactly three factors: 1, the prime, and itself.', [['n', 'number', 2, 60, 12]],
-  s => { const f = factorsOf(s.n); return [txt(150, 22, 'Factors of ' + s.n + ': ' + f.join(', ')), count(s.n, i => rect(20 + (i % 15) * 18, 40 + Math.floor(i / 15) * 18, 15, 15, f.includes(i + 1) ? 'block alt' : 'block')), txt(150, 150, f.length + ' factors')]; }, s => factorsOf(s.n).length === 3, { n: 9 }),
+G('factors', 'Find a number with exactly three factors.', following(s => ({ a: s.n }), build('A square of a prime has exactly three factors: 1, the prime, and itself.', [['n', 'number', 2, 60, 12]],
+  s => { const f = factorsOf(s.n); return [txt(150, 22, 'Factors of ' + s.n + ': ' + f.join(', ')), count(s.n, i => rect(20 + (i % 15) * 18, 40 + Math.floor(i / 15) * 18, 15, 15, f.includes(i + 1) ? 'block alt' : 'block')), txt(150, 150, f.length + ' factors')]; }, s => factorsOf(s.n).length === 3, { n: 9 })),
   'Can a highest common factor be bigger than the smaller number?', ['No', 'Yes'], 0, 'A factor of a number is never bigger than it.', () => factorsOf(12).every(d => d <= 12),
   '<circle cx="110" cy="60" r="7"/><circle cx="135" cy="60" r="7"/><circle cx="160" cy="60" r="7"/><circle cx="185" cy="60" r="7"/><circle cx="210" cy="60" r="7"/>');
 
 const SETS = { '7': 'Natural', '0': 'Whole', '−3': 'Integer', '1/2': 'Rational', '√2': 'Irrational' };
-G('realnums', 'Put each number in the smallest set it fits.', sortW('Natural counts, whole adds 0, integers add negatives, rationals add fractions.', SETS, ['Natural', 'Whole', 'Integer', 'Rational', 'Irrational'], h => note(h ? 'Where does ' + h + ' belong?' : 'Tap a number, then its set'), ['√2', '−3', '7', '1/2', '0']),
+G('realnums', 'Put each number in the smallest set it fits.', sortW('Natural counts, whole adds 0, integers add negatives, rationals add fractions.', SETS, ['Natural', 'Whole', 'Integer', 'Rational', 'Irrational'], h => note(h ? 'Where does ' + h + ' belong?' : 'Tap a number, then its set'), ['√2', '−3', '7', '1/2', '0'], { sync: s => ({ '√2': { n: 2, form: 'the square root of n' }, '−3': { n: -3, form: 'n itself' }, '7': { n: 7, form: 'n itself' }, '0': { n: 0, form: 'n itself' } }[s.held] || {}) }),
   'Is the square root of 16 rational?', ['Yes', 'No'], 0, 'It is 4, a whole number.', () => Number.isInteger(Math.sqrt(16)),
   '<circle cx="160" cy="60" r="55" fill="none"/><circle cx="150" cy="65" r="35" fill="none"/><circle cx="140" cy="70" r="16"/>');
 
 const numline = (lo, hi, tick, fmt) => (p, X) => [line(X(lo), 70, X(hi), 70), count(Math.round((hi - lo) / tick) + 1, i => { const v = +(lo + i * tick).toFixed(2); return [line(X(v), 64, X(v), 76), txt(X(v), 96, fmt ? fmt(v) : String(v).replace('-', '−'))]; })];
-G('integers', 'Jump from −3 to 5 in one move.', move('From −3 to 5 is a jump of 8 to the right.', { xr: [-6, 6], yr: [0, 2], h: 120, label: 'Number line', points: [{ name: 'the jumper', x: -3, y: 1, fixY: true }],
-  draw: (p, X, Y) => [numline(-6, 6, 2)(p, X), path('M' + X(-3) + ' ' + Y(1) + 'Q' + (X(-3) + X(p[0].x)) / 2 + ' 0 ' + X(p[0].x) + ' ' + Y(1), 'ghost')], say: p => 'Jump: ' + (p[0].x + 3 >= 0 ? '+' : '−') + Math.abs(p[0].x + 3) + ', landing on ' + p[0].x }, p => p[0].x === 5, [{ name: 'the jumper', x: 5, y: 1 }]),
-  'Taking away a negative number: which way do you move?', ['Right', 'Left'], 0, '−3 − (−5) = 2, which is to the right of −3.', () => -3 - -5 > -3,
+G('integers', 'Start at −3. Land on the number that is 4 less than 9.', following(s => ({ a: -3, op: '+', b: s.points[0].x + 3 }), move('4 less than 9 is 5, and from −3 that is a jump of 8.', { xr: [-6, 6], yr: [0, 2], h: 120, label: 'Number line', points: [{ name: 'the jumper', x: -3, y: 1, fixY: true }],
+  draw: (p, X, Y) => [numline(-6, 6, 2)(p, X), path('M' + X(-3) + ' ' + Y(1) + 'Q' + (X(-3) + X(p[0].x)) / 2 + ' 0 ' + X(p[0].x) + ' ' + Y(1), 'ghost')], say: p => 'Jump: ' + (p[0].x + 3 >= 0 ? '+' : '−') + Math.abs(p[0].x + 3) + ', landing on ' + p[0].x }, p => p[0].x === 5, [{ name: 'the jumper', x: 5, y: 1 }])),
+  'Taking away a negative number: which way do you move?', ['Right', 'Left'], 0, '−3 − (−5) = 2, which is to the right of −3.', () => -3 - -5 > -3 && 9 - 4 === 5 && 5 - -3 === 8,
   '<path d="M30 80h260M60 72v16M110 72v16M160 72v16M210 72v16M260 72v16" fill="none"/><path d="M110 70q55-60 110 0" fill="none"/><circle cx="220" cy="70" r="8"/>');
 
 const bar = (y, n, d, cls) => count(d, i => rect(20 + i * 260 / d, y, 260 / d - 2, 30, i < n ? cls : 'block off'));
-G('fractions', 'Make two fractions that fill one whole.', build('The two shaded parts fill the bar exactly, so they add to 1.', [['a', 'top of first', 0, 8, 1], ['b', 'bottom of first', 1, 8, 4], ['c', 'top of second', 0, 8, 1], ['d', 'bottom of second', 1, 8, 2]],
-  s => [txt(150, 18, s.a + '/' + s.b), bar(26, s.a, s.b, 'block'), txt(150, 78, s.c + '/' + s.d), bar(86, s.c, s.d, 'block alt'), txt(150, 150, s.a * s.d + s.c * s.b === s.b * s.d ? 'Together: exactly 1' : 'Together: ' + (s.a / s.b + s.c / s.d).toFixed(2))], s => s.a > 0 && s.c > 0 && s.a * s.d + s.c * s.b === s.b * s.d, { a: 1, b: 4, c: 3, d: 4 }),
+G('fractions', 'Make two fractions that fill one whole.', following(s => ({ a: s.a, b: s.b, c: s.c, d: s.d }), build('The two shaded parts fill the bar exactly, so they add to 1.', [['a', 'top of first', 0, 8, 1], ['b', 'bottom of first', 1, 8, 4], ['c', 'top of second', 0, 8, 1], ['d', 'bottom of second', 1, 8, 2]],
+  s => [txt(150, 18, s.a + '/' + s.b), bar(26, s.a, s.b, 'block'), txt(150, 78, s.c + '/' + s.d), bar(86, s.c, s.d, 'block alt'), txt(150, 150, s.a * s.d + s.c * s.b === s.b * s.d ? 'Together: exactly 1' : 'Together: ' + (s.a / s.b + s.c / s.d).toFixed(2))], s => s.a > 0 && s.c > 0 && s.a * s.d + s.c * s.b === s.b * s.d, { a: 1, b: 4, c: 3, d: 4 })),
   'Which is bigger: two thirds or three quarters?', ['Two thirds', 'Three quarters'], 1, '8 twelfths against 9 twelfths.', () => 3 / 4 > 2 / 3,
   '<rect x="30" y="40" width="65" height="40"/><rect x="97" y="40" width="65" height="40"/><rect x="164" y="40" width="65" height="40"/><rect x="231" y="40" width="65" height="40" fill="none"/>');
 
-G('fracops', 'Add two fractions to make exactly one half.', build('The two parts together reach the half mark.', [['a', 'quarters', 0, 4, 0], ['c', 'eighths', 0, 8, 0]],
-  s => [txt(150, 18, s.a + '/4 + ' + s.c + '/8'), bar(30, s.a, 4, 'block'), bar(70, s.c, 8, 'block alt'), line(150, 24, 150, 108, 'ghost'), txt(150, 130, 'half mark'), txt(150, 156, 'Sum: ' + (s.a * 2 + s.c) + '/8')], s => s.a > 0 && s.c > 0 && s.a * 2 + s.c === 4, { a: 1, c: 2 }),
+G('fracops', 'Add two fractions to make exactly one half.', following(s => ({ a: s.a, b: 4, op: '+', c: s.c, d: 8 }), build('The two parts together reach the half mark.', [['a', 'quarters', 0, 4, 0], ['c', 'eighths', 0, 8, 0]],
+  s => [txt(150, 18, s.a + '/4 + ' + s.c + '/8'), bar(30, s.a, 4, 'block'), bar(70, s.c, 8, 'block alt'), line(150, 24, 150, 108, 'ghost'), txt(150, 130, 'half mark'), txt(150, 156, 'Sum: ' + (s.a * 2 + s.c) + '/8')], s => s.a > 0 && s.c > 0 && s.a * 2 + s.c === 4, { a: 1, c: 2 })),
   'Divide 3 by one half. Is the answer bigger or smaller than 3?', ['Bigger', 'Smaller'], 0, 'There are 6 halves in 3.', () => 3 / 0.5 > 3,
   '<rect x="60" y="40" width="50" height="40"/><rect x="112" y="40" width="50" height="40"/><rect x="164" y="40" width="50" height="40" fill="none"/><rect x="216" y="40" width="50" height="40" fill="none"/>');
 
-G('decimals', 'Land between 0.4 and 0.5.', move('Any number such as 0.45 fits between them: there are always more decimals.', { xr: [0, 1], yr: [0, 2], h: 120, label: 'Number line from 0 to 1', points: [{ name: 'the marker', x: 0.1, y: 1, step: 0.01, fixY: true }],
-  draw: (p, X) => numline(0, 1, 0.1)(p, X), say: p => 'Marker at ' + p[0].x }, p => p[0].x > 0.4 && p[0].x < 0.5, [{ name: 'the marker', x: 0.45, y: 1 }]),
-  'Which is bigger: 0.45 or 0.5?', ['0.45', '0.5'], 1, '0.5 is 0.50, and 50 hundredths is more than 45.', () => 0.5 > 0.45,
+// the line from 0.44 to 0.47 is the small piece of 0 to 1 that the two sloping lines open up
+G('decimals', 'Find a number between 0.45 and 0.46.', following(s => ({ a: s.points[0].x, b: 0.46 }), move('0.455 is one: 0.450 < 0.455 < 0.460. There is always room for more decimals.', { xr: [0.44, 0.47], yr: [0, 2], h: 130, label: 'A magnified number line from 0.44 to 0.47', points: [{ name: 'the marker', x: 0.442, y: 1, step: 0.001, fixY: true }],
+  draw: (p, X) => [line(22, 12, 298, 12), txt(22, 9, '0'), txt(298, 9, '1'), line(147, 12, X(0.44), 66, 'ghost'), line(155, 12, X(0.47), 66, 'ghost'), numline(0.44, 0.47, 0.01)(p, X)], say: p => 'Marker at ' + p[0].x }, p => p[0].x > 0.45 && p[0].x < 0.46, [{ name: 'the marker', x: 0.455, y: 1 }])),
+  'Which is bigger: 0.45 or 0.5?', ['0.45', '0.5'], 1, '0.5 is 0.50, and 50 hundredths is more than 45.', () => 0.5 > 0.45 && 0.45 < 0.455 && 0.455 < 0.46,
   '<path d="M30 70h260M60 62v16M160 62v16M260 62v16" fill="none"/><circle cx="185" cy="55" r="9"/>');
 
 // ---------- batch 2: money, powers and bounds ----------
@@ -281,8 +284,8 @@ G('circlegeom', 'Move the circle so it passes through the star.', move('The star
   'What angle does a tangent make with the radius where they meet?', ['90°', '45°'], 0, 'The tangent only touches, square to the radius.', () => [-2, -1, 1, 2].every(t => Math.hypot(3, t) > 3), // a tangent's nearest point is where it touches
   '<circle cx="140" cy="60" r="45" fill="none"/><circle cx="140" cy="60" r="4"/><path d="M185 10v100" fill="none"/>');
 
-G('transforms', 'Slide the triangle onto its shadow.', move('A slide is a translation: every corner moved 5 right and 2 up.', { xr: [-5, 6], yr: [-4, 5], h: 270, label: 'A triangle and its shadow', points: [{ name: 'the triangle', x: -3, y: -2 }],
-  draw: (p, X, Y) => { const tri = (x, y, cls) => path('M' + X(x) + ' ' + Y(y) + 'L' + X(x + 2) + ' ' + Y(y) + 'L' + X(x) + ' ' + Y(y + 2) + 'Z', cls); return [axes(X, Y, -5, 6, -4, 5, 1), tri(2, 0, 'ghost'), tri(p[0].x, p[0].y, 'area')]; }, say: p => 'Moved ' + (p[0].x + 3) + ' right and ' + (p[0].y + 2) + ' up.' },
+G('transforms', 'Translate the triangle by (5 ; 2).', move('A slide is a translation: every corner moved 5 right and 2 up.', { xr: [-5, 6], yr: [-4, 5], h: 270, label: 'A triangle on a grid', points: [{ name: 'the triangle', x: -3, y: -2 }],
+  draw: (p, X, Y) => { const tri = (x, y, cls) => path('M' + X(x) + ' ' + Y(y) + 'L' + X(x + 2) + ' ' + Y(y) + 'L' + X(x) + ' ' + Y(y + 2) + 'Z', cls); return [axes(X, Y, -5, 6, -4, 5, 1), tri(p[0].x, p[0].y, 'area')]; }, say: p => 'Moved ' + (p[0].x + 3) + ' right and ' + (p[0].y + 2) + ' up.' },
   p => p[0].x === 2 && p[0].y === 0, [{ name: 'the triangle', x: 2, y: 0 }]),
   'Does a reflection change the size of a shape?', ['No', 'Yes'], 0, 'It only flips it over.', () => Math.hypot(2 - 0, 0) === Math.hypot(-2 - 0, 0),
   '<path d="M60 100h50L60 50z"/><path d="M200 70h50l-50-50z" fill="none"/>');

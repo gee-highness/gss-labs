@@ -19,10 +19,18 @@ const K = 'pl';
 test('win: the finished picture stays, says what was shown, and Next moves on; choices are mixed', async p => {
   const id = await p.evaluate(() => Object.keys(MISSION.list()).find(k => MISSION.list()[k].way)); if (!id) return; // no hands-on lab in this subject yet
   await p.evaluate(id => openLab(id), id); await p.waitForTimeout(400);
-  await p.evaluate(id => document.getElementById('mission').game.set(JSON.parse(JSON.stringify(MISSION.list()[id].way.solve))), id); await p.waitForTimeout(300);
+  await p.evaluate(id => document.getElementById('mission').game.set(JSON.parse(JSON.stringify(MISSION.list()[id].way.solve))), id); await p.waitForTimeout(1000);
   assert.equal(await p.locator('#mission.won .way').count(), 1, 'the picture stays'); assert.match(await p.innerText('#mission'), /Done:/); assert.equal(await p.locator('#mission [data-guess]').count(), 0);
   await p.click('#mission .mission-next'); assert.ok(await p.locator('#mission [data-guess]').count() >= 2);
   const shown = await p.$$eval('#mission [data-guess]', b => b.map(x => +x.dataset.guess)); assert.deepEqual(shown, await p.evaluate(id => WAY.order(MISSION.list()[id].ask, MISSION.list()[id].options), id));
+});
+test('drag: passing over the answer does not win, stopping on it does', async p => {
+  if (!await p.evaluate(() => !!MISSION.list().integers)) return;
+  const go = async () => { await p.evaluate(() => openLab('integers')); await p.waitForTimeout(400); await p.locator('#mission .way-plate').scrollIntoViewIfNeeded(); };
+  const at = async x => { const r = await p.locator('#mission .way-plate').boundingBox(); return [r.x + r.width / 320 * (22 + (x + 6) / 12 * 276), r.y + r.height / 2]; };
+  const drag = async to => { await p.mouse.move(...await at(-3)); await p.mouse.down(); await p.mouse.move(...await at(5), { steps: 8 }); await p.waitForTimeout(900); assert.equal(await p.locator('#mission.won').count(), 0, 'held on the answer'); await p.mouse.move(...await at(to), { steps: 4 }); await p.mouse.up(); await p.waitForTimeout(300); };
+  await go(); await drag(6); await p.waitForTimeout(900); assert.equal(await p.locator('#mission.won').count(), 0, 'dragged past');
+  await go(); await drag(5); assert.equal(await p.locator('#mission.won').count(), 1);
 });
 test('garden: opening a lab grows nothing, a mission does; quiet rewards hides it', async p => {
   await p.click('.bar [data-tab=me]'); const flowers = () => p.$$eval('.garden circle', c => c.length); assert.equal(await flowers(), 0);
