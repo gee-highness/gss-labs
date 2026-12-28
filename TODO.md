@@ -17,7 +17,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Task 8: build, sign, publish (workflows written; never run: they need the owner keys and Vercel)
 - [~] Task 10: docs, privacy, changelogs and a fresh review done; CI passes on Linux and Windows. macOS jobs never got a GitHub machine on 28 December: rerun them.
 - [x] Signing keys added (public halves); Vercel project `gss-lab-updates` made
-- [owner] `CONTENT_SIGNING_KEY` and `VERCEL_TOKEN` secrets, Vercel project; try the APK on Android
+- [owner] GitHub secrets `CONTENT_SIGNING_KEY`, `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` and variable `LAB_UPDATE_URL`; try the APK on Android
 
 ## Lab patches (27 December 2026 assessment)
 - [x] Task 8: completeness gate (scripts/check_labs.cjs) in CI; 16 new lessons; source notes; Beyond the syllabus labels. Lessons and notes are not teacher-checked.
