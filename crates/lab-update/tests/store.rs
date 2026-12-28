@@ -226,3 +226,16 @@ fn a_test_copy_gives_way_to_live() {
     install(&s, &pack(&k, "math", "live", 5, &[("a", "tried")])).unwrap();
     assert_eq!((s.number(), text(&s, "a").unwrap().as_str()), (5, "tried"));
 }
+
+#[test]
+fn a_reload_asked_twice_does_not_roll_back() {
+    let (d, k) = (dir(), Key::new());
+    let s = Store::open(d.path(), "math", 1);
+    install(&s, &pack(&k, "math", "live", 2, &[("a", "two")])).unwrap();
+    s.opening();
+    s.opening();
+    assert_eq!((s.number(), s.unconfirmed()), (2, true));
+    // the app is closed without the screens ever reporting in: the next launch goes back
+    s.start();
+    assert_eq!(s.number(), 1);
+}

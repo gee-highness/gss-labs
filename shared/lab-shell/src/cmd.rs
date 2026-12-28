@@ -138,7 +138,7 @@ pub fn update_cancel(lab: State<Lab>) {
 /// Shows what was just installed or undone.
 #[tauri::command]
 pub fn update_reload<R: Runtime>(app: AppHandle<R>, lab: State<Lab>) {
-    crate::watch(&app, &lab);
+    crate::watch(&app, &lab, false);
     crate::reload(&app);
 }
 

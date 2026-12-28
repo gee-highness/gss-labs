@@ -245,17 +245,23 @@ impl Store {
         }
     }
 
-    /// Call each time the screens are about to be loaded. A new version that was opened once and never
-    /// reported started is rolled back.
+    /// Call at launch. A new version that was opened before and never reported started is rolled back.
     pub fn start(&self) {
+        if self.state().pending == Some(true) {
+            self.undo();
+        } else {
+            self.opening();
+        }
+    }
+
+    /// Call when the screens are about to be loaded again in the same run. Never rolls back.
+    pub fn opening(&self) {
         let s = self.state();
-        match s.pending {
-            Some(false) => drop(self.save(State {
+        if s.pending == Some(false) {
+            drop(self.save(State {
                 pending: Some(true),
                 ..s
-            })),
-            Some(true) => drop(self.undo()),
-            None => {}
+            }));
         }
     }
 
