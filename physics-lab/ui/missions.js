@@ -217,7 +217,7 @@ G('motorgen', 'This motor has 50 turns, 0.2 T and 0.1 m². What current gives 3 
 
 const E15 = f => 6.63e-34 * f * 1e14;
 G('photo', 'Zinc holds its electrons with 6.9 × 10⁻¹⁹ J. Find the lowest frequency, to one decimal, that frees one.', turner('6.9 × 10⁻¹⁹ ÷ 6.63 × 10⁻³⁴ = 10.4 × 10¹⁴ Hz, so 10.5 is the first that does it.', [['f', 'frequency × 10¹⁴ Hz', 5, 15, 7, 0.1]],
-  s => W().plate(300, 90, 'Light of ' + s.f + ' times ten to the 14 hertz on zinc', rect(60, 60, 180, 20, 'block'), txt(150, 75, 'zinc', 'on-dark'), arrow(60, 10, 130, 56, 'line'), txt(210, 30, s.f + ' × 10¹⁴ Hz')), s => s.f > 10.4 && s.f < 10.65, { f: 10.5 }, s => ({ metal: 'zinc', f: s.f, bright: 'dim' })),
+  s => W().plate(300, 90, 'Light of ' + s.f + ' times ten to the 14 hertz on zinc', rect(60, 60, 180, 20, 'block'), txt(150, 75, 'zinc', 'on-dark'), arrow(60, 10, 130, 56, 'line'), txt(210, 30, s.f + ' × 10¹⁴ Hz')), s => s.f > 10.4 && s.f < 10.65, { f: 10.5 }, null),
   'Will brighter red light free electrons from zinc?', ['No', 'Yes'], 0, 'Each red photon has too little energy, however many there are.', () => E15(4.5) < 6.9e-19 && E15(10.5) > 6.9e-19 && E15(10.4) < 6.9e-19);
 
 G('transformer', 'In this model, turn 60 V into 12 V. The first coil has 500 turns. How many has the second?', turner('12 is a fifth of 60, and a fifth of 500 is 100.', [['Ns', 'turns on the second coil', 10, 300, 200, 10]],
@@ -226,7 +226,7 @@ G('transformer', 'In this model, turn 60 V into 12 V. The first coil has 500 tur
 
 const wire = r => 4e-7 * Math.PI * 10 / (2 * Math.PI * r / 100);
 G('emfield', 'At 5 cm from this wire the field is 4 × 10⁻⁵ T. How far out is it half as strong?', turner('The field falls as 1 ÷ distance: twice as far, half as strong.', [['r', 'distance in cm', 1, 20, 5, 1]],
-  s => W().plate(300, 110, 'A wire seen end on, and a point ' + s.r + ' cm away', dot(60, 55, 8), W().svg('ellipse', { cx: 60, cy: 55, rx: 10 + s.r * 2.2, ry: 10 + s.r * 2.2, class: 'ghost' }), dot(70 + s.r * 2.2, 55, 6, 'block alt'), txt(210, 60, s.r + ' cm')), s => s.r === 10, { r: 10 }, s => ({ shape: 'straight wire', I: 10, r: s.r })),
+  s => W().plate(300, 110, 'A wire seen end on, and a point ' + s.r + ' cm away', dot(60, 55, 8), W().svg('ellipse', { cx: 60, cy: 55, rx: 10 + s.r * 2.2, ry: 10 + s.r * 2.2, class: 'ghost' }), dot(70 + s.r * 2.2, 55, 6, 'block alt'), txt(210, 60, s.r + ' cm')), s => s.r === 10, { r: 10 }, null),
   'Which way do the field lines go round a straight wire?', ['In circles around it', 'Straight out from it'], 0, 'Point your right thumb along the current; your fingers curl with the field.', () => true);
 
 G('circular', 'The road can give 8 000 N of grip. A 1 000 kg car takes a 50 m bend. What is its top speed?', turner('F = m × v² ÷ r: 8 000 = 1 000 × v² ÷ 50, so v = 20 m/s.', [['v', 'speed in m/s', 5, 30, 10, 1]],
@@ -249,7 +249,7 @@ G('heatcap', '84 000 J warms 1 kg of water by 20 °C. By how much does it warm 1
 const melt = t => Math.min(1, 1000 * t / (0.5 * 334000));
 G('statechange', '0.5 kg of ice at 0 °C gets 1 000 W. It takes 334 000 J per kg to melt. How many whole seconds to melt it all?', runner('0.5 × 334 000 = 167 000 J, and at 1 000 W that is 167 s.', [['t', 'seconds', 0, 300, 60, 1, 167]],
   s => { const f = s.ran == null ? 0 : melt(s.ran); return W().plate(300, 80, s.ran == null ? 'A block of ice on a heater' : Math.round(f * 100) + ' per cent melted, still at 0 °C', rect(20, 66, 260, 8, 'block alt'), rect(100, 16 + 50 * f, 100, 50 * (1 - f), 'block off'), rect(70, 66 - 8 * f, 160, 8 * f, 'block'), txt(260, 30, '0 °C')); }, 'Choose a time, then heat.', 'Heat',
-  s => 'After ' + s.t + ' s, ' + Math.round(melt(s.t) * 100) + '% of the ice has melted.', t => t >= 167 && t <= 170, s => ({ m: 0.5, P: 1000 })),
+  s => 'After ' + s.t + ' s, ' + Math.round(melt(s.t) * 100) + '% of the ice has melted.', t => t >= 167 && t <= 170, null),
   'What does the temperature do while the ice melts?', ['It stays at 0 °C', 'It rises steadily'], 0, 'The energy is pulling the particles apart.', () => true);
 
 G('heatflow', 'A 10 m² wall holds in 15 °C. Find the thinnest glass wool (k = 0.04) that loses no more than 200 W.', turner('0.04 × 10 × 15 ÷ 0.03 = 200 W, so 3 cm.', [['d', 'thickness in cm', 1, 20, 10, 0.5]],
@@ -280,7 +280,7 @@ G('fuelpower', 'Hydro gives 500 MW and the sun up to 800 MW. What is the least c
   'When is the demand highest in this model?', ['In the evening', 'In the middle of the night'], 0, 'People cook, wash and light their homes.', () => DEMAND.indexOf(Math.max(...DEMAND)) === 6 && HOURS.every((h, i) => supply(5300, i) >= DEMAND[i]) && HOURS.some((h, i) => supply(5200, i) < DEMAND[i]));
 
 G('engines', 'An engine takes 1 000 J at 600 °C and dumps heat at 30 °C. What is the most work it can do, to the nearest 10 J below?', turner('1 − 303 ÷ 873 = 0.653, so at most 653 J: 650.', [['W', 'work in J', 0, 1000, 300, 10]],
-  s => W().plate(300, 100, 'Heat in, work out and heat dumped', ...bar(20, 'heat in 1 000 J', 1000, 1000, null, 'block alt'), ...bar(66, 'work ' + s.W + ' J, the rest dumped', s.W, 1000, null, 'block')), s => s.W === 650, { W: 650 }, s => ({ what: 'engine', Qin: 1000, W: s.W, Th: 600, Tc: 30 })),
+  s => W().plate(300, 100, 'Heat in, work out and heat dumped', ...bar(20, 'heat in 1 000 J', 1000, 1000, null, 'block alt'), ...bar(66, 'work ' + s.W + ' J, the rest dumped', s.W, 1000, null, 'block')), s => s.W === 650, { W: 650 }, null),
   'Can an engine turn all its heat into work?', ['No', 'Yes'], 0, 'Some heat must always be dumped somewhere colder.', () => Math.abs(1000 * (1 - 303 / 873) - 653) < 1 && 1 - 303 / 873 < 1);
 
 G('capacitor', 'How many volts put 2.4 mC of charge on a 100 μF capacitor?', turner('V = Q ÷ C = 0.0024 ÷ 0.0001 = 24 V.', [['V', 'volts', 0, 50, 12, 1]],

@@ -36,7 +36,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [~] Task 19: missions, one subject at a time. `scripts/check_missions.cjs` now fails until every lesson `docs/MISSIONS.md` names Build, Sort, Move, Touch, Case or Next move is played that way (CI is red on this branch until then)
   - [x] Chemistry: 38 of 38 hands-on lessons use their way, all 52 have a picture, won screen with Next. Checked by tests and screenshots only: **no learner or teacher has tried them**
   - [x] Math: all 75 have a mission played as `docs/MISSIONS.md` names it (62 of 62 hands-on) and a picture; every answer is worked out again in a test. Not tried by a teacher or learner
-  - [ ] Physics (0 of 22 hands-on; 19 of 55 no picture), Genome (1 of 46; 14 of 82), Geography (1 of 43; 10 of 73)
+  - [x] Physics: all 55 have a mission played as `docs/MISSIONS.md` names it, with a picture. Sums are worked out in a test; facts have no source opened yet (rows `fact:` in each `docs/CHECKS.tsv`). Not tried by a teacher or learner
 - [ ] Task 20: more picture topics for ages 5 to 9 (Geography has one), adults' everyday missions, parent and teacher views, website pictures and words, LMS packages
 - [ ] Look again: tools and settings on Android, Windows, macOS and a real phone
 - [ ] Stage 5: all other labs
