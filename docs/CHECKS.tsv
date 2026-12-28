@@ -794,16 +794,16 @@ x:daysmaps.1.picture-maps:6231316a67	unconfirmed
 x:daysmaps.1.picture-maps:6a3431d949	unconfirmed
 x:daysmaps.1.picture-maps:7df78c6ebd	unconfirmed
 x:daysmaps.1.picture-maps:c60a487c09	unconfirmed
-x:daysmaps.2.road-safety:0ccf547f94	unconfirmed
-x:daysmaps.2.road-safety:c2fc0745d5	unconfirmed
+x:daysmaps.2.road-safety:0ccf547f94	confirmed	https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries	correct helmet use can reduce the risk of death	https://en.wikipedia.org/wiki/Bicycle_helmet	impacts to the head of a cyclist
+x:daysmaps.2.road-safety:c2fc0745d5	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	scholar patrol	https://en.wikipedia.org/wiki/Crossing_guard	a crossing guard
 x:daysmaps.2.road-safety:d941cfba9d	unconfirmed
 x:daysmaps.2.road-safety:f8783e7116	unconfirmed
 x:daysmaps.2.road-safety:ff7eca5c78	unconfirmed
-x:daysmaps.2.transport:22c7a406f8	unconfirmed
+x:daysmaps.2.transport:22c7a406f8	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	water transport	https://en.wikipedia.org/wiki/Boat	a boat is a watercraft
 x:daysmaps.2.transport:56eb40dcb7	unconfirmed
-x:daysmaps.2.transport:6cb7ebfd63	unconfirmed
+x:daysmaps.2.transport:6cb7ebfd63	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	what transport is	https://en.wikipedia.org/wiki/Transport	intentional movement of humans, animals, and goods
 x:daysmaps.2.transport:751e01e1da	unconfirmed
-x:daysmaps.2.transport:7f9d5941ae	unconfirmed
+x:daysmaps.2.transport:7f9d5941ae	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	air transport	https://en.wikipedia.org/wiki/Helicopter	a helicopter is a type of rotorcraft
 x:daysmaps.2.transport:aa225c9e29	unconfirmed
 x:daysmaps.R.books:04bce0abe9	unconfirmed
 x:daysmaps.R.books:51e606c738	unconfirmed
@@ -812,7 +812,7 @@ x:daysmaps.R.books:cb66a3a962	unconfirmed
 x:daysmaps.R.books:fe1c12f962	unconfirmed
 x:daysmaps.R.days-of-the-week:a1c4f400d7	unconfirmed
 x:daysmaps.R.days-of-the-week:a93badb8c1	unconfirmed
-x:daysmaps.R.days-of-the-week:d87f62c007	unconfirmed
+x:daysmaps.R.days-of-the-week:d87f62c007	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	days of the week	https://en.wikipedia.org/wiki/Week	seven-day week
 x:daysmaps.R.safety:18caeabed0	unconfirmed
 x:daysmaps.R.safety:43e7bfc63f	unconfirmed
 x:daysmaps.R.safety:b318efcaf5	unconfirmed
@@ -907,7 +907,7 @@ x:helpers.1.my-community:7178d23d1d	unconfirmed
 x:helpers.1.my-community:a4b02b9e3a	unconfirmed
 x:helpers.1.my-family:2d21551f4a	unconfirmed
 x:helpers.1.my-family:73b7748242	unconfirmed
-x:helpers.1.safety-in-the-home:606d80e2be	unconfirmed
+x:helpers.1.safety-in-the-home:606d80e2be	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	recognising warning symbols	https://en.wikipedia.org/wiki/Skull_and_crossbones	symbol for poisonous substances
 x:helpers.1.safety-in-the-home:7cb8f1ec29	unconfirmed
 x:helpers.1.safety-in-the-home:ccfee539ae	unconfirmed
 x:helpers.1.safety-in-the-home:e0f2f6a440	confirmed	https://www.gov.uk/foreign-travel-advice/south-africa/getting-help	all emergencies from mobiles: 112	https://en.wikipedia.org/wiki/112_(emergency_telephone_number)	south africa (alongside 10111
@@ -926,14 +926,14 @@ x:helpers.3.keeping-my-body-safe:1d11c6875a	unconfirmed
 x:helpers.3.keeping-my-body-safe:95e19b5ce4	unconfirmed
 x:helpers.3.keeping-my-body-safe:e34dab15e8	confirmed	https://www.vukuzenzele.gov.za/children-can-call-116-help	childline south africa has a new tollfree number	https://www.vukuzenzele.gov.za/children-can-call-116-help	children can call 116 for help	https://www.iol.co.za/news/south-africa/kwazulu-natal/childline-introduces-new-look-and-new-116-helpline-number-0542332a-4abe-4585-a09a-cb9325f9b59c	new toll-free number is easier for both children and adults
 x:helpers.3.keeping-my-body-safe:e537847073	unconfirmed
-x:helpers.3.public-safety:37715762e2	unconfirmed
-x:helpers.3.public-safety:7628a5345b	unconfirmed
+x:helpers.3.public-safety:37715762e2	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	poisonous and inflammable substances	https://en.wikipedia.org/wiki/Kerosene	more flammable and volatile gasoline
+x:helpers.3.public-safety:7628a5345b	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	dangers of electricity	https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage.html	keep away from power lines
 x:helpers.3.public-safety:a080e6b4ad	unconfirmed
 x:helpers.3.public-safety:c35d9e5f99	unconfirmed
 x:helpers.3.public-safety:f57ed767cd	unconfirmed
 x:helpers.3.rights-and-responsibilities:95e25050de	unconfirmed
 x:helpers.3.rights-and-responsibilities:ac7065c23a	unconfirmed
-x:helpers.3.rights-and-responsibilities:c27dddc094	unconfirmed
+x:helpers.3.rights-and-responsibilities:c27dddc094	confirmed	https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng-02.pdf	to a basic education, including adult basic education	https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng-02.pdf	basic nutrition, shelter	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	rights and responsibilities
 x:helpers.R.at-school:37b1600bb2	unconfirmed
 x:helpers.R.at-school:4e0fb47ff6	unconfirmed
 x:helpers.R.at-school:6bb70162de	unconfirmed
@@ -963,17 +963,17 @@ x:longago.3.how-people-lived-long-ago:5f05bacae6	unconfirmed
 x:longago.3.how-people-lived-long-ago:bc6de48e7f	unconfirmed
 x:longago.3.how-people-lived-long-ago:c934e62f55	unconfirmed
 x:longago.3.how-people-lived-long-ago:c9f79077a8	unconfirmed
-x:mysenses.1.my-body:18fc7992f2	unconfirmed
-x:mysenses.1.my-body:1fe42f92cf	unconfirmed
-x:mysenses.1.my-body:5304ef25f1	unconfirmed
+x:mysenses.1.my-body:18fc7992f2	confirmed	https://www.nidcd.nih.gov/health/taste-disorders	clustered within the taste buds of the tongue	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	touch, smell, sound, sight and taste
+x:mysenses.1.my-body:1fe42f92cf	confirmed	https://medlineplus.gov/lungdiseases.html	your lungs take in oxygen from the air	https://www.nhlbi.nih.gov/health/lungs	your lungs are the pair of spongy	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	include lungs, heart
+x:mysenses.1.my-body:5304ef25f1	confirmed	https://www.nhlbi.nih.gov/health/heart	pumps blood through your body	https://medlineplus.gov/heartdiseases.html	pump enough blood	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	include lungs, heart, stomach, brain, skeleton
 x:mysenses.1.my-body:b2bb5465e8	unconfirmed
 x:mysenses.1.my-body:be400aef2a	unconfirmed
 x:mysenses.1.my-body:ed096925a1	unconfirmed
 x:mysenses.2.everyone-is-special:157da2d8e8	unconfirmed
 x:mysenses.2.everyone-is-special:3376491a65	unconfirmed
 x:mysenses.2.everyone-is-special:8b4dcca339	unconfirmed
-x:mysenses.2.everyone-is-special:e83a95e567	unconfirmed
-x:mysenses.2.everyone-is-special:e8eeec615d	unconfirmed
+x:mysenses.2.everyone-is-special:e83a95e567	confirmed	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	guide dogs, hearing aids	https://en.wikipedia.org/wiki/White_cane	cane used in walking by the blind
+x:mysenses.2.everyone-is-special:e8eeec615d	confirmed	https://www.who.int/news-room/fact-sheets/detail/assistive-technology	wheelchairs, glasses	https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf	reading glasses, walking frames, guide dogs, hearing aids
 x:mysenses.3.feelings:337fd80a2d	unconfirmed
 x:mysenses.3.feelings:ce01417b0e	unconfirmed
 x:mysenses.3.feelings:ef91706f31	unconfirmed
