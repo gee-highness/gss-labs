@@ -20,21 +20,21 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | Lab | Way to play | Do it | Predict it |
 |---|---|---|---|
 | `dna` | Build it | Build the partner strand with every pair right | Which base pairs with G? |
-| `meiosis` | Run a test | Make a gamete with one chromosome too many | Will more cells give the same share of mistakes? |
-| `variation` | Turn and watch | Turn a bell-shaped spread into just a few separate groups | Will adding genes make the groups clearer or blend them? |
+| `meiosis` | Run a test | Make gametes until a pair of chromosomes fails to separate | If many more cells divide, the share of such mistakes is? |
+| `variation` | Turn and watch | Change the number of genes until the spread falls into just three groups | Adding more genes makes the groups? |
 | `pedigree` | Crack the case | Who in this family must be a carrier? The condition is recessive | Can two unaffected parents have an affected child? |
-| `hw` | Run a test | Set counts that match the balanced pattern exactly | Will too few Aa people pass the test? |
+| `hw` | Run a test | Of 1 000 people, 0.3 of the alleles are A and 0.7 are a. How many are Aa if mating is random? | A population with far fewer Aa people than expected. Does it fit the balanced pattern? |
 | `dihybrid` | Build it | Choose two parents whose young can show all four types | The two genes sit close together on one chromosome. What changes? |
 | `selection` | Run a test | Take malaria away, then run it again | In a small population, do the separate lines differ more or less? |
-| `drift` | Run a test | Lose an allele by luck alone | Which loses alleles faster: 10 people or 1000? |
-| `course` | Run a test | Clear every microbe | What happens if treatment stops early? |
-| `breeding` | Run a test | Raise the average as far as you can in 15 generations | Does choosing fewer parents speed up change? |
+| `drift` | Run a test | Breed a group of ten until the orange kind is lost by luck alone | Which group loses an allele faster by luck? |
+| `course` | Run a test | Carry on the treatment until no microbe is left. A model, not medical advice | Treatment stops while some microbes are left. What can happen? |
+| `breeding` | Run a test | Goats average 10 litres. Half of the parents’ extra passes on each time. How much extra must parents give to reach 20 in 5 generations? | Choosing only the very best few parents makes change? |
 | `tree` | Build it | Put each species on its tip: the closer its cytochrome c, the nearer to us | Did humans come from chimpanzees? |
 | `align` | Move the point | Slide the lower sequence until the fewest letters mismatch | MVHLT and MVLT: does a gap (MV-LT) give more matching letters than sliding? |
-| `gel` | Run a test | Cut the DNA into exactly three pieces | Which piece travels furthest? |
-| `enzyme` | Turn and watch | Find the fastest temperature and pH | What happens at 80 °C? |
-| `lac` | Turn and watch | Switch the gene fully on | Will it switch on with both sugars present? |
-| `zoom` | Turn and watch | Stop at the size of one cell | Which is bigger: a virus or a ribosome? |
+| `gel` | Run a test | Cut a straight piece of DNA into exactly three pieces | Which piece travels furthest through the gel? |
+| `enzyme` | Turn and watch | Find the temperature where this enzyme works fastest | What happens to most human enzymes at 80 °C? |
+| `lac` | Turn and watch | Set the sugars so the gene for using lactose is fully on | Both lactose and glucose are present. The gene is? |
+| `zoom` | Turn and watch | Zoom in until you reach something the size of one animal cell, about 20 µm | Which is bigger: an influenza virus or a ribosome? |
 | `timeline` | Sort it | Put these five events in order on the line of time | Which came first: land plants or dinosaurs? |
 | `biotech` | Build it | Cut the gene and the plasmid so their ends match, then join them | The two cut ends do not match. What happens? |
 | `karyotype` | Sort it | Pair up these chromosomes and find which there are three of | This set has two X chromosomes. What can you say? |
@@ -44,18 +44,18 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `cases` | Crack the case | A made-up family: two healthy parents, a child with cystic fibrosis. What is the chance for the next child? | Their next two children are healthy. The chance for one more child is? |
 | `smallgenomes` | Move the point | Find the spike gene, S. It starts near letter 21 600 | Which has more genes: this virus or the bacterium E. coli? |
 | `conservation` | Move the point | Find a position in cytochrome c that is the same in every species here | A part a protein cannot do without. Over time it usually changes? |
-| `cellmodel` | Turn and watch | Bring the cell back to its healthy state | Will one working copy be enough? |
+| `cellmodel` | Turn and watch | Give the cell just enough working copies of a recessive gene to stay healthy | Both parents carry one non-working copy. The chance a child has no working copy? |
 | `whereexpressed` | Touch the picture | Tap the organ that uses the insulin gene most | Do your liver cells also carry the insulin gene? |
 | `organisms` | Crack the case | Find a living thing with a bigger genome than ours, about 3 100 million letters | Does a bigger genome always mean more genes? |
 | `region` | Touch the picture | HBB sits about 5 million letters along chromosome 11. Tap it, using the scale | Will a longer stretch of a chromosome hold more genes? |
-| `popscenarios` | Run a test | Make the dark moths take over | Will the same thing happen twice with new luck? |
+| `popscenarios` | Run a test | Let birds hunt on dark bark until most moths are dark | With new luck, would it happen in exactly the same way? |
 | `medconcepts` | Crack the case | Every newborn gets a tiny blood test, before any sign of illness. Which idea is this? Not medical advice | A family has a child with a rare illness and doctors test to find the cause. This is? |
-| `challenges` | Crack the case | Crack this codon with as few clues as you can | How many letters make one codon? |
+| `challenges` | Crack the case | Crack three codons, each with as few clues as you can | How many letters make one codon? |
 | `proteinchange` | Crack the case | Which swap changes the protein’s character most? | A swap to a very similar amino acid usually does what? |
-| `magnify` | Turn and watch | Make a cell look 40 mm wide | If the magnification doubles, what happens to the image? |
-| `osmosis` | Turn and watch | Find the solution where the potato does not change mass | Will it gain or lose in pure water? |
-| `photosynthesis` | Turn and watch | Make the plant work as fast as it can | What holds it back in dim light? |
-| `transpiration` | Turn and watch | Make the bubble move fastest | Will wind speed it up or slow it down? |
+| `magnify` | Turn and watch | A cell is 0.1 mm wide. What magnification makes its picture 40 mm wide? | The magnification doubles. The picture becomes? |
+| `osmosis` | Turn and watch | Find the sugar solution where the potato neither gains nor loses mass | In osmosis, what moves through the cell membrane? |
+| `photosynthesis` | Turn and watch | Give the plant just enough light that light no longer holds it back | In dim light, what holds photosynthesis back? |
+| `transpiration` | Turn and watch | Set wind and damp so the plant loses water fastest | On a damp, still day a plant loses water? |
 | `diet` | Build it | Build a day of food that gives the body everything it needs | A plate with only pap on it gives mostly? |
 | `respiration` | Turn and watch | Push the runner until lactic acid builds up | When will breathing return to normal? |
 | `cellbasics` | Touch the picture | Tap three parts of this plant cell that an animal cell does not have | Which of these cells has no nucleus when mature? |

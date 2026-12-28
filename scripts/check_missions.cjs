@@ -9,6 +9,7 @@ const WAYS = { 'Build it': 'build', 'Sort it': 'sort', 'Move the point': 'move',
 const TITLE = { genome: 'Genome', math: 'Math', physics: 'Physics', chemistry: 'Chemistry', geography: 'Geography' };
 const sections = fs.readFileSync(path.join(repo, 'docs/MISSIONS.md'), 'utf8').split(/^(?=## )/m);
 const named = app => Object.fromEntries([...sections.find(x => x.startsWith('## ' + TITLE[app])).matchAll(/^\| `([a-z0-9]+)` \| ([^|]+?) \|/gm)].filter(m => WAYS[m[2]]).map(m => [m[1], WAYS[m[2]]]));
+const planned = app => [...sections.find(x => x.startsWith('## ' + TITLE[app])).matchAll(/^\| `([a-z0-9]+)` \| ([^|]+?) \|/gm)].filter(m => m[2] !== 'Tool').map(m => m[1]);
 (async () => {
   const b = await chromium.launch(); let bad = 0;
   await Promise.all((process.argv.length > 2 ? process.argv.slice(2) : Object.keys(ROOT)).map(async app => {
@@ -18,11 +19,15 @@ const named = app => Object.fromEntries([...sections.find(x => x.startsWith('## 
     const open = async () => { const p = await b.newPage({ serviceWorkers: 'block' }); await p.goto('http://127.0.0.1:' + srv.address().port + '/'); await p.waitForTimeout(1200); return p; };
     const p = await open(), pages = [p, await open(), await open(), await open()];
     const share = (list, fn) => { const q = [...list]; return Promise.all(pages.map(async pg => { while (q.length) await fn(pg, q.shift()); })); };
-    const ids = await p.evaluate(() => Object.keys(MISSION.list())); assert.ok(ids.length, app + ' has missions');
+    const ids = await p.evaluate(() => Object.keys(MISSION.list())); const none = planned(app).filter(id => !ids.includes(id));
+    console.log('     ' + app + ': ' + (planned(app).length - none.length) + ' of ' + planned(app).length + ' planned lessons have a mission');
+    if (none.length) { bad++; console.log('FAIL ' + app + ' planned lessons with no mission (' + none.length + '): ' + none.join(' ')); }
+    if (!ids.length) { srv.close(); return; }
     await share(ids, async (p, id) => {
       try {
         await p.evaluate(id => { localStorage.clear(); openLab(id); }, id); await p.waitForTimeout(600);
         const done = () => p.evaluate(id => MISSION.marks(id)[0], id); assert.equal(await done(), false, 'already reached at the start');
+        assert.doesNotMatch(await p.evaluate(() => document.getElementById('mission').textContent), /\[object|undefined|NaN/, 'the board prints a missing value');
         const q = await p.evaluate(id => { const m = MISSION.list()[id]; return { solve: m.solve, way: m.way ? m.way.solve : null }; }, id);
         if (q.way) await p.evaluate(st => document.getElementById('mission').game.set(st), q.way);
         else for (const [k, v] of Object.entries(q.solve)) {

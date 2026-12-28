@@ -192,3 +192,4 @@ body[data-view=lab] #more-labs{display:none}
 .title-tools{display:flex;gap:8px;align-items:center}.title-tools button{margin:0}
 .way-groups.tight{grid-template-columns:repeat(4,1fr);gap:4px}.way-groups.tight button{padding:4px}
 .way-plate path.c1,.way-plate .c1{fill:#f2a65a}.way-plate path.c2,.way-plate .c2{fill:#9fd68f}.way-plate path.c3,.way-plate .c3{fill:#a9d4f7}.way-plate path.c4,.way-plate .c4{fill:#f7b3cc}.way-plate path.c5,.way-plate .c5{fill:#d3ab78}.way-plate path.c6,.way-plate .c6{fill:#ffe08a}.way-plate path.c7,.way-plate .c7{fill:#c9c5d3}.way-over{flex-basis:100%}
+.way-parts.tiny button{padding:2px 6px;font-size:.85rem;display:flex;flex-direction:column;align-items:center}

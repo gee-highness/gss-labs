@@ -2,7 +2,7 @@
 
 ## All five labs (unreleased)
 - A goal is judged only when a dragged point or slider is let go, so passing over the answer no longer wins.
-- All 46 hands-on Genome lessons have something to do before reading. Not checked by a teacher.
+- 63 of 78 Genome lessons have something to do before reading. Not checked by a teacher.
 - All 55 Physics labs now have something to do, with a picture. Not checked by a teacher.
 - The lemon-cell lab now warns never to put a real cell in backwards.
 - All 75 Math labs now have a hands-on mission or a next-move lesson, each with a picture. Not checked by a teacher.
