@@ -48,7 +48,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Physics Lab: 55 labs, papers, website and CI built (not released, no teacher check); open items in `physics-lab/TODO.md`
 
 ## Website
-- [ ] Publish: merge to `main` and check the live page (the push was blocked in the build session; needs the owner's approval)
+- [x] Published 28 December 2026 (`main` at c527662); live pages checked in a browser at 320px and 1280px, not on real devices
 - [owner] Give dates for the Now / Next / Later roadmap, and confirm its order
 - [ ] Geography Lab's own about page does not yet list the installers of the other labs
 
