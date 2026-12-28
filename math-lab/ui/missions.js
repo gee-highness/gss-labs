@@ -17,7 +17,7 @@ const near = (a, b) => Math.abs(a - b) < 1e-9;
 const W = () => window.WAY;
 const G = (id, goal, way, ask, options, answer, why, proof, art) => { MISSION.add(id, { goal, way, won: way.won, ask, options, answer, why, proof, art }); };
 const count = (n, f) => Array.from({ length: n }, (_, i) => f(i));
-const txt = (x, y, t, cls) => W().word(x, y, t, cls ? { class: cls } : {});
+const txt = (x, y, t, cls) => W().word(x, y, typeof t === 'number' && t < 0 ? '−' + -t : t, cls ? { class: cls } : {});
 const rect = (x, y, w, h, cls) => W().svg('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), class: cls || 'block' });
 const line = (x1, y1, x2, y2, cls) => W().svg('line', { x1, y1, x2, y2, class: cls || 'axis' });
 const dot = (x, y, r, cls) => W().svg('circle', { cx: x, cy: y, r: r || 6, class: cls || 'dot' });
@@ -33,7 +33,7 @@ const build = (won, keys, draw, reached, solve, extra) => Object.assign({ name: 
 const sortW = (won, key, groups, peek, items, extra) => Object.assign({ name: 'sort', won, options: { items: items || Object.keys(key), groups, peek }, reached: s => Object.keys(key).every(k => s.in[k] === key[k]), solve: { in: key } }, extra);
 const step = (show, ask, right, ...wrong) => ({ show, ask, choices: [{ text: right, right: true }, ...wrong.map(([text, why]) => ({ text, why }))] });
 const next = (won, draw, end, steps, extra) => Object.assign({ name: 'next', won, options: { draw, end, steps }, reached: s => s.done === steps.length, solve: { done: steps.length } }, extra);
-const note = words => W().plate(300, 90, words, txt(150, 50, words));
+const note = words => W().plate(300, 50, words, txt(150, 31, words));
 
 // ---------- batch 1: numbers ----------
 const DIGITS = [2, 7, 4, 9, 5];

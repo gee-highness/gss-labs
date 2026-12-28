@@ -36,16 +36,18 @@ WAY.move = (box, o) => {
 function board(box, b) {
   const W = 320, H = b.h || 220, pad = 22, [x0, x1] = b.xr, [y0, y1] = b.yr, X = x => pad + (x - x0) / (x1 - x0) * (W - 2 * pad), Y = y => H - pad - (y - y0) / (y1 - y0) * (H - 2 * pad);
   const step = p => p.step || 1, snap = (v, st, lo, hi) => +Math.max(lo, Math.min(hi, Math.round(v / st) * st)).toFixed(6);
-  let drag = null;
+  let drag = null, from = null;
   return WAY.make(box, { points: b.points.map(p => ({ name: p.name, x: p.x, y: p.y })), at: 0 }, (s, change) => {
-    const def = i => b.points[i], put = (i, x, y) => { const points = s.points.map(q => Object.assign({}, q)); points[i].x = snap(x, step(def(i)), x0, x1); if (!def(i).fixY) points[i].y = snap(y, def(i).stepY || step(def(i)), y0, y1); if (points[i].x !== s.points[i].x || points[i].y !== s.points[i].y || s.at !== i) change({ points, at: i }); };
+    const def = i => b.points[i], put = (i, x, y) => { const base = from || s.points, points = base.map(q => Object.assign({}, q)); points[i].x = snap(x, step(def(i)), x0, x1); if (!def(i).fixY) points[i].y = snap(y, def(i).stepY || step(def(i)), y0, y1); // b.swap: things that take places change over, never share one
+      if (b.swap) points.forEach((q, j) => { if (j !== i && q.x === points[i].x) q.x = base[i].x; });
+      if (points[i].x !== s.points[i].x || points[i].y !== s.points[i].y || s.at !== i) change({ points, at: i }); };
     const handles = s.points.map((q, i) => WAY.hit(WAY.svg('g', {}, WAY.svg('circle', { cx: X(q.x), cy: Y(q.y), r: 16, class: 'grab' }), WAY.svg('circle', { cx: X(q.x), cy: Y(q.y), r: 8, class: 'knob' })), q.name + ' at ' + q.x + (def(i).fixY ? '' : ', ' + q.y) + '. Move it with the arrow keys.', 'h' + i, () => {}));
     handles.forEach((h, i) => h.addEventListener('keydown', e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (d) { e.preventDefault(); const q = s.points[i]; put(i, q.x + d[0] * step(def(i)), q.y + d[1] * (def(i).stepY || step(def(i)))); } }));
     const pic = WAY.plate(W, H, b.label, b.draw(s.points, X, Y), handles);
     const where = (g, e) => { const r = g.getBoundingClientRect(); return [x0 + ((e.clientX - r.left) / r.width * W - pad) / (W - 2 * pad) * (x1 - x0), y0 + (H - pad - (e.clientY - r.top) / r.height * H) / (H - 2 * pad) * (y1 - y0)]; };
-    pic.addEventListener('pointerdown', e => { const [x, y] = where(pic, e), near = s.points.map((q, i) => [Math.hypot(X(q.x) - X(x), def(i).fixY ? 0 : Y(q.y) - Y(y)), i]).sort((a, c) => a[0] - c[0])[0]; drag = near[1]; put(drag, x, y); });
+    pic.addEventListener('pointerdown', e => { const [x, y] = where(pic, e), near = s.points.map((q, i) => [Math.hypot(X(q.x) - X(x), def(i).fixY ? 0 : Y(q.y) - Y(y)), i]).sort((a, c) => a[0] - c[0])[0]; drag = near[1]; from = s.points; put(drag, x, y); });
     box.onpointermove = e => { if (drag !== null) put(drag, ...where(box.querySelector('svg'), e)); };
-    box.onpointerup = box.onpointerleave = box.onpointercancel = () => { drag = null; };
-    return [pic, b.say ? WAY.el('p', { role: 'status', text: b.say(s.points) }) : null];
+    box.onpointerup = box.onpointerleave = box.onpointercancel = () => { drag = null; from = null; };
+    return [pic, b.say ? WAY.el('p', { role: 'status', text: b.say(s.points).replace(/(^|[\s(+=:])-(?=\d)/g, '$1−') }) : null];
   });
 }

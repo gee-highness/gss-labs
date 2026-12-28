@@ -53,12 +53,19 @@
     }
     card.replaceChildren(...[head(m, 'Done: ', q.goal), old, el('p', { class: 'mission-why', role: 'status', text: q.won || 'You did it. The lab below shows the result.' }), next].filter(Boolean));
   }
+  // a goal is judged only once a drag or slider is let go, or after the keys and − / + buttons have rested
+  const REST = 700; let held = false, timer = 0, pending = null, typed = 0;
+  const release = () => { clearTimeout(timer); const f = pending; pending = null; if (f) f(); };
+  const rest = f => { pending = f; clearTimeout(timer); timer = setTimeout(() => { if (!held) release(); }, REST); };
+  addEventListener('pointerdown', e => { held = !!(e.target.closest && e.target.closest('#lab-view svg, #lab-view input[type=range]')); }, true);
+  for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, () => { if (!held) return; held = false; setTimeout(release, 0); if (window.openLab) soon(); }, true);
   // the hands-on part (shared/ui/ways); what it does is copied into the lab's own boxes so the lab answers too
   function play(id, w) {
     const box = el('div'), game = window.WAY[w.name](box, w.options);
     game.on(st => {
       if (w.sync) for (const [k, x] of Object.entries(w.sync(st))) { const c = $('in-' + id + '-' + k) || $(k); if (c && String(c.value) !== String(x)) { c.value = x; for (const t of ['input', 'change']) c.dispatchEvent(new Event(t, { bubbles: true })); } }
-      if (!marks(id)[0] && w.reached(st)) { save(id, 0); setTimeout(() => { if (now === id) win(id); }, 0); }
+      const judge = () => { if (now === id && card.game === game && !marks(id)[0] && w.reached(game.state())) { save(id, 0); win(id); } };
+      if (w.name === 'move' || w.name === 'turn' || (w.name === 'build' && w.options.scene)) rest(judge); else setTimeout(judge, 0);
     });
     // some labs start by showing the same case as the game
     if (w.start) for (const [k, x] of Object.entries(w.start)) setTimeout(() => { const c = $('in-' + id + '-' + k) || $(k); if (c) { c.value = x; c.dispatchEvent(new Event('change', { bubbles: true })); } }, 0);
@@ -66,7 +73,11 @@
   }
   function check() {
     due = 0; if (!now || !card.isConnected) return; picture(); const s = state(now), m = marks(now), q = all[now];
-    if (!m[0] && q.reached && q.reached(s)) { save(now, 0); win(now); }
+    if (!m[0] && q.reached && q.reached(s)) {
+      const wait = held ? REST : typed + REST - Date.now();
+      if (wait > 0) { due = setTimeout(check, wait); return; }
+      save(now, 0); win(now);
+    }
     else if (!card.classList.contains('won') && !m[2] !== !card.dataset.cp) { card.dataset.cp = m[2] ? '1' : ''; draw(); }
   }
   const soon = () => { if (!due) due = setTimeout(check, 350); };
@@ -83,6 +94,7 @@
   function start() {
     const body = $('lab-body'); if (!body || !window.openLab) return;
     for (const ev of ['input', 'change', 'click']) $('lab-view').addEventListener(ev, soon);
+    for (const ev of ['input', 'change']) $('lab-view').addEventListener(ev, e => { if (!e.target.closest('#mission')) typed = Date.now(); }, true);
     new MutationObserver(soon).observe(body, { childList: true, subtree: true });
     const plain = window.openLab; window.openLab = id => { plain(id); open(); };
     $('lab-pick').addEventListener('change', open);
