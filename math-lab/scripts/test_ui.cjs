@@ -192,7 +192,7 @@ test('live: the first control and the first line of the result are on the first 
   const low = [];
   for (const id of await ids(p)) {
     await open(p, id); await p.waitForTimeout(150); await p.evaluate(() => scrollTo(0, 0));
-    const [c, r] = await p.evaluate(() => { const at = s => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const c = at('#mission .way button, #mission .way input') || at('#lab-body form input, #lab-body form select'), r = at('#mission .way') || at('#lab-body .out.result > *'); return [c ? Math.round(c.bottom) : 0, r ? Math.round(r.top + 24) : 0]; });
+    const [c, r] = await p.evaluate(() => { const at = s => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const c = at('#mission .way button, #mission .way input, #mission .way [role=button]') || at('#lab-body form input, #lab-body form select'), r = at('#mission .way') || at('#lab-body .out.result > *'); return [c ? Math.round(c.bottom) : 0, r ? Math.round(r.top + 24) : 0]; });
     if (c > 844 || r > 844) low.push(id + ' control ' + c + ' result ' + r);
   }
   assert.deepEqual(low, []);
