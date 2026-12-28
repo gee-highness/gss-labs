@@ -3,6 +3,16 @@
 Last audit: 2026-12-09 (branch `build/full`). This file is the single tracker. Rules: offline first on every device; online only for updates and optional downloads; safety rules in `docs/UPDATED_PLAN.md` section 5; merge to `main` only when section Z is all ticked (owner items aside).
 Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs the owner's accounts, devices or people · [blocked] needs an input I do not have.
 
+## Easy and fun (plan: docs/superpowers/specs/2026-12-28-easy-and-fun-labs-design.md)
+- [x] All five apps and 337 labs opened and measured on a phone-sized screen
+- [owner] Approve the plan
+- [ ] Stage 1: grade button on every page (today the choice is nearly impossible to change); Maths Literacy in Math Lab clears the grade in other labs and blanks the Learn syllabus box; install banner; "Start again"
+- [ ] Stage 2: one menu and a new Home in all apps, one shared copy of the front-end files
+- [ ] Stage 3: ten showpiece labs, tried by five people before going on
+- [ ] Stage 4: the game
+- [ ] Stage 5: all other labs
+- [ ] Stage 6: youngest and adults
+
 ## Lab content updates (plan: docs/superpowers/plans/2026-12-28-lab-content-updates.md)
 - [x] Task 1 spike: desktop gate passes (results in the spec). Android and file association untested.
 - [x] Tasks 2, 3, 4, 11: update crate `crates/lab-update` (31 tests)
