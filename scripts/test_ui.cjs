@@ -34,6 +34,23 @@ test('strip: counts labs tried', async p => {
   const n = async () => +(await p.locator('#lab-home .strip figcaption b').innerText()).split(' ')[0]; assert.equal(await n(), 0);
   for (const i of [0, 1, 2]) { const id = await p.$eval('#lab-pick', (s, i) => s.options[i].value, i); await p.evaluate(id => openLab(id), id); await p.waitForTimeout(120); await p.locator('#lab-body').click({ position: { x: 5, y: 5 } }); } await p.locator('.back').click(); await p.waitForTimeout(150); assert.equal(await n(), 3);
 });
+if (!GEO) test('live: the calculating labs react without Run', async p => {
+  const errs = [], still = []; p.on('pageerror', e => errs.push(e.message));
+  for (const id of 'hw osmosis photosynthesis transpiration respiration heart kidney reproduction foodweb pollution skeleton immunity population healthnews gel pedigree'.split(' ')) {
+    await p.evaluate(id => openLab(id), id); await p.waitForTimeout(400);
+    const ok = await p.evaluate(async () => {
+      const body = document.querySelector('#lab-body'), shot = () => body.innerText + [...body.querySelectorAll('canvas')].map(c => c.toDataURL()).join(''), wait = () => new Promise(r => setTimeout(r, 120));
+      for (const c of body.querySelectorAll('input.slide, select')) {
+        const was = shot(); c.value = c.tagName === 'SELECT' ? c.options[1].value : +c.value === +c.max ? c.min : c.max; c.dispatchEvent(new Event(c.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); await wait();
+        if (shot() !== was) return true;
+      }
+      const box = body.querySelector('input[type=checkbox]'); if (box) { const was = shot(); box.click(); await wait(); return shot() !== was; }
+      return false;
+    });
+    if (!ok) still.push(id);
+  }
+  assert.deepEqual(still, []); assert.deepEqual(errs, []);
+});
 test('numbers: blank and out-of-range are corrected and explained', async p => {
   await p.evaluate(id => openLab(id), GEO ? 'warming' : 'popscenarios'); await p.waitForTimeout(300); const i = p.locator('#lab-body input[type=number]').first();
   for (const v of ['', '-99999', '99999999']) { await i.fill(v); await i.dispatchEvent('change'); if (!GEO) await p.locator('#lab-body button.primary').first().click(); await p.waitForTimeout(250); assert.equal(await i.getAttribute('aria-invalid'), 'true', 'marked for ' + v); assert.match(await p.locator('#lab-body .fix').first().innerText(), /using/i); assert.doesNotMatch(await p.innerText('#lab-body'), /NaN|Infinity|undefined/); }

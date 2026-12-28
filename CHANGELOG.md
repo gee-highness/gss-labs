@@ -1,6 +1,7 @@
 # Changelog
 
 ## All five labs (unreleased)
+- Genome Lab: the calculating labs change as you move a slider.
 - Math, Physics and Chemistry labs change while you move a slider. No Run button. The picture now sits above the controls.
 - The "Install app" button moved into Settings.
 - A slider beside every number box that has limits. Typing an exact value still works, also beyond the end of the slider.

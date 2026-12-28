@@ -28,11 +28,13 @@
       o.replaceChildren(h('p', { text: WORDS['genome.6739'] + f(m, 2) + ' g to ' + f(m * (1 + p / 100), 2) + ' g (' + (p > 0 ? '+' : '') + f(p, 1) + WORDS['genome.6740'] + now + '.' }));
       const xs = Array.from({ length: 101 }, (_, i) => i / 100);
       lineChart(cv, [{ name: 'change in mass (%)', color: C.blue, xs, ys: xs.map(change), width: 2 }, { name: 'no change', color: '#999', xs, ys: xs.map(() => 0), dash: [4, 4] }], { ymin: -30, ymax: 25, xmax: 1, xlabel: WORDS['genome.6741'] }); };
-    body.append(button(WORDS['genome.6742'], run), o, cv, note(WORDS['genome.6743']),
+    body.append(o, cv, note(WORDS['genome.6743']),
       h('h4', { text: WORDS['genome.6744'] }), h('ul', {}, [WORDS['genome.6745'], WORDS['genome.6746'], WORDS['genome.6747']].map(t => h('li', { text: t }))),
       h('h4', { text: WORDS['genome.6748'] }), h('div', { class: 'row' }, field('os-s', WORDS['genome.6749'], 'number', 2, { min: 0.1, max: 100, step: 0.1 })));
     const s = out(), sa = () => { const a = num('os-s'); s.replaceChildren(h('p', { text: WORDS['genome.6750'] + f(6 * a * a, 2) + WORDS['genome.6751'] + f(a * a * a, 3) + WORDS['genome.6752'] + f(6 / a, 2) + WORDS['genome.6753'] })); };
-    body.append(button(WORDS['genome.6754'], sa), s); run(); sa();
+    body.append(s); run(); sa();
+    KIT_TOUCH.follow(body, 'os-c os-m', run);
+    KIT_TOUCH.follow(body, 'os-s', sa);
   });
 
   // Teaching model of limiting factors: the slower of light and carbon dioxide sets the rate, scaled by temperature (enzymes).
@@ -46,7 +48,8 @@
       o.replaceChildren(h('p', { text: 'Rate: ' + f(r, 0) + WORDS['genome.6761'] + (up[1] - r > 2 ? WORDS['genome.6762'] + up[0] + '.' : WORDS['genome.6763']) }));
       const xs = Array.from({ length: 101 }, (_, i) => i);
       lineChart(cv, [{ name: 'your carbon dioxide', color: C.green, xs, ys: xs.map(x => rate(x, c, t)), width: 2 }, { name: 'greenhouse, 0.1 % CO₂', color: C.orange, xs, ys: xs.map(x => rate(x, 0.1, t)), dash: [6, 4] }], { ymin: 0, ymax: 105, xmax: 100, xlabel: WORDS['genome.6764'] }); };
-    body.append(button(WORDS['genome.6765'], run), o, cv, note(WORDS['genome.6766']), h('h4', { text: WORDS['genome.6767'] }), h('ul', {}, [WORDS['genome.6768'], WORDS['genome.6769']].map(x => h('li', { text: x })))); run();
+    body.append(o, cv, note(WORDS['genome.6766']), h('h4', { text: WORDS['genome.6767'] }), h('ul', {}, [WORDS['genome.6768'], WORDS['genome.6769']].map(x => h('li', { text: x })))); run();
+    KIT_TOUCH.follow(body, 'ph-l ph-c ph-t', run);
   });
 
   // Teaching model of a potometer: each condition multiplies the rate of water uptake.
@@ -59,8 +62,9 @@
       o.replaceChildren(h('p', { text: WORDS['genome.6775'] + f(r, 1) + WORDS['genome.6776'] + f(r * 10, 0) + WORDS['genome.6777'] + (hu >= 95 ? WORDS['genome.6778'] : l < 20 ? WORDS['genome.6779'] : WORDS['genome.6780']) }));
       const xs = Array.from({ length: 101 }, (_, i) => i);
       lineChart(cv, [{ name: 'your conditions', color: C.blue, xs, ys: xs.map(x => water(t, x, w, l)), width: 2 }, { name: 'no wind', color: C.orange, xs, ys: xs.map(x => water(t, x, 0, l)), dash: [6, 4] }], { ymin: 0, xmax: 100, xlabel: 'humidity (%)' }); };
-    body.append(button(WORDS['genome.6781'], run), o, cv, note(WORDS['genome.6782']),
+    body.append(o, cv, note(WORDS['genome.6782']),
       h('h4', { text: WORDS['genome.6783'] }), h('ul', {}, [WORDS['genome.6784'], WORDS['genome.6785']].map(x => h('li', { text: x }))), h('h4', { text: WORDS['genome.6786'] }), h('ul', {}, [WORDS['genome.6787'], WORDS['genome.6788']].map(x => h('li', { text: x })))); run();
+    KIT_TOUCH.follow(body, 'tr-t tr-h tr-w tr-l', run);
   });
 
   // Energy and nutrients per 100 g, rounded typical values
@@ -83,7 +87,8 @@
       const xs = Array.from({ length: 201 }, (_, i) => i / 10), y = t => t <= m ? rest + (peak - rest) * (1 - Math.exp(-t * 1.8)) : rest + (peak - rest) * (1 - Math.exp(-m * 1.8)) * Math.exp(-(t - m) * 3 / back);
       lineChart(cv, [{ name: 'breaths per minute', color: C.red, xs, ys: xs.map(y), width: 2 }], { ymin: 0, ymax: 50, xmax: 20, xlabel: 'minutes' });
       o.replaceChildren(h('p', { text: WORDS['genome.6821'] + rest + ' to ' + peak + WORDS['genome.6822'] + (debt ? WORDS['genome.6823'] : WORDS['genome.6824']) })); };
-    body.append(button(WORDS['genome.6825'], run), o, cv, note(WORDS['genome.6826']),
+    body.append(o, cv, note(WORDS['genome.6826']),
       h('h4', { text: WORDS['genome.6827'] }), h('p', { text: WORDS['genome.6828'] })); run();
+    KIT_TOUCH.follow(body, 're-e re-m', run);
   });
 })();

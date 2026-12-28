@@ -98,7 +98,7 @@
   };
   lab('pedigree', WORDS['genome.4135'], WORDS['genome.4136'], body => {
     body.append(h('p', {}, WORDS['genome.4137']),
-      h('div', { class: 'row' }, field('p-pre', WORDS['genome.4138'], 'select', 'recessive', { options: Object.entries(PEDS).map(([k, v]) => [k, v.name]) }), field('p-q', WORDS['genome.4139'], 'number', 0.01, { min: 0.0001, max: 0.5, step: 0.001 }), button(WORDS['genome.4140'], () => load(val('p-pre'))), button(WORDS['genome.4141'], () => addRow(['', 'M', 0])), button('Analyse', analyse)));
+      h('div', { class: 'row' }, field('p-pre', WORDS['genome.4138'], 'select', 'recessive', { options: Object.entries(PEDS).map(([k, v]) => [k, v.name]) }), field('p-q', WORDS['genome.4139'], 'number', 0.01, { min: 0.0001, max: 0.5, step: 0.001 }), button(WORDS['genome.4141'], () => addRow(['', 'M', 0])), button('Analyse', analyse)));
     const rows = h('table', { class: 't' }); const cv = canvas('lp-chart', 700, 260, WORDS['genome.4142']); const o = out(); body.append(rows, cv, o);
     function addRow(p) {
       const r = rows.insertRow(); const sx = h('select', { 'aria-label': WORDS['genome.4143'] + p[0] }, new Option('Male', 'M'), new Option('Female', 'F')); sx.value = p[1];
@@ -130,12 +130,13 @@
       } catch (e) { fail(o, e); }
     }
     load('recessive');
+    KIT_TOUCH.follow(body, 'p-pre', () => load(val('p-pre'))); KIT_TOUCH.follow(body, 'p-q', analyse); rows.addEventListener('change', analyse);
   });
 
   // ---------- 5. Hardy-Weinberg ----------
   lab('hw', WORDS['genome.4155'], WORDS['genome.4156'], body => {
     body.append(h('p', {}, WORDS['genome.4157']),
-      h('div', { class: 'row' }, field('h-aa', 'AA', 'number', 90, { min: 0 }), field('h-ab', 'Aa', 'number', 420, { min: 0 }), field('h-bb', 'aa', 'number', 490, { min: 0 }), button('Test', run), button(WORDS['genome.4158'], () => { setv('h-aa', 300); setv('h-ab', 20); setv('h-bb', 680); run(); })));
+      h('div', { class: 'row' }, field('h-aa', 'AA', 'number', 90, { min: 0, max: 100000 }), field('h-ab', 'Aa', 'number', 420, { min: 0, max: 100000 }), field('h-bb', 'aa', 'number', 490, { min: 0, max: 100000 }), button(WORDS['genome.4158'], () => { setv('h-aa', 300); setv('h-ab', 20); setv('h-bb', 680); run(); })));
     const cv = canvas('h-chart', 700, 230, WORDS['genome.4159']); const o = out(); body.append(cv, o);
     async function run() {
       o.replaceChildren(); try {
@@ -145,6 +146,7 @@
       } catch (e) { fail(o, e); }
     }
     run();
+    KIT_TOUCH.follow(body, 'h-aa h-ab h-bb', run);
   });
 
   // ---------- 6. Dihybrid ----------
@@ -303,7 +305,7 @@
     const r = rnd(7); let dna = ''; for (let i = 0; i < 1500; i++) dna += 'ACGT'[Math.floor(r() * 4)];
     dna = dna.slice(0, 300) + 'GAATTC' + dna.slice(306, 700) + 'GGATCC' + dna.slice(706, 1100) + 'GAATTC' + dna.slice(1106);
     body.append(section(WORDS['genome.4241'], note(WORDS['genome.4242']),
-      field('g-dna', 'DNA (A, C, G, T)', 'area', dna, { rows: 4 }), h('div', { class: 'row' }, field('g-e1', WORDS['genome.4243'], 'check', true), field('g-e2', WORDS['genome.4244'], 'check', false), field('g-e3', WORDS['genome.4245'], 'check', false), button(WORDS['genome.4246'], digest)),
+      field('g-dna', 'DNA (A, C, G, T)', 'area', dna, { rows: 4 }), h('div', { class: 'row' }, field('g-e1', WORDS['genome.4243'], 'check', true), field('g-e2', WORDS['genome.4244'], 'check', false), field('g-e3', WORDS['genome.4245'], 'check', false), ),
       canvas('g-c1', 480, 250, WORDS['genome.4247']), h('div', { id: 'g-o1', class: 'out', 'aria-live': 'polite' })));
     async function digest() {
       const o = $('g-o1'); o.replaceChildren(); try {
@@ -331,6 +333,7 @@
       } catch (e) { fail(o, e); }
     }
     digest(); loadCase();
+    KIT_TOUCH.follow(body, 'g-e1 g-e2 g-e3 g-dna', digest);
   });
 
   // ---------- 14. Enzymes: lock and key ----------

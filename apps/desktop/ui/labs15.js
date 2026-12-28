@@ -102,7 +102,8 @@
       o.replaceChildren(p('Before: ' + f(x.before, 1) + WORDS['genome.6220'] + f(after, 1) + ' in 1000.'), p(WORDS['genome.6221'] + f(Math.abs(after - x.before), 1) + WORDS['genome.6222'] + (x.after > 1000 ? WORDS['genome.6223'] : '')));
       KIT.bars(c, ['Before', 'After'], [{ name: 'People in 1000', values: [x.before, after], color: C.teal }], { label: WORDS['genome.6224'] });
     };
-    body.append(GLH.button(WORDS['genome.6225'], run), o, c, note(WORDS['genome.6226']));
+    body.append(o, c, note(WORDS['genome.6226']));
     run();
+    KIT_TOUCH.follow(body, 'hn-b hn-r', run);
   });
 })();
