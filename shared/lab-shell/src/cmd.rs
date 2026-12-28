@@ -30,6 +30,9 @@ pub struct Status {
     shareable: bool,
     /// Bytes a share file would hold.
     size: u64,
+    changes: String,
+    /// Ids of the suggested fixes it contains.
+    fixes: Vec<String>,
 }
 
 #[tauri::command]
@@ -52,7 +55,13 @@ pub fn update_status(lab: State<Lab>) -> Vec<Status> {
                 shareable: installed
                     .as_ref()
                     .is_some_and(|(m, ..)| m.channel == "live"),
-                size: installed.map_or(0, |(m, ..)| m.files.iter().map(|f| f.size).sum()),
+                size: installed
+                    .as_ref()
+                    .map_or(0, |(m, ..)| m.files.iter().map(|f| f.size).sum()),
+                changes: installed
+                    .as_ref()
+                    .map_or_else(String::new, |(m, ..)| m.changes.clone()),
+                fixes: installed.map_or_else(Vec::new, |(m, ..)| m.fixes),
             }
         })
         .collect()
@@ -141,7 +150,54 @@ pub fn update_undo(lab: State<Lab>, subject: String) -> Result<bool, String> {
     Ok(one(&lab, &subject)?.undo())
 }
 
-/// Asks where to save the share file. Returns its name, or nothing if the person cancelled.
+const MOBILE: bool = cfg!(any(target_os = "android", target_os = "ios"));
+
+#[derive(Serialize)]
+pub struct Info {
+    mobile: bool,
+}
+
+#[tauri::command]
+pub fn lab_info() -> Info {
+    Info { mobile: MOBILE }
+}
+
+/// Hands a file to the person: the share menu on Android, a Save window on a computer. Returns false if they cancelled.
+fn give<R: Runtime>(app: &AppHandle<R>, name: &str, data: &[u8]) -> Result<bool, String> {
+    let failed = |e: std::io::Error| {
+        format!("Could not save the file. Free some space or pick another place. ({e})")
+    };
+    let test = std::env::var("LAB_EXPORT_TO")
+        .ok()
+        .filter(|_| cfg!(debug_assertions));
+    if cfg!(target_os = "android") && test.is_none() {
+        let dir = app
+            .path()
+            .app_cache_dir()
+            .map_err(|e| e.to_string())?
+            .join("labshare");
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).map_err(failed)?;
+        std::fs::write(dir.join(name), data).map_err(failed)?;
+        lab_share::share(app, &dir.join(name))?;
+        return Ok(true);
+    }
+    let chosen = match test {
+        Some(path) => Some(std::path::PathBuf::from(path).into()),
+        None => app.dialog().file().set_file_name(name).blocking_save_file(),
+    };
+    let Some(path) = chosen else { return Ok(false) };
+    let mut options = OpenOptions::new();
+    options.write(true).create(true).truncate(true);
+    app.fs()
+        .open(path, options)
+        .map_err(failed)?
+        .write_all(data)
+        .map_err(failed)?;
+    Ok(true)
+}
+
+/// Shares the lessons. Returns the file's name, or nothing if the person cancelled.
 #[tauri::command(async)]
 pub fn update_export<R: Runtime>(
     app: AppHandle<R>,
@@ -154,25 +210,26 @@ pub fn update_export<R: Runtime>(
         .collect();
     let (name, data) =
         lab_update::export(&stores).ok_or("There is nothing to share yet. Update first.")?;
-    let chosen = match std::env::var("LAB_EXPORT_TO") {
-        Ok(path) if cfg!(debug_assertions) => Some(std::path::PathBuf::from(path).into()),
-        _ => app
-            .dialog()
-            .file()
-            .set_file_name(&name)
-            .blocking_save_file(),
-    };
-    let Some(path) = chosen else { return Ok(None) };
-    let mut options = OpenOptions::new();
-    options.write(true).create(true).truncate(true);
-    let failed =
-        |e| format!("Could not save the file. Free some space or pick another place. ({e})");
-    app.fs()
-        .open(path, options)
-        .map_err(failed)?
-        .write_all(&data)
-        .map_err(failed)?;
-    Ok(Some(name))
+    Ok(give(&app, &name, &data)?.then_some(name))
+}
+
+/// Sends a teacher's suggested fix, the same way.
+#[tauri::command(async)]
+pub fn file_send<R: Runtime>(
+    app: AppHandle<R>,
+    name: String,
+    text: String,
+) -> Result<bool, String> {
+    let plain = name.ends_with(".labfix")
+        && name.len() <= 64
+        && name
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'.')
+        && !name.starts_with('.');
+    if !plain || text.len() > 64 * 1024 {
+        return Err("Could not make the file.".into());
+    }
+    give(&app, &name, text.as_bytes())
 }
 
 #[derive(Serialize)]
@@ -298,7 +355,7 @@ pub struct Room {
 /// Starts "Share with my class". Computers only.
 #[tauri::command(async)]
 pub fn class_start(lab: State<Lab>) -> Result<Room, String> {
-    if cfg!(any(target_os = "android", target_os = "ios")) {
+    if MOBILE {
         return Err("Sharing with a class needs a computer. You can share a file instead.".into());
     }
     let ip = serve::local_ip().ok_or("Join this computer to the class network first.")?;
@@ -314,6 +371,15 @@ pub fn class_start(lab: State<Lab>) -> Result<Room, String> {
 #[tauri::command(async)]
 pub fn class_stop(lab: State<Lab>) {
     lab.class.lock().unwrap_or_else(|e| e.into_inner()).take();
+}
+
+#[tauri::command]
+pub fn class_count(lab: State<Lab>) -> usize {
+    lab.class
+        .lock()
+        .ok()
+        .and_then(|c| c.as_ref().map(serve::Class::learners))
+        .unwrap_or(0)
 }
 
 /// "Get from a teacher nearby". The same checks as any download.

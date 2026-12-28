@@ -67,6 +67,7 @@ fn a_learner_gets_the_lessons() {
     )
     .unwrap();
     assert_eq!(store.read("index.html").unwrap(), b"two");
+    assert_eq!(r.class.learners(), 1);
 }
 
 #[test]

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+  <!-- only the folder the file to be shared is written to -->
+  <cache-path name="share" path="labshare/" />
+</paths>

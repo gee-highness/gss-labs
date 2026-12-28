@@ -2,11 +2,11 @@
 //! Only the files of live updates are served, under a short code. The learner checks the signature as for any
 //! download, so the network does not have to be trusted.
 use lab_update::{verify_file, Store};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::io::{Read, Write};
 use std::net::{IpAddr, SocketAddr, TcpListener, TcpStream, UdpSocket};
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 /// Letters and figures that are not easily mistaken for each other.
@@ -20,7 +20,15 @@ pub struct Class {
     pub address: String,
     pub code: String,
     stop: Arc<AtomicBool>,
+    learners: Arc<Mutex<HashSet<IpAddr>>>,
     thread: Option<std::thread::JoinHandle<()>>,
+}
+
+impl Class {
+    /// How many devices have asked for lessons with the right code.
+    pub fn learners(&self) -> usize {
+        self.learners.lock().map_or(0, |l| l.len())
+    }
 }
 
 impl Drop for Class {
@@ -99,6 +107,7 @@ fn answer(
     code: &str,
     files: &HashMap<String, Vec<u8>>,
     wrong: &AtomicU32,
+    learners: &Mutex<HashSet<IpAddr>>,
 ) -> std::io::Result<()> {
     stream.set_nonblocking(false)?;
     stream.set_read_timeout(Some(Duration::from_secs(5)))?;
@@ -125,6 +134,9 @@ fn answer(
         .get(rest)
         .filter(|_| wrong.load(Ordering::SeqCst) < WRONG_LIMIT)
     {
+        if let (Ok(peer), Ok(mut all)) = (stream.peer_addr(), learners.lock()) {
+            all.insert(peer.ip());
+        }
         ("200 OK", body)
     } else {
         ("404 Not Found", b"")
@@ -153,12 +165,15 @@ pub fn start(stores: &[&Store], ip: IpAddr) -> Result<Class, String> {
         .collect();
     let stop = Arc::new(AtomicBool::new(false));
     let (stopped, wanted, wrong) = (stop.clone(), code.clone(), Arc::new(AtomicU32::new(0)));
+    let learners = Arc::new(Mutex::new(HashSet::new()));
+    let seen = learners.clone();
     let thread = std::thread::spawn(move || {
         while !stopped.load(Ordering::SeqCst) {
             match listener.accept() {
                 Ok((stream, _)) => {
-                    let (code, files, wrong) = (wanted.clone(), files.clone(), wrong.clone());
-                    std::thread::spawn(move || drop(answer(stream, &code, &files, &wrong)));
+                    let (code, files, wrong, seen) =
+                        (wanted.clone(), files.clone(), wrong.clone(), seen.clone());
+                    std::thread::spawn(move || drop(answer(stream, &code, &files, &wrong, &seen)));
                 }
                 Err(_) => std::thread::sleep(Duration::from_millis(50)),
             }
@@ -168,6 +183,7 @@ pub fn start(stores: &[&Store], ip: IpAddr) -> Result<Class, String> {
         address,
         code,
         stop,
+        learners,
         thread: Some(thread),
     })
 }
