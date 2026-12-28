@@ -1,6 +1,7 @@
 # Changelog
 
 ## All five labs (unreleased)
+- A goal is judged only when a dragged point or slider is let go, so passing over the answer no longer wins.
 - All 75 Math labs now have a hands-on mission or a next-move lesson, each with a picture. Not checked by a teacher.
 - Chemistry labs have missions. Not checked by a teacher.
 - All 52 Chemistry labs have a picture, and 38 are played on it by tapping. Winning keeps the finished picture and says what it showed.
