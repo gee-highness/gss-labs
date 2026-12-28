@@ -378,21 +378,45 @@ const LOOK = { copper: 'shiny, bends, conducts', iron: 'shiny, bends, conducts',
 
 // follow-up answers that are sums are worked out here; the rest are facts, listed in docs/CHECKS.tsv until a source is opened
 const near = (a, b) => Math.abs(a - b) < 1e-9, shells = z => [2, 8, 8, 2].reduce((l, c) => { if (z > 0) { l.push(Math.min(c, z)); z -= c; } return l; }, []);
+const outer = z => shells(z).at(-1), AR = { H: 1, C: 12, N: 14, O: 16, Na: 23, Cl: 35.5 }, mr = f => Object.entries(f).reduce((s, [e, n]) => s + AR[e] * n, 0);
+// each goal that asks for a number, worked from its starting values, without the lab's own code
+const GOAL = {
+  solutions: () => near(0.4 * 0.5 * mr({ Na: 1, Cl: 1 }), 11.7), // 0.4 mol/dm³ in 0.5 dm³
+  idealgas: () => Math.abs(1 * 8.314 * 293 / 0.024 / 1000 - 101) < 1, // p = nRT ÷ V in kPa
+  ph: () => near(-Math.log10(0.001), 3),
+  titration: () => near(0.1 * 25 / 0.125, 20), // acid used up: c₁V₁ ÷ c₂
+  fuelcell: () => 72 / mr({ H: 2, O: 1 }) === 4, // 2H₂ + O₂ → 2H₂O: 4 mol water from 4 mol hydrogen
+  air: () => 200 - 0.21 * 200 === 158,
+  fertiliser: () => near(300 * 0.22 * 3 / (3 + 1 + 5), 22),
+  galvanic: () => 0.80 - -2.37 > 3, // standard potentials of silver and magnesium
+  atom: () => 14 - 6 === 8 && 6 - 6 === 0,
+  electrons: () => shells(20).join() === '2,8,8,2',
+  ionic: () => outer(12) / (8 - outer(17)) === 2, // one magnesium fills two chlorines
+  formulas: () => { const al = outer(13), o = 8 - outer(8); return 2 * al === 3 * o; },
+  covalent: () => (8 - outer(8)) / (2 - 1) === 2, // oxygen needs two more, each hydrogen shares one
+  shapes: () => (8 - 0) * 30 === 240 && 4 * 30 === 360 / 3, // places 0, 4 and 8 of 12 are 120° apart
+  polymers: () => 5 * 1 === 5, // one double bond opens in each of five units
+  balance: () => [1, 4, 4].join() === [1, 2 * 2, 2 * 2 + 0].join() && 2 * 2 === 2 + 2 * 1,
+  mole: () => near(36 / mr({ H: 2, O: 1 }) * 6.02e23, 1.204e24),
+  limiting: () => { const runs = Math.min(10 / 2, 3 / 1); return 2 * runs === 6 && 10 - 2 * runs === 4; },
+  diffusion: () => { const r = Math.sqrt(mr({ H: 1, Cl: 1 }) / mr({ N: 1, H: 3 })), at = 100 * r / (1 + r); return Math.floor(at / 10) === 5; },
+  kc: () => { const x = 2 * 0.4 / (2 + 2); return near(2 * x, 0.4) && near((2 * x) ** 2 / (0.4 - x) ** 2, 4); } // √Kc = 2x ÷ (0.4 − x)
+};
 const PROOF = {
   idealgas: () => 100 * 250 / 300 < 100, // p = p1 T2 / T1 at a fixed volume
   ph: () => near(-Math.log10(0.01 / 10) - -Math.log10(0.01), 1),
   atom: () => 11 - (10 + 1) === 0 && 9 - (9 + 1) === -1, // protons stay, one more electron: charge goes down by one
   electrons: () => shells(19).join() === '2,8,8,1',
-  ionic: () => 2 / 1 === 2, // oxygen takes 2, each sodium gives 1
-  formulas: () => 2 / 1 === 2,
+  ionic: () => (8 - outer(8)) / outer(11) === 2, // oxygen (8) needs what two sodiums (11) each give
+  formulas: () => outer(20) / (8 - outer(17)) === 2, // calcium gives what two chlorines take
   balance: () => 16 + 2 * 32 === 44 + 2 * 18, // CH4 + 2 O2 and CO2 + 2 H2O weigh the same
-  mole: () => near(18 / 18, 44 / 44),
+  mole: () => near(18 / mr({ H: 2, O: 1 }), 44 / mr({ C: 1, O: 2 })),
   limiting: () => 6 / 3 > 1 / 1, // hydrogen for 2 lots, nitrogen for 1
-  covalent: () => 8 - 7 === 1,
-  shapes: () => 360 / 2 === 180,
+  covalent: () => 8 - outer(17) === 1,
+  shapes: () => Array.from({ length: 360 }, (_, a) => a).sort((a, b) => Math.min(b, 360 - b) - Math.min(a, 360 - a))[0] === 180, // the place furthest from a pair at 0°
   kc: () => 1000 / (1000 + 1) > 0.99,
   diffusion: () => Math.sqrt(32 / 2) === 4, // Graham: hydrogen moves 4 times as fast as oxygen
   rate: () => 8 * 6 * 1 > 6 * 4, // eight small cubes have more surface than one big one
-  redox: () => 2 - 0 === 2 // magnesium goes from 0 to +2: it has lost electrons
+  redox: () => 12 - 10 === outer(12) && outer(12) > 0 // the ion keeps 10 of its 12 electrons, so it has lost its outer ones
 };
-for (const [id, m] of Object.entries(MISSION.list())) if (PROOF[id]) m.proof = PROOF[id]; else m.fact = 'source not yet opened';
+for (const [id, m] of Object.entries(MISSION.list())) { if (GOAL[id]) m.goalProof = GOAL[id]; if (PROOF[id]) m.proof = PROOF[id]; else m.fact = 'source not yet opened'; }

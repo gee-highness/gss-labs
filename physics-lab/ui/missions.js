@@ -221,7 +221,7 @@ G('photo', 'Zinc holds its electrons with 6.9 × 10⁻¹⁹ J. Find the lowest f
   'Will brighter red light free electrons from zinc?', ['No', 'Yes'], 0, 'Each red photon has too little energy, however many there are.', () => E15(4.5) < 6.9e-19 && E15(10.5) > 6.9e-19 && E15(10.4) < 6.9e-19);
 
 G('transformer', 'In this model, turn 60 V into 12 V. The first coil has 500 turns. How many has the second?', turner('12 is a fifth of 60, and a fifth of 500 is 100.', [['Ns', 'turns on the second coil', 10, 300, 200, 10]],
-  s => W().plate(300, 110, 'Two coils on an iron core', rect(70, 15, 160, 80, 'block off'), rect(100, 35, 100, 40, 'slot'), ...count(10, i => line(58, 25 + i * 6, 112, 29 + i * 6, 'line')), ...count(Math.ceil(s.Ns / 20), i => line(188, 25 + i * 4, 242, 28 + i * 4, 'line')), txt(40, 108, '500 turns'), txt(250, 108, s.Ns + ' turns')), s => s.Ns === 100, { Ns: 100 }, s => ({ Vp: 60, Np: 500, Ns: s.Ns, supply: words8('physics.910') })),
+  s => W().plate(300, 110, 'Two coils on an iron core', rect(70, 15, 160, 80, 'block off'), rect(100, 35, 100, 40, 'slot'), ...count(25, i => line(58, 18 + i * 3, 112, 20 + i * 3, 'line')), ...count(s.Ns / 20, i => line(188, 18 + i * 3, 242, 20 + i * 3, 'line')), txt(40, 108, '500 turns'), txt(250, 108, s.Ns + ' turns')), s => s.Ns === 100, { Ns: 100 }, s => ({ Vp: 60, Np: 500, Ns: s.Ns, supply: words8('physics.910') })),
   'Does a transformer work on steady current from a cell?', ['No', 'Yes'], 0, 'It needs a field that keeps changing: alternating current.', () => true);
 
 const wire = r => 4e-7 * Math.PI * 10 / (2 * Math.PI * r / 100);
@@ -234,7 +234,7 @@ G('circular', 'The road can give 8 000 N of grip. A 1 000 kg car takes a 50 m be
   'A stone swung on a string. The string is cut. It flies off?', ['Straight along the tangent', 'Straight outwards'], 0, 'With no force it goes on the way it was going.', () => true);
 
 G('hydraulics', 'Lift a 5 000 N car with a 100 N push. The small piston is 0.01 m². What is the smallest big piston?', turner('The pressure is the same: 100 ÷ 0.01 = 5 000 ÷ 0.5.', [['A2', 'big piston in m²', 0.05, 1, 0.1, 0.05]],
-  s => W().plate(300, 120, 'A jack with a small and a big piston', path('M40 40V100H260V40', 'axis'), rect(41, 70, 218, 29, 'block off'), rect(45, 62, 20, 8, 'block alt'), rect(170, 62, Math.max(10, s.A2 * 90), 8, 'block'), txt(55, 55, '100 N'), txt(215, 55, '5 000 N'), txt(150, 116, s.A2 + ' m²')), s => near(s.A2, 0.5), { A2: 0.5 }, s => ({ what: 'hydraulic jack', F: 100, A: 0.01, A2: s.A2 })),
+  s => W().plate(300, 120, 'A jack with a small and a big piston', path('M40 40V100H260V40', 'axis'), rect(41, 70, 218, 29, 'block off'), rect(45, 62, 20, 8, 'block alt'), rect(170, 62, Math.max(10, s.A2 * 90), 8, 'block'), txt(78, 55, '100 N'), txt(215, 55, '5 000 N'), txt(150, 116, s.A2 + ' m²')), s => near(s.A2, 0.5), { A2: 0.5 }, s => ({ what: 'hydraulic jack', F: 100, A: 0.01, A2: s.A2 })),
   'Where is the water pressure greatest against a dam wall?', ['At the bottom', 'At the top'], 0, 'There is more water above pressing down.', () => 1000 * 9.8 * 10 > 1000 * 9.8 * 1 && 100 / 0.01 === 5000 / 0.5);
 
 // ---------- batch 6: heat, sound, waves, charge, power stations ----------
