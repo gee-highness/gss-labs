@@ -20,6 +20,13 @@
   let now = null, card = null, due = 0;
   const dots = m => el('span', { class: 'marks', role: 'img', 'aria-label': m.filter(Boolean).length + ' of 3 missions done' }, m.map(on => el('i', { class: 'mission-mark' + (on ? ' on' : '') })));
   const head = (m, label, words) => el('p', { class: 'mission-goal' }, dots(m), el('b', { text: label }), words ? el('span', { text: words }) : null);
+  // a lab below that cannot follow the picture is folded away while the mission is open; safety lines stay
+  function apart(on) {
+    const view = $('lab-view'), body = $('lab-body'), old = view.querySelector('.apart-open'); if (old) old.remove();
+    view.classList.toggle('apart', on); if (!on) return;
+    for (const c of body.children) c.classList.toggle('keep', /safety/i.test(c.textContent));
+    body.before(el('button', { type: 'button', class: 'apart-open', text: 'The lab below is a separate example. Show it', onclick: () => apart(false) }));
+  }
   function draw(guess) {
     const id = now, q = all[id], m = marks(id), at = m.indexOf(false);
     const label = at < 0 ? 'All three missions done' : 'Mission ' + (at + 1) + ' of 3: ';
@@ -34,6 +41,7 @@
     card.replaceChildren(...kids.filter(Boolean));
     picture();
     document.getElementById('lab-view').classList.toggle('spoil', at === 0 && !!(q.way && q.way.hide));
+    apart(at === 0 && !!q.way && !q.way.sync && !window.KIT_ALL_OPEN);
   }
   // lessons played with the lab's own controls: a picture that follows them (q.pic(state) -> svg)
   function picture() {
@@ -43,7 +51,7 @@
   // the goal is reached: the finished picture stays, marked as done, until the learner moves on
   function win(id) {
     const q = all[id], m = marks(id), old = card.querySelector('.way, .mission-pic');
-    document.getElementById('lab-view').classList.remove('spoil');
+    document.getElementById('lab-view').classList.remove('spoil'); apart(false);
     const next = el('button', { type: 'button', class: 'primary mission-next', text: 'Next', onclick: () => { draw(); const f = card.querySelector('button'); if (f) f.focus(); } });
     card.classList.add('won');
     if (old) {
@@ -88,7 +96,7 @@
   }
   function open() {
     const pick = $('lab-pick'), body = $('lab-body'); if (!pick || !body) return;
-    const id = pick.value; if (card) card.remove(); now = null; $('lab-view').classList.remove('spoil'); if (!all[id]) return;
+    const id = pick.value; if (card) card.remove(); now = null; $('lab-view').classList.remove('spoil'); apart(false); if (!all[id]) return;
     now = id; delete seen[id]; card = el('section', { id: 'mission', class: 'mission', 'aria-label': 'Mission' }); card.dataset.cp = marks(id)[2] ? '1' : ''; body.before(card); draw(); fold(body); soon();
   }
   function start() {

@@ -108,7 +108,7 @@ const pay = (L, r, n) => L * (r / 1200) / (1 - Math.pow(1 + r / 1200, -n));
 T('annuity', 'Borrow 100 000 at 12%: find the fewest months with payments under 10 000.', '11 months needs about 9 645 a month; 10 months would need over 10 000.', v => v.loan === 100000 && v.r === 12 && v.n === 11, { n: 11 },
   v => W().plate(300, 100, 'Monthly payment against the limit', hbar(0, 'payment', pay(v.loan, v.r, v.n), 20000, pay(v.loan, v.r, v.n) <= 10000 ? 'block' : 'block alt'), line(150, 26, 150, 80, 'ghost'), txt(150, 94, 'limit 10 000')),
   'Over more months, is the total paid back more or less?', ['More', 'Less'], 0, 'Interest has longer to build up.', () => pay(100000, 12, 24) * 24 > pay(100000, 12, 12) * 12);
-T('bounds', 'Choose whole sides whose area could be 100, or under 60.', '40 by 2 could be as big as 101 or as small as 59: long thin shapes are touchy.', v => v.u === '1' && (v.a + 0.5) * (v.b + 0.5) >= 100 && (v.a - 0.5) * (v.b - 0.5) < 60, { a: 40, b: 2 },
+T('bounds', 'Sides are measured to the nearest 1. Pick two so the true area might be over 100, or under 60.', '40 by 2 could be as big as 101 or as small as 59: long thin shapes are touchy.', v => v.u === '1' && (v.a + 0.5) * (v.b + 0.5) >= 100 && (v.a - 0.5) * (v.b - 0.5) < 60, { a: 40, b: 2 },
   v => W().plate(300, 100, 'Smallest and largest area', hbar(0, 'smallest area', (v.a - v.u / 2) * (v.b - v.u / 2), 150, 'block'), hbar(1, 'largest area', (v.a + +v.u / 2) * (v.b + +v.u / 2), 150, 'block alt')),
   'A length is 7 to the nearest 1. What is the smallest it can be?', ['6.5', '6.9'], 0, 'Anything from 6.5 up to 7.5 rounds to 7.', () => Math.round(6.5) === 7 && Math.round(6.4999) === 6);
 
@@ -173,9 +173,9 @@ G('factorising', 'Find the two numbers that factorise x² + 5x + 6.', next('2 + 
   'Which pair multiplies to 12 and adds to 7?', ['3 and 4', '2 and 6'], 0, '3 × 4 = 12 and 3 + 4 = 7.', () => 3 * 4 === 12 && 3 + 4 === 7,
   '<rect x="90" y="20" width="80" height="60"/><rect x="172" y="20" width="45" height="60" fill="none"/><rect x="90" y="82" width="80" height="30" fill="none"/>');
 
-G('quadratics', 'Drag the curve until it touches the x-axis exactly once.', move('The lowest point sits on the axis, so both roots are the same: one root.', { xr: [-5, 5], yr: [-6, 8], h: 210, label: 'A parabola', points: [{ name: 'turning point', x: 1, y: -4 }],
+G('quadratics', 'Drag the curve until it touches the x-axis exactly once.', following(s => ({ a: 1, b: -2 * s.points[0].x, c: s.points[0].x ** 2 + s.points[0].y }), move('The lowest point sits on the axis, so both roots are the same: one root.', { xr: [-5, 5], yr: [-6, 8], h: 210, label: 'A parabola', points: [{ name: 'turning point', x: 1, y: -4 }],
   draw: (p, X, Y) => [axes(X, Y, -5, 5, -6, 8, 1), curve(x => (x - p[0].x) * (x - p[0].x) + p[0].y, -5, 5, X, Y)], say: p => p[0].y < 0 ? 'It crosses the axis twice.' : p[0].y > 0 ? 'It never reaches the axis.' : 'It touches once, at x = ' + p[0].x },
-  p => p[0].y === 0, [{ name: 'turning point', x: 1, y: 0 }]),
+  p => p[0].y === 0, [{ name: 'turning point', x: 1, y: 0 }])),
   'A parabola opening upwards floats above the axis. How many real roots?', ['None', 'Two'], 0, 'It never meets the axis.', () => [-5, -1, 0, 2, 5].every(x => x * x + 1 > 0),
   '<path d="M20 90h280M90 20q70 140 140 0" fill="none"/>');
 
@@ -202,15 +202,15 @@ G('travel', 'Shape the speed graph so the car goes exactly 700 m in 40 s.', move
   'On a speed-time graph, where is the steepest line?', ['Where speed changes fastest', 'Where the car is fastest'], 0, 'Steepness is acceleration.', () => (10 - 0) / 5 > (10 - 0) / 20,
   '<path d="M40 100h250M40 20v80M40 100l50-60h120l60 60" fill="none"/>');
 
-G('functions', 'Find the input that makes f(x) = 2x + 3 give 11.', move('f(4) = 11. Undoing f: (11 − 3) ÷ 2 = 4.', { xr: [-1, 8], yr: [-1, 20], h: 210, label: 'The function 2x + 3', points: [{ name: 'the input', x: 1, y: 0, fixY: true }],
+G('functions', 'Find the input that makes f(x) = 2x + 3 give 11.', following(s => ({ kind: WORDS['math.726'], a: 2, b: 3, x: s.points[0].x }), move('f(4) = 11. Undoing f: (11 − 3) ÷ 2 = 4.', { xr: [-1, 8], yr: [-1, 20], h: 210, label: 'The function 2x + 3', points: [{ name: 'the input', x: 1, y: 0, fixY: true }],
   draw: (p, X, Y) => [axes(X, Y, -1, 8, -1, 20, 1), line(X(-1), Y(11), X(8), Y(11), 'ghost'), txt(X(7), Y(11) - 6, '11'), curve(x => 2 * x + 3, -1, 8, X, Y), line(X(p[0].x), Y(0), X(p[0].x), Y(2 * p[0].x + 3), 'ghost'), dot(X(p[0].x), Y(2 * p[0].x + 3))], say: p => 'f(' + p[0].x + ') = ' + (2 * p[0].x + 3) },
-  p => 2 * p[0].x + 3 === 11, [{ name: 'the input', x: 4, y: 0 }]),
-  'Where does a function’s graph meet its inverse, if they cross on the mirror line?', ['On the line y = x', 'On the x-axis'], 0, 'The inverse is the reflection in y = x.', () => 2 * -3 + 3 === -3,
+  p => 2 * p[0].x + 3 === 11, [{ name: 'the input', x: 4, y: 0 }])),
+  'f adds 5 to a number. What does the inverse of f do?', ['Takes 5 away', 'Adds 5'], 0, 'The inverse undoes what f did.', () => (7 + 5) - 5 === 7,
   '<path d="M40 100L280 20" fill="none"/><path d="M40 60h240" fill="none"/><circle cx="160" cy="60" r="8"/>');
 
-G('curves', 'Fit your curve exactly over the dotted one.', move('Moving p slides the curve sideways, q slides it up: (x + 2)² + 1.', { xr: [-6, 6], yr: [-2, 10], h: 210, label: 'Your parabola and a dotted one', points: [{ name: 'turning point', x: 2, y: 3 }],
+G('curves', 'Fit your curve exactly over the dotted one.', following(s => ({ kind: 'parabola a(x − p)² + q', a: 1, p: s.points[0].x, q: s.points[0].y }), move('Moving p slides the curve sideways, q slides it up: (x + 2)² + 1.', { xr: [-6, 6], yr: [-2, 10], h: 210, label: 'Your parabola and a dotted one', points: [{ name: 'turning point', x: 2, y: 3 }],
   draw: (p, X, Y) => [axes(X, Y, -6, 6, -2, 10, 1), curve(x => (x + 2) * (x + 2) + 1, -6, 6, X, Y, 'ghost'), curve(x => (x - p[0].x) * (x - p[0].x) + p[0].y, -6, 6, X, Y)], say: p => 'Your turning point: (' + p[0].x + ' ; ' + p[0].y + ')' },
-  p => p[0].x === -2 && p[0].y === 1, [{ name: 'turning point', x: -2, y: 1 }]),
+  p => p[0].x === -2 && p[0].y === 1, [{ name: 'turning point', x: -2, y: 1 }])),
   'In y = (x − p)² + q, p grows. Which way does the curve move?', ['Right', 'Left'], 0, 'The bottom is at x = p.', () => [1, 3].every(p => (p - p) * (p - p) === 0) && 3 > 1,
   '<path d="M90 20q50 130 100 0" fill="none"/><path d="M120 20q50 130 100 0" fill="none"/>');
 
@@ -221,23 +221,23 @@ G('cubics', 'Make the curve cross the axis three separate times.', move('Three d
   'f(2) = 0 for a cubic f. Which is a factor?', ['(x − 2)', '(x + 2)'], 0, 'The factor theorem.', () => (2 - 2) === 0 && (2 + 2) !== 0,
   '<path d="M20 60h280M40 100c50-120 90-90 120-40s70 60 120-40" fill="none"/>');
 
-G('calculus', 'Slide the tangent along y = x² until it is flat.', move('The tangent is flat where the gradient 2x is 0: at the turning point.', { xr: [-4, 4], yr: [-4, 16], h: 210, label: 'The curve x squared and its tangent', points: [{ name: 'the touching point', x: 2, y: 0, fixY: true, step: 0.5 }],
+G('calculus', 'Slide the tangent along y = x² until it is flat.', following(s => ({ a: 0, b: 1, c: 0, d: 0, x: s.points[0].x }), move('The tangent is flat where the gradient 2x is 0: at the turning point.', { xr: [-4, 4], yr: [-4, 16], h: 210, label: 'The curve x squared and its tangent', points: [{ name: 'the touching point', x: 2, y: 0, fixY: true, step: 0.5 }],
   draw: (p, X, Y) => { const a = p[0].x; return [axes(X, Y, -4, 4, -4, 16, 2), curve(x => x * x, -4, 4, X, Y), curve(x => 2 * a * x - a * a, -4, 4, X, Y, 'ghost'), dot(X(a), Y(a * a))]; }, say: p => 'Gradient here: ' + 2 * p[0].x },
-  p => p[0].x === 0, [{ name: 'the touching point', x: 0, y: 0 }]),
+  p => p[0].x === 0, [{ name: 'the touching point', x: 0, y: 0 }])),
   'What is the gradient of y = x² at x = 3?', ['6', '9'], 0, 'The derivative is 2x.', () => Math.abs(((3.000001) ** 2 - 9) / 0.000001 - 6) < 0.001,
   '<path d="M90 20q70 150 140 0M60 90h200" fill="none"/>');
 
 const M22 = ['a', 'b', 'c', 'd'], mul = (a, b) => [a[0] * b[0] + a[1] * b[2], a[0] * b[1] + a[1] * b[3], a[2] * b[0] + a[3] * b[2], a[2] * b[1] + a[3] * b[3]];
 const grid2 = (x, m, label) => [txt(x + 40, 18, label), count(4, i => [rect(x + (i % 2) * 42, 28 + Math.floor(i / 2) * 42, 38, 38, 'block off'), txt(x + 19 + (i % 2) * 42, 53 + Math.floor(i / 2) * 42, String(m[i]))])];
 G('matrices', 'Build a matrix that leaves A unchanged when multiplied.', build('This is the identity matrix: 1s on the diagonal, 0s elsewhere.', M22.map((k, i) => [k, ['top left', 'top right', 'bottom left', 'bottom right'][i], -2, 3, 0]),
-  s => { const m = M22.map(k => s[k]), A = [2, 1, 5, 3]; return [grid2(8, A, 'A'), grid2(108, m, 'yours'), grid2(208, mul(A, m), 'A × yours')]; }, s => mul([2, 1, 5, 3], M22.map(k => s[k])).join() === '2,1,5,3', { a: 1, b: 0, c: 0, d: 1 }, { h: 115 }),
+  s => { const m = M22.map(k => s[k]), A = [2, 1, 5, 3]; return [grid2(8, A, 'A'), grid2(108, m, 'yours'), grid2(208, mul(A, m), 'A × yours'), txt(150, 128, 'top row: 2×' + m[0] + ' + 1×' + m[2] + ',  2×' + m[1] + ' + 1×' + m[3], 'small'), txt(150, 146, 'bottom row: 5×' + m[0] + ' + 3×' + m[2] + ',  5×' + m[1] + ' + 3×' + m[3], 'small')]; }, s => mul([2, 1, 5, 3], M22.map(k => s[k])).join() === '2,1,5,3', { a: 1, b: 0, c: 0, d: 1 }, { h: 154 }),
   'Is A × B always the same as B × A for matrices?', ['No', 'Yes'], 0, 'The order matters.', () => mul([1, 1, 0, 1], [1, 0, 1, 1]).join() !== mul([1, 0, 1, 1], [1, 1, 0, 1]).join(),
   '<path d="M80 20h-10v80h10M140 20h10v80h-10M180 20h-10v80h10M240 20h10v80h-10" fill="none"/><circle cx="95" cy="40" r="7"/><circle cx="125" cy="80" r="7"/>');
 
 // ---------- batch 5: shapes, solids, angles and circles ----------
 const RAD = Math.PI / 180;
 G('shapes', 'Turn the square into a rhombus that is not a square.', build('All four sides are still equal, but the corners are no longer right angles: a rhombus.', [['angle', 'corner angle', 30, 90, 90, 10], ['b', 'second side', 2, 6, 4]],
-  s => { const u = 24, dx = s.b * u * Math.cos(s.angle * RAD), dy = s.b * u * Math.sin(s.angle * RAD); return [path('M70 150h96l' + dx + ' ' + -dy + 'h-96z', 'area'), txt(150, 18, s.b === 4 && s.angle === 90 ? 'square' : s.b === 4 ? 'rhombus' : s.angle === 90 ? 'rectangle' : 'parallelogram')]; }, s => s.b === 4 && s.angle !== 90, { angle: 60, b: 4 }),
+  s => { const u = 24, dx = s.b * u * Math.cos(s.angle * RAD), dy = s.b * u * Math.sin(s.angle * RAD); return [path('M70 150h96l' + dx + ' ' + -dy + 'h-96z', 'area'), txt(150, 18, s.b === 4 && s.angle === 90 ? 'square' : s.b === 4 ? 'rhombus' : s.angle === 90 ? 'rectangle' : 'parallelogram'), txt(150, 166, 'sides 4 and ' + s.b + ', corners ' + s.angle + '° and ' + (180 - s.angle) + '°')]; }, s => s.b === 4 && s.angle !== 90, { angle: 60, b: 4 }, { h: 174 }),
   'Is every square also a rectangle?', ['Yes', 'No'], 0, 'A square has four right angles, which is all a rectangle needs.', () => [90, 90, 90, 90].every(a => a === 90),
   '<path d="M60 90h60V30H60zM170 90h60l30-52h-60z" fill="none"/>');
 
@@ -310,14 +310,15 @@ G('vectors', 'Add the vector b to a. Drag the end to where they finish.', move('
 G('units', 'Sort the lengths: shorter than a metre, or longer.', sortW('1 m is 100 cm, or 1 000 mm. 1 km is 1 000 m.', { '90 cm': 'Under 1 m', '1 200 mm': 'Over 1 m', '0,002 km': 'Over 1 m', '450 mm': 'Under 1 m' }, ['Under 1 m', 'Over 1 m'], h => note(h ? 'Where does ' + h + ' belong?' : 'Tap a length, then its box'), ['90 cm', '1 200 mm', '0,002 km', '450 mm']),
   'How many square centimetres are in one square metre?', ['10 000', '100'], 0, '100 cm along and 100 cm across: 100 × 100.', () => 100 * 100 === 10000 && 0.002 * 1000 > 1 && 450 / 1000 < 1);
 
-const hand = (x, mins) => { const a = mins / 1440 * 2 * Math.PI; return [W().svg('ellipse', { cx: x, cy: 60, rx: 45, ry: 45, class: 'axis' }), line(x, 60, x + 35 * Math.sin(a), 60 - 35 * Math.cos(a)), txt(x, 14, '0:00')]; };
+const hand = (x, mins) => { const a = mins / 1440 * 2 * Math.PI; return [W().svg('ellipse', { cx: x, cy: 60, rx: 45, ry: 45, class: 'axis' }), line(x, 60, x + 28 * Math.sin(a), 60 - 28 * Math.cos(a), 'line'), txt(x, 28, '0'), txt(x + 34, 65, '6'), txt(x, 101, '12'), txt(x - 32, 65, '18')]; };
+const clock = (h, m) => String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
 T('time', 'Make the journey finish on the next day.', 'Past midnight the clock starts again at 00:00.', v => v.h2 * 60 + +v.m2 < v.h1 * 60 + +v.m1, { h1: 23, m1: 30, h2: 1, m2: 0 },
-  v => W().plate(300, 120, 'Start and finish on a 24-hour dial', hand(80, v.h1 * 60 + +v.m1), hand(220, v.h2 * 60 + +v.m2), txt(80, 118, 'start'), txt(220, 118, 'finish')),
+  v => W().plate(300, 120, 'Start and finish on a 24-hour dial', hand(80, v.h1 * 60 + +v.m1), hand(220, v.h2 * 60 + +v.m2), txt(80, 118, 'start ' + clock(v.h1, v.m1)), txt(220, 118, 'finish ' + clock(v.h2, v.m2))),
   'How many minutes is 2 h 45 min?', ['165', '245'], 0, '2 × 60 = 120, and 45 more.', () => 2 * 60 + 45 === 165 && (60 - (23 * 60 + 30) + 1440) % 1440 === 90);
 
-G('area', 'Stretch the triangle until its area is 12 squares.', move('Half of the base times the height. Moving the top sideways changes nothing.', { xr: [-1, 9], yr: [-1, 7], h: 265, label: 'A triangle with base 6', points: spot('the top corner', 2, 2),
+G('area', 'Stretch the triangle until its area is 12 squares.', following(s => ({ s: 'triangle', a: 6, b: Math.max(0.1, Math.abs(s.points[0].y)) }), move('Half of the base times the height. Moving the top sideways changes nothing.', { xr: [-1, 9], yr: [-1, 7], h: 265, label: 'A triangle with base 6', points: spot('the top corner', 2, 2),
   draw: (p, X, Y) => [square(p, X, Y), path('M' + X(1) + ' ' + Y(0) + 'H' + X(7) + 'L' + X(p[0].x) + ' ' + Y(p[0].y) + 'Z', 'area'), txt(X(4), Y(0) + 17, 'base 6')], say: p => 'Area: ' + 3 * Math.abs(p[0].y) + ' squares' },
-  p => Math.abs(p[0].y) === 4 && p[0].y > 0, spot('the top corner', 2, 4)),
+  p => Math.abs(p[0].y) === 4 && p[0].y > 0, spot('the top corner', 2, 4))),
   'A square has a perimeter of 20. What is its area?', ['25', '400'], 0, 'Each side is 5.', () => (20 / 4) ** 2 === 25 && 6 * 4 / 2 === 12,
   '<path d="M60 100h200L110 30z"/>');
 
@@ -382,7 +383,7 @@ G('probability', 'Toss the coin 10, 100, then 1 000 times. Watch the share of he
   'A fair coin has landed heads 5 times running. The chance of heads next is?', ['1 in 2', 'Less than 1 in 2'], 0, 'The coin has no memory.', () => Math.abs(heads(1000) / 1000 - 0.5) < 0.05);
 
 const ORDER = ['red', 'red', 'blue', 'red', 'blue'];
-G('combined', 'Empty the bag without putting balls back.', { name: 'run', won: 'Each ball you keep out changes the chance for the next one.', options: { art: n => W().plate(300, 70, 'Five balls, the ones taken out faded', ORDER.map((c, i) => [W().svg('ellipse', { cx: 50 + i * 50, cy: 35, rx: 20, ry: 20, class: i < n ? 'block off' : c === 'red' ? 'block' : 'block alt' }), txt(50 + i * 50, 66, c)])), start: 'In the bag: 3 red, 2 blue.', step: n => { const k = Math.min(n, 5), left = ORDER.slice(k), r = left.filter(c => c === 'red').length; return k + ' out, last one ' + ORDER[k - 1] + '. ' + (left.length ? 'Chance of red next: ' + r + ' out of ' + left.length + '.' : 'The bag is empty.'); } }, reached: s => s.n >= 5, solve: { n: 5 } },
+G('combined', 'Empty the bag without putting balls back.', { name: 'run', sync: () => ({ r: 3, b: 2, back: WORDS['math.1585'] }), start: { r: 3, b: 2, back: WORDS['math.1585'] }, won: 'Each ball you keep out changes the chance for the next one.', options: { art: n => W().plate(300, 70, 'Five balls, the ones taken out faded', ORDER.map((c, i) => [W().svg('ellipse', { cx: 50 + i * 50, cy: 35, rx: 20, ry: 20, class: i < n ? 'block off' : c === 'red' ? 'block' : 'block alt' }), txt(50 + i * 50, 66, c)])), start: 'In the bag: 3 red, 2 blue.', step: n => { const k = Math.min(n, 5), left = ORDER.slice(k), r = left.filter(c => c === 'red').length; return k + ' out, last one ' + ORDER[k - 1] + '. ' + (left.length ? 'Chance of red next: ' + r + ' out of ' + left.length + '.' : 'The bag is empty.'); } }, reached: s => s.n >= 5, solve: { n: 5 } },
   'A ball goes back before the next draw. Are the two draws independent?', ['Yes', 'No'], 0, 'The bag is the same for the second draw.', () => ORDER.filter(c => c === 'red').length === 3 && near(3 / 5 * 3 / 5, 0.36));
 
 // ---------- batch 8: counting and maths literacy ----------

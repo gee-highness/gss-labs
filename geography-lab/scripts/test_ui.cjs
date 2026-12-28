@@ -29,6 +29,14 @@ test('drag: passing over the answer does not win, stopping on it does', async p 
   await go(); await drag(6); await p.waitForTimeout(900); assert.equal(await p.locator('#mission.won').count(), 0, 'dragged past');
   await go(); await drag(5); assert.equal(await p.locator('#mission.won').count(), 1);
 });
+test('slider and keys: passing over the answer does not win, resting on it does', async p => {
+  const id = await p.evaluate(() => { const id = Object.keys(MISSION.list())[0]; MISSION.add(id, { goal: 'Set it to 5.', way: { name: 'turn', sync: () => ({}), options: { controls: [{ key: 'a', label: 'a', min: 0, max: 10, value: 0 }] }, reached: s => s.a === 5, solve: { a: 5 } }, ask: 'q?', options: ['y', 'n'], answer: 0, why: 'w' }); localStorage.clear(); openLab(id); return id; });
+  await p.waitForTimeout(400); const s = p.locator('#mission input.slide'); await s.scrollIntoViewIfNeeded();
+  const at = async v => { const r = await s.boundingBox(); return [r.x + 8 + (r.width - 16) * v / 10, r.y + r.height / 2]; }, won = () => p.locator('#mission.won').count();
+  await p.mouse.move(...await at(0)); await p.mouse.down(); await p.mouse.move(...await at(5), { steps: 5 }); await p.waitForTimeout(900); assert.equal(await won(), 0, 'held'); await p.mouse.move(...await at(10), { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(900); assert.equal(await won(), 0, 'dragged past');
+  await s.focus(); for (let i = 0; i < 8; i++) await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(900); assert.equal(await won(), 0, 'keys passed');
+  for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(1000); assert.equal(await won(), 1, 'rested');
+});
 test('garden: opening a lab grows nothing, a mission does; quiet rewards hides it', async p => {
   await p.click('.bar [data-tab=me]'); const flowers = () => p.$$eval('.garden circle', c => c.length); assert.equal(await flowers(), 0);
   await p.evaluate(() => { openLab(Object.keys(MISSION.list())[0]); }); await p.waitForTimeout(200); await p.click('.bar [data-tab=me]'); assert.equal(await flowers(), 0);

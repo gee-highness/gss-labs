@@ -134,7 +134,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `inequalities` | Move the point | Move to the best point: make 3x + 2y as big as you can | You divide both sides of an inequality by a negative. What happens to the sign? |
 | `lines` | Move the point | Pass the line through both stars | What is the gradient of a flat line? |
 | `travel` | Move the point | Shape the speed graph so the car goes exactly 700 m in 40 s | On a speed-time graph, where is the steepest line? |
-| `functions` | Move the point | Find the input that makes f(x) = 2x + 3 give 11 | Where does a function’s graph meet its inverse, if they cross on the mirror line? |
+| `functions` | Move the point | Find the input that makes f(x) = 2x + 3 give 11 | f adds 5 to a number. What does the inverse of f do? |
 | `curves` | Move the point | Fit your curve exactly over the dotted one | In y = (x − p)² + q, p grows. Which way does the curve move? |
 | `cubics` | Move the point | Make the curve cross the axis three separate times | f(2) = 0 for a cubic f. Which is a factor? |
 | `calculus` | Move the point | Slide the tangent along y = x² until it is flat | What is the gradient of y = x² at x = 3? |
