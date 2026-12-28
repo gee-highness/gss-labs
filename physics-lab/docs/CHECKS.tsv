@@ -641,7 +641,7 @@ q:workpower:9c5d092ad0	unconfirmed
 safety:capacitor:6080c9bae1	unconfirmed
 safety:cells:4606f9efa7	unconfirmed
 safety:charge:ab0dbc17d7	confirmed	https://www.weather.gov/safety/lightning-outdoors	Stay away from tall, isolated trees	https://en.wikipedia.org/wiki/Lightning_strike	trees also attract lightning strikes
-safety:circuits:702d840074	unconfirmed
+safety:circuits:702d840074	confirmed	https://www.hse.gov.uk/pubns/indg139.pdf	short-circuiting the battery	https://en.wikipedia.org/wiki/Short_circuit	rapid increase of temperature
 safety:circular:ee17c3d940	unconfirmed
 safety:conductors:6da1551a83	unconfirmed
 safety:diffraction:3054d46970	confirmed	https://www.gov.uk/government/publications/laser-radiation-safety-advice/laser-radiation-safety-advice	risks to the eyes range from temporary visual impairment to permanent sight loss	https://en.wikipedia.org/wiki/Laser_safety	can lead to permanent eye injuries
@@ -649,12 +649,12 @@ safety:emfield:ae362135f9	unconfirmed
 safety:energyforms:8b47ccaed3	unconfirmed
 safety:engines:ef5318b2a7	confirmed	https://www.hse.gov.uk/gas/domestic/co.htm	poisonous gas produced by incomplete burning	https://en.wikipedia.org/wiki/Carbon_monoxide_poisoning	Generators and propulsion engines on boats
 safety:fuelpower:0df19c9178	confirmed	https://www.hse.gov.uk/electricity/information/overhead.htm	voltages lower than 230 volts can kill and injure people	https://en.wikipedia.org/wiki/Overhead_power_line	dangerous contact with the line
-safety:gaslaws:b1e1f054e0	unconfirmed
+safety:gaslaws:b1e1f054e0	confirmed	http://publications.europa.eu/resource/celex/32013R0487	Pressurised container: May burst if heated	https://en.wikipedia.org/wiki/GHS_hazard_statements	may burst if heated
 safety:halflife:0425c26317	confirmed	https://www.epa.gov/radiation/protecting-yourself-radiation	time, distance and shielding	https://en.wikipedia.org/wiki/Radiation_protection	time, distance and shielding
 safety:heatcap:c34fdba0c9	confirmed	https://www.nhs.uk/conditions/burns-and-scalds/	Scalds are caused by hot liquids or steam	https://en.wikipedia.org/wiki/Scalding	Hot liquids, steam
-safety:heatflow:17f1fe0bb1	unconfirmed
+safety:heatflow:17f1fe0bb1	confirmed	http://publications.europa.eu/resource/celex/32013R0487	Pressurised container: May burst if heated	https://en.wikipedia.org/wiki/GHS_hazard_statements	may burst if heated
 safety:homepower:5e577f3086	confirmed	https://www.hse.gov.uk/electricity/information/overhead.htm	voltages lower than 230 volts can kill and injure people	https://en.wikipedia.org/wiki/Electrical_injury	the cause of death is generally referred to as electrocution
-safety:internalr:2bbca79f15	unconfirmed
+safety:internalr:2bbca79f15	confirmed	https://www.hse.gov.uk/pubns/indg139.pdf	short-circuiting the battery	https://en.wikipedia.org/wiki/Short_circuit	rapid increase of temperature
 safety:lens:158c67ff5d	confirmed	https://science.nasa.gov/eclipses/safety/	Do NOT look at the Sun through a camera lens	https://en.wikipedia.org/wiki/Solar_retinopathy	Vision loss due to solar retinopathy
 safety:machines:c0170c4a0e	unconfirmed
 safety:motorgen:73ae41653c	unconfirmed
