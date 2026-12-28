@@ -261,22 +261,22 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `metallic` | Turn and watch | Make copper harder by adding other atoms | Why do layers slide in a pure metal? |
 | `structures` | Sort it | Test each solid, then sort it by what holds it together | A solid melts at 90 °C and does not conduct. What is it likely to be? |
 | `shapes` | Build it | Three electron pairs push apart. Place them as far apart as they go | Two pairs push apart. What angle is between them? |
-| `imf` | Sort it | Compare water with hydrogen sulfide | Why does water boil so high for its size? |
+| `imf` | Sort it | Rank four liquids by boiling point, using only molecule size | Butane is a longer molecule than methane. Which boils higher? |
 | `idealgas` | Turn and watch | Fill 24 dm³ with one mole of gas, near 101 kPa | You cool the gas and keep its volume. What happens to the pressure? |
 | `formulas` | Build it | Build aluminium oxide with no charge left over | How many chloride ions go with one calcium ion? |
 | `balance` | Next move | Balance methane burning, one move at a time | When methane burns, is any mass lost? |
-| `mole` | Next move | Weigh out exactly one mole of water | Which has more particles: 18 g of water or 18 g of salt? |
-| `reactions` | Sort it | Find a change that makes a new substance | Is melting ice a chemical change? |
-| `limiting` | Next move | Use up both gases with nothing left over | With 10 mol of H₂ and 3 mol of O₂, which runs out first? |
+| `mole` | Next move | Count the particles in 36 g of water, move by move | Which has more molecules: 18 g of water or 44 g of carbon dioxide? |
+| `reactions` | Sort it | Look closely at each change: is anything new made? | Water boils into steam. Is a new substance made? |
+| `limiting` | Next move | Find which gas runs out, and how much water you get | N₂ + 3H₂ → 2NH₃. With 1 mol N₂ and 6 mol H₂, which runs out? |
 | `energychange` | Turn and watch | Find a reaction that gives out heat | Does breaking a bond take in energy or give it out? |
-| `acids` | Crack the case | Find a liquid that turns red litmus blue | Which gas forms when acid meets a carbonate? |
+| `acids` | Crack the case | Name the mystery liquid from the colours it makes | A liquid turns universal indicator red. What is it? |
 | `rate` | Turn and watch | Finish the reaction in 15 seconds or less | Does a catalyst make more gas, or only faster? |
 | `equilibrium` | Turn and watch | Make more SO₃ by pushing the balance right | What does a catalyst do to the balance point? |
-| `kc` | Move the point | Start with 0.5 of H₂ and 0.5 of I₂ | Kc is much bigger than 1. Which side has more? |
+| `kc` | Move the point | Mark where the HI line will level off | Kc is very large. At the end, is there mostly product or reactant? |
 | `ph` | Turn and watch | Dilute a strong acid to raise its pH to 3 | To raise a strong acid’s pH by 1, how much do you dilute it? |
 | `titration` | Run a test | Stop exactly at the end point | Before the end point, is the flask still acidic? |
-| `redox` | Next move | Find the reaction where copper gives electrons to silver | In that reaction, which metal is oxidised? |
-| `oxides` | Sort it | Make an oxide from a non-metal | Burnt sulfur dissolves in water. What colour does litmus turn? |
+| `redox` | Next move | Move the electrons from zinc to copper, step by step | Magnesium burns to Mg²⁺. Is magnesium oxidised or reduced? |
+| `oxides` | Sort it | Burn each element, test its oxide, then sort it | Calcium is a metal. What kind of oxide does it make? |
 | `salts` | Crack the case | Find a salt that does not dissolve | Will copper(II) sulfate dissolve in water? |
 | `iontests` | Crack the case | Name unknown E with as few tests as you can | Sodium hydroxide gives a blue solid. Which ion is it? |
 | `carbonates` | Crack the case | Bubble carbon dioxide through limewater | Which gas turns limewater milky? |

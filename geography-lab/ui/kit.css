@@ -176,3 +176,4 @@ body[data-view=lab] #more-labs{display:none}
 .mission.won{border-color:#1a7f43;border-width:3px}.mission.won .way{animation:won .7s ease-out}@keyframes won{0%{transform:scale(1)}45%{transform:scale(1.04)}100%{transform:scale(1)}}@media (prefers-reduced-motion:reduce){.mission.won .way{animation:none}}body.lowend .mission.won .way{animation:none}.mission-next{min-height:var(--tap);min-width:140px}#lab-view.spoil #lab-body .out{display:none}
 .way-plate rect.slot{fill:none!important;stroke:#b9b4c8;stroke-dasharray:5 4}
 .way-plate .mud{fill:#7a4b12}.way-plate .lilac{fill:#b58cf0}.way-plate .el.slot,.way-plate circle.slot{fill:#f1eff6;stroke:#b9b4c8}
+.way-plate .water-dot{fill:#7fb2e8}.way-plate .curve{fill:none;stroke:#5b2d91;stroke-width:4}.way-plate path.atom-n,.way-plate path.water{fill-opacity:.9}

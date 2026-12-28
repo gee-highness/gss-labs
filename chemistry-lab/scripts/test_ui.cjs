@@ -111,6 +111,7 @@ test('labels: "not yet checked" is said once, and safety words are never folded 
     await p.evaluate(id => openLab(id), id); await p.waitForTimeout(100);
     const r = await p.evaluate(() => [(document.querySelector('#lab-view').innerText.match(/not (yet )?(been )?checked/gi) || []).length, [...document.querySelectorAll('#lab-body details:not([open])')].filter(d => [...d.children].some(c => c.tagName !== 'SUMMARY' && /safety:|never (touch|test|do)/i.test(c.textContent)) && !d.matches('#cp-box, #cp-box details')).length]);
     if (r[0] > 1 || r[1]) bad.push(id + ' ' + r.join('/'));
+    if (await p.evaluate(() => /(^|\n)(null|undefined)($|\n)|\[object /.test(document.querySelector('#lab-view').innerText))) bad.push(id + ' prints a missing value');
   }
   assert.deepEqual(bad, []);
 }, { long: true });

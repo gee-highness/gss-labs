@@ -17,34 +17,18 @@ M('solutions', 'Make a solution of exactly 0.4 mol/dm³ salt.', v => Math.abs(v.
   'Does stirring dissolve more salt, or only faster?', ['More', 'Only faster'], 1, 'Stirring changes the speed, not how much can dissolve.');
 M('metallic', 'Make copper harder by adding other atoms.', v => v.base === 'copper' && v.add >= 20 && v.push === 'yes', { base: 'copper', add: 30, push: 'yes' },
   'Why do layers slide in a pure metal?', ['The atoms are all the same size', 'The atoms have no electrons'], 0, 'Equal atoms sit in neat layers. A different size gets in the way.');
-M('imf', 'Compare water with hydrogen sulfide.', v => v.fam === 'water and hydrogen sulfide', { fam: 'water and hydrogen sulfide' },
-  'Why does water boil so high for its size?', ['Hydrogen bonds', 'It is very heavy'], 0, 'Water molecules hold each other with hydrogen bonds.');
 M('idealgas', 'Fill 24 dm³ with one mole of gas, near 101 kPa.', v => v.n === 1 && Math.abs(v.V - 24) < 0.05 && v.T >= 290 && v.T <= 297, { T: 293, V: 24 },
   'You cool the gas and keep its volume. What happens to the pressure?', ['It rises', 'It falls'], 1, 'Cooler particles hit the walls less hard and less often.');
-M('mole', 'Weigh out exactly one mole of water.', v => v.f === 'H2O' && v.m === 18, { m: 18 },
-  'Which has more particles: 18 g of water or 18 g of salt?', ['Water', 'Salt'], 0, 'A water particle is lighter, so 18 g holds more of them.');
-M('reactions', 'Find a change that makes a new substance.', v => ['iron rusting', 'wood burning', 'egg frying', 'milk turning sour', 'magnesium burning', 'vinegar on baking soda'].includes(v.s), { s: 'iron rusting' },
-  'Is melting ice a chemical change?', ['Yes', 'No'], 1, 'The water is still water. No new substance forms.');
-M('limiting', 'Use up both gases with nothing left over.', v => v.do === 'which runs out' && v.a === 2 * v.b && v.a > 0, { a: 6, b: 3 },
-  'With 10 mol of H₂ and 3 mol of O₂, which runs out first?', ['H₂', 'O₂'], 1, 'Each O₂ needs two H₂, and there is more than enough H₂.');
 M('energychange', 'Find a reaction that gives out heat.', (v, t) => /Exothermic/.test(t) && v.r !== 'H₂ + Cl₂ → 2HCl', { r: 'H₂ + Br₂ → 2HBr' },
   'Does breaking a bond take in energy or give it out?', ['Takes in', 'Gives out'], 0, 'Breaking bonds takes energy. Making bonds gives it out.');
-M('acids', 'Find a liquid that turns red litmus blue.', (v, t) => v.ind === 'red litmus' && /turns blue/i.test(t), { liq: 'baking soda water' },
-  'Which gas forms when acid meets a carbonate?', ['Oxygen', 'Carbon dioxide'], 1, 'The gas turns limewater milky.');
 M('rate', 'Finish the reaction in 15 seconds or less.', (v, t) => { const m = t.match(/stops at about ([\d.]+) s/); return !!m && +m[1] <= 15; }, { T: 40, cat: 'yes' },
   'Does a catalyst make more gas, or only faster?', ['More gas', 'Only faster'], 1, 'The same amounts give the same final volume.');
 M('equilibrium', 'Make more SO₃ by pushing the balance right.', (v, t) => /Shifts right/.test(t) && v.what !== 'add SO₂', { what: 'raise the pressure' },
   'What does a catalyst do to the balance point?', ['Moves it', 'Leaves it'], 1, 'It speeds up both directions equally.');
-M('kc', 'Start with 0.5 of H₂ and 0.5 of I₂.', v => v.h === 0.5 && v.i === 0.5 && v.p === 0, { h: 0.5, i: 0.5 },
-  'Kc is much bigger than 1. Which side has more?', ['Reactants', 'Products'], 1, 'Kc above 1 means more product than reactant.');
 M('ph', 'Dilute a strong acid to raise its pH to 3.', (v, t) => v.kind === 'strong acid' && /pH = 3\b/.test(t), { c: 0.001 },
   'To raise a strong acid’s pH by 1, how much do you dilute it?', ['2 times', '10 times'], 1, 'The pH scale counts in powers of ten.');
 M('titration', 'Stop exactly at the end point.', (v, t) => { const m = t.match(/end point is at ([\d.]+) cm/); return !!m && Math.abs(v.vb - +m[1]) < 0.05; }, { vb: 20 },
   'Before the end point, is the flask still acidic?', ['Yes', 'No'], 0, 'There is not yet enough alkali to use up the acid.');
-M('redox', 'Find the reaction where copper gives electrons to silver.', v => v.r === 'copper in silver nitrate', { r: 'copper in silver nitrate' },
-  'In that reaction, which metal is oxidised?', ['Copper', 'Silver'], 0, 'Oxidation is losing electrons, and copper loses them.');
-M('oxides', 'Make an oxide from a non-metal.', v => v.x.startsWith('sulfur') || v.x.startsWith('carbon'), { x: 'sulfur' },
-  'Burnt sulfur dissolves in water. What colour does litmus turn?', ['Red', 'Blue'], 0, 'Non-metal oxides are usually acidic.');
 M('salts', 'Find a salt that does not dissolve.', v => ['lead(II) sulfate', 'barium sulfate', 'silver chloride', 'calcium carbonate'].includes(v.s), { s: 'barium sulfate' },
   'Will copper(II) sulfate dissolve in water?', ['Yes', 'No'], 0, 'Most sulfates dissolve.');
 M('carbonates', 'Bubble carbon dioxide through limewater.', v => v.step === 'bubble carbon dioxide through limewater', { step: 'bubble carbon dioxide through limewater' },
@@ -247,3 +231,64 @@ G('shapes', 'Three electron pairs push apart. Place them as far apart as they go
 } }, sync: s => (s.at.length === 3 ? { mol: 'BF3' } : {}), reached: s => s.at.length === 3 && s.at.every(i => s.at.includes((i + 4) % 12)), solve: { at: [0, 4, 8] } },
   'Two pairs push apart. What angle is between them?', ['180°', '90°'], 0, 'Opposite sides are as far apart as possible.',
   '<circle cx="160" cy="60" r="16"/><path d="M160 60V8M160 60l45 35M160 60l-45 35" fill="none"/><circle cx="160" cy="10" r="9"/><circle cx="208" cy="97" r="9"/><circle cx="112" cy="97" r="9"/>');
+
+// ---------- batch 3 ----------
+const SIZE = { fluorine: 9, chlorine: 15, bromine: 20, iodine: 25 };
+const pair = h => card(h ? h + ' molecule, drawn to size' : 'Tap a molecule to see its size', h ? [dot(150 - SIZE[h], 60, SIZE[h], 'atom-a'), dot(150 + SIZE[h], 60, SIZE[h], 'atom-a'), W().word(150, 118, h + ' molecule')] : W().word(150, 70, 'Tap a molecule to see its size'));
+sortG('imf', 'Rank four liquids by boiling point, using only molecule size.', { fluorine: 'Boils lowest', chlorine: 'Second', bromine: 'Third', iodine: 'Boils highest' }, ['Boils lowest', 'Second', 'Third', 'Boils highest'],
+  { options: { items: ['bromine', 'fluorine', 'iodine', 'chlorine'], peek: pair }, way: { hide: true, sync: () => ({ fam: 'halogens' }) } },
+  'Butane is a longer molecule than methane. Which boils higher?', ['Butane', 'Methane'], 0, 'Longer molecules touch more, so they hold each other more strongly.', 'Bigger molecules have more electrons, so stronger forces and higher boiling points.',
+  '<circle cx="60" cy="60" r="9"/><circle cx="78" cy="60" r="9"/><circle cx="135" cy="60" r="16"/><circle cx="167" cy="60" r="16"/><circle cx="235" cy="60" r="26"/><circle cx="285" cy="60" r="26"/>');
+
+const nextG = (id, goal, won, draw, end, steps, start, ask, options, answer, why, art) => G(id, goal, { name: 'next', won, hide: true, start, options: { draw, end, steps }, reached: s => s.done === steps.length, solve: { done: steps.length } }, ask, options, answer, why, art);
+const step = (show, ask, right, ...wrong) => ({ show, ask, choices: [{ text: right, right: true }, ...wrong.map(([text, why]) => ({ text, why }))] });
+const heap = (x, y, n, cls, w) => Array.from({ length: n }, (_, i) => dot(x + (i % w) * 13, y + Math.floor(i / w) * 13, 5, cls));
+
+nextG('mole', 'Count the particles in 36 g of water, move by move.', '36 g of water is 2 moles, which is about 1.2 × 10²⁴ molecules.',
+  d => card('36 g of water', W().word(60, 30, '36 g'), W().svg('path', { d: 'M25 45v60h70V45', class: 'glass' }), W().svg('rect', { x: 27, y: 68, width: 66, height: 35, class: 'water' }), d > 1 ? [W().word(190, 30, '2 moles'), heap(150, 50, 24, 'atom-o', 4), heap(215, 50, 24, 'atom-o', 4)] : d ? W().word(190, 70, '1 mole = 18 g') : null), 'N = 2 × 6.02 × 10²³ = 1.2 × 10²⁴ molecules.',
+  [step('36 g of H₂O. H = 1, O = 16.', 'What is one mole of water?', '18 g', ['17 g', 'Water has two hydrogen atoms: 1 + 1 + 16.'], ['36 g', 'That is the sample, not one mole.']), step('1 mole = 18 g', 'How many moles are in 36 g?', '36 ÷ 18 = 2', ['36 × 18', 'Divide the mass by the mass of one mole.'], ['18 ÷ 36', 'That is upside down.']), step('2 moles', 'How many molecules?', '2 × 6.02 × 10²³', ['6.02 × 10²³ ÷ 2', 'Two moles hold twice as many.'], ['36 × 6.02 × 10²³', 'Use moles, not grams.'])],
+  { f: 'H2O', m: 36 }, 'Which has more molecules: 18 g of water or 44 g of carbon dioxide?', ['Water', 'They have the same number'], 1, 'Each is one mole.',
+  '<path d="M60 40v60h70V40" fill="none"/><circle cx="190" cy="55" r="8"/><circle cx="215" cy="55" r="8"/><circle cx="240" cy="55" r="8"/><circle cx="200" cy="80" r="8"/><circle cx="230" cy="80" r="8"/>');
+
+const TWO = d => card('10 moles of hydrogen and 3 of oxygen', W().word(75, 20, '10 mol H₂'), heap(20, 34, d > 2 ? 4 : 10, 'atom-h', 10), W().word(75, 78, '3 mol O₂'), heap(50, 92, d > 2 ? 0 : 3, 'atom-o', 3), d > 2 ? W().word(240, 20, '6 mol H₂O') : null, d > 2 ? heap(215, 40, 6, 'water-dot', 3) : null);
+nextG('limiting', 'Find which gas runs out, and how much water you get.', 'Oxygen runs out first: 6 mol of water, with 4 mol of hydrogen left over.', TWO, '6 mol of water. 4 mol of H₂ are left.',
+  [step('2H₂ + O₂ → 2H₂O. You have 10 mol H₂ and 3 mol O₂.', 'How many times can the reaction run on the hydrogen?', '10 ÷ 2 = 5', ['10', 'Each run uses 2 H₂.']), step('Hydrogen: 5 runs.', 'And on the oxygen?', '3 ÷ 1 = 3', ['3 ÷ 2 = 1.5', 'Each run uses only 1 O₂.']), step('H₂: 5 runs. O₂: 3 runs.', 'Which runs out first?', 'Oxygen', ['Hydrogen', 'Hydrogen could run 5 times, oxygen only 3.']), step('3 runs happen.', 'How much water?', '3 × 2 = 6 mol', ['3 mol', 'Each run makes 2 H₂O.'])],
+  { a: 10, b: 3 }, 'N₂ + 3H₂ → 2NH₃. With 1 mol N₂ and 6 mol H₂, which runs out?', ['Nitrogen', 'Hydrogen'], 0, '1 mol of nitrogen needs only 3 mol of hydrogen.',
+  '<circle cx="60" cy="40" r="9"/><circle cx="85" cy="40" r="9"/><circle cx="110" cy="40" r="9"/><circle cx="135" cy="40" r="9"/><circle cx="72" cy="80" r="11"/><path d="M180 60h60m-10-10 10 10-10 10" fill="none"/>');
+
+const move = d => card('Electrons moving from zinc to copper ions', dot(70, 65, 34, 'metal'), W().word(70, 71, d ? 'Zn²⁺' : 'Zn'), dot(230, 65, 34, 'gas'), W().word(230, 71, d > 1 ? 'Cu' : 'Cu²⁺'), [0, 1].map(i => dot(d > 1 ? 196 : d ? 140 + i * 20 : 104, d > 1 ? 45 + i * 40 : 45 + i * 40, 9, 'el')), d === 1 ? W().word(150, 118, '2 electrons on the move') : null);
+nextG('redox', 'Move the electrons from zinc to copper, step by step.', 'Zinc lost 2 electrons (oxidised). Copper ions gained them (reduced).', move, 'Zn + Cu²⁺ → Zn²⁺ + Cu.',
+  [step('Zinc is dropped into blue copper sulfate solution.', 'What does a zinc atom do?', 'Loses 2 electrons', ['Gains 2 electrons', 'Zinc becomes Zn²⁺, which is positive.'], ['Loses 2 protons', 'Protons never leave in a chemical change.']), step('Zn → Zn²⁺ + 2e⁻', 'Where do the electrons go?', 'To the copper ion', ['To the water', 'The copper ion takes them.']), step('Cu²⁺ + 2e⁻ → Cu', 'Which one was oxidised?', 'Zinc', ['Copper', 'Oxidation is losing electrons.'])],
+  { r: 'zinc in copper sulfate' }, 'Magnesium burns to Mg²⁺. Is magnesium oxidised or reduced?', ['Oxidised', 'Reduced'], 0, 'It loses two electrons.',
+  '<circle cx="80" cy="60" r="30" fill="none"/><circle cx="240" cy="60" r="30" fill="none"/><circle cx="140" cy="50" r="7"/><circle cx="165" cy="70" r="7"/><path d="M180 40l20 10-20 10" fill="none"/>');
+
+const LITMUS = { 'soap water': { 'Red litmus': ['turns blue', 'water'], 'Blue litmus': ['stays blue', 'water'], 'Universal indicator': ['turns blue: pH about 10', 'atom-n'] } };
+const tubeOf = st => { const t = ['Red litmus', 'Blue litmus', 'Universal indicator'], last = t[st.used[st.used.length - 1]], cls = last ? (last === 'Universal indicator' || last === 'Red litmus' ? 'atom-n' : 'atom-n') : 'water'; return card(last ? last + ' ' + LITMUS['soap water'][last][0] : 'An unknown liquid', W().svg('path', { d: 'M130 10v80a20 20 0 0 0 40 0V10', class: 'glass' }), W().svg('path', { d: 'M132 45v45a18 18 0 0 0 36 0V45z', class: cls }), W().word(150, 125, last ? last + ': ' + LITMUS['soap water'][last][0] : 'Unknown liquid')); };
+G('acids', 'Name the mystery liquid from the colours it makes.', { name: 'case', hide: true, won: 'Blue universal indicator means pH about 10: soap water.', options: { art: tubeOf, answer: 'Soap water', suspects: ['Lemon juice', 'Vinegar', 'Pure water', 'Soap water', 'Oven cleaner'], tests: Object.entries(LITMUS['soap water']).map(([name, v]) => ({ name, clue: v[0] })) },
+  sync: s => (s.guess === 'Soap water' ? { liq: 'soap water', ind: 'universal indicator' } : {}), reached: s => s.guess === 'Soap water' && s.used.includes(2), solve: { used: [2], guess: 'Soap water' } },
+  'A liquid turns universal indicator red. What is it?', ['An acid', 'An alkali'], 0, 'Red means strongly acidic.',
+  '<path d="M140 15v70a20 20 0 0 0 40 0V15" fill="none"/><path d="M142 55h36v30a18 18 0 0 1-36 0z"/>');
+
+G('kc', 'Mark where the HI line will level off.', { name: 'move', hide: true, won: 'HI levels off at 0.4 mol/dm³: then Kc = 0.4² ÷ (0.2 × 0.2) = 4.', start: { h: 0.4, i: 0.4, p: 0, K: 4 },
+  options: { label: 'HI concentration at the end. Start: 0.4 of hydrogen and 0.4 of iodine. Kc = 4.', cells: Array.from({ length: 9 }, (_, i) => ({ x: i, y: 0, label: '.' + i, name: 'HI ends at 0.' + i })), check: 'The line levels off here', say: i => i === 4 ? 'Yes.' : i < 4 ? 'Higher: Kc above 1 means plenty of product.' : 'Lower: each HI uses up H₂ and I₂.',
+    show: c => { const v = +c.label.slice(1) || 0, y = 110 - v * 0.1 * 110; return card('H₂ + I₂ ⇌ 2HI. ' + c.name, W().svg('path', { d: 'M20 10v100h260', class: 'orbit' }), W().svg('path', { d: 'M20 110C60 ' + y + ' 120 ' + y + ' 280 ' + y, class: 'curve' }), W().word(150, 126, 'Start 0.4 + 0.4. HI ends at 0.' + v)); } },
+  reached: s => s.put === 4, solve: { at: 4, put: 4 } },
+  'Kc is very large. At the end, is there mostly product or reactant?', ['Product', 'Reactant'], 0, 'A large Kc means the balance lies to the right.',
+  '<path d="M40 15v90h250" fill="none"/><path d="M40 105C90 40 160 40 290 40" fill="none"/>');
+
+const TEST = { magnesium: ['yes', 'no', 'Basic'], sodium: ['yes', 'no', 'Basic'], sulfur: ['no', 'yes', 'Acidic'], 'carbon (plenty of air)': ['no', 'yes', 'Acidic'], aluminium: ['yes', 'yes', 'Both'] };
+sortG('oxides', 'Burn each element, test its oxide, then sort it.', Object.fromEntries(Object.entries(TEST).map(([k, v]) => [k, v[2]])), ['Acidic', 'Basic', 'Both'],
+  { options: { peek: h => blank(h ? 'Reacts with acid: ' + TEST[h][0] + '. With alkali: ' + TEST[h][1] + '.' : 'Tap an element to burn it') }, way: { hide: true, sync: held(h => ({ x: h })) } },
+  'Calcium is a metal. What kind of oxide does it make?', ['Basic', 'Acidic'], 0, 'Most metal oxides are basic.', 'Reacts with acid: basic. With alkali: acidic. With both: amphoteric.',
+  '<path d="M60 90q-10-40 30-70q0 30 20 30q10 30-20 45z"/><path d="M190 40h90v20h-90z" fill="none"/><path d="M190 70h90v20h-90z"/>');
+
+// before and after, as particles: the same ones rearranged, or joined into something new
+const CHANGE = { 'ice melting': 0, 'glass breaking': 0, 'salt dissolving': 0, 'iron rusting': 1, 'wood burning': 1, 'milk turning sour': 1 };
+const before = h => { const n = CHANGE[h], parts = [W().svg('path', { d: 'M135 60h30m-8-8 8 8-8 8', class: 'arrow' }), W().word(65, 122, 'before'), W().word(230, 122, 'after')];
+  for (let i = 0; i < 4; i++) { const x = 30 + (i % 2) * 45, y = 25 + Math.floor(i / 2) * 45; parts.push(dot(x, y, 10, 'atom-a'), dot(x + 16, y, 10, 'atom-a'), dot(x + 8, y + 18, 7, 'atom-o')); }
+  for (let i = 0; i < 4; i++) { const x = 195 + (i % 2) * 55 + (n ? 0 : i * 4), y = 25 + Math.floor(i / 2) * 45; if (n) parts.push(dot(x, y, 10, 'atom-a'), dot(x + 14, y, 7, 'atom-o'), dot(x + 6, y + 18, 10, 'atom-a')); else parts.push(dot(x, y + 6, 10, 'atom-a'), dot(x + 16, y + 6, 10, 'atom-a'), dot(x + 8, y - 12, 7, 'atom-o')); }
+  return card(h + (n ? ': the particles have joined in a new way' : ': the same groups, only moved'), h ? parts : W().word(150, 70, 'Tap a change to look closely')); };
+sortG('reactions', 'Look closely at each change: is anything new made?', Object.fromEntries(Object.entries(CHANGE).map(([k, v]) => [k, v ? 'New substance' : 'Same substance'])), ['Same substance', 'New substance'],
+  { options: { peek: before }, way: { hide: true, sync: held(h => ({ s: h })) } },
+  'Water boils into steam. Is a new substance made?', ['Yes', 'No'], 1, 'Steam is still water, with its particles further apart.', 'When particles join in new ways, a new substance is made. Otherwise the change is physical.',
+  '<circle cx="70" cy="50" r="10"/><circle cx="90" cy="50" r="10"/><path d="M140 60h40m-10-10 10 10-10 10" fill="none"/><circle cx="230" cy="70" r="10"/><circle cx="246" cy="55" r="8"/>');
