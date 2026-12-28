@@ -11,7 +11,7 @@ Read this before touching anything a person sees. Then read only the parts of th
 
 | Working on | Read |
 |---|---|
-| Either lab app | `docs/DESIGN.md` (rules and tokens) and `docs/PRODUCT.md` (who it is for). In `gss-lms` both are under `geography-lab/docs/` |
+| Either lab app | `docs/DESIGN.md` (rules and tokens) and `docs/PRODUCT.md` (who it is for). For Geography Lab both are under `geography-lab/docs/` |
 | What was already found and what is still open | `docs/CRITIQUE.md`, same folder |
 | Adding, changing or planning content | `docs/BUILD_PLAN.md`, same folder: the ten gates, past mistakes, and the entry for the lab. Then `node scripts/check_plan.mjs --lab <id>` for the points it must teach. `docs/COVERAGE_PLAN.md` has the overall state |
 | GSS LMS screens | The "GSS LMS" part of `CLAUDE.md` in the `gss-lms` repository. It has no design document yet: write one before redesigning it |
@@ -23,7 +23,7 @@ These documents win over any outside reference. A direct instruction from the ow
 
 | | Genome Lab | Geography Lab |
 |---|---|---|
-| Repository | `gee-highness/gss-labs` (was `genome_lab`), public | `gee-highness/gss-lms`, folder `geography-lab`, private |
+| Repository | `gee-highness/gss-labs` (was `genome_lab`), public | `gee-highness/gss-labs`, folder `geography-lab`, public |
 | Interface | `apps/desktop/ui/` | `geography-lab/ui/` |
 | Add a lab | `lab(id, title, syllabus, build)` in `labs*.js` | `geoLab(id, title, {eswatini, caps}, build)` in `labs-*.js` |
 | Two checkpoint questions, required | `checkpoints.js` | `checkpoints.js` |

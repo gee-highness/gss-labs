@@ -1,5 +1,7 @@
 # Family mode: parent view and learner progress (plan)
 
+> **Status, 27 December 2026:** built. The "Later" part is not planned: it needs accounts, a server and translations. Current plans: `PLANS.md`.
+
 Goal: a parent can see **whether** their child is working, **how much**, and **what marks** they are getting, in a way that helps the child too. Every lab takes part. No accounts, no server, nothing uploaded (see PRIVACY.md).
 
 ## Principles

@@ -1,6 +1,6 @@
 # Genome Lab
 
-Part of **GSS Labs**, the free practice labs from G Solutions Squared (Genome Lab and Geography Lab). Downloads for both: https://gee-highness.github.io/gss-labs/#download
+Part of **GSS Labs**, the free practice labs from G Solutions Squared (Genome Lab, Geography Lab, Math Lab, `physics-lab/` and `chemistry-lab/`). Downloads: https://gee-highness.github.io/gss-labs/#download
 
 An open-source sandbox for genomes. Load real genomes, change a letter, a gene or the environment, and follow the effect from DNA to protein to cell to body to population. Built to be playable by a child and useful to a lab.
 
@@ -11,10 +11,11 @@ An open-source sandbox for genomes. Load real genomes, change a letter, a gene o
 - **Offline first:** a bundled snapshot (333 files) and a disk cache make everything work without a network; online is for updates and extra downloads
 - English, Spanish, French and Portuguese tab labels; command-line tool and WebAssembly build
 
-## Planned platforms
-Windows, macOS, Linux, Android, iOS and web (one shared Rust core, Tauri shell).
+## Platforms
+Web, Windows, macOS and Linux (one shared Rust core, Tauri shell). Android and iOS are planned; neither has been run on a phone.
 
 ## Docs
+- [Which plan is current](docs/PLANS.md)
 - [Genome Lab plan](docs/GENOME_LAB_PLAN.md): features, engine, UI/UX, platforms, safety
 - [Cancer Lab plan](docs/CANCER_PLAN.md)
 - [Human build plan](docs/HUMAN_PLAN.md)

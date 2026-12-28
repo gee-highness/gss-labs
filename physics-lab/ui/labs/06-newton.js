@@ -1,0 +1,20 @@
+PL.lab({ id: 'newton', area: 'mech', title: 'Newton’s three laws',
+  about: 'Pull two joined trolleys. Change the pull and the masses.',
+  leaves: 'friction and the mass and stretch of the string',
+  in: [['F', 'Pull on the front trolley in N', 12, 0, 1000, 0.5], ['m1', 'Mass of the front trolley in kg', 4, 0.5, 100, 0.5], ['m2', 'Mass of the back trolley in kg', 2, 0.5, 100, 0.5]],
+  run: v => { const { f } = PL.u, a = v.F / (v.m1 + v.m2), T = v.m2 * a;
+    return { say: ['Both trolleys: a = F ÷ (m1 + m2) = ' + f(v.F, 1) + ' ÷ ' + f(v.m1 + v.m2, 1) + ' = ' + f(a, 2) + ' m/s².', 'Back trolley: tension T = m2 × a = ' + f(v.m2, 1) + ' × ' + f(a, 2) + ' = ' + f(T, 2) + ' N.', 'Front trolley: ' + f(v.F, 1) + ' − ' + f(T, 2) + ' = ' + f(v.F - T, 2) + ' N, which is m1 × a.', v.F ? 'The string pulls the back trolley forwards with ' + f(T, 2) + ' N. That trolley pulls the string back with ' + f(T, 2) + ' N.' : 'With no pull, resting trolleys stay at rest.'],
+      svg: { box: [0, 0, 20, 6], alt: 'Two trolleys joined by a string, pulled to the right', items: [['rect', 2, 2, 4, 2], ['circle', 2.9, 1.55, 0.45, 'l'], ['circle', 5.1, 1.55, 0.45, 'l'], ['dot', 2.9, 1.55], ['dot', 5.1, 1.55], ['line', 0, 1.1, 20, 1.1, 'x'], ['text', 4, 2.7, 'm2'], ['line', 6, 3, 10, 3, 'l'], ['text', 8, 3.4, 'T'], ['rect', 10, 2, 4, 2], ['circle', 10.9, 1.55, 0.45, 'l'], ['circle', 13.1, 1.55, 0.45, 'l'], ['dot', 10.9, 1.55], ['dot', 13.1, 1.55], ['line', 0, 1.1, 20, 1.1, 'x'], ['text', 12, 2.7, 'm1'], ['line', 14, 3, 18, 3, 'a'], ['text', 16.5, 3.4, 'pull'], ['line', 0, 2, 20, 2, 'x']] } };
+  },
+  steps: ['First law: a body stays at rest or keeps a steady velocity unless a net force acts on it. This tendency is called inertia. Mass measures it.', 'Second law: net force = mass × acceleration, F = ma. The acceleration is in the direction of the net force.', 'Third law: if A pushes B, then B pushes A with an equal force the other way.', 'The two forces of a third-law pair act on different bodies, so they never cancel.', 'For joined bodies, use F = ma for the whole system, then for one body alone.'],
+  cp: [['A book rests on a table. The third-law partner of the table’s push on the book is', ['the book’s push on the table', 'the weight of the book', 'friction on the book', 'the table’s weight']], ['The same net force acts on twice the mass. The acceleration is', ['halved', 'doubled', 'the same', 'zero']]],
+  qs: ['newton.first|11 12|State Newton’s first law.|a body stays at rest or in uniform motion unless a net force acts on it|At rest or steady velocity;Unless a net force acts',
+    'newton.first|11 12|A bus stops suddenly and a passenger moves forwards. Name the property that explains this.|inertia|The body tends to keep its motion',
+    'newton.first|11 12|A lift moves up at a steady velocity. What is the net force on it?|0 N|There is no acceleration',
+    'newton.second|11 12 E I|A net force of 12 N acts on 6 kg. Find the acceleration.|2 m/s²|a = F ÷ m;12 ÷ 6',
+    'newton.second|11 12 E I|A 1 200 kg car speeds up at 2.5 m/s². Find the net force.|3000 N|F = ma;1 200 × 2.5',
+    'newton.second|11 12 E I|Trolleys of 4 kg and 2 kg are joined and pulled with 12 N. There is no friction. Find the tension between them.|4 N|a = 12 ÷ 6 = 2 m/s²;T = 2 × 2',
+    'newton.second|11 12 E I|A net force of 45 N gives a box 3 m/s². Find its mass.|15 kg|m = F ÷ a;45 ÷ 3',
+    'newton.third|11 12|State Newton’s third law.|when A pushes B, B pushes A with an equal force the opposite way|Equal size;Opposite direction, on different bodies',
+    'newton.third|11 12|A rocket pushes gas down. Name the other force of this pair.|the gas pushes the rocket up|Swap the two bodies;Reverse the direction',
+    'newton.third|11 12|Why do the two forces of a third-law pair not cancel?|they act on different bodies|Each body has only one of them'] });

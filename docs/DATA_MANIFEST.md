@@ -5,6 +5,8 @@ Every dataset used or planned, with version, licence and the credit to show. Upd
 ## In use now
 | Dataset | What we use it for | Version / date | Licence | Credit text | Where |
 |---|---|---|---|---|---|
+| Twemoji (pictures) | Little Explorers pictures; a few drawings of our own are in `explorers/own.js` | 15.0.0 (npm `@twemoji/svg`) | CC BY 4.0 | "Pictures: Twemoji, CC BY 4.0" | `apps/desktop/ui/explorers/pics.js`, `scripts/make_explorer_pics.mjs` |
+| CAPS Life Skills Grades R-3 | The points Little Explorers covers | 2011, fetched 2026-12-27 | Department of Basic Education document, quoted | "Department of Basic Education" | `docs/explorers/CAPS_POINTS.txt` |
 | AlphaFold Protein Structure Database (EMBL-EBI and Google DeepMind) | Predicted 3D structures and per-residue confidence (pLDDT), fetched live | model v6 (HBB entry, checked 2026-12-04) | CC BY 4.0 | "AlphaFold Protein Structure Database (EMBL-EBI and Google DeepMind), CC BY 4.0" | `crates/genome-data/src/alphafold.rs` |
 | Ensembl REST (GRCh38) | Coding sequences (CDS) of canonical transcripts for the bundled genes (HBB, INS, TP53, HBA1, KRAS, CFTR, BRCA1, MB, GCG, PTEN, TYR, F8, OPN1LW) | fetched 2026-12-04, see `genes.json` `fetched` | Ensembl data is freely available; see https://www.ensembl.org/info/about/legal/ | "Ensembl (GRCh38)" | `crates/genome-data/data/genes.json`, `scripts/fetch_genes.py` |
 | UniProt | Protein sequences used to verify every bundled CDS translates exactly; accession numbers | fetched 2026-12-04 | CC BY 4.0 | "UniProt" | same |
@@ -50,7 +52,8 @@ One JSON file (`format 1`) of named sections with SHA-256 checks. The app uses a
 |---|---|---|---|---|
 | Human gene library (376 genes, 18 groups) | Gene picker, notes, positions, exons | Ensembl REST GRCh38; UniProt (CC BY 4.0) | "Ensembl", "UniProt" | `crates/genome-data/data/genes.json`, built by `scripts/merge_gene_library.py` |
 | Small complete genomes (7) | Small genomes lab | NCBI RefSeq (public domain): NC_000913.3, NC_001133.9, NC_045512.2, NC_001416.1, NC_012920.1, NC_001802.1, NC_000932.1 | "NCBI RefSeq" | `apps/desktop/ui/small_genomes.json` (2 bits per base) |
-| Orthologue alignments (75 genes, 10 to 36 species each) | Conservation lab | Ensembl Compara via REST (open, attribution), looked up by gene id; haemoglobin beta from reviewed UniProt records (CC BY 4.0) | "Ensembl Compara", "UniProt" | `apps/desktop/ui/orthologs.json`, built by `scripts/fetch_orthologs.py` then `scripts/make_ortholog_pack.py` |
+| Key words for syllabus points | Labs and lessons | written from general school biology, not checked by a teacher; points from `docs/SYLLABUS_POINTS.txt` | none | `apps/desktop/ui/points.js` |
+| Orthologue alignments (75 genes, 10 to 36 species each) | Conservation lab | Ensembl Compara via REST (open, attribution), looked up by gene id; haemoglobin beta and chicken cytochrome c (P67881, the Ensembl prediction is broken) from reviewed UniProt records (CC BY 4.0) | "Ensembl Compara", "UniProt" | `apps/desktop/ui/orthologs.json`, built by `scripts/fetch_orthologs.py` then `scripts/make_ortholog_pack.py` |
 
 ## Accuracy audit, 2026-12-26
 

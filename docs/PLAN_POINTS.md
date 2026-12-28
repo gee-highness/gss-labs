@@ -17,7 +17,8 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `immunitydeep` Defence against disease (with `immunity`)
 
-- Nothing left: every point is in the app.
+- IG 10 Diseases and immunity: passive immunity
+- EG Transport, plants and humans: active and passive immunity
 
 ## `breathing` Breathing and gas exchange (with `gasexchange`, `respiration`)
 
@@ -101,7 +102,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `classifydeep` Sorting living things (with `classify`, `animals`, `parts`, `habitats`)
 
-- Nothing left: every point is in the app.
+- C10 Biodiversity and classification: eukaryotes
 
 ## `lifehistorydeep` History of life (with `lifehistory`, `timeline`)
 
@@ -113,7 +114,7 @@ IG = Cambridge IGCSE, EG = Eswatini EGCSE, C4 to C12 = CAPS and IEB grade. Point
 
 ## `selectiondeep` Species and evidence for evolution (with `selection`)
 
-- Nothing left: every point is in the app.
+- IG 18 Variation and selection: random fertilisation and mating
 
 ## `dnadeep` DNA: its story and parts (with `dna`)
 

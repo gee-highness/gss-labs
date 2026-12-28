@@ -1,0 +1,1 @@
+export default { cases: [[{}, 'balances'], [{ F2: 100 }, 'must be 450 N'], [{ what: 'tipping bus', tilt: 45 }, 'tips over'], [{ what: 'tipping bus' }, 'stays']], a: [300 * 1.5 / 1, 20 * 0.3, 6 * 40 / 8, { s: 'the point where the whole weight of a body seems to act' }, { s: 'a wide base and a low centre of gravity' }, { s: 'directly below the pin' }], cp: [null, null] };

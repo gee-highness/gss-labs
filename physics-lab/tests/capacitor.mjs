@@ -1,0 +1,1 @@
+export default { cases: [[{}, '88.5 pF'], [{ what: 'a capacitor you know' }, '1.2 mC'], [{ A: 1.2 * 1e3, V: 0 }, '0 C'], [{ A: 100000, d: 0.01, V: 12, gap: 'glass' }, 'pF']], a: [1.2e-3 / 12 * 1e6, 100e-6 * 12 * 1000, { s: 'bigger plate area and smaller gap' }, { s: 'the charge stored per volt' }], cp: [null, null] };

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <!-- its own provider, so it cannot clash with the app's -->
+    <provider
+        android:name="org.gsslabs.labshare.ShareProvider"
+        android:authorities="${applicationId}.labshare"
+        android:exported="false"
+        android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/lab_share_paths" />
+    </provider>
+  </application>
+</manifest>

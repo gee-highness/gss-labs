@@ -6,3 +6,7 @@ apps/desktop/src-tauri/gen/
 genome.wasm
 site/app/
 site/math/app/
+site/physics/app/
+site/chemistry/app/
+/out/
+site/geography/app/

@@ -1,0 +1,28 @@
+# The owner uploads the review page's accepted.json into fixes/inbox/ (GitHub > Add file). This applies it to the words,
+# commits, and starts "Publish lessons", which runs every check and puts the result on the TEST channel.
+name: Apply fixes
+on:
+  push:
+    paths: ["fixes/inbox/**.json"]
+concurrency: { group: apply-fixes, cancel-in-progress: false }
+jobs:
+  apply:
+    permissions: { contents: write, actions: write }
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          subjects=$(node scripts/apply_fixes.mjs)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A fixes content
+          git diff --cached --quiet && exit 0
+          git commit -m "Apply reviewed fixes"
+          git push
+          for s in $subjects; do
+            gh workflow run content-publish.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f subject="$s" -f changes="Fixes suggested by teachers"
+          done
+          if [ -f fixes/second-look.json ]; then echo "Some fixes need a second look: fixes/second-look.json" >> "$GITHUB_STEP_SUMMARY"; fi

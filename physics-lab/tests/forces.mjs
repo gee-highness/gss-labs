@@ -1,0 +1,2 @@
+export default { cases: [[{}, '8 N to the right'], [{ push: 5 }, 'stays at rest'], [{ push: 0, moving: 'sliding to the right' }, 'slows down at 3'], [{ push: 12, moving: 'sliding to the right' }, 'same speed']],
+  a: [{ s: 'gravity' }, { s: 'contact force' }, { s: 'tension' }, { s: 'it lets shoes grip the ground' }, { s: 'air resistance' }, 20 - 12, 3000 + 4500, { s: 'it stays the same' }, 30], cp: [null, null] };

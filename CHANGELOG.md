@@ -1,5 +1,53 @@
 # Changelog
 
+## Website (28 December 2026)
+- New GSS Labs home and download page: all five labs with counts checked against the code, every age group, installers that are really on a release, what is coming next (no dates), a clear "not checked by teachers" notice and how to report a mistake.
+- Geography Lab is now built into this site, not linked to the copy elsewhere.
+
+## Geography Lab (unreleased)
+- An ages 5 to 9 level and an Adults course.
+- CAPS Grades 4 to 8: topics, a Grade 7 lab and the missing points.
+
+## Physics and Chemistry Labs (unreleased)
+- An Adults course in Math, Physics and Chemistry, and a home chemical safety lab.
+- An ages 5 to 9 level in each, read aloud by a grown-up.
+- 24 more structured exam questions.
+
+## Math Lab (unreleased)
+- CAPS Mathematical Literacy, Grades 10 to 12: 10 new labs and its own syllabus choice. Not checked by a teacher.
+- CAPS Technical Mathematics, Grades 10 to 12: 3 new labs, with questions shared from CAPS Mathematics. Not checked by a teacher.
+- Cambridge Additional Mathematics 0606: 4 new labs, with shared questions. Not checked by a teacher.
+- An ages 5 to 9 level, read aloud by a grown-up, with pictures and no scores.
+
+## Little Explorers (unreleased)
+- Little Explorers (ages 5 to 9) is offered on the opening screen.
+- New tab in Genome Lab for ages 5 to 9 (Grades R to 3): 13 picture labs covering the 306 CAPS Life Skills points of the beginning knowledge and well-being topics. A grown-up reads; the child touches pictures. No sound, scores or timers; only "seen" is saved. Not tried with children, not checked by a teacher.
+## Genome Lab (unreleased)
+- An Adults course and a lab on reading health news. No medical advice.
+- Conservation lab: removed a broken crocodile cytochrome c sequence; doubtful matches now say "unconfirmed".
+
+## Chemistry Lab (unreleased)
+- New app in `chemistry-lab/`: 51 labs for CAPS (Grades 4 to 12, with Technical Sciences), EGCSE 6888 chemistry and IGCSE 0620, with lessons, exam questions, practice papers, the Family tab and offline use. A formula, balancing, pH, naming and shape engine with tests. Not checked by a teacher.
+
+## Physics Lab (unreleased)
+- New app in `physics-lab/`: 55 labs for CAPS (Grades 4 to 12, with Technical Sciences), EGCSE 6888 physics and IGCSE 0625 topics 1 to 5, with lessons, exam questions, practice papers, the Family tab and offline use. A movement, circuit and ray engine with tests. Not checked by a teacher.
+
+## Math Lab proofs (unreleased)
+- 12 geometry proofs and riders and 12 identities for Grades 11 and 12: put the steps in order and pick the reasons. Shown in three labs and under Grade 11 and 12 Paper 2.
+
+## Unreleased
+- Every lab now has a picture or chain, a source note and, for study labs, a lesson. 16 new lessons.
+- Labs now teach the syllabus words that were only tested before, under Key words and in their lessons.
+- Topic ratings no longer count words that only appear in questions. Some topics now show Partly.
+- Corrected wording about antibiotic courses and about which cells carry the same DNA.
+- Web app: Variant to Fix works for all three examples, Evolutionary Trees builds offline from built-in genes, and controls that need the desktop app are hidden.
+- Fixed the chicken cytochrome c sequence, which placed chicken further from humans than a fruit fly.
+
+## Physics and Chemistry Labs (unreleased)
+- An Adults course in Math, Physics and Chemistry, and a home chemical safety lab.
+- An ages 5 to 9 level in each, read aloud by a grown-up.
+- 24 more structured exam questions.
+
 ## Math Lab (unreleased)
 
 - New app in `math-lab/`: 58 labs for CAPS and IEB, EGCSE 6880 and IGCSE 0580, with lessons, exam questions, practice papers, the Family tab and offline use. Not checked by a teacher.

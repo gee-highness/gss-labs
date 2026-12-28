@@ -1,0 +1,12 @@
+# Privacy
+
+Geography Lab collects nothing. No accounts, no analytics, no ads, no telemetry.
+- **Stays on your device:** settings, curriculum choice, marks, active minutes per lab, weekly goal and nickname (browser/app local storage). Nothing is uploaded. Delete it in the Family tab (Parent view, Settings).
+- **Family mode:** records active minutes per lab, how often a lab is opened, and checkpoint, lesson and game scores so a learner and a parent can see progress. The learner sees the same report. A parent on another device sees it only if someone exports a report file and sends it. Nothing typed into a lab is recorded.
+- **Inside a school LMS:** when the lab runs as a SCORM package, the LMS receives only the checkpoint score and completion status for that lab.
+- **No internet needed:** all map, climate, population and earthquake data are bundled at build time. The app makes no data requests while you use it, with one optional exception: in the lab "My own place" the button "Ask NASA POWER" sends only the latitude and longitude you typed to NASA's public API, when you press it. Nothing else is ever sent, and the lab works without it.
+- **Teacher files:** assignment, results and xAPI files are saved on your device and move only if you send them. A results file holds a nickname, checkpoint scores and game best scores; an xAPI file holds the same and uses an example-domain identifier.
+- **Not for navigation or safety decisions:** reference data and teaching models only.
+
+## GSS LMS note
+A small footer line and a Family-tab card mention GSS LMS (https://gss-lms.vercel.app/demo). They are plain links: nothing is sent unless you tap one, and the app records nothing about it. The link carries only a source tag (`src=geolab`) and a role. Inside an LMS (`?scorm=1`) the note is hidden.

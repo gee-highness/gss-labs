@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b3b45">
+<title>Physics Lab: school physics you can change and see</title>
+<meta name="description" content="A free physics lab app for Grades 4 to 12, EGCSE and IGCSE. It works offline. No accounts.">
+<link rel="icon" href="app/icon.svg">
+<link rel="stylesheet" href="app/kit.css">
+<link rel="stylesheet" href="../land.css">
+<style>
+:root{--bg:#f3f8f9;--surface:#fff;--ink:#0f2327;--muted:#46636a;--line:#cddfe2;--edge:#5f8289;--accent:#0b6672;--on:#fff;--soft:#dcf0f2;--focus:#b35c00;--bar:#0b3b45;--bar-ink:#e9f7f9;--logo:url(app/icon.svg)}
+@media (prefers-color-scheme:dark){:root{--bg:#091517;--surface:#112124;--ink:#e4f1f2;--muted:#9dbcc1;--line:#21393d;--edge:#628a91;--accent:#6fd3e0;--on:#04181b;--soft:#163438;--focus:#ffc04d;--bar:#082c33}}
+.bench input{width:6em;font:inherit;min-height:44px;padding:4px 8px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="in" aria-label="Main"><a class="name" href="../"><img src="app/icon.svg" alt="">GSS Labs</a><a href="../#genome">Genome Lab</a><a href="../#geography">Geography Lab</a><a href="app/index.html">Open Physics Lab</a></nav></header>
+<main id="main">
+<section class="open"><div class="in"><div>
+<h1>Change a number. See what happens.</h1>
+<p>Physics Lab is a free app for school physics. It has 55 labs. It covers Grades 4 to 12, EGCSE and IGCSE. It works with no internet.</p>
+<div class="go"><a class="btn main" href="app/index.html">Open Physics Lab</a></div></div>
+<div class="bench"><h2>Try Ohm’s law</h2>
+<p>Type a voltage and a resistance. See the current.</p>
+<p><label>Volts <input id="a" type="number" min="0" max="1000" value="12"></label> <label>Ohms <input id="b" type="number" min="0" max="1000" value="4"></label></p>
+<p id="said" role="status"></p></div>
+</div></section>
+<section class="plain"><div class="in"><h2>What is in it</h2>
+<dl class="topics"><dt>Movement and forces</dt><dd>Measuring, speed, forces, momentum, machines, pressure</dd><dt>Energy and heat</dt><dd>Energy, work, power stations, temperature, gases</dd><dt>Waves, sound and light</dt><dd>Waves, sound, mirrors, lenses, light and atoms</dd><dt>Electricity, magnets and the atom</dt><dd>Circuits, home electricity, magnets, motors, radiation</dd></dl>
+<p>Each lab ends with two questions. The Learn tab has lessons, exam-style questions and practice papers. The Family tab shows time and marks. All questions are original. They are not from past papers.</p></div></section>
+<section class="plain" id="download"><div class="in"><h2>Download</h2>
+<p>Open the web app once. Then choose “Install” or “Add to home screen” in your browser menu.</p>
+<p id="files">No installers have been released yet. Use the web app.</p>
+<p class="hint">The installers are not signed with a certificate, so Windows and macOS warn about an unknown publisher.</p></div></section>
+<section class="plain"><div class="in"><h2>Before you rely on it</h2>
+<p>No teacher has checked it yet. Check your textbook too. Every screen is a teaching model and leaves things out. Never try mains electricity, radiation or lasers at home.</p></div></section>
+</main>
+<footer class="end"><div class="in">GSS Labs is made by G Solutions Squared, who also make GSS LMS for schools. <a href="https://gss-lms.vercel.app/demo?src=gsslabs&amp;role=teacher">Try the GSS LMS demo</a></div><p><a href="mailto:g.solutions.squared@gmail.com?subject=Website%20mistake">Report a mistake on this page</a></p>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+function show() { const a = +$('a').value, b = +$('b').value; $('said').textContent = a >= 0 && b > 0 && a <= 1000 && b <= 1000 ? 'The current is ' + +(a / b).toFixed(3) + ' A.' : 'Type volts from 0 to 1000 and ohms above 0 up to 1000.'; }
+$('a').oninput = $('b').oninput = show; show();
+const KIND = { msi: 'Windows installer for schools (.msi)', exe: 'Windows installer (.exe)', dmg: 'macOS (.dmg)', appimage: 'Any Linux (.AppImage)', deb: 'Debian and Ubuntu (.deb)', rpm: 'Fedora and openSUSE (.rpm)', apk: 'Android (.apk)', zip: 'Offline copy: unzip and open index.html (.zip)' };
+fetch('../downloads/physics/manifest.json').then(r => r.ok ? r.json() : null).then(m => { const fs = m ? m.files.filter(f => KIND[f.name.split('.').pop().toLowerCase()]) : []; if (!fs.length) return; const ul = document.createElement('ul'); for (const f of fs) { const li = document.createElement('li'), a = document.createElement('a'); a.href = '../downloads/physics/' + encodeURIComponent(f.name); a.textContent = KIND[f.name.split('.').pop().toLowerCase()]; li.append(a, ', ' + (f.size / 1048576).toFixed(1) + ' MB'); ul.append(li); } $('files').replaceChildren(ul); }).catch(() => { });
+</script>
+</body></html>

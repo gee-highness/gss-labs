@@ -90,4 +90,19 @@
     G.choose(box, 'fk-m', 'How to keep it', [['none', 'Leave it out, warm'], ['fridge', 'Fridge'], ['fr', 'Freezing'], ['dry', 'Drying'], ['salt', 'Salting'], ['pick', 'Pickling'], ['fer', 'Fermenting']], k => table(['Lasts about', 'Why'], [{ none: ['less than a day', 'Germs grow fast.'], fridge: ['a few days', 'Cold slows germs.'], fr: ['months', 'Freezing stops most germs growing. It does not kill them all.'], dry: ['months', 'Germs need water. Mealies and biltong are dried.'], salt: ['weeks or months', 'Salt draws water out of germs.'], pick: ['months', 'Vinegar is acid. Atchar is one example.'], fer: ['some days', 'Good germs make acid. Emasi is made this way.'] }[k]]));
     box.append(p('Biltong, dried beans and emasi are local ways to keep food.'), note('Times are rough. Throw away food that smells or looks bad.'));
   }]], 'Keeping food'));
+
+  // healthnews: what a risk headline really says
+  M.healthnews = { risk: (base, rel, people) => ({ before: base / 100 * people, after: base / 100 * rel * people }) };
+  lab('healthnews', 'Reading health news: what does the risk mean?', 'Beyond the syllabus: for adults', body => {
+    body.append(p('A headline says a risk went up or down. Ask: from what, to what? All numbers here are made up. This is not medical advice.'),
+      h('div', { class: 'row' }, field('hn-b', 'Risk before, out of 100', 'number', 2, { min: 0, max: 100, step: 0.1 }), field('hn-r', 'Headline: times the risk', 'number', 1.5, { min: 0, max: 100, step: 0.1 })));
+    const o = out(), c = canvas('hn-c', 520, 220, 'Number of people affected in 1000, before and after');
+    const run = () => {
+      const b = num('hn-b'), r = num('hn-r'), x = M.healthnews.risk(b, r, 1000), after = Math.min(1000, x.after);
+      o.replaceChildren(p('Before: ' + f(x.before, 1) + ' in 1000 people. After: ' + f(after, 1) + ' in 1000.'), p('The difference is ' + f(Math.abs(after - x.before), 1) + ' people in 1000.' + (x.after > 1000 ? ' A risk cannot be more than 1000 in 1000.' : '')));
+      KIT.bars(c, ['Before', 'After'], [{ name: 'People in 1000', values: [x.before, after], color: C.teal }], { label: 'People affected in 1000' });
+    };
+    body.append(GLH.button('Compare the risks', run), o, c, note('Also ask: who was studied, how many, and was it people or animals? A link is not proof of a cause. Speak to a health worker about your own health.'));
+    run();
+  });
 })();

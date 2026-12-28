@@ -1,0 +1,1 @@
+export default { cases: [[{}, '49 N'], [{}, '42.4 N'], [{ th: 10 }, 'stays'], [{ uk: 1 }, 'should not be more']], a: [10 * 9.8 * 0.5, 10 * 9.8 * Math.cos(Math.PI / 6), 0.5 * 10 * 9.8 * Math.cos(Math.PI / 6), 0.4 * 200, { s: 'static' }], cp: [null, null] };

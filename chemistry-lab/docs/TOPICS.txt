@@ -1,0 +1,83 @@
+# syllabus|grade|official topic >labs that teach it. Read from the documents listed in BUILD_PLAN.md, December 2026.
+nst|4|Materials around us >materials states
+nst|4|Solid materials >materials
+nst|5|Metals and non-metals >metalsort
+nst|5|Uses of metals >metalsort
+nst|5|Processing materials; processed materials >materials
+nst|6|Solids, liquids and gases >states
+nst|6|Mixtures >separate
+nst|6|Solutions as special mixtures; dissolving >solutions
+nst|6|Mixtures and water resources; purifying water >water
+ns|7|Properties of materials >materials
+ns|7|Separating mixtures >separate
+ns|7|Acids, bases and neutrals >acids
+ns|7|Introduction to the Periodic Table >periodic
+ns|8|Atoms: elements, compounds, mixtures >atom classify
+ns|8|Particle model of matter >states
+ns|8|Chemical reactions: reactants and products >reactions
+ns|9|Compounds and names >formulas
+ns|9|Chemical reactions: equations >balance
+ns|9|Reactions of metals with oxygen; rust >corrosion
+ns|9|Reactions of non-metals with oxygen >oxides
+ns|9|Acids, bases and pH >ph
+ns|9|Reactions of acids with bases, oxides, carbonates, metals >acids salts
+ns|9|Mining of mineral resources >extraction @geography
+caps|10|Matter and classification >classify materials
+caps|10|States of matter and kinetic theory >states
+caps|10|Atomic structure >atom electrons
+caps|10|Periodic table >periodic
+caps|10|Chemical bonding >ionic covalent metallic
+caps|10|Particles substances are made of >structures
+caps|10|Physical and chemical change >reactions
+caps|10|Representing chemical change >balance
+caps|10|Reactions in aqueous solution >solutions iontests
+caps|10|Stoichiometry: mole concept >mole
+caps|10|Hydrosphere >water
+caps|11|Molecular structure and shape >shapes
+caps|11|Intermolecular forces >imf
+caps|11|Ideal gases >idealgas
+caps|11|Stoichiometry: gases, concentration, limiting reagents >limiting mole
+caps|11|Energy and chemical change >energychange
+caps|11|Acid-base reactions >acids titration
+caps|11|Redox reactions, oxidation numbers >redox
+caps|11|Lithosphere: mining >extraction
+caps|12|Organic chemistry: groups, names, isomers >organicnames
+caps|12|Organic physical properties >organicprops
+caps|12|Organic reactions >organicreact alcohols
+caps|12|Plastics and polymers >polymers
+caps|12|Reaction rate >rate
+caps|12|Chemical equilibrium >equilibrium kc
+caps|12|Acids and bases: titrations, pH, hydrolysis >titration ph
+caps|12|Electrochemical reactions >galvanic electrolysis
+caps|12|Chemical industry: fertilisers >fertiliser
+tech|10|Classification of matter, formulas, equations >classify formulas balance
+tech|10|Metals, metalloids, non-metals; atom; Periodic Table >metalsort atom periodic electrons
+tech|11|Oxidation, reduction, electrolysis >redox electrolysis
+tech|12|Organic molecules, naming, reactions, polymers >organicnames organicprops organicreact polymers
+tech|12|Electrochemical cells >galvanic
+tech|12|Alternate energies: biodiesel, fuel cells, photovoltaic cells >fuels fuelcell
+eg|C1|Particulate nature of matter >states diffusion
+eg|C2|Elements, compounds and mixtures >classify
+eg|C3|Experimental techniques >separate purity
+eg|C4|Physical and chemical change >reactions
+eg|C5|The Periodic Table >periodic groups
+eg|C6|Atomic structure and bonding >atom electrons ionic covalent metallic structures
+eg|C7|Stoichiometry >formulas balance mole limiting
+eg|C8|Chemical reactions: energy, rate, redox >energychange rate redox
+eg|C9|Acids, bases and salts; tests for ions and gases >acids oxides salts iontests ph
+eg|C10|Metals: properties, reactivity, extraction, uses >metalsort reactivity extraction corrosion
+eg|C11|Electricity and chemistry >electrolysis
+eg|C12|Non-metals: air, water, hydrogen, oxygen, carbon dioxide, nitrogen, carbonates >air water oxides fertiliser carbonates
+eg|C13|Organic chemistry >organicnames fuels organicprops organicreact alcohols polymers
+ig|1|States of matter; diffusion >states diffusion
+ig|2|Atoms, elements and compounds >classify atom electrons ionic covalent structures metallic
+ig|3|Stoichiometry >formulas balance mole limiting
+ig|4|Electrochemistry >electrolysis fuelcell
+ig|5|Chemical energetics >energychange
+ig|6|Chemical reactions >reactions rate equilibrium redox
+ig|7|Acids, bases and salts >acids oxides salts ph
+ig|8|The Periodic Table >periodic groups
+ig|9|Metals >metalsort reactivity corrosion extraction
+ig|10|Chemistry of the environment >water fertiliser air
+ig|11|Organic chemistry >organicnames fuels organicprops organicreact alcohols polymers
+ig|12|Experimental techniques and analysis >purity separate titration iontests

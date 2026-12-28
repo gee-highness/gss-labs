@@ -142,9 +142,26 @@ if (GEO) {
     const vis = () => p.$$eval('[role=tab]', b => b.filter(x => getComputedStyle(x).display !== 'none').length); await setSel(p, '#mode', 'discover'); const d = await vis(); await setSel(p, '#mode', 'lab'); assert.ok(await vis() > d, 'Lab mode shows more tabs');
     const disp = p.locator('.prefs select').last(), vals = await disp.locator('option').evaluateAll(o => o.map(x => x.value)); for (const v of vals) { await p.locator('.prefs summary').click(); await disp.selectOption(v); await p.keyboard.press('Escape'); await setSel(p, '#mode', 'explore'); assert.equal(await p.locator('header.bar').isVisible(), true, v); }
   });
-  test('gene lab: change one letter and read the result', async p => { await tab(p, 'lab'); await p.waitForTimeout(500); await p.fill('#pos', '20'); await p.selectOption('#base', 'T'); await p.click('#go'); await p.waitForTimeout(400); assert.match(await p.innerText('#out'), /missense|E7V|E6V|Glu/i); assert.equal(await p.locator('#hotrow').isVisible(), false, 'empty hotspot list is hidden'); });
+  test('gene lab: change one letter and read the result', async p => { await tab(p, 'lab'); await p.waitForTimeout(500); await p.fill('#pos', '20'); await p.selectOption('#base', 'T'); await p.click('#go'); await p.waitForTimeout(400); assert.match(await p.innerText('#out'), /missense|E7V|E6V|Glu/i); assert.equal(await p.locator('#hot option').count(), 6, 'six hotspots'); await p.selectOption('#hot', '3'); await p.click('#hotgo'); await p.waitForTimeout(400); assert.match(await p.innerText('#out'), /175/);  });
   test('other tools: factor, evolution, population, inheritance', async p => { await setSel(p, '#mode', 'lab'); await tab(p, 'lab'); await p.click('#runf'); await p.waitForTimeout(300); assert.ok((await p.innerText('#fout')).length > 20); await tab(p, 'evo'); await p.click('#evo-run'); await p.waitForTimeout(400); assert.equal(await p.locator('#evo-chart').isVisible(), true); await p.click('#p-run'); await p.waitForTimeout(500); assert.ok((await p.innerText('#p-out')).length > 20); await p.click('#x-run'); await p.waitForTimeout(1500); assert.ok((await p.innerText('#x-out')).length > 10); await tab(p, 'inherit'); await p.click('#i-run'); await p.waitForTimeout(300); assert.ok((await p.innerText('#i-out')).length > 10); });
 }
+if (!GEO) test('web: Variant to Fix shows three protein strips for every example, and Evolutionary Trees works', async p => {
+  await p.evaluate(() => openLab('fix'));
+  for (const v of ['hbb', 'kras', 'tp53']) { await p.selectOption('#f-pick', v); await p.locator('#lab-body button.primary').click(); await p.waitForTimeout(400); assert.equal(await p.locator('#lab-body .strand').count(), 3, v); assert.doesNotMatch(await p.innerText('#lab-body'), /desktop app/i, v); }
+  await p.evaluate(() => openLab('tree'));
+  const build = async g => { await p.fill('#t-sym', g); await p.locator('#lab-body button.primary').click(); await p.waitForTimeout(700); return p.innerText('#lab-body'); };
+  const t = await build('cycs'); assert.match(t, /Newick/);
+  const d = await p.$$eval('#lab-body table tr', rows => rows.map(r => [...r.cells].map(c => c.textContent))), col = n => d[0].indexOf(n), human = d.find(r => r[0] === 'Human');
+  assert.ok(+human[col('Chimpanzee')] < +human[col('Chicken')], 'chimpanzee nearer than chicken: ' + JSON.stringify(human)); assert.ok(d.length - 1 <= 12, 'at most 12 species'); assert.ok(+human[col('Chicken')] < +human[col('Fruit fly')], 'chicken nearer than fruit fly');
+  assert.match(await build('zzz'), /Try CYCS, TP53/); assert.match(await build(''), /Try CYCS, TP53/);
+});
+if (!GEO) test('web: no tab or lab leads to "needs the desktop app"', async p => {
+  const bad = /(needs|comes from) the (Genome Lab )?desktop app|This demo needs/i, check = async where => assert.doesNotMatch(await p.innerText('body'), bad, where);
+  const press = async sel => { for (const b of await p.locator(sel).all()) if (await b.isVisible() && await b.isEnabled()) { await b.click(); await p.waitForTimeout(150); } };
+  for (const n of await p.$$eval('[role=tab][data-tab]', b => b.map(x => x.dataset.tab))) { await tab(p, n); await p.waitForTimeout(150); await check('tab ' + n); if (n !== 'labs' && n !== 'learn') { await press(`[data-pane="${n}"] button.primary, #hotgo`); await check('tab ' + n + ' after its buttons'); } }
+  await tab(p, 'labs');
+  for (const id of await p.$$eval('#lab-pick option', o => o.map(x => x.value))) { await p.evaluate(id => openLab(id), id); await p.waitForTimeout(80); await press('#lab-body button.primary'); await check('lab ' + id); }
+});
 test('offline: loads again with no network', async (p, ctx, base) => { await p.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 8000 }).catch(() => p.reload()); await p.waitForTimeout(1800); await ctx.setOffline(true); await p.reload(); await p.waitForTimeout(900); assert.ok(await p.locator('.lablist button').count() >= 36); assert.ok(await p.evaluate(() => document.fonts.load('16px Atkinson').then(f => f.length)) >= 1, 'fonts offline'); await p.locator('.lablist button').nth(3).click(); await p.waitForTimeout(400); assert.ok((await p.innerText('#lab-body')).length > 100); }, { sw: true, net: true });
 test('course: choose syllabus and grade, see topics, progress by topic in Family', async p => {
   await p.click('.course-pick button:has-text("Show my topics")'); assert.match(await p.innerText('.course-pick'), /Choose a syllabus first/);
@@ -187,9 +204,43 @@ test('course: Cambridge IGCSE is its own choice with its own topics', async p =>
   await p.evaluate(() => GSS_COURSE.set({ s: 'igcse', g: 'ig' })); const r = await p.evaluate(() => { const l = GSS_COURSE.topics(GSS_COURSE.get()), e = GSS_COURSE.topics({ s: 'egcse', g: '45' }); return { n: l.length, first: l[0][0], same: l[0][0] === e[0][0] }; });
   assert.equal(r.n, GEO ? 11 : 21); assert.match(r.first, /^1 /); assert.equal(r.same, false);
 });
+if (!GEO) test('explorers: every screen on a small phone: big buttons, every picture, no sideways scroll, only "seen" saved', async p => {
+  await tab(p, 'explore');
+  const bad = await p.evaluate(() => { const out = [], seg = new Intl.Segmenter(), root = document.getElementById('explore-body'), before = Object.keys(localStorage);
+    const check = where => { if (document.documentElement.scrollWidth > innerWidth) out.push(where + ' scrolls sideways'); for (const b of root.querySelectorAll('button')) { const r = b.getBoundingClientRect(); if (r.height < 56 || r.width < 56) out.push(where + ' small button ' + b.textContent); } for (const a of root.querySelectorAll('.xp')) if (!a.querySelector('svg')) out.push(where + ' missing picture'); if (/undefined|NaN|\[object/.test(root.textContent)) out.push(where + ' bad text'); };
+    XEXPLORE.home(); check('home');
+    for (const l of XEXPLORE.labs) for (const [i, set] of l.sets.entries()) for (const [n, sc] of set[3].entries()) {
+      XEXPLORE.open(l.id, i, n); const where = l.id + ' ' + set[0] + ' ' + (n + 1); check(where);
+      const [, words, adult, pic, choices = []] = sc; if (!words || !adult) out.push(where + ' no words');
+      for (const s of [pic || '', ...choices.map(c => c.replace(/^[>+]/, '').split(' ')[0])]) for (const g of seg.segment(s.replace(/ /g, ''))) if (!XPICS[g.segment.replace(/\uFE0F/g, '')]) out.push(where + ' no drawing for ' + g.segment);
+      for (const b of root.querySelectorAll('.xrow button, .xstep')) b.click(); check(where + ' after touch');
+    }
+    const extra = Object.keys(localStorage).filter(k => !before.includes(k) && k !== 'gl-explorers'); if (extra.length) out.push('saved ' + extra);
+    return out; });
+  assert.deepEqual(bad, []);
+}, { width: 320, height: 640 });
+if (!GEO) test('explorers: touching the pictures answers, and Next moves on', async p => {
+  await tab(p, 'explore'); const E = p.locator('#explore-body'); await E.locator('.xbtn', { hasText: 'Me and my senses' }).click(); await E.locator('.xbtn', { hasText: 'My body' }).click();
+  await E.locator('.xrow button', { hasText: 'Ear' }).click(); assert.match(await E.locator('.xreply').innerText(), /Try another/); await E.locator('.xrow button', { hasText: 'Nose' }).click(); assert.match(await E.locator('.xreply').innerText(), /^Yes: Nose/);
+  await E.locator('button', { hasText: 'Next' }).click(); assert.match(await E.innerText(), /What do we walk with/);
+});
+if (!GEO) test('explorers: offered on the opening screen of a small phone', async p => {
+  await p.setViewportSize({ width: 320, height: 640 }); const b = p.locator('#go-explorers');
+  assert.equal(await b.isVisible(), true, 'button shown'); assert.ok((await b.boundingBox()).y < 640, 'without scrolling');
+  await b.click(); assert.equal(await p.locator('#explore-body .xbtn').first().isVisible(), true);
+});
+
+if (!GEO) test('explorers: 13 labs, and every CAPS Life Skills point has a screen', async p => {
+  const want = fs.readFileSync(here + '/docs/explorers/CAPS_POINTS.txt', 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')[0]); assert.equal(want.length, 306);
+  const r = await p.evaluate(() => ({ labs: XEXPLORE.labs.length, got: XEXPLORE.labs.flatMap(l => l.sets.flatMap(([k, , , sc]) => sc.flatMap(s => s[0].split(' ').map(n => k + '.' + n)))) }));
+  assert.equal(r.labs, 13); assert.deepEqual(want.filter(w => !r.got.includes(w)), [], 'points without a screen'); assert.deepEqual(r.got.filter(g => !want.includes(g)), [], 'screens naming a point that does not exist');
+});
+if (!GEO) test('explorers: the small models give the plan’s answers', async p => {
+  assert.deepEqual(await p.evaluate(() => [XM.waterings(14, 2), XM.total([3, 2, 2]), XM.total([12, 12]), XM.total([6, 8]), XM.steps(4, 0.5), XM.drops(60, 1), XM.total([3, 4]), XM.years(2026, 1976)]), [7, 7, 24, 14, 8, 60, 7, 50]);
+});
 if (axe) for (const scheme of ['light', 'dark']) test('axe (WCAG 2.1 A and AA): every tab and lab, ' + scheme, async p => {
   if (!GEO) await setSel(p, '#mode', 'lab'); await p.evaluate(axe); const bad = {}; const run = async w => { for (const v of await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'], resultTypes: ['violations'] }).then(r => r.violations.map(v => [v.id, v.nodes.length, v.nodes[0].html.slice(0, 160)])))) (bad[v[0]] = bad[v[0]] || { ex: v[2], where: [] }).where.push(w); };
-  await run('home'); await p.evaluate(() => { GSS_COURSE.set({ s: 'caps', g: '12' }); KIT.home(); document.querySelector('.course').open = true; }); await run('home with topics'); for (const t of await p.$$eval('[role=tab]', b => b.map(x => x.dataset.tab))) { await tab(p, t); await p.waitForTimeout(200); await run(t); } for (const id of await p.$$eval('#lab-pick option', o => o.map(x => x.value))) { await p.evaluate(id => openLab(id), id); await p.waitForTimeout(120); await run('lab ' + id); } assert.deepEqual(bad, {});
+  await run('home'); await p.evaluate(() => { document.querySelector('[role=tab][data-tab=explore]').click(); XEXPLORE.open('mysenses', 0, 0); }); await run('explorer screen'); await p.evaluate(() => { GSS_COURSE.set({ s: 'caps', g: '12' }); KIT.home(); document.querySelector('.course').open = true; }); await run('home with topics'); for (const t of await p.$$eval('[role=tab]', b => b.map(x => x.dataset.tab))) { await tab(p, t); await p.waitForTimeout(200); await run(t); } for (const id of await p.$$eval('#lab-pick option', o => o.map(x => x.value))) { await p.evaluate(id => openLab(id), id); await p.waitForTimeout(120); await run('lab ' + id); } assert.deepEqual(bad, {});
 }, { scheme, still: true });
 
 srv.listen(0, async () => {

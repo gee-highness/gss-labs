@@ -1,0 +1,22 @@
+PL.lab({ id: 'sound', area: 'waves', title: 'Sound',
+  about: 'Change pitch and loudness. Time an echo. Use ultrasound to look inside a body.',
+  safety: 'Loud sound can damage your hearing for good. Keep headphones low.',
+  leaves: 'the way sound fades with distance and bends round corners',
+  in: [['m', 'Medium', ['air (340 m/s)', 'water (1500 m/s)', 'soft tissue (1540 m/s)', 'steel (5000 m/s)', 'vacuum']], ['f', 'Frequency in Hz', 440, 1, 10000000, 1], ['A', 'Loudness (amplitude, 1 to 10)', 4, 1, 10, 1], ['t', 'Echo comes back after, in s', 0.6, 0, 100, 0.0001]],
+  run: v => { const { f, range } = PL.u; if (v.m === 'vacuum') return { say: ['There is nothing to vibrate, so no sound travels in a vacuum.'] }; const s = +v.m.match(/\((\d+)/)[1], xs = range(0, 0.01, 200);
+    return { say: [v.f < 20 ? 'This is below human hearing (infrasound).' : v.f > 20000 ? 'This is ultrasound: above about 20 000 Hz. Humans cannot hear it.' : 'You can hear this. Higher frequency is a higher pitch.', 'Wavelength = v ÷ f = ' + f(s / v.f, 4) + ' m.', 'An echo after ' + f(v.t, 4) + ' s means the surface is d = v × t ÷ 2 = ' + f(s * v.t / 2, 3) + ' m away.', 'A larger amplitude is louder. Sound goes faster in solids than liquids, and faster in liquids than gases.'],
+      line: { series: [{ name: 'Air displacement', xs: xs.map(x => x * 1000), ys: xs.map(t => v.A * Math.sin(2 * Math.PI * Math.min(v.f, 5000) * t)) }], o: { xlabel: 'Time in ms', label: 'Sound shape over 10 ms', ymin: -10, ymax: 10 } } };
+  },
+  steps: ['Sound is made by vibrations. It is a longitudinal wave: compressions and rarefactions.', 'It needs a medium, so there is no sound in space. It travels about 340 m/s in air, faster in liquids and solids.', 'Pitch depends on frequency. Loudness depends on amplitude.', 'People hear about 20 Hz to 20 000 Hz. Above that is ultrasound.', 'An echo is a reflection. Distance = speed × time ÷ 2.', 'Ultrasound pictures use echoes from inside the body.'],
+  cp: [['Which gives a higher pitch?', ['a higher frequency', 'a bigger amplitude', 'a longer wave', 'a louder sound']], ['Sound cannot travel through', ['a vacuum', 'water', 'steel', 'air']]],
+  qs: ['sound.basic|4 10 11 E I|What causes a sound?|vibrations|Something moves back and forth',
+    'sound.basic|4 10 11 E I|A string is plucked harder. What changes: the pitch or the loudness?|loudness|The amplitude grows',
+    'sound.basic|4 10 11 E I|A string is made shorter. What happens to the pitch?|it gets higher|It vibrates faster',
+    'sound.basic|4 10 11 E I|Is sound a transverse or longitudinal wave?|longitudinal|Particles move along the travel',
+    'sound.basic|4 10 11 E I|State the range of hearing of a healthy young person.|20 Hz to 20000 Hz|Low end;High end',
+    'sound.echo|10 11|An echo returns after 0.6 s. Sound travels at 340 m/s. Find the distance to the wall.|102 m|d = vt ÷ 2;340 × 0.6 ÷ 2',
+    'sound.echo|10 11|What is an echo?|a reflection of sound|The wave bounces back',
+    'sound.echo|10 11|A boat sends a pulse and hears it after 0.4 s. Water carries sound at 1 500 m/s. Find the depth.|300 m|1 500 × 0.4 ÷ 2',
+    'sound.ultrasound|10 I|Define ultrasound.|sound with frequency above 20 kHz|Frequency is high;Above human hearing',
+    'sound.ultrasound|10 I|State one medical use of ultrasound.|scanning an unborn baby|Echoes make a picture',
+    'sound.ultrasound|10 I|Why is ultrasound safer than X-rays for a scan of a baby?|it does not ionise|No damaging radiation'] });

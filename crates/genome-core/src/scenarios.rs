@@ -230,7 +230,7 @@ pub fn course(p: &CourseParams) -> Result<CourseResult, String> {
     } else if r > s {
         ("resistant", "The surviving microbes are mostly resistant: the drug selected for them. Missing doses or stopping early gives resistant microbes room to grow, and they can spread to other people.")
     } else {
-        ("relapse", "Some sensitive microbes survived and are growing back: the course was stopped too early or doses were missed. Finishing the whole course kills them all.")
+        ("relapse", "Some sensitive microbes survived and are growing back: the course was stopped too early or doses were missed. Finishing the course lowers the chance that some bacteria survive.")
     };
     Ok(CourseResult {
         sensitive: vs,

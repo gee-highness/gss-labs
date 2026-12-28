@@ -1,0 +1,2 @@
+export default { cases: [[{}, 'end point is at 20 cm³'], [{ cb: 0.125, vb: 20 }, 'pH now = 7'], [{ ca: 0.125, va: 20, cb: 0.1 }, '= 0.125 mol/dm³'], [{ vb: 25 }, 'pink'], [{ acid: 'ethanoic acid', ind: 'methyl orange' }, 'too early']],
+  a: [{ s: 'pipette' }, { s: 'end point' }, { s: 'to see the colour change clearly' }, { s: 'methyl orange' }, 0.125 * 20 / 25, 0.1 * 25 / 20, 2 * 0.1 * 10 / 0.1], cp: [null, null] };

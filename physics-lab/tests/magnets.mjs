@@ -1,0 +1,2 @@
+export default { cases: [[{}, 'points left'], [{ dec: -20, bearing: 360 }, '340°'], [{ two: 'like poles face', x: 5.5, y: 0 }, 'neutral point'], [{ x: 3, y: 0 }, 'on top of a pole']],
+  a: [{ s: 'iron, nickel and cobalt' }, { s: 'steel' }, { s: 'they attract' }, { s: 'only a magnet repels another magnet' }, { s: 'a region where a magnet or magnetic material feels a force' }, { s: 'compass' }, { s: 'at the poles' }, 20, { s: 'aurora' }, { s: 'a south pole' }], cp: [null, null] };

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#14492a">
+<title>Geography Lab</title>
+<meta name="description" content="73 free geography labs for Eswatini EGCSE and South Africa CAPS and IEB, using real climate, earthquake and population data.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="land.css">
+<style>
+:root{--bg:#f4f7f2;--surface:#fff;--ink:#14231a;--muted:#47584d;--line:#cbd6cc;--edge:#77897b;--accent:#1b6b34;--on:#fff;--soft:#e0ecdf;--focus:#b35c00;--bar:#14492a;--bar-ink:#f2f8f0;--logo:url(img/icon.png)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1812;--surface:#16241b;--ink:#e6f0e7;--muted:#a7bbac;--line:#2b3d31;--edge:#688271;--accent:#7fd399;--on:#08170d;--soft:#1f3527;--focus:#ffc04d;--bar:#0f3520}}
+.bench canvas{margin:12px 0}.bench select{width:100%}.bench .said{min-height:4.7em}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="in" aria-label="Main"><a class="name" href="#main"><img src="img/icon.png" alt="">Geography Lab</a><a href="#inside">Labs</a><a href="#teachers">Teachers</a><a href="#download">Download</a></nav></header>
+<main id="main">
+<section class="open"><div class="in"><div>
+<h1>Pick a place. Read its climate.</h1>
+<p>Geography Lab is 73 free labs for Eswatini EGCSE and South Africa CAPS and IEB. Learners work with real data on maps, weather, landforms and people.</p>
+<div class="go"><a class="btn main" href="index.html">Open Geography Lab</a><a class="btn" href="#download">Download</a></div></div>
+<div class="bench"><label for="place">Rain through the year in</label><select id="place"></select><canvas id="cg" width="520" height="250" role="img" aria-label="Monthly rain"></canvas><p class="said" id="said" role="status"></p><p class="hint">NASA POWER, 25-year monthly averages for a grid cell of about 50 km.</p></div>
+</div></section>
+<section class="lab" id="inside"><div class="in"><h2>What learners do</h2>
+<p>Each lab has something to change, a result to explain and two questions at the end. The Learn tab adds 55 short lessons, over 370 exam-style questions and practice papers.</p>
+<dl class="topics"><dt>Map skills</dt><dd>Grid references, bearings, scale, contours, cross-sections, choosing a site with GIS, reading aerial images</dd><dt>Climate and weather</dt><dd>Climate graphs for 62 places, greenhouse effect, wind, rain shadow, cyclones, warming, biomes</dd><dt>Land and water</dt><dd>3,873 real earthquakes, folds and faults, floods, slopes, coasts, soil erosion</dd><dt>People and places</dt><dd>Population, development, migration, settlement, energy, food, hazards</dd><dt>Close to home</dt><dd>Eswatini’s four regions, southern Africa, your own place, a fieldwork planner</dd></dl></div></section>
+<section class="plain" id="teachers"><div class="in"><h2>For teachers and parents</h2>
+<dl class="topics"><dt>Set work</dt><dd>Choose labs, save an assignment file and share it by WhatsApp, email or USB. Collect results files into one gradebook.</dd><dt>Use your LMS</dt><dd>Add the labs as a SCORM package, with outcome ids for each curriculum.</dd><dt>Print</dt><dd>Make a paper worksheet from any lab.</dd><dt>Parents</dt><dd>The Family tab shows time worked, labs used and practice marks. You can set a PIN.</dd></dl></div></section>
+<section class="plain" id="download"><div class="in"><h2>Download</h2>
+<p>The web app is the smallest download. Open it once, then choose “Install” or “Add to home screen” in your browser menu. After that it opens without internet.</p>
+<table class="get"><thead><tr><th scope="col">Device</th><th scope="col">Geography Lab</th></tr></thead><tbody>
+<tr data-os="web"><th scope="row">Any phone or computer</th><td data-lab="Geography Lab"><a href="index.html">Open the web app</a></td></tr>
+<tr data-os="android"><th scope="row">Android</th><td data-id="geo" data-lab="Geography Lab">No installer yet. Use the web app.</td></tr>
+<tr data-os="win"><th scope="row">Windows</th><td data-id="geo" data-lab="Geography Lab">No installer yet. Use the web app.</td></tr>
+<tr data-os="mac"><th scope="row">macOS</th><td data-id="geo" data-lab="Geography Lab">No installer yet. Use the web app.</td></tr>
+<tr data-os="linux"><th scope="row">Linux</th><td data-id="geo" data-lab="Geography Lab">No installer yet. Use the web app.</td></tr>
+</tbody></table>
+<p class="hint">The installers are not signed with a certificate yet, so Windows and macOS warn about an unknown publisher.</p></div></section>
+<section class="plain"><div class="in"><h2>Good to know</h2>
+<p>Nothing leaves the device unless someone saves a file or presses the optional NASA button in My own place. The labs are teaching models, not for navigation or safety decisions. Syllabus links are at topic level, so check them against your own syllabus.</p>
+<p>Geography Lab is part of <a href="https://gee-highness.github.io/gss-labs/">GSS Labs</a>, with <a href="https://gee-highness.github.io/gss-labs/#genome">Genome Lab</a> for biology.</p></div></section>
+</main>
+<footer class="end"><div class="in">Made by G Solutions Squared, who also make GSS LMS for schools. <a href="https://gss-lms.vercel.app/demo?src=geolab&amp;role=teacher">Try the GSS LMS demo</a></div><p><a href="mailto:g.solutions.squared@gmail.com?subject=Website%20mistake">Report a mistake on this page</a></p>
+</footer>
+<script src="kit.js"></script>
+<script>
+const MON = [...'JFMAMJJASOND'], FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], sel = document.getElementById('place'), cg = document.getElementById('cg');
+fetch('climate.json').then(r => r.json()).then(D => { D.places.forEach((p, i) => sel.append(new Option(p.name + ', ' + p.country, i)));
+  const draw = () => { const p = D.places[+sel.value || 0], tot = p.rain.reduce((a, b) => a + b, 0), hi = p.temp.indexOf(Math.max(...p.temp)), lo = p.temp.indexOf(Math.min(...p.temp)), wet = p.rain.indexOf(Math.max(...p.rain));
+    KIT.bars(cg, MON, [{ name: 'rain (mm)', color: '#0053d6', values: p.rain }], { ymax: Math.ceil(Math.max(...p.rain, 60) / 50) * 50, label: 'Monthly rain in ' + p.name });
+    document.getElementById('said').textContent = p.name + ' gets about ' + Math.round(tot).toLocaleString('en') + ' mm of rain a year, most of it in ' + FULL[wet] + '. The warmest month is ' + FULL[hi] + ' (' + p.temp[hi].toFixed(0) + ' °C) and the coolest is ' + FULL[lo] + ' (' + p.temp[lo].toFixed(0) + ' °C).'; };
+  sel.onchange = draw; draw(); document.fonts.ready.then(draw); addEventListener('resize', draw); });
+
+/* release files: Pages writes a manifest next to the files when a version is published */
+const OS = { win: /\.(msi|exe)$/i, mac: /\.dmg$/i, linux: /\.(appimage|deb|rpm)$/i, android: /\.apk$/i }, KIND = { msi: 'Installer for schools (.msi)', exe: 'Installer (.exe)', dmg: 'Disk image (.dmg)', appimage: 'Any Linux (.AppImage)', deb: 'Debian, Ubuntu (.deb)', rpm: 'Fedora, openSUSE (.rpm)', apk: 'App file (.apk)' };
+const ua = navigator.userAgent, os = /Android/i.test(ua) ? 'android' : /iPhone|iPad/i.test(ua) ? 'web' : /Windows/i.test(ua) ? 'win' : /Mac/i.test(ua) ? 'mac' : /Linux/i.test(ua) ? 'linux' : 'web';
+const you = document.querySelector(`.get tr[data-os=${os}]`); if (you) { you.classList.add('you'); you.querySelector('th').append(' (your device)'); }
+async function files(lab, base) { try { const r = await fetch(base + 'manifest.json'); if (!r.ok) return; const m = await r.json();
+  for (const [k, re] of Object.entries(OS)) { const td = document.querySelector(`.get tr[data-os=${k}] td[data-id=${lab}]`), fs = m.files.filter(f => re.test(f.name)).sort((a, b) => a.size - b.size); if (!td || !fs.length) continue;
+    td.replaceChildren(...fs.flatMap(f => { const a = document.createElement('a'), mb = f.size / 1048576; a.href = base + encodeURIComponent(f.name); a.textContent = KIND[f.name.split('.').pop().toLowerCase()] || f.name; return [a, ', ' + (mb < 10 ? mb.toFixed(1) : Math.round(mb)) + ' MB' + (mb > 200 ? '. Large: the web app uses far less data' : ''), document.createElement('br')]; })); } } catch (e) { } }
+/* installers live on the public gss-labs site */
+files('geo', 'https://gee-highness.github.io/gss-labs/downloads/geo/');
+</script>
+</body></html>

@@ -1,0 +1,1 @@
+export default { cases: [[{}, '= 2 nC'], [{ rod: 'nothing' }, 'stays neutral'], [{ tank: 'no earth wire' }, 'spark']], a: [{ s: 'electrons' }, { s: 'they repel' }, { s: 'to stop charge building up and making a spark' }, { s: 'coulomb' }, (6 - 2) / 2, 1, { s: 'charge comes only in whole multiples of the electron charge' }], cp: [null, null] };

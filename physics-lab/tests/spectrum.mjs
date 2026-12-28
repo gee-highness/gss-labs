@@ -1,0 +1,2 @@
+export default { cases: [[{}, '3 m'], [{ m: 5, p: 14 }, '3.315 × 10⁻¹⁹'], [{ band: 'X-rays' }, 'ionising'], [{ colour: 'black' }, 'warms']],
+  a: [{ s: 'radio, visible, gamma' }, { s: 'radio waves' }, { s: 'X-rays' }, { s: 'sunburn and skin cancer' }, { s: 'infrared' }, 3e8, 3e8 / 100e6, 6.63e-34 * 5e14, { s: 'a packet of light energy' }, { s: 'red' }, { s: 'it absorbs most of the light' }, { s: 'the Sun' }], cp: [null, null] };

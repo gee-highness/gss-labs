@@ -1,0 +1,51 @@
+// A step-through diagram for labs about a process or a sequence. Each step: [short label, one or two short sentences].
+(function () {
+  const { h, svg, button } = window.GEO;
+  const F = {
+    fieldwork: ['An enquiry, step by step', ['Question', 'Choose one clear question about a real place.'], ['Hypothesis', 'Say what you expect to find.'], ['Collect', 'Measure, count or ask. Sample fairly.'], ['Present', 'Draw tables, graphs and maps.'], ['Conclude', 'Answer the question with your figures.'], ['Evaluate', 'Say what was weak and what to change.']],
+    riverland: ['How river capture happens', ['Two rivers', 'Two streams flow in separate basins.'], ['Headward erosion', 'The lower, stronger stream cuts back towards the other.'], ['Capture', 'It breaks through and takes the water.'], ['Elbow', 'The captured river now turns sharply.'], ['Wind gap', 'A dry valley and a small misfit stream are left.']],
+    weatherstation: ['How a cloud forms', ['Heating', 'The sun warms the ground.'], ['Rising', 'Warm, damp air goes up.'], ['Cooling', 'It gets cooler as it rises.'], ['Dew point', 'The air is now full of vapour.'], ['Cloud', 'Tiny drops form. We see a cloud.']],
+    farming: ['A farm year', ['Prepare', 'Clear and plough the land.'], ['Plant', 'Sow seed when the rains start.'], ['Care', 'Weed, feed and water the crop.'], ['Harvest', 'Gather the crop.'], ['Store or sell', 'Keep food dry, or take it to market.']],
+    industry: ['Inside an industrial system', ['Inputs', 'Raw materials, power, workers and money come in.'], ['Processes', 'Machines and people change the materials.'], ['Outputs', 'Products and waste leave.'], ['Feedback', 'Profit and knowledge go back into the firm.']],
+    tourism: ['A resort over time', ['Exploration', 'A few visitors come.'], ['Involvement', 'Local people offer beds and food.'], ['Development', 'Big firms build quickly.'], ['Consolidation', 'Tourism is now a main business.'], ['Stagnation', 'Numbers stop growing.'], ['Renew or fall', 'New ideas bring people back, or they leave.']],
+    water: ['From river to tap and back', ['Store', 'A dam holds river water.'], ['Purify', 'Dirt is settled and filtered. Germs are killed.'], ['Supply', 'Pipes carry it to homes and farms.'], ['Use', 'People drink, wash and grow food.'], ['Clean', 'Sewage works treat the dirty water.'], ['Return', 'Clean water goes back to the river.']],
+    climateregions: ['How rainforest food is recycled', ['Leaf fall', 'Leaves drop all year.'], ['Rotting', 'Heat and damp break them down fast.'], ['Uptake', 'Shallow roots take up the food.'], ['Growth', 'The food is stored in the trees.'], ['If cleared', 'Rain washes the thin soil and the food is lost.']],
+    pandemics: ['How an outbreak grows and stops', ['First cases', 'A few people are infected.'], ['Spread', 'Each passes it to others.'], ['Peak', 'Many are ill at the same time.'], ['Control', 'Testing, treatment and protection slow it.'], ['Fall', 'Each case now infects fewer than one other.']],
+    popdeep: ['The demographic transition', ['Stage 1', 'Many births and many deaths. Growth is slow.'], ['Stage 2', 'Deaths fall. The population grows fast.'], ['Stage 3', 'Births fall too. Growth slows.'], ['Stage 4', 'Few births and few deaths.'], ['Stage 5', 'Births fall below deaths.']],
+    thermal: ['From coal to your socket', ['Mine', 'Coal is dug out.'], ['Burn', 'It heats water in a boiler.'], ['Steam', 'Steam spins a turbine.'], ['Generate', 'The turbine turns a generator.'], ['Send', 'Power lines carry electricity to homes.']],
+    cyclonedeep: ['Life of a cyclone', ['Warm sea', 'Damp air rises over water of about 26.5 °C.'], ['Spin', 'The Earth’s turning makes it swirl.'], ['Eye forms', 'A calm centre appears.'], ['Landfall', 'Wind, rain and surge hit the coast.'], ['Decay', 'Cut off from warm sea, it weakens.']],
+    economy: ['How money multiplies', ['New money', 'A firm pays wages.'], ['Spend', 'Workers buy from shops.'], ['Again', 'Shops pay their staff and suppliers.'], ['Leaks', 'Some goes to savings, tax and imports.'], ['Total', 'The full effect is larger than the first payment.']],
+    localclimate: ['A valley through one night', ['Sunset', 'The slopes start to lose heat.'], ['Cooling', 'Air on the slopes grows cold and heavy.'], ['Drain', 'It flows down to the valley floor.'], ['Inversion', 'Cold air now lies below warmer air.'], ['Frost or fog', 'The floor may frost over or fill with fog.']],
+    mining: ['The life of a mine', ['Explore', 'People search for the mineral.'], ['Plan', 'They check cost and harm.'], ['Dig', 'Ore is taken out.'], ['Process', 'The mineral is separated.'], ['Close', 'The land should be made safe again.']],
+    atmosphere: ['How the air is warmed', ['Sunlight', 'Short rays pass through the air.'], ['Ground', 'The ground takes them in and warms.'], ['Give off', 'The ground sends out long rays.'], ['Trap', 'Greenhouse gases take in some of this heat.'], ['Mix', 'Warm air rises and carries heat up.']],
+    circulation: ['Round the Hadley cell', ['Heat', 'Strong sun warms the equator.'], ['Rise', 'Air rises. Clouds and rain form.'], ['Spread', 'High up, air moves towards the poles.'], ['Sink', 'Near 30° it sinks and stays dry.'], ['Return', 'Trade winds blow back to the equator.']],
+    drought: ['How a drought deepens', ['Little rain', 'Rain is far below normal.'], ['Dry soil', 'Soil water runs low.'], ['Crops fail', 'Plants wilt and grazing is gone.'], ['Water short', 'Rivers and dams drop.'], ['Hardship', 'Food costs more and people may move.']],
+    slopes: ['From rock to sediment', ['Weathering', 'Rock breaks where it is.'], ['Movement', 'Gravity moves it down the slope.'], ['Erosion', 'Water or wind carries it away.'], ['Deposit', 'It is dropped lower down.']],
+    climatechange: ['From gases to effects', ['Release', 'Fuels, farming and clearing add gases.'], ['Trap', 'More heat is held near the ground.'], ['Warm', 'Air and oceans warm.'], ['Change', 'Ice melts, seas rise and rain shifts.'], ['Respond', 'Cut gases and prepare for change.']],
+    coastmanage: ['How a spit grows', ['Drift', 'Waves move sand along the shore.'], ['Bend', 'The coast turns inland.'], ['Drop', 'Sand settles in the open water.'], ['Grow', 'A finger of sand builds out.'], ['Hook', 'Winds may curve its end. Marsh forms behind.']],
+    developmentdeep: ['A cycle of poverty, and a way out', ['Low income', 'Families earn little.'], ['Poor health and school', 'They cannot pay for care or books.'], ['Low skills', 'Good jobs are out of reach.'], ['Break it', 'Schools, clinics and fair work raise incomes.']],
+    pyramids: ['How a pyramid changes shape', ['Wide base', 'Many children are born.'], ['Bulge', 'Those children reach working age.'], ['Narrow base', 'Fewer babies are born.'], ['Top heavy', 'There are many older people.']],
+    trade: ['Where the price of chocolate goes', ['Grow', 'A farmer sells raw cocoa for a low price.'], ['Ship', 'Traders move it abroad.'], ['Make', 'A factory adds value.'], ['Sell', 'A shop sells the bar.'], ['Share', 'The farmer gets only a small part.']],
+    sagr5: ['A river’s way to the sea', ['Mountains', 'Rain falls on the Drakensberg.'], ['Streams', 'Small streams join together.'], ['River', 'The Orange River grows.'], ['Falls', 'It drops at Augrabies.'], ['Sea', 'It reaches the Atlantic Ocean.']],
+    worldgr6: ['From gold ore to a ring', ['Mine', 'Ore is dug from deep down.'], ['Crush', 'The rock is broken small.'], ['Refine', 'Pure gold is taken out.'], ['Shape', 'A jeweller makes a ring.'], ['Sell', 'A shop sells it.']],
+    resourcesgr7: ['A marine reserve at work', ['Protect', 'No fishing inside the reserve.'], ['Grow', 'Fish get bigger.'], ['Breed', 'They lay many eggs.'], ['Spill over', 'Fish swim out to where people may catch them.']],
+    transportgr8: ['A box of goods travels', ['Factory', 'Goods are packed in a container.'], ['Road', 'A truck takes it to the rail yard.'], ['Rail', 'A train takes it to Durban.'], ['Sea', 'A ship carries it overseas.'], ['Shop', 'A truck delivers the goods.']],
+    sustain: ['Planning a fair project', ['Need', 'Ask local people what is needed.'], ['Options', 'Compare more than one plan.'], ['Test', 'Check money, people and nature.'], ['Act', 'Build with local help.'], ['Watch', 'Measure the results and change what fails.']]
+  };
+  const INK = 'var(--ink)', W = 320, BH = 40, GAP = 18;
+  function diagram(steps, at) {
+    const hgt = steps.length * (BH + GAP) - GAP + 4, kids = [];
+    steps.forEach(([t], i) => { const y = 2 + i * (BH + GAP), on = i === at;
+      kids.push(svg('rect', { x: 20, y, width: W - 40, height: BH, rx: 8, style: 'fill:' + (on ? 'var(--accent)' : 'var(--surface)') + ';stroke:var(--edge);stroke-width:' + (on ? 3 : 1.5) }), svg('text', { x: W / 2, y: y + 25, 'text-anchor': 'middle', style: 'font:' + (on ? '700' : '500') + ' 14px Atkinson,sans-serif;fill:' + (on ? 'var(--on)' : INK) }, (i + 1) + '. ' + t));
+      if (i < steps.length - 1) kids.push(svg('path', { d: `M${W / 2} ${y + BH}v${GAP - 2}m-5 -6l5 6l5 -6`, style: 'fill:none;stroke:var(--edge);stroke-width:2' })); });
+    return svg('svg', { viewBox: `0 0 ${W} ${hgt}`, role: 'img', 'aria-label': 'Steps in order: ' + steps.map(s => s[0]).join(', ') + '. Step ' + (at + 1) + ' is marked.', style: 'display:block;width:100%;max-width:320px;margin:8px 0;background:transparent;border:0;padding:0' }, ...kids);
+  }
+  function flow(body, [title, ...steps]) {
+    let at = 0; const fig = h('div'), say = h('p', { role: 'status' });
+    const back = button('Back', () => go(at - 1)), next = button('Next step', () => go((at + 1) % steps.length));
+    const go = i => { at = Math.max(0, i); back.disabled = !at; next.textContent = at === steps.length - 1 ? 'Start again' : 'Next step'; fig.replaceChildren(diagram(steps, at)); say.textContent = steps[at][1]; };
+    body.append(h('section', { class: 'flow' }, h('h4', { text: title }), h('div', { class: 'row' }, back, next), say, fig)); go(0);
+  }
+  window.GEO_FLOWS = F;
+  for (const lab of window.GEO_LABS) if (F[lab.id]) { const old = lab.build; lab.build = body => { old(body); const key = [...body.children].find(e => e.tagName === 'H4' && /^(Key ideas|What to know)$/.test(e.textContent)); flow(body, F[lab.id]); if (key) key.before(body.lastElementChild); }; }
+})();

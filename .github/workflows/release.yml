@@ -8,6 +8,8 @@ on:
     branches: ["ccr-*"]
     paths: [".github/workflows/release.yml", "apps/desktop/src-tauri/**"]
   workflow_dispatch:
+env:
+  LAB_UPDATE_URL: ${{ vars.LAB_UPDATE_URL }}
 jobs:
   desktop:
     permissions: { contents: write }
@@ -124,4 +126,6 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - run: gh workflow run pages.yml -R "$GITHUB_REPOSITORY" --ref main
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - run: gh workflow run updates-site.yml -R "$GITHUB_REPOSITORY" --ref main -f tag="$GITHUB_REF_NAME" -f lab=apps/desktop
         env: { GH_TOKEN: "${{ github.token }}" }

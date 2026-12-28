@@ -1,0 +1,2 @@
+export default { cases: [[{}, '3 A'], [{}, '180 C'], [{ part: 'diode', V: 0.5 }, 'like a gap'], [{ V: 0 }, 'No current'], [{ part: 'filament lamp' }, 'does not obey']],
+  a: [3 * 60, 18 / 12, { s: 'electrons' }, { s: 'in series' }, 12 / 4, 12 / 6, { s: 'thin wire' }, { s: 'it increases' }, 6 / 2, { s: 'filament lamp' }, { s: 'current is proportional to voltage at constant temperature' }], cp: [null, null] };

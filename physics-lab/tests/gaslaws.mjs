@@ -1,0 +1,1 @@
+export default { cases: [[{}, '200 kPa'], [{ t2: 327, V2: 3 }, '200 kPa'], [{ t1: -273 }, 'absolute zero']], a: [100 * 3 / 1.5, 100 + 273, 100 * (327 + 273) / (27 + 273), { s: 'air molecules hit them unevenly' }, { s: 'they move faster' }, { s: 'gas' }], cp: [null, null] };

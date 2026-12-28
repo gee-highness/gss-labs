@@ -1,0 +1,193 @@
+{
+ "atom": [
+  "high",
+  "adult"
+ ],
+ "electrons": [
+  "high",
+  "adult"
+ ],
+ "periodic": [
+  "primary",
+  "high"
+ ],
+ "classify": [
+  "high"
+ ],
+ "diffusion": [
+  "high"
+ ],
+ "materials": [
+  "primary",
+  "high"
+ ],
+ "states": [
+  "primary",
+  "high"
+ ],
+ "groups": [
+  "high"
+ ],
+ "separate": [
+  "primary",
+  "high"
+ ],
+ "purity": [
+  "high"
+ ],
+ "solutions": [
+  "primary",
+  "high"
+ ],
+ "water": [
+  "primary",
+  "high",
+  "adult"
+ ],
+ "ionic": [
+  "high",
+  "adult"
+ ],
+ "covalent": [
+  "high"
+ ],
+ "metallic": [
+  "high"
+ ],
+ "structures": [
+  "high"
+ ],
+ "shapes": [
+  "high",
+  "adult"
+ ],
+ "imf": [
+  "high",
+  "adult"
+ ],
+ "idealgas": [
+  "high",
+  "adult"
+ ],
+ "formulas": [
+  "high"
+ ],
+ "balance": [
+  "high"
+ ],
+ "mole": [
+  "high",
+  "adult"
+ ],
+ "reactions": [
+  "high"
+ ],
+ "limiting": [
+  "high",
+  "adult"
+ ],
+ "energychange": [
+  "high",
+  "adult"
+ ],
+ "acids": [
+  "primary",
+  "high",
+  "adult"
+ ],
+ "rate": [
+  "high",
+  "adult"
+ ],
+ "equilibrium": [
+  "high",
+  "adult"
+ ],
+ "kc": [
+  "high",
+  "adult"
+ ],
+ "ph": [
+  "high",
+  "adult"
+ ],
+ "titration": [
+  "high",
+  "adult"
+ ],
+ "redox": [
+  "high",
+  "adult"
+ ],
+ "oxides": [
+  "high"
+ ],
+ "salts": [
+  "high"
+ ],
+ "iontests": [
+  "high"
+ ],
+ "carbonates": [
+  "high"
+ ],
+ "electrolysis": [
+  "high",
+  "adult"
+ ],
+ "galvanic": [
+  "high",
+  "adult"
+ ],
+ "fuelcell": [
+  "high"
+ ],
+ "organicnames": [
+  "high",
+  "adult"
+ ],
+ "organicprops": [
+  "high"
+ ],
+ "organicreact": [
+  "high",
+  "adult"
+ ],
+ "alcohols": [
+  "high",
+  "adult"
+ ],
+ "polymers": [
+  "high",
+  "adult"
+ ],
+ "fuels": [
+  "high"
+ ],
+ "air": [
+  "high"
+ ],
+ "fertiliser": [
+  "high"
+ ],
+ "metalsort": [
+  "primary",
+  "high"
+ ],
+ "reactivity": [
+  "high"
+ ],
+ "corrosion": [
+  "high",
+  "adult"
+ ],
+ "extraction": [
+  "high"
+ ],
+ "homesafety": [
+  "adult"
+ ],
+ "explorers/kitchen": [
+  "little"
+ ]
+}

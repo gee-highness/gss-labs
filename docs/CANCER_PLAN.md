@@ -1,5 +1,7 @@
 # Cancer Lab: Build Plan
 
+> **Status, 27 December 2026:** a smaller Cancer Lab is built. The phases below are not started and not planned now. Current plans: `PLANS.md`.
+
 A module of Genome Lab. Users compare the genome of a **cancer** against the genome and biology of the **normal tissue it grew from**, for every major cancer type in every part of the body, and then explore whether, in simulation, a way to stop it can be found.
 
 Honest framing, built into the product: this is a **research and education sandbox**. It generates hypotheses and rankings, never cures, diagnoses or treatment advice. Anything promising is labelled "prediction: needs lab and clinical validation".

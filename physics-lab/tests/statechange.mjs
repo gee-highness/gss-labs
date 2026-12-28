@@ -1,0 +1,1 @@
+export default { cases: [[{}, '167 000 J'], [{ m: 1 }, '2 260 000']], a: [0.5 * 334000, { s: 'evaporation happens at any temperature and only at the surface' }, { s: 'the energy is used to break the bonds between particles' }, { s: 'condensation' }], cp: [null, null] };

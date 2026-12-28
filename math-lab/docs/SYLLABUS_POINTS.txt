@@ -140,3 +140,77 @@ igcse|ig|6 Trigonometry|Pythagoras >pyth;right-angled triangles >trigratio;short
 igcse|ig|7 Transformations and vectors|reflect, rotate, enlarge, translate >transform;negative and fractional scale factors >enlarge;column vectors >vector;magnitude >vector;vector geometry, parallel, collinear >vectorgeo
 igcse|ig|8 Probability|probability scale and notation >probsingle;relative and expected frequency >relfreq;combined events >tree;conditional probability >conditional
 igcse|ig|9 Statistics|classify and tabulate >tally;interpret, compare, restrictions on conclusions >bias;averages, quartiles, range, interquartile range >quartiles;grouped mean and modal class >groupmean;bar charts, pie, pictograms, stem-and-leaf >stemleaf;scatter diagrams and line of best fit >scatter;cumulative frequency >ogive;histograms and frequency density >histogram
+# South Africa CAPS Mathematical Literacy, Grades 10-12 (2011), section 3.
+lit|10|Finance|financial documents, income, expenditure and budgets >litdocs;tariff systems >littariff;cost price and selling price >litcost;interest >litinterest;banking, loans and investments >litloan;taxation: VAT >litvat
+lit|11|Finance|financial documents, income, expenditure and budgets >litdocs;tariff systems >littariff;cost price and selling price >litcost;break-even analysis >litbreak;interest >litinterest;banking, loans and investments >litloan;inflation >litinflation;taxation: VAT >litvat;taxation: income tax and deductions >litinctax;exchange rates >litexchange
+lit|12|Finance|financial documents, income, expenditure and budgets >litdocs;tariff systems >littariff;cost price and selling price >litcost;break-even analysis >litbreak;interest >litinterest;banking, loans and investments >litloan;inflation >litinflation;taxation: VAT >litvat;taxation: income tax and deductions >litinctax;exchange rates >litexchange
+lit|10|Numbers and calculations|calculations and rounding >litcalc;ratio and proportion >litratio;rates >litrate;percentages >litpercent
+lit|11|Numbers and calculations|calculations and rounding >litcalc;ratio and proportion >litratio;rates >litrate;percentages >litpercent
+lit|12|Numbers and calculations|calculations and rounding >litcalc;ratio and proportion >litratio;rates >litrate;percentages >litpercent
+lit|10|Patterns, relationships and representations|fixed and linear relationships >litlinear
+lit|11|Patterns, relationships and representations|fixed and linear relationships >litlinear;inverse proportion >litinverse;compound growth >litcompound;two or more relationships >littwo
+lit|12|Patterns, relationships and representations|fixed and linear relationships >litlinear;inverse proportion >litinverse;compound growth >litcompound;two or more relationships >littwo
+lit|10|Measurement|conversions >litconvert;measuring length, weight, volume and temperature >litmeasuring;perimeter >litperimeter;area >litarea;volume >litvolume;time >littime
+lit|11|Measurement|conversions >litconvert;measuring length, weight, volume and temperature >litmeasuring;perimeter >litperimeter;area >litarea;volume >litvolume;time >littime
+lit|12|Measurement|conversions >litconvert;measuring length, weight, volume and temperature >litmeasuring;perimeter >litperimeter;area >litarea;volume >litvolume;time >littime
+lit|10|Maps, plans and other representations|scale >litscale;maps >litmap;plans >litplan;models and packaging >litmodel
+lit|11|Maps, plans and other representations|scale >litscale;maps >litmap;plans >litplan;models and packaging >litmodel
+lit|12|Maps, plans and other representations|scale >litscale;maps >litmap;plans >litplan;models and packaging >litmodel
+lit|10|Data handling|collecting, classifying and organising data >litcollect;summarising data >litsummary;representing data >litrepresent;interpreting and analysing data >litanalyse
+lit|11|Data handling|collecting, classifying and organising data >litcollect;summarising data >litsummary;representing data >litrepresent;interpreting and analysing data >litanalyse
+lit|12|Data handling|collecting, classifying and organising data >litcollect;summarising data >litsummary;representing data >litrepresent;interpreting and analysing data >litanalyse
+lit|10|Probability|expressions of probability >litexpress;prediction >litpredict;representations for possible outcomes >litoutcomes
+lit|11|Probability|expressions of probability >litexpress;prediction >litpredict;representations for possible outcomes >litoutcomes
+lit|12|Probability|expressions of probability >litexpress;prediction >litpredict;representations for possible outcomes >litoutcomes;evaluating expressions involving probability >litevaluate
+# South Africa CAPS Technical Mathematics, Grades 10-12: topics from sections 2.5 and 3.2.2.
+tm|10|Number systems|the real number system: natural to irrational >realnums;round to 10, 100, 1 000 >round;binary numbers >tmbinary
+tm|10|Exponents and algebraic expressions|laws of exponents with rational exponents >indexfrac;multiply and divide by monomials >expand;factorise trinomials, grouping, sum and difference of cubes >factorcubes;simplify algebraic fractions >algfrac
+tm|10|Equations and inequalities|equations by factorisation: product of factors is 0 >quadratic;linear inequalities >inequality;simultaneous equations >simul;linear and literal equations >subject
+tm|10|Trigonometry|ratios in right triangles >trigratio;special angles and reciprocals >trigspecial;ratios from 0 to 360 degrees >trigquad;problems in two dimensions >trigsolve
+tm|10|Functions and graphs|linear and quadratic functions, shifts and stretches >parabola;hyperbola and exponential graphs >hyperbola;sine, cosine, tangent graphs >trigraph
+tm|10|Euclidean geometry|angles with parallel and intersecting lines >parallel;mid-point theorem >midpointthm;quadrilaterals >quads
+tm|10|Analytical geometry|distance, gradient and mid-point >distance;parallel and perpendicular lines >perp
+tm|10|Circles, angles and angular movement|radians and degrees >tmradian
+tm|10|Finance and growth|simple and compound growth, hire purchase, inflation >growth
+tm|10|Mensuration|volume and surface area with spheres, pyramids, cones >solidsvol
+tm|11|Exponents, surds and logarithms|laws of exponents with rational exponents >indexfrac;simple surds >surds;logarithms >logs
+tm|11|Equations and inequalities|quadratic inequalities >quadineq;one linear and one quadratic equation >simulquad;quadratic equations and nature of roots >nature;the real number system: natural to irrational >realnums
+tm|11|Analytical geometry|line through two points, parallel or perpendicular >lineeq2;inclination of a line >incline
+tm|11|Functions and graphs|linear and quadratic functions, shifts and stretches >parabola;sine, cosine, tangent graphs >trigraph;average gradient between two points >avggrad
+tm|11|Euclidean geometry|circle theorems and riders >circle;tangent theorems >tangent
+tm|11|Trigonometry|identities >trigid;reduction formulae >reduction;sine, cosine and area rules >sinecos;problems in two dimensions >trigsolve
+tm|11|Circles, angles and angular movement|arcs, sectors and segments >tmarc;angular and circumferential velocity >tmangvel
+tm|11|Finance, growth and decay|straight line and reducing balance depreciation >decay;effective and nominal rates, compounding periods >effective
+tm|11|Mensuration|volume and surface area with spheres, pyramids, cones >solidsvol;mid-ordinate rule >tmmidord
+tm|12|Complex numbers|complex numbers >tmcomplex
+tm|12|Functions and polynomials|definition of a function and inverses >inverse;logarithms >logs;cubic polynomials >cubic;remainder and factor theorems >factorthm
+tm|12|Differential calculus|limits and first principles >limits;rules of differentiation >deriv;tangent equations >tangentline;optimisation and rates of change, motion >optimise
+tm|12|Integration|integrals and areas >tmintegral
+tm|12|Analytical geometry|equation of a circle >circleeq;the ellipse >tmellipse
+tm|12|Euclidean geometry|proportionality theorem >proportional;conditions for congruent and similar triangles >congruent
+tm|12|Trigonometry|identities >trigid;general solutions of equations >trigeq;problems in two and three dimensions >trig3d
+tm|12|Circles, angles and angular movement|arcs, sectors and segments >tmarc;angular and circumferential velocity >tmangvel
+tm|12|Finance, growth and decay|solve for n >findn;effective and nominal rates, compounding periods >effective;annuities, sinking funds and bond repayments >annuity
+tm|12|Mensuration|mid-ordinate rule >tmmidord;volume and surface area with spheres, pyramids, cones >solidsvol
+# Cambridge IGCSE Additional Mathematics 0606, 2025-2027: subject content topics 1 to 14.
+add|ig|Functions|definition of a function and inverses >inverse;compound shapes and parts >composite;modulus equations and inequalities >admodulus
+add|ig|Quadratic functions|linear and quadratic functions, shifts and stretches >parabola;quadratic equations and nature of roots >nature;quadratic inequalities >quadineq
+add|ig|Factors of polynomials|remainder and factor theorems >factorthm;cubic polynomials >cubic
+add|ig|Equations, inequalities and graphs|modulus equations and inequalities >admodulus;cubic polynomials >cubic
+add|ig|Simultaneous equations|one linear and one quadratic equation >simulquad
+add|ig|Logarithmic and exponential functions|logarithms >logs;exponential equations >expeq
+add|ig|Straight-line graphs|line through two points, parallel or perpendicular >lineeq2;parallel and perpendicular lines >perp;relationships in straight-line form >adlinear
+add|ig|Coordinate geometry of the circle|equation of a circle >circleeq
+add|ig|Circular measure|radians and degrees >tmradian;arcs, sectors and segments >tmarc
+add|ig|Trigonometry|six trigonometric functions, amplitude and period >adsix;identities >trigid;general solutions of equations >trigeq;sine, cosine, tangent graphs >trigraph
+add|ig|Permutations and combinations|fundamental counting principle >counting
+add|ig|Series|binomial theorem >adbinomial;arithmetic sequences and series >arith;geometric sequences and infinite series, sigma notation >geom
+add|ig|Vectors in two dimensions|column vectors, add, subtract, scalar multiple >vector
+add|ig|Calculus|rules of differentiation >deriv;chain, product and quotient rules >adrules;optimisation and rates of change, motion >optimise;integration and areas >adintegrate;motion in a straight line >adkinematics;connected rates of change >adrates
+# Adults: everyday use and a start on first-year topics. See docs/ADULT.md.
+adult|adult|Money and the home|financial documents, income, expenditure and budgets >litdocs;cost price and selling price >litcost;tariff systems >littariff;taxation: VAT >litvat;taxation: income tax and deductions >litinctax;interest >litinterest;banking, loans and investments >litloan;inflation >litinflation
+adult|adult|Work and measuring|measuring length, weight, volume and temperature >litmeasuring;area >litarea;volume >litvolume;scale >litscale;ratio and proportion >litratio;percentages >litpercent
+adult|adult|Reading data and risk|summarising data >litsummary;representing data >litrepresent;interpreting and analysing data >litanalyse;expressions of probability >litexpress;prediction >litpredict
+adult|adult|First year: calculus|limits and first principles >limits;rules of differentiation >deriv;chain, product and quotient rules >adrules;integration and areas >adintegrate;optimisation and rates of change, motion >optimise
+adult|adult|First year: linear algebra|order of a matrix, add and multiply >matrix;matrices and transformations >mattransform;column vectors, add, subtract, scalar multiple >vector
+adult|adult|First year: statistics|variance and standard deviation >stddev;least squares regression line >regression;dependent and independent events >independent

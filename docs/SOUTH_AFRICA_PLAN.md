@@ -1,5 +1,7 @@
 # South Africa: primary, secondary and tertiary coverage
 
+> **Status, 27 December 2026:** kept as a record. The official CAPS documents have since been read, so section 1 is out of date: see `COVERAGE_PLAN.md`. New languages are not planned. University and TVET are not started. Current plans: `PLANS.md`.
+
 Standing rule: offline first on every device; online only for updates and optional downloads. South African schools face data costs and power cuts, so the offline pack matters most here.
 
 ## 1. What was verified (and what was not)

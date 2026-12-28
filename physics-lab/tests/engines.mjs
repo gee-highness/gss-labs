@@ -1,0 +1,1 @@
+export default { cases: [[{}, '30%'], [{ W: 900 }, 'No engine can'], [{ Tc: 600 }, 'hotter'], [{ what: 'fridge', Th: 30, Tc: 3, W: 100 }, 'at most']], a: [300 / 1000 * 100, 500 - 200, { s: 'a device which changes heat energy into mechanical work' }, { s: 'a system that does not exchange matter or energy with the surroundings' }], cp: [null, null] };

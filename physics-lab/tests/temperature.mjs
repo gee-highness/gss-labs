@@ -1,0 +1,1 @@
+export default { cases: [[{}, '27 °C'], [{}, '300 K'], [{ l100: 2 }, 'must be longer'], [{ rise: 0 }, '0 mm']], a: [27 + 273, (7 - 2) / 20 * 100, { s: 'melting ice and boiling water' }, { s: 'energy that flows from a hotter body to a colder one' }, { s: 'gas' }, { s: 'the two metals expand by different amounts' }, { s: 'to give room to expand on hot days' }], cp: [null, null] };

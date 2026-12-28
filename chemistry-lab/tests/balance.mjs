@@ -1,0 +1,2 @@
+export default { cases: [[{}, '2 Mg + O₂ → 2 MgO'], [{ pick: 'Fe + O2 -> Fe2O3' }, '4, 3, 2'], [{ pick: 'N2 + H2 -> NH3' }, '1, 3, 2'], [{ eq: 'C2H6 + O2 -> CO2 + H2O' }, '2, 7, 4, 6'], [{ eq: 'H2 -> O2' }, 'one side only'], [{ eq: '' }, 'reactants']],
+  a: [[1, 3, 2], [2, 1, 2], [1, 2, 1, 2], [1, 2, 1, 1], 24 + 16, { s: 'mass is not made or destroyed in a reaction' }, { s: 'law of constant composition' }], cp: [null, null] };

@@ -1,0 +1,1 @@
+export default { cases: [[{}, 'conductor'], [{ thing: 'plastic ruler' }, 'insulator'], [{ thing: 'tap water' }, 'a little'], [{ thing: 'copper coin' }, '0.4992 A']], a: [{ s: 'copper' }, { s: 'insulator' }, { s: 'water can carry electricity and give a shock' }, { s: 'the nail is a conductor' }], cp: [null, null] };

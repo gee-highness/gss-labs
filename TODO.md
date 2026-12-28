@@ -3,6 +3,71 @@
 Last audit: 2026-12-09 (branch `build/full`). This file is the single tracker. Rules: offline first on every device; online only for updates and optional downloads; safety rules in `docs/UPDATED_PLAN.md` section 5; merge to `main` only when section Z is all ticked (owner items aside).
 Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs the owner's accounts, devices or people · [blocked] needs an input I do not have.
 
+## Lab content updates (plan: docs/superpowers/plans/2026-12-28-lab-content-updates.md)
+- [x] Task 1 spike: desktop gate passes (results in the spec). Android and file association untested.
+- [x] Tasks 2, 3, 4, 11: update crate `crates/lab-update` (31 tests)
+- [x] Task 5a: shell crate `shared/lab-shell` and the two-subject test app (`node scripts/test_shell.mjs`, Linux). Share uses a Save window; the phone share menu and opening a file on macOS or Android are not done.
+- [ ] Task 5b: wire into Genome Lab (waits for the content session)
+- [~] Task 6: screens written in `shared/ui/` and the review page in `tools/review/` (mock-up approved 28 December; `node scripts/test_updates_ui.cjs`, pretend app underneath). To do: copy into the five labs, report has the update number, sentence keys (Task 12).
+- [~] Android share menu (`shared/lab-share`): written, not run on a phone.
+- [x] Task 14 (shell side): class server and `class_fetch`, tested over this computer only, never between two devices
+- [ ] Tasks 7, 9, 12, 13: other labs, sign-off, text apart from code, fixes
+- [x] Task 8: build, sign, publish (workflows written; never run: they need the owner keys and Vercel)
+- [~] Task 10: `docs/UPDATES.md` written; privacy, changelogs and final review to do
+- [~] Task 13: `scripts/apply_fixes.mjs` and its workflow done; `fix.js`, the review page and "Your fix is in" wait for the mock-up approval and the text split
+- [owner] Update domain, two signing keys, `CONTENT_SIGNING_KEY` and `VERCEL_TOKEN` secrets, Vercel project; try the APK on Android
+
+## Lab patches (27 December 2026 assessment)
+- [x] Task 8: completeness gate (scripts/check_labs.cjs) in CI; 16 new lessons; source notes; Beyond the syllabus labels. Lessons and notes are not teacher-checked.
+- [~] Task 9: junior labs now open with a labelled chain that lights up as the learner acts. These are simple box chains, not illustrations (no goat or frog drawings).
+- [x] Task 7: every syllabus point is now taught in a linked place (1527 of 1527; the gate blocks in CI). Key words are in ui/points.js. Not done: drawing parts for structures other than lumen and anticodon; no teacher has checked the sentences.
+- [x] Task 6: questions no longer count. First honest totals (27 December 2026): 1258 of 1527 topic points taught in a linked place, 210 taught only elsewhere, 59 untaught (46 different). Math Lab needs no change: it already asks for three lab steps.
+- [x] Task 5: wording corrections.
+- [x] Tasks 2 to 4: no dead ends on the web; chicken CYCS fixed.
+- [ ] Check the other bundled orthologues for broken predictions like the chicken CYCS one (crocodile CYCS looks broken too).
+
+## Plans
+- [x] Every plan checked against the app (27 December 2026); `docs/PLANS.md` says which are current and what is next
+- [x] Geography Lab moved into this repository, `geography-lab/` (owner, 27 December 2026)
+- [x] Little Explorers is offered on the opening screen (27 December 2026)
+- [ ] After all labs are built: also package one app for each age band (Little Explorers, primary, high school, adult), beside the subject apps (owner, 27 December 2026)
+- [x] Website download page redone (owner asked for it now, 28 December 2026); update it when new labs come. `node scripts/check_site.cjs` checks its counts, links, layout and access. Earlier note: redo the website download page as well as it can be done, using the design references the owner forked on GitHub (`.claude/skills/gss-design/references/repos.md`) (owner, 27 December 2026)
+- [~] Little Explorers (Grades R to 3): a tab in Genome Lab (`apps/desktop/ui/explorers/`), plan in `docs/explorers/`; no voices, a parent reads to the child
+  - [x] Tab, engine and pictures (Twemoji, CC BY 4.0)
+  - [x] CAPS Life Skills points copied word for word (`docs/explorers/CAPS_POINTS.txt`, 306 points)
+  - [x] `mysenses`  [x] `growfood`  [x] `weather`  [x] `animalsort`  [x] `animalhomes`  [x] `daysmaps`
+  - [x] `helpers`  [x] `fromfarm`  [x] `nightday`  [x] `dinos`  [x] `waste`  [x] `watersoil`  [x] `longago`
+  - [x] All 306 CAPS points have a screen (tested in `scripts/test_ui.cjs`); "covered" means a screen touches the point, not that a teacher judged it well taught
+  - [~] Facts: 58 of 330 screen records confirmed (`docs/CHECKS.tsv`): two opened pages, one primary, that state the screen's facts. A syllabus listing a topic does not count (rechecked 28 December 2026; this cut 110 to 58). The other 272 are unconfirmed
+  - [ ] "Little Explorers" is under More; decide whether it needs a front-page button for parents
+  - [owner] Try paper or phone pictures with five children aged 5 to 7 (the plan asked for this before code; not done)
+  - [owner] A Grade R teacher reads the screens; Eswatini primary syllabuses not obtained
+- [ ] All labs have content for all ages, Grade R to adult (owner, 27 December 2026)
+- [x] Chemistry Lab: 51 labs, lessons, questions and papers in `chemistry-lab/`; open items in `chemistry-lab/TODO.md` (teacher check, merge, installers)
+- [x] Physics Lab: 55 labs, papers, website and CI built (not released, no teacher check); open items in `physics-lab/TODO.md`
+
+## Website
+- [ ] Publish: merge to `main` and check the live page (the push was blocked in the build session; needs the owner's approval)
+- [owner] Give dates for the Now / Next / Later roadmap, and confirm its order
+- [ ] Geography Lab's own about page does not yet list the installers of the other labs
+
+## Source checks, all labs (stage 1)
+- [x] Record file and CI check for Math, Physics and Chemistry (`scripts/check_sources.mjs`)
+- [~] Safety lines and Chemistry and Physics hazard questions: every one has been tried
+- [x] Sums the tests re-work are marked `recalculated`; house rules `advice`
+- [x] Teacher tick sheets for all five labs (`docs/teacher/`)
+- [owner] A teacher works through the sheets
+- [ ] Chemistry, Physics, Math: the other safety lines, then lessons and questions
+- [x] Orthologue predictions: broken crocodile CYCS removed; 59 far-off matches labelled unconfirmed
+- [x] Record file and CI check for Genome and Geography
+- [ ] Geography, then Genome: the checks themselves
+- [~] Stage 2: Math courses, long exam questions, drawings and ages 5 to 9 (Math, Physics, Chemistry) done
+- [x] Adults level: Math, Physics, Chemistry
+- [x] Geography: ages 5 to 9 and Adults
+- [x] Genome: Adults course and a health-news lab
+- [x] Junior level: Geography Grades 4 to 8
+- [ ] Source checks, including all new items
+
 ## Now: teach every official learning point (CAPS, IEB, EGCSE, IGCSE)
 How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. What each lab still owes: `docs/PLAN_POINTS.md`. Update this section whenever an item starts, finishes or appears.
 
@@ -85,6 +150,7 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [ ] Long introductions on phones; "reset this lab"; first-use guide; one way of updating; wide table; sliders
 
 ## Audit summary (what exists today)
+Update 27 December 2026: web app has no dead ends; 1527 of 1527 topic points taught; 81 labs pass check_labs; Math Lab has 24 proofs. The older lines below are from before that.
 - Rust workspace: genome-core (22 teaching modules), genome-data (7 live sources, offline cache and bundled snapshot, Evidence pack), genome-api (JSON gateway), genome-wasm, genome-cli. Tests, clippy and fmt pass locally.
 - Desktop app (Tauri v2): Gene lab, Learn (26 lessons, 75 questions, 11 NSC-style exam questions, syllabus picker incl. South Africa), Inheritance (Cross lab), Labs (18), Evolution, Cancer, Medicine (variants, drugs, trials explorer), Data (offline, evidence pack, export).
 - Offline: disk cache + bundled snapshot (333 files, 2.6 MB), Tree-lab sequences bundled, Evidence pack 2026.12.4 (49 PubMed refs for 25 lessons, trials for 13 conditions). Verified in the real app with the network cut.
@@ -128,7 +194,7 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [x] D6 Teacher tools: assignments by file (lesson set + due date), merge student result files into one gradebook CSV
 - [x] D7 Printable worksheets and teacher guides (HTML to PDF) per lesson
 - [x] D8 xAPI statements and SCORM 1.2 package builder (scripts/make_scorm.py; tested with a mock LMS API, not yet with a real LMS)
-- [ ] D9 Translations: Learn and Labs strings in es/fr/pt; Afrikaans/isiZulu/isiXhosa/Sesotho/Setswana as community and native-speaker work [owner]
+- Not planned (English only for now): D9 Translations: Learn and Labs strings in es/fr/pt; Afrikaans/isiZulu/isiXhosa/Sesotho/Setswana as community and native-speaker work [owner]
 - [~] D10 siSwati and SA-language glossary template written (docs/glossary-template.csv, 38 terms, empty on purpose); [owner] native-speaker translation and review
 
 ## E. Reach and quality
@@ -154,8 +220,8 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [x] H3 Learner view "My progress": weekly goal, streak, badges, next steps, what is recorded
 - [x] H4 Parent view: status, week and 14-day charts, per-lab table, marks, ways to help, goal, PIN
 - [x] H5 Family report file (export/import, several children), print/PDF and CSV
-- [ ] H6 Translations of Family mode strings (es/fr/pt; African languages [owner])
-- [ ] H7 School-linked classes and LMS sync, parent e-mail digests [blocked: needs a server and a POPIA/GDPR review]
+- Not planned (English only for now): H6 Translations of Family mode strings (es/fr/pt; African languages [owner])
+- Not planned (needs accounts and a server): H7 School-linked classes and LMS sync, parent e-mail digests [blocked: needs a server and a POPIA/GDPR review]
 
 ## Owner-only
 - [owner] Tag `v0.0.1` from your machine (tag pushes are blocked here)
@@ -163,7 +229,6 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [owner] iOS build and signing, store listings, code-signing certificates
 - [owner] siSwati and other language reviewers; South African teacher/subject adviser review
 - [owner] MoET contact and pilot schools; Zenodo DOI account
-- [owner] Official CAPS documents (Gr 4 to 12) to unblock D1
 - [x] Z-extra: 13 bundled genes (TYR, F8, OPN1LW added; ABO rejected by the UniProt check), snapshot rebuilt, all tests pass
 
 ## G. Comprehensive expansion (see docs/COMPREHENSIVE_PLAN.md)

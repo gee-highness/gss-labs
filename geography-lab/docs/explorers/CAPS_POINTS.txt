@@ -1,0 +1,9 @@
+# CAPS Life Skills Grades R-3 points used (my street, maps of home, weather).
+# https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf
+R.weather.1|What the sky looks like
+R.weather.2|Hot, cold, sunny, rainy and windy days
+1.the-weather.1|A daily weather chart
+1.my-community.1|Places in my community
+1.homes.1|Types of homes
+1.picture-maps.1|Finding places on a picture map
+1.picture-maps.2|Finding the way

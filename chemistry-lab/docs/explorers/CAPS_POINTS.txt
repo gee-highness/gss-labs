@@ -1,0 +1,6 @@
+# CAPS Life Skills Grades R-3 points used, plus one topic from the owner outline (solids and liquids).
+# https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20Life%20Skills%20%20English%20_%20Gr%20R-3%20FS.pdf
+R.water.3|Mixing different things in water
+R.water.4|Pouring and measuring water
+2.healthy-living.2|Simple ways of purifying water
+own.solids|Solids and liquids (owner outline)

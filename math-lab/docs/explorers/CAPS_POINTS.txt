@@ -1,0 +1,28 @@
+# CAPS Mathematics, Foundation Phase (Grades R to 3): topics of section 3.2, "Specification of content to show progression".
+# https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20MATHS%20%20ENGLISH%20GR%201-3%20FS.pdf
+1.1|Count objects
+1.2|Count forwards and backwards
+1.3|Number symbols and names
+1.4|Describe, compare and order numbers
+1.5|Place value
+1.6|Problem-solving techniques
+1.7|Addition and subtraction problems
+1.8|Grouping and sharing
+1.9|Sharing leading to fractions
+1.10|Money
+1.13|Addition and subtraction
+1.14|Repeated addition leading to multiplication
+1.15|Division
+1.16|Mental maths
+1.17|Fractions
+2.1|Geometric patterns
+2.2|Number patterns
+3.1|Position, orientation and views
+3.2|3-D objects
+3.3|2-D shapes
+3.4|Symmetry
+4.1|Time
+4.2|Length
+4.3|Mass
+4.4|Capacity and volume
+5.1|Collect, sort and draw data

@@ -1,0 +1,1 @@
+export default { cases: [[{}, '0.6 N'], [{ q2: -3 }, 'attract'], [{ q1: 0 }, 'no force']], a: [9e9 * 2e-6 * 3e-6 / 0.09, 4, { s: 'attraction' }, 9e9 * 1e-6 / 0.25, 500 * 0.002, { s: 'the force per unit positive charge' }], cp: [null, null] };

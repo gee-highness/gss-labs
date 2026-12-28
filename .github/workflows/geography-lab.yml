@@ -1,0 +1,29 @@
+name: Geography Lab
+on:
+  push:
+    paths: ['geography-lab/**', 'scripts/check_sources.mjs', 'scripts/items_of.mjs', '.github/workflows/geography-lab.yml']
+  pull_request:
+    paths: ['geography-lab/**']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: geography-lab } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: for f in ui/*.js; do node --check "$f"; done
+      - run: ./scripts/build_web.sh
+      - run: node scripts/test_family.mjs
+      - run: node scripts/test_answers.mjs
+      - run: node scripts/test_scorm.mjs
+      - run: node scripts/make_outcomes.mjs --check
+      - run: node scripts/check_syllabus.mjs
+      - run: node scripts/check_plan.mjs
+      - run: node ../scripts/check_sources.mjs .
+      - run: node ../scripts/lab_ages.mjs .
+      - run: npm i --no-save --prefix /tmp/pw playwright axe-core && npx --prefix /tmp/pw playwright install --with-deps chromium
+      - run: NODE_PATH=/tmp/pw/node_modules node scripts/test_ui.cjs
+      - run: NODE_PATH=/tmp/pw/node_modules node scripts/check_reading.cjs
+      - run: NODE_PATH=/tmp/pw/node_modules node scripts/check_labs.cjs
+      - run: NODE_PATH=/tmp/pw/node_modules node scripts/check_taught.cjs --missing

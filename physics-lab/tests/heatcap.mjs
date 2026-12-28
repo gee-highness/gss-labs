@@ -1,0 +1,1 @@
+export default { cases: [[{}, '252 000 J'], [{ what: 'mix hot and cold water' }, '35 °C'], [{ what: 'mix hot and cold water', th: 10 }, 'must be hotter']], a: [2 * 4200 * 30, (80 + 3 * 20) / 4, 900 / (0.5 * 4), { s: 'the heat needed to raise the temperature of 1 kg by 1 °C' }, { s: 'water has a high specific heat capacity' }], cp: [null, null] };

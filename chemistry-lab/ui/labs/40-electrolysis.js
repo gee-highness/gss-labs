@@ -1,0 +1,18 @@
+CL.lab({ id: 'electrolysis', area: 'metal', title: 'Electrolysis',
+  about: 'Pass a current through a melted salt or a solution. See what forms at each electrode, and how much.',
+  safety: 'Electrolysis of brine gives chlorine, a toxic gas. Only a teacher does it, with fresh air. Never use mains electricity.', haz: ['chlorine', 'hydrogen', 'sodium hydroxide', 'copper sulfate'],
+  leaves: 'gas dissolving in the solution; wasted current',
+  in: [['e', 'Electrolyte and electrodes', ['molten lead bromide, carbon', 'molten sodium chloride, carbon', 'brine (strong salt water), carbon', 'copper sulfate, carbon', 'copper sulfate, copper', 'dilute sulfuric acid, carbon']], ['I', 'Current in A', 2, 0, 100, 0.5], ['t', 'Time in s', 96500, 0, 1000000, 100]],
+  run: v => { const { f } = CL.u, n = v.I * v.t / 96500;
+    const [anode, cathode, product, per, M, extra] = { 'molten lead bromide, carbon': ['bromine (brown gas)', 'lead', 'lead', 2, 207, 'Ions can move only when it is molten.'], 'molten sodium chloride, carbon': ['chlorine', 'sodium', 'sodium', 1, 23, 'This is how sodium is made in industry.'], 'brine (strong salt water), carbon': ['chlorine', 'hydrogen', 'hydrogen gas', 2, 2, 'Sodium hydroxide is left in the solution. This is the chlor-alkali industry.'], 'copper sulfate, carbon': ['oxygen', 'copper', 'copper', 2, 64, 'The blue colour fades.'], 'copper sulfate, copper': ['nothing: the copper anode dissolves', 'copper', 'copper', 2, 64, 'The blue colour stays. This is used to purify copper and to plate objects.'], 'dilute sulfuric acid, carbon': ['oxygen', 'hydrogen', 'hydrogen gas', 2, 2, 'Twice as much hydrogen as oxygen: water is split.'] }[v.e];
+    return { say: ['Anode (+, oxidation): ' + anode + '. Cathode (−, reduction): ' + cathode + '.', 'Charge Q = It = ' + f(v.I * v.t) + ' C, which is ' + f(+n.toFixed(4)) + ' mol of electrons.', 'Mass of ' + product + ' = ' + f(+(n / per * M).toFixed(3)) + ' g.', extra] };
+  },
+  steps: ['Electrolysis uses electricity to split a compound. It turns electrical energy into chemical energy.', 'The electrolyte is melted or dissolved, so its ions can move.', 'Positive ions go to the cathode and gain electrons. Negative ions go to the anode and lose them.', 'In solution, hydrogen forms instead of a reactive metal. Halogens form from strong halide solutions; otherwise oxygen.', 'Electroplating: the object is the cathode, the plating metal is the anode, and the solution holds ions of that metal.', 'Charge Q = It. 96 500 C is one mole of electrons.'],
+  cp: [['In electrolysis, reduction happens at the', ['cathode', 'anode', 'battery', 'salt bridge']], ['To plate a spoon with silver, the spoon is the', ['cathode', 'anode', 'electrolyte', 'salt bridge']]],
+  qs: ['electrolysis.split|12 E I|What forms at the cathode when molten lead bromide is electrolysed?|lead|Pb²⁺ gains electrons',
+    'electrolysis.split|12 E I|What gas forms at the anode from brine?|chlorine|Cl⁻ loses electrons',
+    'electrolysis.split|12 E I|Why must an electrolyte be melted or dissolved?|so that its ions can move|Fixed ions cannot carry charge',
+    'electrolysis.split|12 E I|How many moles of electrons make 1 mol of copper from Cu²⁺?|2|Cu²⁺ + 2e⁻ → Cu',
+    'electrolysis.use|12 E I|Name the industry that makes chlorine from brine.|chlor-alkali|It also makes sodium hydroxide',
+    'electrolysis.use|12 E I|In copper refining, which electrode is the impure copper?|anode|It dissolves;Pure copper grows on the cathode',
+    'electrolysis.use|12 E I|Give one reason for electroplating steel.|to stop it rusting|A layer keeps air and water out'] });

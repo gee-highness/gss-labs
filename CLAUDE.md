@@ -9,5 +9,9 @@
 - Content: follow the gates in `docs/BUILD_PLAN.md`; ratings come only from `check_syllabus.mjs`.
 - Rust core in `crates/`, app in `apps/desktop/`, website in `site/`. `main` publishes to GitHub Pages.
 - This repository is public. No private GSS LMS details here.
+- Every lab has content for all ages, Grade R to adult. A parent reads to young children; no voices.
 - Works offline. English only for now. No accounts, no tracking, no medical advice.
-- Math Lab is in `math-lab/` (see `math-lab/CLAUDE.md`).
+- Geography Lab is in `geography-lab/` (moved here on 27 December 2026). Build from inside that folder; its to-do list is `geography-lab/TODO.md`.
+- Math Lab is in `math-lab/` (see `math-lab/CLAUDE.md`). Physics Lab is in `physics-lab/`; Chemistry Lab is in `chemistry-lab/` (see `chemistry-lab/CLAUDE.md`).
+
+- Sources: `docs/CHECKS.tsv` records every item; `node scripts/check_sources.mjs . [--add|--online]`. Mark `confirmed` only for pages you opened. `recalculated` (a sum a test re-works) and `advice` (a house rule) are set by `node scripts/sort_checks.mjs <lab>`. Teacher tick sheets: `node scripts/teacher_sheet.mjs` (writes `docs/teacher/`).

@@ -1,0 +1,105 @@
+# syllabus|grade|official topic >labs that teach it. Read from the documents listed in BUILD_PLAN.md, December 2026.
+nst|4|Energy and energy transfer >energyforms
+nst|4|Energy around us >energyforms
+nst|4|Movement energy in a system >energyforms
+nst|4|Energy and sound >sound
+nst|5|Stored energy in fuels >energyforms fuelpower
+nst|5|Energy and electricity >circuits
+nst|5|Energy and movement >springs energyforms
+nst|6|Electric circuits >circuits
+nst|6|Electrical conductors and insulators >conductors
+nst|6|Systems to solve problems >circuits
+nst|6|Mains electricity >homepower fuelpower
+ns|7|Sources of energy >fuelpower
+ns|7|Potential and kinetic energy >energycons
+ns|7|Heat transfer >heatflow
+ns|7|Insulation and energy saving >heatflow
+ns|7|Energy transfer to surroundings >energycons
+ns|7|The national electricity supply system >fuelpower transformer
+ns|8|Static electricity >charge
+ns|8|Energy transfer in electrical systems >circuits
+ns|8|Series and parallel circuits >circuits
+ns|8|Visible light >reflect refract spectrum
+ns|9|Forces >forces field
+ns|9|Electric cells as energy systems >cells
+ns|9|Resistance >ohm
+ns|9|Series and parallel circuits >circuits
+ns|9|Safety with electricity >homepower
+ns|9|Energy and the national electricity grid >fuelpower transformer
+ns|9|Cost of electrical power >homepower
+caps|10|Vectors and scalars >vectors
+caps|10|Motion in one dimension >motion
+caps|10|Energy: potential, kinetic, mechanical >energycons
+caps|10|Transverse pulses >pulses
+caps|10|Transverse and longitudinal waves >waves
+caps|10|Sound >sound
+caps|10|Electromagnetic radiation >spectrum photo
+caps|10|Magnetism >magnets
+caps|10|Electrostatics >charge
+caps|10|Electric circuits >circuits ohm
+caps|11|Vectors in two dimensions >vectors
+caps|11|Newton's laws and their application >newton incline
+caps|11|Universal gravitation >gravity
+caps|11|Geometrical optics: refraction, Snell, total internal reflection >refract
+caps|11|2D and 3D wave fronts: diffraction >diffraction
+caps|11|Coulomb's law and electric field >coulomb
+caps|11|Electromagnetism: field of a current, Faraday's law >emfield induction
+caps|11|Electric circuits: energy and power >homepower ohm
+caps|12|Momentum and impulse >momentum
+caps|12|Vertical projectile motion >projectile
+caps|12|Work, energy and power >workpower
+caps|12|Doppler effect >doppler
+caps|12|Electric circuits: internal resistance and networks >internalr
+caps|12|Electrodynamics: generators, motors, alternating current >motorgen
+caps|12|Photoelectric effect, emission and absorption spectra >photo spectra
+caps|10-12|Skills for practical investigations >measure
+tech|10|Units, scientific notation, formulae, rate >measure
+tech|10|Motion, force, equilibrium >motion forces
+tech|10|Moments and simple machines >moments machines
+tech|10|Heat and temperature >temperature
+tech|11|Resultants, components, friction >vectors incline
+tech|11|Pulses, waves, sound >pulses waves sound
+tech|11|Magnetism, electrostatics, circuits, internal resistance >magnets coulomb internalr
+tech|11|Specific heat and thermodynamics >heatcap engines
+tech|12|Newton, momentum, work, power >newton momentum workpower
+tech|12|Elasticity, viscosity, hydraulics >springs hydraulics
+tech|12|Semiconductors and diodes >semicon
+tech|12|Light and electromagnetic radiation >reflect refract lens spectrum
+tech|12|Capacitors, transformer, generator, motor >capacitor transformer motorgen
+eg|P1|Introduction to physics: measurement >measure density
+eg|P2|Speed, velocity and acceleration >motion
+eg|P3|Forces: mass, weight, stretching, moments >forces field springs moments
+eg|P4|Work, energy and power >energycons workpower fuelpower
+eg|P5|Waves and light >waves sound reflect refract lens spectrum
+eg|P6|Thermal physics >temperature heatflow statechange
+eg|P7|Electrostatics >charge
+eg|P8|Electricity: current, potential difference, resistance >ohm
+eg|P9|Electric circuits >circuits
+eg|P10|Practical electricity >homepower
+eg|P11|Magnetism >magnets
+eg|P12|Electromagnetic effects >emfield induction motorgen transformer
+eg|P13|Atomic physics >nucleus halflife
+eg|P14|Digital electronics >logic
+eg|P15|Semi-conductors and LED monitors >semicon
+ig|1.1|Physical quantities and measurement >measure vectors
+ig|1.2|Motion >motion projectile
+ig|1.3|Mass and weight >field
+ig|1.4|Density >density
+ig|1.5|Forces, turning effect, centre of gravity >forces springs moments circular
+ig|1.6|Momentum >momentum
+ig|1.7|Energy, work, resources, power >energycons workpower fuelpower
+ig|1.8|Pressure >hydraulics
+ig|2.1|Kinetic particle model >gaslaws
+ig|2.2|Thermal properties and temperature >temperature heatcap statechange
+ig|2.3|Transfer of thermal energy >heatflow
+ig|3.1|General properties of waves >waves diffraction
+ig|3.2|Light: reflection, refraction, lenses, dispersion >reflect refract lens
+ig|3.3|Electromagnetic spectrum >spectrum
+ig|3.4|Sound >sound
+ig|4.1|Magnetism >magnets
+ig|4.2|Electrical quantities >charge ohm homepower
+ig|4.3|Electric circuits >circuits semicon
+ig|4.4|Electrical safety >homepower
+ig|4.5|Electromagnetic effects >induction motorgen emfield transformer
+ig|5.1|Nuclear model of the atom >nucleus
+ig|5.2|Radioactivity >nucleus halflife

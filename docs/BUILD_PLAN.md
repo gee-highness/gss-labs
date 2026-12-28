@@ -6,20 +6,9 @@ Two scripts keep this honest and run on every push:
 - `node scripts/check_syllabus.mjs` compares the official learning points (`SYLLABUS_POINTS.txt`) with the words in the app and sets the ratings.
 - `node scripts/check_plan.mjs` fails if any missing point has no lab, or two labs, or if a worked case is wrong.
 
-## 1. Where we are (December 2026)
+## 1. Where we are (27 December 2026)
 
-Every topic has a lab. Good means at least nine in ten official points are in the app.
-
-| | Topics: good, partly | Learning points in the app |
-|---|---|---|
-| Cambridge IGCSE 0610 | 6, 15 | 262 of 387 (68%) |
-| EGCSE 6884 | 5, 14 | 208 of 317 (66%) |
-| CAPS and IEB Grade 10 | 1, 10 | 107 of 186 (58%) |
-| CAPS and IEB Grade 11 | 0, 10 | 103 of 187 (55%) |
-| CAPS and IEB Grade 12 | 2, 10 | 119 of 201 (59%) |
-| CAPS Grades 4 to 9 | 9, 15 | 188 of 249 (76%) |
-
-These replace the earlier ratings, which called every topic good because it had a lab. A point found in the app is mentioned, not proved to be taught well: only a subject teacher can confirm that. A point not found is missing.
+Every listed point is in the apps (biology: 1,523 of 1,525 counted by `check_syllabus.mjs`; `check_taught.cjs` finds all 1,527 topic points in a linked lab or lesson). No teacher has checked how well they are taught. `check_taught.cjs` and `check_labs.cjs` block in CI. The counts from before this work are in the git history.
 
 ## 2. Gates: every lab passes all of them, in this order
 

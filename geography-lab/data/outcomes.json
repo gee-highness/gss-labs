@@ -1,0 +1,440 @@
+{
+ "coords": {
+  "outcome": "geo.coords",
+  "title": "Latitude, longitude and time zones",
+  "eswatini": "map skills: latitude and longitude, time and the Earth’s rotation",
+  "caps": "map skills: latitude, longitude and time"
+ },
+ "scale": {
+  "outcome": "geo.scale",
+  "title": "Scale, distance and area",
+  "eswatini": "map skills: scale, measuring distance and area on maps",
+  "caps": "mapwork: map scale, distance and area calculations"
+ },
+ "gridref": {
+  "outcome": "geo.gridref",
+  "title": "Grid references and bearings",
+  "eswatini": "map skills: grid references, compass directions and bearings",
+  "caps": "mapwork: grid references, direction and bearings"
+ },
+ "contours": {
+  "outcome": "geo.contours",
+  "title": "Contours, gradient and cross-sections",
+  "eswatini": "map skills: contour lines, relief, gradient, cross-sections and line of sight",
+  "caps": "mapwork: contours, gradient, cross-sections and intervisibility"
+ },
+ "gis": {
+  "outcome": "geo.gis",
+  "title": "GIS overlay: choose the best site",
+  "eswatini": "geographical information systems: layers, overlay analysis and site selection",
+  "caps": "GIS: layers, overlay and site selection"
+ },
+ "imagery": {
+  "outcome": "geo.imagery",
+  "title": "Reading aerial images and photographs",
+  "eswatini": "map skills: interpreting photographs, satellite images and sketches",
+  "caps": "mapwork and GIS: interpreting aerial photographs and satellite images"
+ },
+ "climate": {
+  "outcome": "geo.climate",
+  "title": "Climate graphs: rain and temperature of 62 places",
+  "eswatini": "weather and climate: climate graphs, climate zones and their causes",
+  "caps": "climate and weather: climate graphs, factors that affect climate"
+ },
+ "greenhouse": {
+  "outcome": "geo.greenhouse",
+  "title": "Greenhouse effect: a one-layer model",
+  "eswatini": "atmosphere and climate: the greenhouse effect, global warming and its causes",
+  "caps": "climate change: greenhouse effect, enhanced greenhouse effect"
+ },
+ "wind": {
+  "outcome": "geo.wind",
+  "title": "Pressure, wind and the Coriolis effect",
+  "eswatini": "atmosphere: pressure, wind and global circulation",
+  "caps": "atmosphere: pressure systems, wind and the Coriolis effect"
+ },
+ "rainshadow": {
+  "outcome": "geo.rainshadow",
+  "title": "Relief rain and the rain shadow",
+  "eswatini": "weather and climate: types of rainfall (relief, convectional, frontal), rain shadow",
+  "caps": "climate: rainfall types and the rain shadow effect"
+ },
+ "cyclone": {
+  "outcome": "geo.cyclone",
+  "title": "Tropical cyclones: conditions and categories",
+  "eswatini": "natural hazards: tropical cyclones, causes, effects and management",
+  "caps": "climate and weather: tropical cyclones"
+ },
+ "warming": {
+  "outcome": "geo.warming",
+  "title": "Carbon dioxide and global warming",
+  "eswatini": "global warming: causes, effects and management; the enhanced greenhouse effect",
+  "caps": "climate change: causes, evidence, effects and mitigation"
+ },
+ "biomes": {
+  "outcome": "geo.biomes",
+  "title": "Biomes: where do they grow?",
+  "eswatini": "natural vegetation: world biomes and their link to climate; savanna and grassland of southern Africa",
+  "caps": "biomes: distribution, climate and vegetation"
+ },
+ "quakes": {
+  "outcome": "geo.quakes",
+  "title": "Earthquakes and plate boundaries: real events, 2000 to 2025",
+  "eswatini": "plate tectonics: Earth’s structure, plate boundaries, earthquakes and volcanoes",
+  "caps": "geomorphology: plate tectonics, earthquakes, Earth’s structure"
+ },
+ "rivers": {
+  "outcome": "geo.rivers",
+  "title": "Rivers and floods: how land use changes a flood hydrograph",
+  "eswatini": "rivers: drainage basins, river discharge, floods and their management",
+  "caps": "fluvial geomorphology: drainage basins, discharge and flooding"
+ },
+ "tectonics": {
+  "outcome": "geo.tectonics",
+  "title": "Folds, faults and volcanoes",
+  "eswatini": "structure and landforms: plate boundaries, folding, faulting, volcanoes",
+  "caps": "geomorphology: tectonic processes, folding, faulting and volcanoes"
+ },
+ "slope": {
+  "outcome": "geo.slope",
+  "title": "Weathering and mass movement",
+  "eswatini": "landforms and processes: weathering and mass movement (landslides, rockfalls)",
+  "caps": "geomorphology: weathering, mass movement and slope stability"
+ },
+ "coasts": {
+  "outcome": "geo.coasts",
+  "title": "Coasts: erosion and longshore drift",
+  "eswatini": "coastal processes and landforms: erosion, transport, deposition",
+  "caps": "geomorphology: coastal processes and landforms"
+ },
+ "soil": {
+  "outcome": "geo.soil",
+  "title": "Soil profile and erosion risk",
+  "eswatini": "soil: formation, profile, erosion and conservation (including gully erosion in the Middleveld)",
+  "caps": "geomorphology and agriculture: soil formation, profile, erosion and conservation"
+ },
+ "population": {
+  "outcome": "geo.population",
+  "title": "Population: structure, birth and death rates and the demographic transition",
+  "eswatini": "population: growth, structure, the demographic transition, migration",
+  "caps": "population geography: population data, growth, structure and the demographic transition"
+ },
+ "development": {
+  "outcome": "geo.development",
+  "title": "Development: income, health and where people live",
+  "eswatini": "development: development indicators and the differences between countries",
+  "caps": "development geography: indicators of development and inequality"
+ },
+ "migration": {
+  "outcome": "geo.migration",
+  "title": "Migration: push, pull and the gravity model",
+  "eswatini": "population and settlement: migration, push and pull factors, rural-urban migration",
+  "caps": "population geography: migration, push and pull factors, gravity model"
+ },
+ "settlement": {
+  "outcome": "geo.settlement",
+  "title": "Settlement: range, threshold and rank-size",
+  "eswatini": "settlement: site, situation, hierarchy, urban models and the rank-size rule",
+  "caps": "settlement geography: central place theory, urban land-use models, rank-size"
+ },
+ "energy": {
+  "outcome": "geo.energy",
+  "title": "Energy: use, access and renewables",
+  "eswatini": "resources and energy: renewable and non-renewable energy, energy use and development",
+  "caps": "energy and sustainable development: energy sources and use"
+ },
+ "food": {
+  "outcome": "geo.food",
+  "title": "Farming, growing seasons and food security",
+  "eswatini": "agriculture: farming systems, climate and crops, food security",
+  "caps": "rural and agricultural geography: farming systems and food security"
+ },
+ "risk": {
+  "outcome": "geo.risk",
+  "title": "Hazards, vulnerability and risk",
+  "eswatini": "natural hazards: risk, vulnerability, preparedness and management (drought, floods, cyclones)",
+  "caps": "hazards and disasters: risk = hazard × vulnerability ÷ capacity; management"
+ },
+ "eswatini": {
+  "outcome": "geo.eswatini",
+  "title": "Eswatini: four regions",
+  "eswatini": "geography of Eswatini: physical regions (Highveld, Middleveld, Lowveld, Lubombo), climate, land use",
+  "caps": "regional case study: a small country in southern Africa"
+ },
+ "southafrica": {
+  "outcome": "geo.southafrica",
+  "title": "Southern Africa: climate across the region",
+  "eswatini": "southern Africa: climate, relief and the interior-to-coast pattern",
+  "caps": "South Africa and the region: climate patterns, ocean currents, rainfall gradient"
+ },
+ "myplace": {
+  "outcome": "geo.myplace",
+  "title": "My own place",
+  "eswatini": "local climate and environment: investigating your own area with data",
+  "caps": "local geography: climate and environment of your own area"
+ },
+ "fieldwork": {
+  "outcome": "geo.fieldwork",
+  "title": "Fieldwork planner",
+  "eswatini": "geographical enquiry and fieldwork: hypotheses, sampling, data collection, presentation, evaluation",
+  "caps": "geographical skills and fieldwork: enquiry, sampling, data collection"
+ },
+ "graphs": {
+  "outcome": "geo.graphs",
+  "title": "Graph skills: draw and describe data",
+  "eswatini": "geographical skills: drawing and interpreting graphs, averages, correlation",
+  "caps": "geographical skills: graphs, measures of central tendency, correlation (Spearman)"
+ },
+ "gamecapitals": {
+  "outcome": "geo.gamecapitals",
+  "title": "Challenge: capital cities",
+  "eswatini": "skills: place knowledge of countries and capitals",
+  "caps": "skills: place knowledge, countries and capitals"
+ },
+ "gamecoords": {
+  "outcome": "geo.gamecoords",
+  "title": "Challenge: where in the world?",
+  "eswatini": "skills: latitude and longitude, locating places",
+  "caps": "skills: latitude, longitude and locating places"
+ },
+ "gamesymbols": {
+  "outcome": "geo.gamesymbols",
+  "title": "Challenge: map symbols and colours",
+  "eswatini": "skills: map symbols and conventions",
+  "caps": "skills: map symbols, conventions and keys"
+ },
+ "packs": {
+  "outcome": "geo.packs",
+  "title": "Content packs: add your own reading labs",
+  "eswatini": "teachers and contributors: adding local case studies and notes",
+  "caps": "teachers and contributors: adding local case studies and notes"
+ },
+ "teacher": {
+  "outcome": "geo.teacher",
+  "title": "Teacher tools: assignments, results, worksheets and xAPI",
+  "eswatini": "teachers: setting work, collecting results, printing worksheets",
+  "caps": "teachers: setting work, collecting results, printing worksheets"
+ },
+ "globe": {
+  "outcome": "geo.globe",
+  "title": "The turning Earth: time, seasons and map projections",
+  "eswatini": "map skills: rotation, time zones and projections",
+  "caps": "mapwork: rotation, revolution, seasons and projections"
+ },
+ "mapread": {
+  "outcome": "geo.mapread",
+  "title": "Reading maps and photographs",
+  "eswatini": "map skills: symbols, photographs and sketches",
+  "caps": "mapwork: oblique and vertical photographs, orthophoto maps"
+ },
+ "riverland": {
+  "outcome": "geo.riverland",
+  "title": "River landforms, drainage and management",
+  "eswatini": "river processes, landforms, floods and water quality",
+  "caps": "geomorphology: drainage systems, fluvial processes and catchment management"
+ },
+ "ruralsettle": {
+  "outcome": "geo.ruralsettle",
+  "title": "Rural settlement patterns and change",
+  "eswatini": "settlement: rural patterns, sites and functions",
+  "caps": "settlement geography: rural settlements and issues"
+ },
+ "weatherstation": {
+  "outcome": "geo.weatherstation",
+  "title": "Weather station and clouds",
+  "eswatini": "weather: instruments, recording and clouds",
+  "caps": "weather and climate: elements, moisture and clouds"
+ },
+ "farming": {
+  "outcome": "geo.farming",
+  "title": "Farming systems and food",
+  "eswatini": "agriculture: farming types and food production",
+  "caps": "economic geography: agriculture and sustainable resource use"
+ },
+ "industry": {
+  "outcome": "geo.industry",
+  "title": "Where industry locates",
+  "eswatini": "industry: types, location and multinationals",
+  "caps": "economic geography: secondary and tertiary sectors and industrial development"
+ },
+ "tourism": {
+  "outcome": "geo.tourism",
+  "title": "Tourism: gains, costs and limits",
+  "eswatini": "tourism: growth, impacts and ecotourism",
+  "caps": "economic geography: tourism and development"
+ },
+ "townmodels": {
+  "outcome": "geo.townmodels",
+  "title": "Towns: land use, growth and problems",
+  "eswatini": "settlement: urban land use and urban problems",
+  "caps": "settlement geography: urban structure, hierarchy and issues"
+ },
+ "water": {
+  "outcome": "geo.water",
+  "title": "Water supply, use and oceans",
+  "eswatini": "water resources: sources, uses and management",
+  "caps": "water resources: water in the world, management in South Africa and oceans"
+ },
+ "climateregions": {
+  "outcome": "geo.climateregions",
+  "title": "Climatic regions and biomes",
+  "eswatini": "climatic regions and ecosystems",
+  "caps": "climate regions and vegetation of South Africa and the world"
+ },
+ "pandemics": {
+  "outcome": "geo.pandemics",
+  "title": "HIV and other pandemics",
+  "eswatini": "population: pandemics, HIV and AIDS",
+  "caps": "population geography: HIV and AIDS and health"
+ },
+ "popdeep": {
+  "outcome": "geo.popdeep",
+  "title": "Population growth and movement",
+  "eswatini": "population: growth, policies and migration",
+  "caps": "population geography: growth, management and movement"
+ },
+ "tectonicdeep": {
+  "outcome": "geo.tectonicdeep",
+  "title": "Plates, folds, faults, earthquakes and volcanoes",
+  "eswatini": "plate tectonics, landforms and hazards",
+  "caps": "geomorphology: plate tectonics, folding, faulting, earthquakes and volcanoes"
+ },
+ "thermal": {
+  "outcome": "geo.thermal",
+  "title": "Coal, electricity and energy choices",
+  "eswatini": "energy resources, coal mining and thermal power",
+  "caps": "economic geography: energy sources and energy management"
+ },
+ "cyclonedeep": {
+  "outcome": "geo.cyclonedeep",
+  "title": "Tropical cyclones in full",
+  "eswatini": "weather hazards: tropical cyclones",
+  "caps": "climatology: tropical cyclones"
+ },
+ "economy": {
+  "outcome": "geo.economy",
+  "title": "The economy and informal work",
+  "eswatini": "economic activities and employment",
+  "caps": "economic geography: structure of the economy and informal sector"
+ },
+ "localclimate": {
+  "outcome": "geo.localclimate",
+  "title": "Valley and city climates",
+  "eswatini": "weather and climate: local effects of relief and towns",
+  "caps": "climatology: valley climates and urban climates"
+ },
+ "mining": {
+  "outcome": "geo.mining",
+  "title": "Mining and minerals",
+  "eswatini": "mining and its effects",
+  "caps": "resources: minerals and mining in South Africa"
+ },
+ "synoptic": {
+  "outcome": "geo.synoptic",
+  "title": "Weather maps",
+  "eswatini": "weather: reading weather maps",
+  "caps": "climatology: synoptic weather maps, cyclones and anticyclones"
+ },
+ "atmosphere": {
+  "outcome": "geo.atmosphere",
+  "title": "The atmosphere: layers, heating and ozone",
+  "eswatini": "weather and climate: the atmosphere",
+  "caps": "climatology: atmosphere structure, heating and ozone"
+ },
+ "circulation": {
+  "outcome": "geo.circulation",
+  "title": "Global winds and Africa’s rain belts",
+  "eswatini": "weather and climate: pressure and winds",
+  "caps": "climatology: global air circulation and Africa’s weather"
+ },
+ "drought": {
+  "outcome": "geo.drought",
+  "title": "Drought and desertification",
+  "eswatini": "climate hazards: drought",
+  "caps": "climatology: drought and desertification"
+ },
+ "rocks": {
+  "outcome": "geo.rocks",
+  "title": "Rocks and the landforms they make",
+  "eswatini": "geomorphology: rocks and relief",
+  "caps": "geomorphology: rocks, structural landforms and igneous features"
+ },
+ "slopes": {
+  "outcome": "geo.slopes",
+  "title": "Slopes, mass movement and soil care",
+  "eswatini": "weathering, slopes and soil erosion",
+  "caps": "geomorphology: weathering, slopes, mass movement and soil erosion"
+ },
+ "climatechange": {
+  "outcome": "geo.climatechange",
+  "title": "Causes of climate change",
+  "eswatini": "climate change: evidence, causes and responses",
+  "caps": "climatology: climate change"
+ },
+ "coastmanage": {
+  "outcome": "geo.coastmanage",
+  "title": "Coastal landforms and management",
+  "eswatini": "coasts: processes, landforms and management",
+  "caps": "geomorphology: coastal processes and management"
+ },
+ "developmentdeep": {
+  "outcome": "geo.developmentdeep",
+  "title": "Measuring development",
+  "eswatini": "development: indicators and inequality",
+  "caps": "development geography: concept, measurement and issues"
+ },
+ "pyramids": {
+  "outcome": "geo.pyramids",
+  "title": "Population spread and structure",
+  "eswatini": "population: distribution and structure",
+  "caps": "population geography: distribution and structure"
+ },
+ "trade": {
+  "outcome": "geo.trade",
+  "title": "Trade, aid and ways to develop",
+  "eswatini": "development: trade and aid",
+  "caps": "development geography: trade, aid and development frameworks"
+ },
+ "placesgr4": {
+  "outcome": "geo.placesgr4",
+  "title": "Places, food and water",
+  "eswatini": "our surroundings: places, maps, food and water",
+  "caps": "Grade 4: places, map skills, food and water"
+ },
+ "sagr5": {
+  "outcome": "geo.sagr5",
+  "title": "Africa and South Africa",
+  "eswatini": "Africa and southern Africa",
+  "caps": "Grade 5: map skills and physical features"
+ },
+ "worldgr6": {
+  "outcome": "geo.worldgr6",
+  "title": "The world and trade",
+  "eswatini": "the world: maps and trade",
+  "caps": "Grade 6: world map skills and trade"
+ },
+ "resourcesgr7": {
+  "outcome": "geo.resourcesgr7",
+  "title": "Natural resources and conservation",
+  "eswatini": "environment: conservation of resources",
+  "caps": "Grade 7: natural resources and conservation"
+ },
+ "transportgr8": {
+  "outcome": "geo.transportgr8",
+  "title": "Transport and trade",
+  "eswatini": "transport and its importance",
+  "caps": "Grade 8: transport and trade"
+ },
+ "earthgr7": {
+  "outcome": "geo.earthgr7",
+  "title": "Maps, earth hazards and people",
+  "eswatini": "map reading, earth hazards and population",
+  "caps": "Grade 7: local maps, earthquakes, volcanoes, floods, population"
+ },
+ "sustain": {
+  "outcome": "geo.sustain",
+  "title": "Sustainable development",
+  "eswatini": "economic development: sustainable development",
+  "caps": "resources and sustainability"
+ }
+}

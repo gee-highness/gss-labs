@@ -1,0 +1,1 @@
+export default { cases: [[{}, '100 N'], [{}, '4.'], [{ m: 'ramp', a: 2, b: 3 }, 'less than'], [{ eff: 50 }, '200 N'], [{ m: 'gears', a: 20, b: 10 }, '0.5 times']], a: [400 / 100, { s: 'fulcrum' }, { s: 'wheelbarrow' }, { s: 'move things more easily' }], cp: [null, null] };

@@ -1,0 +1,286 @@
+{
+ "places": [
+  "primary",
+  "high"
+ ],
+ "operations": [
+  "primary",
+  "high"
+ ],
+ "factors": [
+  "primary",
+  "high"
+ ],
+ "realnums": [
+  "high"
+ ],
+ "integers": [
+  "primary",
+  "high"
+ ],
+ "fractions": [
+  "primary",
+  "high"
+ ],
+ "fracops": [
+  "primary",
+  "high"
+ ],
+ "decimals": [
+  "primary",
+  "high"
+ ],
+ "percent": [
+  "primary",
+  "high"
+ ],
+ "ratio": [
+  "primary",
+  "high"
+ ],
+ "money": [
+  "primary",
+  "high"
+ ],
+ "growth": [
+  "high"
+ ],
+ "annuity": [
+  "high"
+ ],
+ "powers": [
+  "primary",
+  "high"
+ ],
+ "surds": [
+  "high"
+ ],
+ "bounds": [
+  "high"
+ ],
+ "sets": [
+  "high"
+ ],
+ "patterns": [
+  "primary",
+  "high"
+ ],
+ "sequences": [
+  "high"
+ ],
+ "series": [
+  "high"
+ ],
+ "expressions": [
+  "primary",
+  "high"
+ ],
+ "factorising": [
+  "high"
+ ],
+ "equations": [
+  "primary",
+  "high"
+ ],
+ "quadratics": [
+  "high"
+ ],
+ "simultaneous": [
+  "high"
+ ],
+ "inequalities": [
+  "high"
+ ],
+ "lines": [
+  "high"
+ ],
+ "travel": [
+  "primary",
+  "high"
+ ],
+ "functions": [
+  "high"
+ ],
+ "curves": [
+  "high"
+ ],
+ "cubics": [
+  "high"
+ ],
+ "calculus": [
+  "high",
+  "adult"
+ ],
+ "matrices": [
+  "high",
+  "adult"
+ ],
+ "shapes": [
+  "primary",
+  "high"
+ ],
+ "solids": [
+  "primary",
+  "high"
+ ],
+ "angles": [
+  "primary",
+  "high"
+ ],
+ "construct": [
+  "primary",
+  "high"
+ ],
+ "similarity": [
+  "primary",
+  "high"
+ ],
+ "circles": [
+  "high"
+ ],
+ "circlegeom": [
+  "high"
+ ],
+ "transforms": [
+  "primary",
+  "high"
+ ],
+ "position": [
+  "primary"
+ ],
+ "vectors": [
+  "high",
+  "adult"
+ ],
+ "units": [
+  "primary",
+  "high"
+ ],
+ "time": [
+  "primary",
+  "high"
+ ],
+ "area": [
+  "primary",
+  "high"
+ ],
+ "volume": [
+  "primary",
+  "high"
+ ],
+ "pythagoras": [
+  "high"
+ ],
+ "trigright": [
+  "high"
+ ],
+ "trigfunctions": [
+  "high"
+ ],
+ "trigrules": [
+  "high"
+ ],
+ "trigidentities": [
+  "high"
+ ],
+ "datacharts": [
+  "primary",
+  "high"
+ ],
+ "averages": [
+  "primary",
+  "high",
+  "adult"
+ ],
+ "scatter": [
+  "high",
+  "adult"
+ ],
+ "probability": [
+  "primary",
+  "high"
+ ],
+ "combined": [
+  "high",
+  "adult"
+ ],
+ "counting": [
+  "high"
+ ],
+ "litdocs": [
+  "high",
+  "adult"
+ ],
+ "litbank": [
+  "high",
+  "adult"
+ ],
+ "littax": [
+  "high",
+  "adult"
+ ],
+ "litnumbers": [
+  "high",
+  "adult"
+ ],
+ "litgraphs": [
+  "high"
+ ],
+ "litmeasure": [
+  "high",
+  "adult"
+ ],
+ "litshape": [
+  "high",
+  "adult"
+ ],
+ "litmaps": [
+  "high",
+  "adult"
+ ],
+ "litdata": [
+  "high",
+  "adult"
+ ],
+ "litchance": [
+  "high",
+  "adult"
+ ],
+ "tmnumbers": [
+  "high"
+ ],
+ "tmcircles": [
+  "high"
+ ],
+ "tmcalculus": [
+  "high"
+ ],
+ "admodulus": [
+  "high"
+ ],
+ "adbinomial": [
+  "high"
+ ],
+ "adcalculus": [
+  "high",
+  "adult"
+ ],
+ "adtrig": [
+  "high"
+ ],
+ "explorers/numbers": [
+  "little"
+ ],
+ "explorers/patterns": [
+  "little"
+ ],
+ "explorers/shapes": [
+  "little"
+ ],
+ "explorers/measure": [
+  "little"
+ ],
+ "explorers/data": [
+  "little"
+ ]
+}

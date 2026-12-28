@@ -2,11 +2,21 @@
 
 No teacher has checked anything here.
 
+## Proofs (27 December 2026)
+- [x] 12 geometry and 12 identity proofs (ui/proofs.js). Theorem list: DBE Grade 12 Examination Guidelines 2021, section 3.3.
+- [ ] Proofs are not marked into papers or progress; no diagrams beside them; a maths teacher has not checked them.
+
 ## Open: needs the owner or a teacher
 
 - [ ] A subject teacher checks each grade, including the marking guides.
 - [ ] IEB: compare with the IEB's own assessment guideline (not obtained).
-- [ ] Decide on Mathematical Literacy, Additional Mathematics and Technical Mathematics (not included).
+- [ ] Included since 27 December 2026: ages 5 to 9.
+- [x] CAPS Mathematical Literacy Grades 10-12: 10 labs, every section of the seven topics has a question
+- [x] CAPS Technical Mathematics Grades 10-12: reused questions plus 3 labs
+- [x] Cambridge Additional Mathematics 0606: reused questions plus 4 labs
+- [x] Ages 5 to 9 (CAPS Grades R to 3): every topic has a screen; 5 screens have two sources
+- [x] Adults level (27 December 2026): everyday use and a start on first-year topics; most items unconfirmed
+- [ ] Mathematical Literacy practice papers; sources for its items; a teacher check
 - [ ] Release: merge to main publishes the website; a tag `math-v*` publishes the offline copy.
 
 ## Open: could be built

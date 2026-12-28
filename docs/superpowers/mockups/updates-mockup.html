@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mock-up: updates, fixes and class sharing</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6fa;--s:#fff;--ink:#13212d;--mut:#4c5c6b;--line:#ccd5df;--acc:#1c5fc4;--on:#fff;--soft:#e0eaf9;--good:#125c2b;--gb:#d9f2df;--warn:#6b4700;--wb:#fbecc8;--bar:#12304f}
+@media(prefers-color-scheme:dark){:root{--bg:#0c141c;--s:#14202b;--ink:#e5edf4;--mut:#a3b3c2;--line:#283a49;--acc:#86b6ff;--on:#07131f;--soft:#1b3049;--good:#a5e6b8;--gb:#173a24;--warn:#f6d58a;--wb:#40320f;--bar:#0f2740}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+header{background:var(--bar);color:#eef4fb;padding:10px 16px;font-weight:700}nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px}
+main{max-width:640px;margin:auto;padding:0 14px 40px}h1{font-size:1.35rem;margin:10px 0}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--s);color:var(--acc);cursor:pointer;white-space:nowrap}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--on)}nav button[aria-current]{background:var(--soft);border-color:var(--acc)}
+.c{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.r{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.m{color:var(--mut);font-size:.88rem}.ok{background:var(--gb);color:var(--good)}.w{background:var(--wb);color:var(--warn)}.tag{border-radius:99px;padding:2px 10px;font-size:.85rem}
+progress{width:100%;accent-color:var(--acc)}textarea,input{font:inherit;width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tap{cursor:pointer;border-bottom:2px dashed var(--acc)}del{opacity:.7}ins{text-decoration:none;background:var(--gb);color:var(--good)}
+</style>
+<header>Physics Lab <span class="tag w">Mock-up, made-up data</span></header><nav id="n"></nav><main id="m" aria-live="polite"></main>
+<script>
+const s={p:0,done:false,fix:null,sent:false,load:false,cls:false,view:'Updates',acc:null},$=id=>document.getElementById(id);
+const tabs=['Updates','Suggest a fix','Class sharing','Owner review'];
+const c=(h,k='')=>`<div class="c ${k}">${h}</div>`,b=(t,f,p)=>`<button ${p?'class="p"':''} onclick="${f}">${t}</button>`;
+const row=(a,x)=>`<div class="r"><div>${a}</div><div>${x}</div></div>`;
+const V={
+'Updates':()=>`<h1>Updates and sharing</h1><p>Best: update here yourself, over the internet.</p>`
++(s.sent&&s.done?c('<b>Your fix is in.</b> Newton’s second law, sentence 2. Thank you.','ok'):'')
++c(row(`<b>Physics</b><br><span class="m">${s.done?'Updated today':'12 changes ready'}</span>`,s.done?'<span class="tag ok">Up to date</span> '+b('Undo','s.done=false;s.p=0;draw()'):s.p?b('Cancel','clearInterval(T);s.p=0;draw()'):b('Update 38 KB','go()',1))
++(s.p&&!s.done?`<progress max="38" value="${s.p}"></progress><span class="m">${s.p} of 38 KB</span>`:s.done?'':'<p class="m">Fixes in forces and circuits. New question on waves.</p>'))
++c(row('<b>Chemistry</b><br><span class="m">Came with the app</span>','<span class="tag ok">Up to date</span>'))
++`<div class="r">${b('Check for updates',"alert('Checked just now.')")}<span class="m">Last checked 12 days ago</span></div>`
++c(row('<b>A new version of the app is out</b><br><span class="m">Version 0.2, 18 MB. Opens your browser.</span>',b('Get it',"alert('Opens the latest download for this device.')")))
++`<details class="c"><summary><b>No internet? Use a file</b></summary><p>${b('Load a file','s.load=true;draw()')} ${b('Share lessons',"alert('Physics, 2.1 MB. Opens your share menu.')")}</p>`
++(s.load?c(`<b>This file has</b> (2.4 MB)${row('Physics','newer than yours: <b>will load</b>')}${row('Chemistry','not in this app: skipped')}<p>${b('Load Physics',"s.load=false;s.done=true;draw()",1)} ${b('Cancel','s.load=false;draw()')}</p>`):'')+`</details>`,
+'Suggest a fix':()=>`<h1>Suggest a fix</h1><p class="m">Teacher tool. Tap the sentence that is wrong.</p>`
++c(`<b>Forces</b><p>A force is a push or a pull. <span class="tap" role="button" tabindex="0" onclick="s.fix=1;draw()" onkeydown="if(event.key=='Enter'){s.fix=1;draw()}">Mass is measured in newtons.</span></p><span class="tag w">Not yet checked by a teacher</span>`)
++(s.fix?c(`<label>Correct it<textarea id="t">Mass is measured in kilograms. Weight is measured in newtons.</textarea></label><label>Why? (you can leave this empty)<input id="y" value="Mass and weight are mixed up."></label><p>${b('Send fix','s.sent=true;s.fix=0;draw()',1)} ${b('Cancel','s.fix=0;draw()')}</p><p class="m">Opens your share menu or email. No name is added.</p>`):'')
++(s.sent?c('<b>Fix ready to send.</b> You will see “Your fix is in” when an update has it.','ok'):''),
+'Class sharing':()=>`<h1>Share with a class</h1><p class="m">Same Wi-Fi. No internet needed.</p>`
++c(`<b>Teacher’s computer</b>`+(s.cls?`<p>Learners type this:</p><p style="font-size:1.8rem;margin:0"><b>192.168.1.20 · 4821</b></p><p class="m">3 devices have the update.</p>${b('Stop sharing','s.cls=false;draw()')}`:`<p>${b('Share with my class','s.cls=true;draw()',1)}</p>`))
++c(`<b>Learner’s device</b><label>Address<input value="192.168.1.20"></label><label>Code<input value="4821"></label><p>${b('Get from a teacher nearby',"alert(s.cls?'Physics updated, 38 KB.':'Cannot find the teacher. Check you are on the same Wi-Fi and the teacher is sharing.')",1)}</p>`),
+'Owner review':()=>`<h1>Review fixes</h1><p class="m">Your page, on your computer. ${s.acc?'1 decided.':'1 waiting.'}</p>`
++c(`<span class="m">Physics · Forces · sentence 2</span><p><del>Mass is measured in newtons.</del></p><p><ins>Mass is measured in kilograms. Weight is measured in newtons.</ins></p><p class="m">Why: Mass and weight are mixed up.</p>`+(s.acc?`<span class="tag ok">${s.acc}</span> ${b('Change','s.acc=null;draw()')}`:`${b('Accept',"s.acc='Accepted';draw()",1)} ${b('Edit',"s.acc='Accepted with your edit';draw()")} ${b('Reject',"s.acc='Rejected';draw()")}`))
++(s.acc&&s.acc!='Rejected'?c(`<b>Save accepted.json</b>, then upload it. It is checked, then goes to <b>test</b> first.<p>${b('Save',"alert('Saved accepted.json')",1)}</p>`):'')};
+let T;function go(){s.p=2;draw();T=setInterval(()=>{s.p+=6;if(s.p>=38){clearInterval(T);s.done=true}draw()},250)}
+function draw(){$('n').innerHTML=tabs.map(t=>`<button ${s.view==t?'aria-current="page"':''} onclick="s.view='${t}';draw()">${t}</button>`).join('');$('m').innerHTML=V[s.view]()}
+draw();
+</script></html>
