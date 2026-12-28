@@ -10,6 +10,25 @@ const TITLE = { genome: 'Genome', math: 'Math', physics: 'Physics', chemistry: '
 const sections = fs.readFileSync(path.join(repo, 'docs/MISSIONS.md'), 'utf8').split(/^(?=## )/m);
 const named = app => Object.fromEntries([...sections.find(x => x.startsWith('## ' + TITLE[app])).matchAll(/^\| `([a-z0-9]+)` \| ([^|]+?) \|/gm)].filter(m => WAYS[m[2]]).map(m => [m[1], WAYS[m[2]]]));
 const planned = app => [...sections.find(x => x.startsWith('## ' + TITLE[app])).matchAll(/^\| `([a-z0-9]+)` \| ([^|]+?) \|/gm)].filter(m => m[2] !== 'Tool').map(m => m[1]);
+// every figure a Geography mission typed is compared with the app's data files, and each "which is best" answer is worked out again
+const geoData = n => JSON.parse(fs.readFileSync(path.join(repo, 'geography-lab/ui', n + '.json'), 'utf8'));
+function figures(all) {
+  const C = geoData('climate').places, B = Object.values(geoData('worldbank').countries), Q = geoData('quakes').events, out = [];
+  const place = n => C.find(p => p.name === n), land = n => B.find(c => c.name === n), sum = a => a.reduce((x, y) => x + y, 0), near = (a, b) => Math.abs(a - b) < 0.05;
+  const same = (id, what, ok) => { if (!ok) out.push(id + ': ' + what + ' differs from the data'); };
+  const only = (id, names, got) => { if (names.slice().sort().join() !== got.slice().sort().join()) out.push(id + ': the data says the answer is ' + names.join(', ') + ', the lab says ' + got.join(', ')); };
+  for (const [id, f] of Object.entries(all)) {
+    for (const [n, rain] of Object.entries(f.rain || {})) same(id, n + ' rain', place(n).rain.join() === rain.join());
+    if (f.pop) { for (const [n, a, b] of f.pop) same(id, n + ' population', land(n).data['2000'].pop === a && land(n).data['2020'].pop === b); const gr = n => land(n).data['2020'].pop / land(n).data['2000'].pop; only(id, f.pop.map(c => c[0]).filter(n => gr(n) > gr('Eswatini')), f.answers); }
+    if (f.life) { for (const [n, m, y] of f.life) same(id, n + ' money or life', near(land(n).data['2020'].gdp, m) && near(land(n).data['2020'].life, y)); const low = f.life.map(c => c[0]).filter(n => land(n).data['2020'].gdp < 10000), best = Math.max(...low.map(n => land(n).data['2020'].life)); only(id, low.filter(n => land(n).data['2020'].life >= best), f.answers); }
+    if (f.use) { const e = n => land(n).latest.energy, per = n => land(n).data['2023'].gdp / e(n)[0]; for (const [n, u, m] of f.use) same(id, n + ' energy or money in 2023', e(n)[1] === 2023 && near(e(n)[0], u) && near(land(n).data['2023'].gdp, m)); const best = Math.max(...f.use.map(c => per(c[0]))); only(id, f.use.map(c => c[0]).filter(n => per(n) >= best), f.answers); }
+    if (f.sa) { for (const [n, lon, lat, r] of f.sa) same(id, n, near(place(n).lon, lon) && near(place(n).lat, lat) && sum(place(n).rain) === r); const low = Math.min(...f.sa.map(v => sum(place(v[0]).rain))); only(id, f.sa.map(v => v[0]).filter(n => sum(place(n).rain) <= low), f.answers); }
+    for (const [n, lon, lat] of f.places || []) same(id, n + ' position', near(place(n).lon, lon) && near(place(n).lat, lat));
+    for (const [n, lon, lat, r] of f.wet || []) same(id, n + ' weather', near(place(n).lon, lon) && near(place(n).lat, lat) && sum(place(n).rain) === r);
+    if (f.rings) { const count = ([, lon, lat]) => Q.filter(q => ((q[0] - lon) / 14) ** 2 + ((q[1] - lat) / 10) ** 2 <= 1).length, n = f.rings.map(r => [r[0], count(r)]); console.log('     quake rings: ' + n.map(x => x.join(' ')).join(', ')); only(id, n.filter(x => x[1] >= 50).map(x => x[0]), f.answers); for (const [name, k] of n) if (!f.answers.includes(name)) same(id, name + ' is quiet', k <= 2); }
+  }
+  return out;
+}
 (async () => {
   const b = await chromium.launch(); let bad = 0;
   await Promise.all((process.argv.length > 2 ? process.argv.slice(2) : Object.keys(ROOT)).map(async app => {
@@ -48,6 +67,7 @@ const planned = app => [...sections.find(x => x.startsWith('## ' + TITLE[app])).
     // Math follow-up answers are worked out again, not taken on trust
     { const r = await p.evaluate(() => { const all = Object.entries(MISSION.list()), ids = f => all.filter(f).map(x => x[0]); return { goals: ids(([, m]) => m.goalProof && m.goalProof() === true), badGoals: ids(([, m]) => m.goalProof && m.goalProof() !== true), facts: ids(([, m]) => m.fact), wrong: ids(([, m]) => !m.fact && (!m.proof || m.proof() !== true)) }; }); console.log('     ' + app + ': ' + r.goals.length + ' goals worked out, ' + (ids.length - r.wrong.length - r.facts.length) + ' questions worked out, ' + r.facts.length + ' facts'); if (r.wrong.length || r.badGoals.length) { bad++; console.log('FAIL ' + app + ' not proved: ' + r.wrong.concat(r.badGoals.map(x => x + ' (goal)')).join(' ')); } }
     // hands-on ways and pictures, over every lesson of the subject
+    if (app === 'geography') { const all = await p.evaluate(() => Object.fromEntries(Object.entries(MISSION.list()).filter(([, m]) => m.figures).map(([k, m]) => [k, m.figures]))); const wrong = figures(all); if (wrong.length) { bad++; wrong.forEach(w => console.log('FAIL geography ' + w)); } else console.log('     geography: figures in ' + Object.keys(all).length + ' missions match the data files'); }
     const need = named(app), have = await p.evaluate(() => Object.fromEntries(Object.entries(MISSION.list()).map(([k, m]) => [k, m.way ? m.way.name : null])));
     const missing = Object.keys(need).filter(k => have[k] !== need[k]), plain = [], wordy = [];
     const all = await p.$$eval('#lab-pick option', o => o.map(x => x.value));

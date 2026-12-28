@@ -307,39 +307,39 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `scale` | Move the point | A road is 4 cm long on a 1 : 50 000 map. Walk the marker that far in real kilometres | Which map shows more detail? |
 | `gridref` | Move the point | On this made-up map, find the school at grid reference 324 657 | In a grid reference, which do you read first? |
 | `contours` | Move the point | Drag the walker to where the climb to the top is gentlest | What do contour lines that are close together mean? |
-| `gis` | Build it | A dam needs a river most of all. Pick the best of these three made-up sites | If flat land mattered most, what would happen to the best site? |
+| `gis` | Build it | For a dam the river counts five times as much as flat land or a road. Pick the best made-up site | If flat land mattered most, what would happen to the best site? |
 | `imagery` | Touch the picture | Seen from straight above: tap the road, the river and a field | Which view hides the sides of buildings? |
 | `climate` | Crack the case | Name the mystery place from its rain | Most of southern Africa gets its summer rain around which month? |
-| `greenhouse` | Turn and watch | Bring the Earth back to 15 °C | What if there were no greenhouse gases? |
-| `wind` | Turn and watch | Turn the wind the other way | Which way does it bend in the south? |
+| `greenhouse` | Turn and watch | With no greenhouse gases this model Earth is at −18 °C. Add gases until it is 15 °C | Without any greenhouse gases, the Earth would be? |
+| `wind` | Turn and watch | Make the wind bend to the right on its way from high to low pressure | Air moves from… |
 | `rainshadow` | Move the point | The wind blows from the east, off the sea. Move the town to the driest place | Which side of a mountain gets the rain? |
-| `cyclone` | Turn and watch | Give the storm everything it needs | Can one form on the equator? |
-| `warming` | Turn and watch | Keep warming under 2 °C | Does doubling it again add the same or more? |
+| `cyclone` | Turn and watch | Give this model storm what it needs to form | Can a cyclone form right on the equator? |
+| `warming` | Turn and watch | Set the carbon dioxide so this model warms by less than 2 °C, with as much as that allows | Doubling carbon dioxide again adds about… |
 | `biomes` | Sort it | Match each climate to what grows there | What grows where it is warm and dry for most of the year? |
-| `quakes` | Touch the picture | Large earthquakes from 2000 to 2025 are dots. Tap two places on a plate edge | Where are there almost no large earthquakes? |
+| `quakes` | Touch the picture | Large earthquakes from 2000 to 2025 are dots. Tap the two places where plates meet | Where are there almost no large earthquakes? |
 | `rivers` | Turn and watch | Stop the flood: get the peak flow to 60 m³/s or less | You pave more land. Does the flood peak come sooner or later? |
-| `tectonics` | Turn and watch | Push until the rock folds | What does pulling make: a fold or a gap? |
-| `slope` | Turn and watch | Make the slope safe again | Will rain hold it together or loosen it? |
-| `coasts` | Turn and watch | Build a sandy spit | Which way will the sand travel? |
-| `soil` | Turn and watch | Save the soil on the farm | Which matters more here: slope or cover? |
+| `tectonics` | Turn and watch | Move the two sides until the layers of rock fold | Pulling rock apart makes… |
+| `slope` | Turn and watch | Change this model slope until it holds | Heavy rain makes a slope… |
+| `coasts` | Turn and watch | Choose the wave direction that builds a spit towards the east | Which way does sand travel along a beach? |
+| `soil` | Turn and watch | Stop the rain washing the soil off this sloping field | What holds soil best on a slope? |
 | `population` | Move the point | From 2000 to 2020, find a country that grew faster than Eswatini | A country with many children now will probably… |
-| `development` | Touch the picture | Figures for 2020. Tap a country where people live long on less money | Do countries with more money always have longer lives? |
+| `development` | Touch the picture | Figures for 2020. Of the countries earning under 10 000 dollars a person, tap the one with the longest lives | Do countries with more money always have longer lives? |
 | `migration` | Move the point | Two made-up towns: A has 100 000 people, 100 km away. B has 50 000, 50 km away. Choose where more people move from here | The same town is twice as far away. Its pull becomes about… |
 | `settlement` | Build it | Open as few shops as you can so that every home is within reach of one | Which needs more people living near it to stay open? |
-| `energy` | Touch the picture | Tap a country that uses little energy for the money it earns | Does a country with more money always use more energy for each person? |
-| `food` | Turn and watch | Choose the best month to plant | Which month is too dry? |
-| `risk` | Turn and watch | Cut the risk without stopping the storm | Same storm, two towns: is the risk the same? |
+| `energy` | Touch the picture | Which country earns the most money for each unit of energy it uses? Tap it. Figures for 2023 | Does a country with more money always use more energy for each person? |
+| `food` | Turn and watch | At Manzini, pick the month to plant so the next four months bring the most rain | Which month at Manzini is too dry to plant maize? |
+| `risk` | Turn and watch | The storm will come either way. Cut the risk for this town | The same storm hits two towns. Is the risk the same? |
 | `eswatini` | Touch the picture | Travel across Eswatini from west to east. Tap each region in turn | Which region of Eswatini is usually the hottest? |
 | `southafrica` | Touch the picture | Find the driest place on the map | Which side of southern Africa is wetter? |
-| `myplace` | Move the point | Put your own place on the map | Is it wetter or drier than Mbabane? |
-| `fieldwork` | Build it | Plan a fair survey of the river | Will 3 sites or 30 give a truer answer? |
-| `graphs` | Sort it | Match each set of data to a graph | Which graph shows change over time? |
+| `myplace` | Move the point | Put your own place on the map. Nothing about it leaves this device | Is Upington wetter or drier than Mbabane? |
+| `fieldwork` | Build it | Plan a fair and safe survey of a river | Will 3 places or 30 give a truer answer? |
+| `graphs` | Sort it | Match each set of data to the graph that shows it best | Which graph shows change over time? |
 | `gamecapitals` | Sort it | Beat your own best | How many of ten will you get? |
 | `gamecoords` | Move the point | Beat your own best | How many of ten will you get? |
 | `gamesymbols` | Sort it | Beat your own best | How many of ten will you get? |
-| `globe` | Turn and watch | Make it noon at home and midnight far away | Which month has the longest day in the south? |
-| `mapread` | Touch the picture | Match one building in all four views | Which view shows heights? |
-| `riverland` | Touch the picture | Follow the river and name three landforms | Where does it drop its load? |
+| `globe` | Turn and watch | It is noon at home (UTC+2). Find the time zone where it is midnight | Which month has the longest day south of the equator? |
+| `mapread` | Touch the picture | The school has a flag. Find it in all four views | Which view shows how tall things are? |
+| `riverland` | Touch the picture | Follow the river from the mountain to the sea. Tap each landform | Where does a river drop what it carries? |
 | `ruralsettle` | Touch the picture | Match each village to its pattern | Why do farms line up along a road? |
 | `weatherstation` | Crack the case | Use the instruments to forecast tomorrow | What does falling pressure bring? |
 | `farming` | Turn and watch | Raise the harvest without wasting water | Which farm sells most of what it grows? |
