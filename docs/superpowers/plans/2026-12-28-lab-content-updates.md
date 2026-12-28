@@ -16,7 +16,7 @@
 - Saved learner progress must survive an update, a rollback and a new installer.
 - Plain words at the youngest reading level (`gss-design` skill; load it before UI work). Errors say what is wrong and what to do.
 - `kit.*` files stay byte-identical across apps (`scripts/check_kit.sh`); `updates.js` likewise.
-- App ids: `genome`, `geography`, `math`, `physics`, `chemistry`. Channels: `test`, `live`. `SHELL_API = 1`.
+- Subject ids: `genome`, `geography`, `math`, `physics`, `chemistry`. A package is one whole subject. Channels: `test`, `live`. `SHELL_API = 1`.
 - Branch `ccr-074e014b-2ni3bi`. Update `TODO.md` in the same commit. Another session edits content: pull before every commit and touch no lesson files.
 
 ## Review Focus
@@ -33,55 +33,61 @@
 - [ ] In a copy of `math-lab/desktop`, wrap the built-in assets with `Context::set_assets` so a file in the app data folder replaces `index.html`. Run under `xvfb-run`. Expected: the new page shows and a `localStorage` value written before is still there.
 - [ ] Replace a page that has an inline script. Expected: it runs, with no CSP error in the console.
 - [ ] Android: build the debug APK; check that `<input type=file>` opens a `.labupdate` file and that a Rust write to the downloads folder can be found by WhatsApp. If no Android device or emulator is available, mark this "untested" and ask the owner to try the APK.
+- [ ] Two subjects under `/physics/` and `/math/` in one app: list every `localStorage`/`indexedDB` key in each lab; none may collide (if any do, add a subject prefix that keeps existing single-app progress).
+- [ ] Try `.labupdate` file association (desktop and Android). Record; not a gate.
 - [ ] **Stop and report to the owner if either desktop check fails.** Commit the spec note.
 
 ### Task 2: Verify a package
 **Files:** Create `crates/lab-update/{Cargo.toml,src/lib.rs,src/manifest.rs}`, `crates/lab-update/tests/verify.rs`.
 **Interfaces (produces):**
-`struct Manifest { app: String, channel: String, number: u64, min_shell: u32, url: String, size: u64, sha256: String, changes: String }`
-`struct Rules<'a> { app: &'a str, channel: &'a str, shell: u32, have: u64, keys: &'a [&'a str] }`
+`struct Manifest { subject: String, channel: String, number: u64, min_shell: u32, url: String, size: u64, sha256: String, changes: String }`
+`struct Rules<'a> { subject: &'a str, channel: &'a str, shell: u32, have: u64, keys: &'a [&'a str] }`
 `fn verify_manifest(json: &[u8], sig: &str, r: &Rules) -> Result<Manifest, Refusal>`
 `fn verify_pack(m: &Manifest, pack: &[u8]) -> Result<(), Refusal>`
-`enum Refusal { BadSignature, WrongApp, WrongChannel, NeedsNewerApp, NotNewer, Damaged }`, `Display` gives the learner's sentence.
-- [ ] Failing tests (keys made in the test with the `minisign` dev-dependency): `accepts_current_key`, `accepts_spare_key`, `refuses_other_key` → `BadSignature`, `refuses_edited_manifest` → `BadSignature`, `refuses_other_app` → `WrongApp`, `refuses_test_on_live` → `WrongChannel`, `refuses_shell_2` → `NeedsNewerApp`, `refuses_equal_number` → `NotNewer`, `refuses_one_changed_byte` → `Damaged`.
+`enum Refusal { BadSignature, WrongSubject, WrongChannel, NeedsNewerApp, NotNewer, Damaged }`, `Display` gives the learner's sentence.
+- [ ] Failing tests (keys made in the test with the `minisign` dev-dependency): `accepts_current_key`, `accepts_spare_key`, `refuses_other_key` → `BadSignature`, `refuses_edited_manifest` → `BadSignature`, `refuses_other_subject` → `WrongSubject`, `refuses_test_on_live` → `WrongChannel`, `refuses_shell_2` → `NeedsNewerApp`, `refuses_equal_number` → `NotNewer`, `refuses_one_changed_byte` → `Damaged`.
 - [ ] `cargo test -p lab-update` fails; implement (signature first, then fields); passes; `cargo clippy -p lab-update -- -D warnings`.
 - [ ] Commit.
 
 ### Task 3: Install and roll back
 **Files:** Create `crates/lab-update/src/store.rs`, `tests/store.rs`.
-**Interfaces:** `Store::open(dir: PathBuf, builtin: u64) -> Store`; `install(&self, m, manifest_json, sig, pack) -> Result<(), StoreError>`; `number(&self) -> u64`; `read(&self, path: &str) -> Option<Vec<u8>>`; `start(&self)` (call at launch); `confirm(&self)` (screens reported started).
+**Interfaces:** one `Store` per subject (`dir/<subject>/`). `Store::open(dir: PathBuf, builtin: u64) -> Store`; `undo(&self) -> bool`; `install(&self, m, manifest_json, sig, pack) -> Result<(), StoreError>`; `number(&self) -> u64`; `read(&self, path: &str) -> Option<Vec<u8>>`; `start(&self)` (call at launch); `confirm(&self)` (screens reported started).
 Layout: `dir/<number>/files/…`, `dir/<number>/{pack.zip,manifest.json,manifest.json.sig}`, `dir/state.json {current, previous, pending}` written by temp file and rename.
-- [ ] Failing tests: `serves_installed_file`, `missing_file_is_none`, `traversal_entry_refused`, `over_100mb_refused`, `half_install_keeps_old`, `unconfirmed_start_rolls_back` (install, `start`, `start` → previous number), `confirmed_stays`, `newer_builtin_wins`.
+- [ ] Failing tests: `serves_installed_file`, `missing_file_is_none`, `traversal_entry_refused`, `over_100mb_refused`, `half_install_keeps_old`, `unconfirmed_start_rolls_back` (install, `start`, `start` → previous number), `confirmed_stays`, `newer_builtin_wins`, `undo_restores_previous`, `subjects_do_not_touch_each_other`.
 - [ ] Implement; keep only current and previous. Tests pass. Commit.
 
 ### Task 4: Share as a file
 **Files:** Create `crates/lab-update/src/share.rs`, `tests/share.rs`.
-**Interfaces:** `Store::export(&self) -> Option<(String, Vec<u8>)>` (name `<app>-<number>.labupdate`, a zip of `pack.zip`, `manifest.json`, `manifest.json.sig`); `Store::import(&self, bytes: &[u8], r: &Rules) -> Result<Manifest, Refusal>`.
-- [ ] Failing tests: `round_trip_installs`, `nothing_to_export_before_update`, `test_channel_not_exported`, `tampered_file_refused`, `other_lab_refused`, `older_file_keeps_newer`, `random_bytes_refused` → `Damaged`.
+**Interfaces:** file is a zip of `<subject>/{pack.zip,manifest.json,manifest.json.sig}`.
+`export(stores: &[&Store]) -> Option<(String, Vec<u8>)>` (name `lessons-<yyyy-mm-dd>.labupdate`; only live packages)
+`preview(bytes, stores, keys, shell) -> Result<Vec<Item>, Refusal>`, `struct Item { subject: String, outcome: Outcome }`, `enum Outcome { WillLoad { number, changes }, NotInApp, AlreadyHave, Refused(Refusal) }`
+`import(bytes, stores, keys, shell) -> Result<Vec<Item>, Refusal>` installs exactly the `WillLoad` items.
+- [ ] Failing tests: `one_subject_app_takes_physics_from_a_multi_subject_file`, `multi_subject_app_takes_a_single_subject_file`, `preview_changes_nothing`, `older_is_already_have`, `unknown_subject_is_not_in_app`, `one_damaged_subject_does_not_block_others`, `tampered_refused`, `test_channel_not_exported`, `nothing_to_export_before_update`, `random_bytes_refused`, `over_200mb_refused`.
 - [ ] Implement by calling Tasks 2 and 3. Tests pass. Commit.
 
 ### Task 5: Shell crate and Genome Lab
 **Files:** Create `shared/lab-shell/{Cargo.toml,src/lib.rs,keys.txt}` (own `[workspace]`); modify `apps/desktop/src-tauri/{Cargo.toml,src/lib.rs}`.
-**Interfaces:** `lab_shell::attach(builder, context, app_id) -> (Builder, Context)`; commands `update_status() -> {number, app}`, `update_check(channel) -> Option<{number, size, changes}>`, `update_apply(channel)`, `update_confirm()`, `update_export() -> String` (saved path), `update_import(bytes: Vec<u8>)`. Base address: `LAB_UPDATE_URL`, read at build time; unset means checks say "Updates are not set up yet."
+**Interfaces:** `lab_shell::attach(builder, context, subjects: &[(&str /*id*/, &str /*mount path*/)]) -> (Builder, Context)` (single apps mount at `""`); commands `update_status() -> [{subject, number, date, shareable, size}]`, `update_check(channel) -> [{subject, number, size, changes}]`, `update_apply(subject, channel)` (emits progress, cancellable), `update_cancel()`, `update_undo(subject)`, `update_confirm(subject)`, `update_export(subjects) -> String`, `update_preview(bytes) -> [Item]`, `update_import(bytes) -> [Item]`. Base address: `LAB_UPDATE_URL`, read at build time; unset means checks say "Updates are not set up yet."
 Download in Rust with a size limit of `manifest.size`, so page CSP stays unchanged. `keys.txt`: current and spare public keys.
 - [ ] Implement using the Task 1 method. Add a debug `GL_AUTOTEST` script that installs a locally signed package and reads a marker from the new page.
-- [ ] `cargo clippy -- -D warnings` in `apps/desktop/src-tauri`; run the autotest under `xvfb-run`. Expected: marker found, progress value kept. Commit.
+- [ ] `cargo clippy -- -D warnings` in `apps/desktop/src-tauri`; run the autotest under `xvfb-run`. Also build a test-only two-subject shell (`shared/lab-shell/examples/two-subjects`): a file exported from it loads into the one-subject app and the reverse. Expected: marker found, progress value kept. Commit.
 
 ### Task 6: Screens
-**Files:** Create `apps/desktop/ui/updates.js`; modify its `index.html`, `report.js`, `scripts/test_ui.cjs`.
-In About/Settings, only when `window.__TAURI__` exists: "Lessons updated: <date>", **Check for updates** → what changed, size, **Update**; **Save update to share**; **Load update from a file**. Test channel: a switch in teacher tools. Calls `update_confirm` once the first screen is drawn. Report body gains `Update: <number>`.
-- [ ] Failing UI tests with a fake `__TAURI__`: `updates: hidden on the web`, `updates: shows size before download`, `updates: refusal message is shown`, `updates: nothing to share yet`, `report: has the update number`.
-- [ ] Implement; `node scripts/test_ui.cjs` passes; screenshots at 320px and 1280px, light and dark. Commit.
+**Files:** Create `apps/desktop/ui/updates.js`; modify its `index.html`, `report.js`, `scripts/test_ui.cjs`. Load `gss-design` and `ui-ux-behaves:ui-ux` first; use only kit styles.
+Build the **Updates and sharing** page exactly as the spec's Screens section, only when `window.__TAURI__` exists. Calls `update_confirm` once the first screen is drawn. Report body gains `Update: <number>`.
+- [ ] Clickable mock with a fake `__TAURI__` first; send the owner screenshots of the page, share, preview and error states (320 px and 1280 px, light and dark). **Wait for the owner's yes.**
+- [ ] Failing UI tests: `hidden on the web`, `one subject shows one row and no tick boxes`, `two subjects can be ticked`, `size shown before download`, `preview shows will load and skipped`, `cancel changes nothing`, `undo offered after load`, `nothing to share explains why`, `refusal message is shown`, `works by keyboard at 320px with no sideways scroll`, `report has the update number`.
+- [ ] Implement; `node scripts/test_ui.cjs` passes including the accessibility scan. Commit.
 
 ### Task 7: The other four labs
 **Files:** each `*/src-tauri/{Cargo.toml,src/lib.rs}`; copy `updates.js`, `report.js`; their `test_ui.cjs`; `scripts/check_kit.sh` (add `updates.js`).
-- [ ] One `attach` call each with its app id; copy the Task 6 tests.
+- [ ] One `attach` call each with its subject mounted at `""`; copy the Task 6 tests.
 - [ ] All five UI test files and `check_kit.sh` pass; `cargo clippy` in each shell. Commit per lab.
 
 ### Task 8: Build, sign, publish
 **Files:** Create `scripts/build_pack.mjs`, `scripts/build_updates_site.mjs`, `.github/workflows/content-publish.yml`, `content-promote.yml`; test `scripts/test_pack.mjs`.
-**Interfaces:** `build_pack.mjs <app> <channel> <number>` → `out/<app>-<number>.zip`, `manifest.json` (Task 2 fields). `number` is UTC `yyyymmddHHMM`; installers embed their build time the same way.
-Publish: run all checks for the lab, build, `minisign -S` with secret `CONTENT_SIGNING_KEY`, attach to release `content-<app>-<number>`, deploy the assembled static folder with `VERCEL_TOKEN`. Promote (manual): re-sign the manifest with `channel: live`, same pack, redeploy.
+**Interfaces:** `build_pack.mjs <subject> <channel> <number>` → `out/<subject>-<number>.zip`, `manifest.json` (Task 2 fields). `number` is UTC `yyyymmddHHMM`; installers embed their build time the same way.
+Publish: run all checks for the lab, build, `minisign -S` with secret `CONTENT_SIGNING_KEY`, attach to release `content-<subject>-<number>`, deploy the assembled static folder with `VERCEL_TOKEN`. Promote (manual): re-sign the manifest with `channel: live`, same pack, redeploy.
 - [ ] Failing test: `pack has every built file and a matching sha256`; `the Rust verify accepts it` (test key).
 - [ ] Implement; a failing lab check must stop the job before signing. Commit.
 
