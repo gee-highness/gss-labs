@@ -41,8 +41,11 @@ You found a real fault. After a choice is made:
 | Shows its picture on the first screen | 120 |
 | Shows no picture at all until something is pressed, or ever | 107 |
 | Is longer than three screens | 25 |
+| Reacts when a box is changed | 133, and none in Math |
+| Reacts while the control is still moving | 36 (34 in Geography) |
 
-- Most labs read like a form: fill boxes, press Run, read the answer.
+- Most labs read like a form: fill boxes, press Run, read the answer. I checked this by changing one control in every lab after it had settled.
+- **The good news:** 182 labs (all of Math, Physics and Chemistry) are drawn by one small engine per app. One change there can make them all react as you touch them. I timed all 182 on a processor slowed six times: every one answered in under 50 milliseconds.
 - There is no goal. A learner is not told what to try to make happen.
 - Rewards count labs *opened*, and "0 of 82 labs tried" greets a newcomer with a debt.
 - "Not yet checked" can appear twice above the experiment. Chemistry hazard tables also push some experiments down.
@@ -59,7 +62,7 @@ The science, the offline use, privacy, readable type, colour contrast, search, t
 | B | Join the five apps into one new app | One place for everything | Largest download, breaks installed apps and LMS links, long wait before anyone benefits |
 | C | Fix only the faults in section 1 | Quickest | Easier, but no more fun |
 
-C is simply the first stage of A.
+C is part of stage 1 of A.
 
 ## 3. The layout: understood at first sight
 
@@ -195,11 +198,11 @@ Each stage ends in something you can open and judge.
 | Stage | Work | Finished when |
 |---|---|---|
 | **0. Try it first** | A throwaway clickable model of the first question, Home, the grade button and one real mission, for a phone. It is not built into the apps | You have used it and said what is dull or confusing. The plan changes before the apps do |
-| **1. Unblock** | Grade button at the top of all apps; two-tap change with Undo; the grade really shortens the list; both Maths Literacy faults; install banner moved; "Start again" in every lab | The trap is gone in all five apps and tests prove it |
+| **1. Alive and unblocked** | **Bring labs to life:** in Math, Physics and Chemistry the result moves with the control, with sliders and no need to press Run; the same in Genome labs that only calculate. Geography already has sliders; its version becomes the shared one. **End the trap:** grade button at the top of all apps; two-tap change with Undo; the grade really shortens the list; both Maths Literacy faults; install banner moved; "Start again" in every lab | 182 labs react while you slide, the trap is gone in all five apps, and tests prove both |
 | **2. New front** | Bring the front-end files that have drifted apart (Learn, Family, Display, Explorers) back to one shared copy. Then the four places, first question, Home, closed topics, short Practise | All five apps have the same menu; Home fits two screens |
 | **3. Ten showpiece labs** | Two in each subject, covering all eight ways to play, with missions | You and five learners try them. **We do not go on until they are fun** |
 | **4. The game** | Growing scenes, collection, today's puzzle, play together | Rewards only come from missions |
-| **5. All other labs** | For each subject, first play every lab and write its three missions for you to read. Then build in batches, weakest first: Chemistry (36 of 52 open without a picture), Math (37 of 75), Physics (19 of 55), Genome (10 of 82), Geography (5 of 73) | Every lab passes the checks in section 7 |
+| **5. All other labs** | You mark up `docs/MISSIONS.md` for one subject, then I build it in batches, weakest first: Chemistry (36 of 52 open without a picture), Math (37 of 75), Physics (19 of 55), Genome (10 of 82), Geography (5 of 73) | Every lab passes the checks in section 7 |
 | **6. Youngest and adults** | More topics for ages 5 to 9, Geography first; everyday adult missions; parent and teacher views | Each group has a full Home |
 
 **Showpiece labs:** Genome `dna` (build), `selection` (run a test); Math `lines` (move the point), `equations` (next move); Physics `circuits` (build), `projectile` (run a test); Chemistry `metalsort` (sort), `iontests` (crack the case); Geography `rivers` (turn and watch), `southafrica` (touch the picture).
@@ -227,71 +230,8 @@ After stages 2 and 3, five people who have never seen the app try it (a child wi
 - each changes the grade when asked;
 - at least four of five choose to start a second lab without being told.
 
-## 9. Every lab and its way to play
-A first assignment, made from each lab's title and subject. It is confirmed when that lab is opened up in stage 5. "Tool" means it is not a lesson: it gets the new layout but no missions.
-
-In total: Turn and watch 86, Build it 48, Sort it 25, Touch the picture 37, Move the point 53, Run a test 37, Crack the case 30, Next move 14, Tool 7.
-
-### Genome (82)
-
-| Way to play | Labs |
-|---|---|
-| Turn and watch (14) | `enzyme` `photosynthesis` `transpiration` `heart` `kidney` `osmosis` `respiration` `gasexchange` `cellmodel` `magnify` `control` `tropism` `zoom` `lac` |
-| Build it (10) | `dna` `karyotype` `foodchain` `foodweb` `diet` `healthyfood` `biotech` `chemlife` `lifecycle` `tree` |
-| Sort it (6) | `living` `classify` `animals` `habitats` `foodprocess` `biomes` |
-| Touch the picture (16) | `cellbasics` `tissues` `skeleton` `bones` `parts` `eyeear` `senses` `bodysystems` `nerves` `digestion` `plantrepro` `reproduction` `vertrepro` `browser` `whereexpressed` `region` |
-| Move the point (6) | `timeline` `humanevo` `lifehistory` `align` `smallgenomes` `conservation` |
-| Run a test (16) | `meiosis` `mitosis` `dihybrid` `selection` `drift` `course` `breeding` `popscenarios` `hw` `population` `gel` `immunity` `pollution` `ecosystem` `plantneeds` `plantfood` |
-| Crack the case (9) | `pedigree` `cases` `fix` `variation` `healthnews` `medconcepts` `challenges` `proteinchange` `pgx` |
-| Tool (5) | `planner` `yourdna` `packs` `organisms` `genetree` |
-
-### Math (75)
-
-| Way to play | Labs |
-|---|---|
-| Turn and watch (8) | `percent` `growth` `annuity` `bounds` `litbank` `litgraphs` `time` `tmcircles` |
-| Build it (14) | `fractions` `fracops` `decimals` `solids` `volume` `shapes` `ratio` `patterns` `sequences` `money` `factors` `operations` `matrices` `powers` |
-| Sort it (4) | `sets` `realnums` `units` `litnumbers` |
-| Move the point (30) | `lines` `quadratics` `travel` `cubics` `calculus` `angles` `similarity` `circles` `circlegeom` `transforms` `position` `vectors` `pythagoras` `trigright` `trigrules` `trigfunctions` `curves` `functions` `scatter` `inequalities` `integers` `places` `area` `construct` `tmcalculus` `adcalculus` `admodulus` `averages` `litmaps` `litshape` |
-| Run a test (3) | `probability` `combined` `litchance` |
-| Crack the case (5) | `litdocs` `littax` `litdata` `datacharts` `litmeasure` |
-| Next move (11) | `expressions` `factorising` `equations` `simultaneous` `surds` `trigidentities` `adbinomial` `adtrig` `tmnumbers` `series` `counting` |
-
-### Physics (55)
-
-| Way to play | Labs |
-|---|---|
-| Turn and watch (30) | `field` `energycons` `workpower` `ohm` `homepower` `waves` `doppler` `internalr` `induction` `motorgen` `photo` `transformer` `emfield` `density` `gravity` `hydraulics` `temperature` `heatcap` `statechange` `gaslaws` `sound` `diffraction` `coulomb` `capacitor` `circular` `engines` `pulses` `springs` `incline` `motion` |
-| Build it (5) | `circuits` `cells` `machines` `semicon` `logic` |
-| Sort it (4) | `conductors` `energyforms` `spectrum` `fuelpower` |
-| Move the point (8) | `vectors` `forces` `refract` `lens` `reflect` `moments` `magnets` `charge` |
-| Run a test (6) | `newton` `momentum` `projectile` `halflife` `nucleus` `heatflow` |
-| Crack the case (2) | `spectra` `measure` |
-
-### Chemistry (52)
-
-| Way to play | Labs |
-|---|---|
-| Turn and watch (13) | `diffusion` `states` `idealgas` `rate` `equilibrium` `kc` `ph` `imf` `solutions` `energychange` `organicprops` `galvanic` `electrolysis` |
-| Build it (13) | `atom` `electrons` `ionic` `covalent` `metallic` `structures` `shapes` `formulas` `balance` `organicnames` `polymers` `organicreact` `alcohols` |
-| Sort it (6) | `classify` `materials` `metalsort` `groups` `reactions` `oxides` |
-| Touch the picture (1) | `periodic` |
-| Run a test (9) | `separate` `purity` `water` `titration` `salts` `reactivity` `corrosion` `extraction` `fuelcell` |
-| Crack the case (7) | `iontests` `acids` `homesafety` `carbonates` `fuels` `air` `fertiliser` |
-| Next move (3) | `mole` `limiting` `redox` |
-
-### Geography (73)
-
-| Way to play | Labs |
-|---|---|
-| Turn and watch (21) | `climate` `greenhouse` `warming` `wind` `rainshadow` `rivers` `cyclone` `cyclonedeep` `energy` `thermal` `drought` `water` `circulation` `localclimate` `globe` `risk` `population` `popdeep` `soil` `slope` `climatechange` |
-| Build it (6) | `settlement` `ruralsettle` `gis` `coastmanage` `sustain` `food` |
-| Sort it (5) | `biomes` `farming` `industry` `economy` `resourcesgr7` |
-| Touch the picture (20) | `imagery` `eswatini` `southafrica` `mapread` `tectonics` `tectonicdeep` `coasts` `weatherstation` `atmosphere` `rocks` `riverland` `slopes` `placesgr4` `sagr5` `worldgr6` `climateregions` `townmodels` `synoptic` `quakes` `gamecapitals` |
-| Move the point (9) | `coords` `scale` `gridref` `contours` `pyramids` `graphs` `migration` `gamecoords` `gamesymbols` |
-| Run a test (3) | `pandemics` `trade` `transportgr8` |
-| Crack the case (7) | `tourism` `mining` `fieldwork` `developmentdeep` `development` `earthgr7` `myplace` |
-| Tool (2) | `packs` `teacher` |
+## 9. Every lab, its way to play and its missions
+`docs/MISSIONS.md` lists all 337 labs. Each has a way to play, something to make happen and something to predict. The six marked "Tool" are not lessons: they get the new layout but no missions. That file replaces the earlier list made from titles.
 
 ## 10. Rules this changes
 Approving this plan changes four rules in `docs/DESIGN.md`:
@@ -305,6 +245,7 @@ These stay: offline, no accounts, no tracking, English only, no voices, no medic
 **Not in this plan:** new syllabus topics and separate apps for each age.
 
 ## 11. What is still weak
-- The ways to play in section 9 were chosen from lab titles, not by playing each lab. Some will change.
-- Only the ideas for missions exist, not the missions. They decide whether a lab is fun, so stage 5 writes them before any code.
+- The missions are a first draft. I operated every lab, but have not yet reached every goal in it; some will turn out too easy, too hard or impossible, and a test must catch those.
+- Making 182 labs react at once makes them livelier, not yet fun. Goals and pictures do that. 96 lessons still have no picture, even after pressing Run, and need one drawn.
+- Slider ranges need care: some boxes allow 0 to 10 000 000. Each needs a sensible range, with typing kept for exact values.
 - No learner has seen any of this. Stages 0, 2 and 3 are there to prove it wrong early.

@@ -1,0 +1,372 @@
+# Missions for every lab
+
+First draft, 28 December 2026. Written after opening each lab and reading its controls. **Nothing here is built, and no teacher has checked it.** Strike out or rewrite any line.
+
+- **Do it**: the learner makes this happen in the lab.
+- **Predict it**: asked before the result shows. The lab itself shows the answer, so no new fact is added without a source.
+- **Explain it**: the third mission is the two checkpoint questions every lab already has.
+- A mission joins the app only when a test has reached its goal in the lab and the fact it teaches is in `docs/CHECKS.tsv`.
+
+337 labs: Build it 44, Run a test 30, Turn and watch 90, Crack the case 29, Move the point 65, Sort it 35, Touch the picture 25, Tool 6, Next move 13.
+
+## Genome (82)
+
+| Lab | Way to play | Do it | Predict it |
+|---|---|---|---|
+| `dna` | Build it | Build the partner strand with every pair right | Which base pairs with G? |
+| `meiosis` | Run a test | Make a gamete with one chromosome too many | Will more cells give the same share of mistakes? |
+| `variation` | Turn and watch | Turn a bell-shaped spread into just a few separate groups | Will adding genes make the groups clearer or blend them? |
+| `pedigree` | Crack the case | Work out who must be a carrier | Can two unaffected parents have an affected child? |
+| `hw` | Run a test | Set counts that match the balanced pattern exactly | Will too few Aa people pass the test? |
+| `dihybrid` | Build it | Choose parents whose young show all four types | What changes when the genes sit close together? |
+| `selection` | Run a test | Keep the sickle-cell allele in the population | Will the harmful allele vanish when malaria is gone? |
+| `drift` | Run a test | Lose an allele by luck alone | Which loses alleles faster: 10 people or 1000? |
+| `course` | Run a test | Clear every microbe | What happens if treatment stops early? |
+| `breeding` | Run a test | Raise the average as far as you can in 15 generations | Does choosing fewer parents speed up change? |
+| `tree` | Build it | Place the species on the tree, then check | Which species' protein is closest to ours? |
+| `align` | Move the point | Line two sequences up with the fewest mismatches | Will a gap make the match better or worse? |
+| `gel` | Run a test | Cut the DNA into exactly three pieces | Which piece travels furthest? |
+| `enzyme` | Turn and watch | Find the fastest temperature and pH | What happens at 80 °C? |
+| `lac` | Turn and watch | Switch the gene fully on | Will it switch on with both sugars present? |
+| `zoom` | Turn and watch | Stop at the size of one cell | Which is bigger: a virus or a ribosome? |
+| `timeline` | Sort it | Put five events in the right order | Which came first: land plants or dinosaurs? |
+| `biotech` | Build it | Cut a gene and join it into the plasmid | What if the two ends do not match? |
+| `karyotype` | Sort it | Pair up the chromosomes and find the extra one | Is this set from a typical male or female? |
+| `fix` | Crack the case | Find the one letter that changed | Will the changed protein be longer, shorter or the same length? |
+| `browser` | Touch the picture | Find the insulin gene on its chromosome | Which chromosome is the longest? |
+| `pgx` | Crack the case | Match each gene to the job its protein does | Why can two people break down one drug at different speeds? |
+| `cases` | Crack the case | Solve a family's case from the clues | What is the chance for the next child? |
+| `smallgenomes` | Move the point | Find a named gene in a small genome | Which has more genes: a virus or a bacterium? |
+| `conservation` | Move the point | Find a position that is the same in every species | Will an important part change more or less? |
+| `cellmodel` | Turn and watch | Bring the cell back to its healthy state | Will one working copy be enough? |
+| `whereexpressed` | Touch the picture | Find the tissue that uses each gene most | Where will the insulin gene be switched on? |
+| `organisms` | Crack the case | Find a living thing with a bigger genome than ours | Does a bigger genome always mean more genes? |
+| `region` | Touch the picture | Search a stretch of chromosome 11 and find HBB | Will a longer stretch hold more genes? |
+| `popscenarios` | Run a test | Make the dark moths take over | Will the same thing happen twice with new luck? |
+| `medconcepts` | Crack the case | Match each idea to its example | Which idea explains this story? |
+| `challenges` | Crack the case | Beat your own best in one game | How many of ten will you get? |
+| `proteinchange` | Crack the case | Find a swap that changes the protein's character most | Will a similar amino acid change much? |
+| `magnify` | Turn and watch | Make a cell look 40 mm wide | If the magnification doubles, what happens to the image? |
+| `osmosis` | Turn and watch | Find the solution where the potato does not change mass | Will it gain or lose in pure water? |
+| `photosynthesis` | Turn and watch | Make the plant work as fast as it can | What holds it back in dim light? |
+| `transpiration` | Turn and watch | Make the bubble move fastest | Will wind speed it up or slow it down? |
+| `diet` | Build it | Build a day that meets every need | Which nutrient is missing from this plate? |
+| `respiration` | Turn and watch | Push the runner until lactic acid builds up | When will breathing return to normal? |
+| `cellbasics` | Touch the picture | Find three parts an animal cell does not have | Which cell has no nucleus? |
+| `classify` | Sort it | Use the key to name the mystery animal | Is a crocodile closer to a frog or a lizard? |
+| `heart` | Turn and watch | Pump 10 litres in one minute | Which side has the thicker wall? |
+| `kidney` | Turn and watch | Make the urine as dark as possible | What happens after a long hot run? |
+| `control` | Turn and watch | Bring blood sugar back to normal after a meal | Which hormone will rise first? |
+| `tropism` | Turn and watch | Make the shoot bend left | Will it bend with its tip covered? |
+| `reproduction` | Touch the picture | Find the day an egg is usually released | Which hormone peaks just before? |
+| `foodweb` | Build it | Keep the top hunter fed | How much energy reaches the third step? |
+| `pollution` | Run a test | Keep oxygen in the pond for the fish | What does more fertiliser do to the pond? |
+| `chemlife` | Crack the case | Find out which food is in the tube | Which test will change colour? |
+| `mitosis` | Sort it | Put the stages in order | How many chromosomes will each new cell have? |
+| `tissues` | Touch the picture | Match three tissues to their jobs | Which tissue carries water up? |
+| `skeleton` | Turn and watch | Lift the weight by moving where the muscle joins | Does the muscle pull more or less than the load? |
+| `immunity` | Run a test | Get a fast second response | Will the second time be quicker or slower? |
+| `plantrepro` | Run a test | Make the seed sprout | Does a seed need light to sprout? |
+| `animals` | Sort it | Sort six animals into their groups | Which group has jointed legs? |
+| `population` | Turn and watch | Let the herd grow without a crash | What happens near the limit? |
+| `vertrepro` | Crack the case | Find the parent that keeps most of its young alive | Which lays more eggs: a fish or a bird? |
+| `humanevo` | Touch the picture | Find three differences between two skulls | Which came first: walking upright or a large brain? |
+| `senses` | Turn and watch | Focus on something very close | What will the pupil do in bright light? |
+| `living` | Sort it | Sort everything into the right box | Is a wooden chair living, once living or never living? |
+| `parts` | Touch the picture | Touch the part that does each job | Which part drinks water? |
+| `plantneeds` | Run a test | Keep the plant healthy for two weeks | What happens with no light? |
+| `habitats` | Sort it | Take each animal home | Could a frog live in the desert? |
+| `lifecycle` | Build it | Put the butterfly's life in a circle | What comes after the caterpillar? |
+| `foodprocess` | Sort it | Choose a way to keep each food | Which lasts longest: warm, cold or frozen? |
+| `lifehistory` | Move the point | Put each event at its place in time | How old is a bone with half its carbon-14 left? |
+| `gasexchange` | Turn and watch | Get the most oxygen into the fish | Should the blood flow with or against the water? |
+| `bones` | Touch the picture | Touch the bone that protects the brain | Which bones protect your heart? |
+| `foodchain` | Build it | Build a chain that works | What must a chain start with? |
+| `plantfood` | Run a test | Make the leaf produce starch | What if the plant sits in the dark? |
+| `healthyfood` | Sort it | Put each food in its group | Which food helps you grow? |
+| `ecosystem` | Run a test | Bring the pond back to life | What happens when the frogs disappear? |
+| `digestion` | Touch the picture | Follow the meal from mouth to gut | Where does most food enter the blood? |
+| `nerves` | Build it | Join the nerve path so the hand pulls away | Does the message reach the brain first? |
+| `eyeear` | Touch the picture | Bring a blurry picture into focus | Which lens helps short sight? |
+| `bodysystems` | Touch the picture | Find an organ from every system | Which system carries oxygen round the body? |
+| `biomes` | Sort it | Match each plant to its biome | Which biome gets rain in winter? |
+| `healthnews` | Crack the case | Find out if a scary headline is a big risk | "Risk doubles" from 1 in 100: what is it now? |
+| `planner` | Tool | No mission: not a lesson |  |
+| `yourdna` | Tool | No mission: not a lesson |  |
+| `packs` | Tool | No mission: not a lesson |  |
+| `genetree` | Tool | No mission: not a lesson |  |
+
+## Math (75)
+
+| Lab | Way to play | Do it | Predict it |
+|---|---|---|---|
+| `places` | Move the point | Build the largest number from five digits | What does 4567 round to, to the nearest 100? |
+| `operations` | Build it | Hit the target number with two numbers and a sign | Will the answer be nearer 1 000 or 10 000? |
+| `factors` | Build it | Find a number with exactly three factors | Is the highest common factor ever bigger than the smaller number? |
+| `realnums` | Sort it | Put each number in the smallest set it fits | Is the square root of 16 rational? |
+| `integers` | Move the point | Jump from −3 to 5 in one move | Does taking away a negative move left or right? |
+| `fractions` | Build it | Make two fractions that fill one whole | Which is bigger: two thirds or three quarters? |
+| `fracops` | Build it | Make an answer of exactly one half | Does dividing by a half make it bigger or smaller? |
+| `decimals` | Move the point | Land between 0.4 and 0.5 | Which is bigger: 0.45 or 0.5? |
+| `percent` | Turn and watch | Turn 150 into 120 with one change | Up 20%, then down 20%: back to the start? |
+| `ratio` | Build it | Share 40 so one person gets 15 | What happens to each share if the total doubles? |
+| `money` | Turn and watch | Make a profit of exactly 25% | Is VAT added before or after the profit? |
+| `growth` | Turn and watch | Double the money in the fewest years you can | Which wins after 30 years: simple or compound? |
+| `annuity` | Turn and watch | Pay the loan off in under a year | Does paying a little more save a little or a lot? |
+| `powers` | Build it | Make 64 in three different ways | What is any base to the power 0? |
+| `surds` | Next move | Simplify the root of 50 in two moves | Which hidden square is inside 72? |
+| `bounds` | Turn and watch | Find the largest area the rectangle could have | Which rounding gives the wider gap? |
+| `sets` | Sort it | Drop each number in the right part of the circles | How many are in neither circle? |
+| `patterns` | Build it | Build a rule that reaches 31 | What is the tenth number? |
+| `sequences` | Move the point | Match the rule to the dots | Will the second difference stay the same? |
+| `series` | Turn and watch | Make a series that never passes 16 | What if the ratio is bigger than 1? |
+| `expressions` | Next move | Multiply out two brackets, one tile at a time | What sign will the last term have? |
+| `factorising` | Next move | Find the two numbers that add to 5 and multiply to 6 | Which pair will work? |
+| `equations` | Next move | Get x alone in four moves | What happens if you change only one side? |
+| `quadratics` | Move the point | Drag the curve until it touches the axis once | How many roots when it floats above the axis? |
+| `simultaneous` | Next move | Make one letter disappear | What if the two lines are parallel? |
+| `inequalities` | Move the point | Find the best point in the shaded region | What happens to the sign when you divide by a negative? |
+| `lines` | Move the point | Pass the line through both stars | What is the gradient of a flat line? |
+| `travel` | Move the point | Shape the graph so the car goes 700 m | Does the steepest part mean fastest or speeding up most? |
+| `functions` | Move the point | Find the input that gives 11 | Where do a function and its inverse meet? |
+| `curves` | Move the point | Fit the curve over the dotted one | Which way does it move when p grows? |
+| `cubics` | Move the point | Make the curve cross the axis three times | Which number makes the cubic zero? |
+| `calculus` | Move the point | Slide the tangent until it is flat | What is the gradient at the turning point? |
+| `matrices` | Build it | Find a matrix that leaves the other unchanged | Does A × B equal B × A? |
+| `shapes` | Build it | Turn a square into a rhombus | Is every square a rectangle? |
+| `solids` | Build it | Fold the net into a solid | How many edges does a cube have? |
+| `angles` | Move the point | Open the angle until it is reflex | What do the outside angles of any polygon add to? |
+| `construct` | Move the point | Build a triangle with compass and ruler | Can sides 2, 3 and 6 make a triangle? |
+| `similarity` | Move the point | Make the area four times as big | If sides double, what happens to the area? |
+| `circles` | Move the point | Drag P round the circle and watch its angle | What is the angle in a semicircle? |
+| `circlegeom` | Move the point | Move the circle through the marked point | Which way does the tangent lean? |
+| `transforms` | Move the point | Land the triangle on its shadow in two moves | Does a reflection change its size? |
+| `position` | Move the point | Walk to the treasure in three moves | Which block will you end in? |
+| `vectors` | Move the point | Join two arrows to reach the flag | Does the order of the arrows matter? |
+| `units` | Sort it | Match each thing to a sensible unit | How many cm² are in 1 m²? |
+| `time` | Turn and watch | Catch the bus with 10 minutes to spare | What time is it there when it is noon here? |
+| `area` | Move the point | Make two different shapes with the same area | Same perimeter: is the area the same? |
+| `volume` | Build it | Fill the box using unit cubes | How many cones fill the cylinder? |
+| `pythagoras` | Move the point | Pull the corner until the angle is square | Do 5, 6 and 7 make a right angle? |
+| `trigright` | Move the point | Lean the ladder to reach the window | What happens to sine as the angle grows? |
+| `trigfunctions` | Move the point | Match the wave to the one shown | What does a bigger b do to the wave? |
+| `trigrules` | Move the point | Swing the side until the area is largest | Which angle gives the largest area? |
+| `trigidentities` | Next move | Turn the left side into the right side | What is sin² plus cos² at 45°? |
+| `datacharts` | Build it | Drag the bars to match the tally | Which chart shows shares best? |
+| `averages` | Move the point | Move one dot so the mean is 6 | Which moves more: the mean or the median? |
+| `scatter` | Move the point | Lay the line that fits best | What does one far-off point do to the line? |
+| `probability` | Run a test | Get close to the expected share | Is 10 throws or 1000 closer? |
+| `combined` | Run a test | Draw two reds | Is it easier if you put the first ball back? |
+| `counting` | Build it | Make a code with more than 10 000 choices | How many ways to arrange three letters? |
+| `litdocs` | Crack the case | Find the mistake on the bill | How many must be sold to break even? |
+| `litbank` | Turn and watch | Beat inflation with your savings | After three years, can the money buy more or less? |
+| `littax` | Crack the case | Check the payslip | What is the price with VAT? |
+| `litnumbers` | Sort it | Match each job to the right sum | Does 10% off, then 10% off, make 20% off? |
+| `litgraphs` | Move the point | Find where the two plans cost the same | Which plan wins if you use a lot? |
+| `litmeasure` | Move the point | Read the scale to the nearest mark | How many 250 ml cups fill 1.5 litres? |
+| `litshape` | Turn and watch | Buy just enough paint | If the room doubles in length, does the paint double? |
+| `litmaps` | Move the point | Measure the road on the plan | How far is 4 cm really? |
+| `litdata` | Crack the case | Find the number that spoils the average | Which average is fairest here? |
+| `litchance` | Run a test | Test if the die is fair | Are you sure to get a six in six throws? |
+| `tmnumbers` | Build it | Switch the bits to make 13 | What is i times i? |
+| `tmcircles` | Turn and watch | Match the belt to the pulley's speed | Does a bigger wheel move the belt faster? |
+| `tmcalculus` | Move the point | Slide the ends until the area is 9 | Can an area under the axis count as negative? |
+| `admodulus` | Next move | Split the modulus and find both answers | How many answers if the right side is negative? |
+| `adbinomial` | Next move | Fill the row of coefficients | How many terms will there be? |
+| `adcalculus` | Move the point | Stop the particle | Which way does it move after it stops? |
+| `adtrig` | Next move | Turn sec into cos and solve | Which of the six has no value at 0°? |
+
+## Physics (55)
+
+| Lab | Way to play | Do it | Predict it |
+|---|---|---|---|
+| `measure` | Move the point | Read the caliper to the nearest mark | Why time 10 swings and not one? |
+| `vectors` | Move the point | Balance the arrow with one of your own | Can 6 and 8 add to 10? |
+| `motion` | Move the point | Stop the taxi at the bus stop | What does a flat line on a speed graph mean? |
+| `forces` | Move the point | Push the box so it only just moves | Will it move at 10 N if friction can reach 12 N? |
+| `field` | Turn and watch | Lift a bag on the Moon that you cannot lift here | Does its mass change? |
+| `newton` | Run a test | Reach 2 m/s² with both trolleys | What happens to the rope if the back trolley is heavier? |
+| `energycons` | Turn and watch | Drop the ball so it lands at 10 m/s | Does a heavier ball land faster? |
+| `workpower` | Turn and watch | Move the crate with the least work | Does pulling at an angle help or waste? |
+| `ohm` | Turn and watch | Light the lamp without burning it out | Is a hot lamp's resistance higher or lower? |
+| `circuits` | Build it | Make both lamps as bright as possible | What happens to the others when one lamp breaks? |
+| `homepower` | Turn and watch | Cut the bill in half | Which costs more: a geyser or a light left on? |
+| `waves` | Turn and watch | Fit exactly three waves on the rope | If the frequency doubles, what does the wavelength do? |
+| `momentum` | Run a test | Crash the trolleys so both stop | Does a softer stop take more or less time? |
+| `projectile` | Run a test | Throw the ball so it lands after exactly 5 seconds | At the very top, what is the acceleration? |
+| `doppler` | Turn and watch | Hear a higher note than the siren makes | What changes as it drives past? |
+| `internalr` | Turn and watch | Get the most power out of the battery | Why does the voltage drop when the load is on? |
+| `induction` | Turn and watch | Light the lamp with the magnet | Does a still magnet make a voltage? |
+| `motorgen` | Turn and watch | Make the motor turn faster in three ways | What does the split ring do? |
+| `photo` | Turn and watch | Knock an electron out of zinc | Will brighter red light do it? |
+| `spectra` | Move the point | Make the red line of hydrogen | Which jump gives more energy: 3 to 2 or 4 to 2? |
+| `refract` | Move the point | Trap the light inside the glass | Does light bend towards or away from the normal in glass? |
+| `lens` | Move the point | Make a sharp image the same size as the candle | What do you see when the candle is very close? |
+| `reflect` | Move the point | Hit the target with the ray | How far behind the mirror is the image? |
+| `spectrum` | Sort it | Match each wave to its use | Which has the shorter wavelength: radio or X-rays? |
+| `transformer` | Turn and watch | Turn 230 V into 12 V | Why send power at a high voltage? |
+| `magnets` | Move the point | Find a place where the compass points down | What does the field do between like poles? |
+| `emfield` | Turn and watch | Make the coil's field twice as strong | Which way do the lines go round the wire? |
+| `nucleus` | Crack the case | Name the hidden radiation by blocking it | What stops alpha? |
+| `halflife` | Run a test | Find the half-life from the dice | How much is left after three half-lives? |
+| `density` | Turn and watch | Make the block float | Does a bigger block of the same stuff float better? |
+| `incline` | Move the point | Tilt the ramp until the block just slips | Will a heavier block slip sooner? |
+| `gravity` | Turn and watch | Cut the pull to a quarter | Do you pull on the Earth as hard as it pulls you? |
+| `moments` | Move the point | Balance the beam | Can a small weight balance a large one? |
+| `springs` | Turn and watch | Stretch the spring exactly 5 cm | What happens past the limit? |
+| `circular` | Turn and watch | Take the bend without sliding | Which way does the stone fly if the string is cut? |
+| `hydraulics` | Turn and watch | Lift the car with one hand | Where is the pressure greatest in the dam? |
+| `temperature` | Turn and watch | Mark 25 °C on a blank thermometer | What happens to a rail on a hot day? |
+| `heatcap` | Turn and watch | Heat water and oil to the same temperature | Which warms faster? |
+| `statechange` | Run a test | Turn all the ice to steam | What does the temperature do while the ice melts? |
+| `heatflow` | Turn and watch | Keep the room warm with the thinnest wall | Which is the better insulator: glass or glass wool? |
+| `gaslaws` | Turn and watch | Double the pressure | What happens if you squeeze it to half the volume? |
+| `pulses` | Move the point | Make the two pulses cancel | What happens after they pass? |
+| `sound` | Turn and watch | Make a high, quiet note | Can you hear a bell in empty space? |
+| `diffraction` | Turn and watch | Spread the wave as wide as it can go | Does a narrower gap spread it more or less? |
+| `charge` | Sort it | Make the two balls push apart | Which way do electrons move when you rub the ruler? |
+| `coulomb` | Turn and watch | Make the push four times stronger | What if one charge changes sign? |
+| `energyforms` | Sort it | Sort where the torch's energy goes | Can more useful energy come out than goes in? |
+| `fuelpower` | Run a test | Keep the lights on for a whole day | When is the demand highest? |
+| `conductors` | Sort it | Find everything that lights the lamp | Will pencil lead conduct? |
+| `cells` | Build it | Build a cell from a lemon | Will two strips of the same metal work? |
+| `machines` | Build it | Lift the load with a quarter of the force | Does the machine save work or only force? |
+| `engines` | Turn and watch | Get the most work from the heat | Can an engine turn all its heat into work? |
+| `capacitor` | Turn and watch | Store twice the charge | What happens when the plates move closer? |
+| `semicon` | Build it | Light the LED | What if you turn it round? |
+| `logic` | Build it | Build the car alarm | When is an OR gate off? |
+
+## Chemistry (52)
+
+| Lab | Way to play | Do it | Predict it |
+|---|---|---|---|
+| `atom` | Build it | Build a neutral chlorine atom | What do you get with one more electron? |
+| `electrons` | Build it | Fill the shells of calcium | How many are in the outer shell? |
+| `periodic` | Move the point | Find the element that grips electrons hardest | Do atoms get bigger or smaller across a period? |
+| `classify` | Sort it | Sort by looking only at the particles | Is air a compound? |
+| `diffusion` | Move the point | Mark where the two gases will meet | Which gas travels faster? |
+| `materials` | Sort it | Choose a material for each job | Would a glass bridge work? |
+| `states` | Turn and watch | Turn it into a liquid | Is bromine a solid, liquid or gas in this room? |
+| `groups` | Sort it | Put three metals in order of how hard they react | Which reacts more: lithium or potassium? |
+| `separate` | Run a test | Get clean salt from salty, sandy water | Will a filter catch dissolved salt? |
+| `purity` | Crack the case | Find which ink is in the note | Does a pure solid melt at one temperature or over a range? |
+| `solutions` | Turn and watch | Make exactly 0.2 mol/dm³ | Does stirring dissolve more, or only faster? |
+| `water` | Build it | Build a treatment line for river water | Does clear water mean safe water? |
+| `ionic` | Build it | Give away electrons until both are happy | How many chlorine atoms does magnesium need? |
+| `covalent` | Build it | Share electrons to build water | How many pairs join two nitrogen atoms? |
+| `metallic` | Turn and watch | Make the metal harder to bend | Why do layers slide in a pure metal? |
+| `structures` | Sort it | Sort solids by what holds them together | Which one conducts: diamond or graphite? |
+| `shapes` | Build it | Spread the pairs as far apart as they go | Is water straight or bent? |
+| `imf` | Sort it | Rank them by boiling point | Why does water boil so high for its size? |
+| `idealgas` | Turn and watch | Fill the balloon to 24 litres | What happens in the freezer? |
+| `formulas` | Build it | Balance the charges | How many chlorides go with calcium? |
+| `balance` | Next move | Balance it in the fewest moves | May you change the small numbers? |
+| `mole` | Next move | Go from grams to moles to particles | Which has more particles: 18 g of water or 18 g of salt? |
+| `reactions` | Sort it | Sort: new substance or not? | Is melting ice a chemical change? |
+| `limiting` | Next move | Use up both gases with nothing left | Which runs out first? |
+| `energychange` | Turn and watch | Find a reaction that gives out heat | Does breaking a bond take in or give out energy? |
+| `acids` | Crack the case | Name the liquid from its colours | What gas comes from acid and a carbonate? |
+| `rate` | Turn and watch | Finish the reaction in the shortest time | Does a catalyst make more gas, or only faster? |
+| `equilibrium` | Turn and watch | Make more product | What does a catalyst do to the balance? |
+| `kc` | Move the point | Mark where the lines will level off | Which side wins when Kc is large? |
+| `ph` | Turn and watch | Raise the pH from 1 to 2 | How much water does that take: twice or ten times? |
+| `titration` | Run a test | Stop exactly when the colour changes | Will a weak acid need more alkali than a strong one? |
+| `redox` | Next move | Follow the electrons from one metal to the other | Which one is oxidised? |
+| `oxides` | Sort it | Sort oxides into acid and base | What colour will litmus turn with burnt sulfur? |
+| `salts` | Crack the case | Pick the right method for the salt | Will this salt dissolve? |
+| `iontests` | Crack the case | Name the unknown in the fewest tests | What does the white solid do in extra alkali? |
+| `carbonates` | Crack the case | Turn limestone into limewater | What turns limewater milky? |
+| `electrolysis` | Turn and watch | Collect a metal at one side | Which side does the metal go to? |
+| `galvanic` | Build it | Build the cell with the highest voltage | Which metal will dissolve? |
+| `fuelcell` | Turn and watch | Run the car on hydrogen | What comes out of the exhaust? |
+| `organicnames` | Build it | Build butan-2-ol | Which end do you count from? |
+| `organicprops` | Sort it | Rank the liquids by boiling point | Do branches raise or lower it? |
+| `organicreact` | Crack the case | Choose what turns ethene into ethanol | Does it need light, heat or a catalyst? |
+| `alcohols` | Build it | Join an acid and an alcohol | What small molecule is left over? |
+| `polymers` | Build it | Join ten units into a chain | What happens to the double bond? |
+| `fuels` | Sort it | Send each part of crude oil to its level | Which has the shorter chains: petrol or diesel? |
+| `air` | Run a test | Find how much of the air is oxygen | What will the syringe read at the end? |
+| `fertiliser` | Turn and watch | Make the most ammonia for the least cost | Does hotter give more or less ammonia? |
+| `metalsort` | Sort it | Test each sample and sort it | Does graphite count as a metal? |
+| `reactivity` | Sort it | Put the metals in order by testing them | Will copper push zinc out of its solution? |
+| `corrosion` | Crack the case | Keep one nail shiny for a week | Which tube will rust first? |
+| `extraction` | Crack the case | Choose how to get each metal out | Why not use carbon for aluminium? |
+| `homesafety` | Crack the case | Choose the safe thing to do | Which two cleaners must never be mixed? |
+
+## Geography (73)
+
+| Lab | Way to play | Do it | Predict it |
+|---|---|---|---|
+| `coords` | Move the point | Land on Mbabane using numbers only | Is 26° south above or below the equator? |
+| `scale` | Move the point | Measure the real length of the road | Which map shows more detail: 1:10 000 or 1:50 000? |
+| `gridref` | Move the point | Find the school from its six numbers | Which do you read first: across or up? |
+| `contours` | Move the point | Pick the easiest path to the top | What do close lines mean? |
+| `gis` | Build it | Find the best site for a dam | What moves if flat land matters more? |
+| `imagery` | Touch the picture | Find a road, a river and a field | Which photo hides the sides of buildings? |
+| `climate` | Crack the case | Name the place from its graph | Which hemisphere has its rain in January? |
+| `greenhouse` | Turn and watch | Bring the Earth back to 15 °C | What if there were no greenhouse gases? |
+| `wind` | Turn and watch | Turn the wind the other way | Which way does it bend in the south? |
+| `rainshadow` | Move the point | Move the town to the driest place | Which side of the mountain gets rain? |
+| `cyclone` | Turn and watch | Give the storm everything it needs | Can one form on the equator? |
+| `warming` | Turn and watch | Keep warming under 2 °C | Does doubling it again add the same or more? |
+| `biomes` | Sort it | Match each climate to its biome | What grows where it is warm and dry? |
+| `quakes` | Touch the picture | Find the edge of a plate from its earthquakes | Where are there almost none? |
+| `rivers` | Turn and watch | Save the town from the flood | Does paving the land make the peak earlier or later? |
+| `tectonics` | Turn and watch | Push until the rock folds | What does pulling make: a fold or a gap? |
+| `slope` | Turn and watch | Make the slope safe again | Will rain hold it together or loosen it? |
+| `coasts` | Turn and watch | Build a sandy spit | Which way will the sand travel? |
+| `soil` | Turn and watch | Save the soil on the farm | Which matters more here: slope or cover? |
+| `population` | Move the point | Find a country that grew faster than Eswatini | What shape has many young people? |
+| `development` | Touch the picture | Find a country that lives long on little money | Do richer countries always live longer? |
+| `migration` | Move the point | Choose the town more people move to | What if it is twice as far? |
+| `settlement` | Build it | Place shops so everyone can reach one | Which needs more customers: a bakery or a hospital? |
+| `energy` | Touch the picture | Find a country that uses little energy but earns well | Does more money mean more energy used? |
+| `food` | Turn and watch | Choose the best month to plant | Which month is too dry? |
+| `risk` | Turn and watch | Cut the risk without stopping the storm | Same storm, two towns: is the risk the same? |
+| `eswatini` | Touch the picture | Travel from west to east and name each region | Which region is hottest? |
+| `southafrica` | Touch the picture | Find the driest place on the map | Which coast is wetter: east or west? |
+| `myplace` | Move the point | Put your own place on the map | Is it wetter or drier than Mbabane? |
+| `fieldwork` | Build it | Plan a fair survey of the river | Will 3 sites or 30 give a truer answer? |
+| `graphs` | Sort it | Match each set of data to a graph | Which graph shows change over time? |
+| `gamecapitals` | Sort it | Beat your own best | How many of ten will you get? |
+| `gamecoords` | Move the point | Beat your own best | How many of ten will you get? |
+| `gamesymbols` | Sort it | Beat your own best | How many of ten will you get? |
+| `globe` | Turn and watch | Make it noon at home and midnight far away | Which month has the longest day in the south? |
+| `mapread` | Touch the picture | Match one building in all four views | Which view shows heights? |
+| `riverland` | Touch the picture | Follow the river and name three landforms | Where does it drop its load? |
+| `ruralsettle` | Touch the picture | Match each village to its pattern | Why do farms line up along a road? |
+| `weatherstation` | Crack the case | Use the instruments to forecast tomorrow | What does falling pressure bring? |
+| `farming` | Turn and watch | Raise the harvest without wasting water | Which farm sells most of what it grows? |
+| `industry` | Move the point | Put the factory where it costs least | Heavy raw material: near the mine or the market? |
+| `tourism` | Turn and watch | Keep more of the money in town | What happens when the lodge is owned far away? |
+| `townmodels` | Build it | Place homes, shops and factories | Who pays most to be in the centre? |
+| `water` | Run a test | Get the dam through the dry season | How long will the water last? |
+| `climateregions` | Crack the case | Name the city from its climate | Which city has rain in winter? |
+| `pandemics` | Run a test | Stop the outbreak spreading | If each person infects fewer than one, what happens? |
+| `popdeep` | Turn and watch | Hold the population steady | Which counts more here: births or arrivals? |
+| `tectonicdeep` | Turn and watch | Make a rift valley | How much more energy has a 7 than a 6? |
+| `thermal` | Turn and watch | Use less coal for the same power | Where does most of the heat go? |
+| `cyclonedeep` | Touch the picture | Find the calm place in the storm | Which stage has an eye? |
+| `economy` | Turn and watch | Make one rand do the work of three | What if people save more? |
+| `localclimate` | Turn and watch | Find the warm part of the valley at night | Which slope is sunnier in the south? |
+| `mining` | Turn and watch | Decide if the ore is worth digging | What if the price halves? |
+| `synoptic` | Touch the picture | Find the cold front | What will the wind do after it passes? |
+| `atmosphere` | Move the point | Send the balloon to the coldest layer | Does it always get colder as you go up? |
+| `circulation` | Turn and watch | Move the rain belt south | Which month brings rain to the south? |
+| `drought` | Run a test | Keep the soil from drying out | How many weeks until the crop wilts? |
+| `rocks` | Turn and watch | Tilt the layers to make a cuesta | Which layer wears away first? |
+| `slopes` | Sort it | Sort the movements from slow to fast | Which one is too slow to see? |
+| `climatechange` | Crack the case | Test each suspect for today's warming | Did the Sun do it? |
+| `coastmanage` | Build it | Save the beach without harming the next one | What happens further along the coast? |
+| `developmentdeep` | Turn and watch | Raise the index with one change | Can money alone lift it? |
+| `pyramids` | Move the point | Shape a pyramid for an ageing country | What does a wide base tell you? |
+| `trade` | Turn and watch | Make trade work better for this country | What if imports cost more? |
+| `placesgr4` | Move the point | Find the clinic by letter and number | Which do you say first? |
+| `sagr5` | Touch the picture | Find Africa's highest mountain | Which is bigger: a lake or a desert here? |
+| `worldgr6` | Move the point | Follow cocoa from farm to shop | Who earns most along the way? |
+| `resourcesgr7` | Run a test | Catch fish every year without running out | What happens if you catch twice as many? |
+| `transportgr8` | Sort it | Send each load the best way | Which way for fresh flowers? |
+| `earthgr7` | Touch the picture | Find where the earthquake starts | Which place shakes most? |
+| `sustain` | Crack the case | Choose a plan that works for people, money and nature | Which plan fails one of the three? |
+| `packs` | Tool | No mission: not a lesson |  |
+| `teacher` | Tool | No mission: not a lesson |  |
