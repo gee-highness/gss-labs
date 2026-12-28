@@ -150,7 +150,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `position` | Move the point | Put the point exactly halfway between A and B | What is the distance from (0 ; 0) to (3 ; 4)? |
 | `vectors` | Move the point | Add the vector b to a. Drag the end to where they finish | What is the length of the vector (6 ; 8)? |
 | `units` | Sort it | Sort the lengths: shorter than a metre, or longer | How many square centimetres are in one square metre? |
-| `time` | Turn and watch | Make the journey arrive the next day | How many minutes is 2 h 45 min? |
+| `time` | Turn and watch | Make the journey finish on the next day | How many minutes is 2 h 45 min? |
 | `area` | Move the point | Stretch the triangle until its area is 12 squares | A square has a perimeter of 20. What is its area? |
 | `volume` | Build it | Build a box that holds exactly 24 cubes, with more than one layer | Every side of a box is doubled. The volume is multiplied by? |
 | `pythagoras` | Move the point | Make the longest side exactly 10 | The two short sides are 5 and 12. What is the longest? |

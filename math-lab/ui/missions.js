@@ -357,13 +357,13 @@ G('vectors', 'Add the vector b to a. Drag the end to where they finish.', move('
   'What is the length of the vector (6 ; 8)?', ['10', '14'], 0, '36 + 64 = 100, and the root is 10.', () => Math.hypot(6, 8) === 10,
   '<path d="M80 100L180 75L240 20M80 100L240 20" fill="none"/>');
 
-G('units', 'Sort the lengths: shorter than a metre, or longer.', sortW('1 m is 100 cm, or 1 000 mm. 1 km is 1 000 m.', [['short', 'Under 1 m'], ['long', 'Over 1 m']], null, [['90 cm', 'short'], ['1 200 mm', 'long'], ['0,002 km', 'long'], ['450 mm', 'short']]),
-  'How many square centimetres are in one square metre?', ['10 000', '100'], 0, '100 cm along and 100 cm across: 100 × 100.', () => 100 * 100 === 10000 && 0.002 * 1000 > 1 && 450 / 1000 < 1,
-  '<path d="M50 80h220v20H50zM70 80v10M90 80v10M110 80v10M130 80v10M150 80v10M170 80v10" fill="none"/>');
+G('units', 'Sort the lengths: shorter than a metre, or longer.', sortW('1 m is 100 cm, or 1 000 mm. 1 km is 1 000 m.', { '90 cm': 'Under 1 m', '1 200 mm': 'Over 1 m', '0,002 km': 'Over 1 m', '450 mm': 'Under 1 m' }, ['Under 1 m', 'Over 1 m'], h => note(h ? 'Where does ' + h + ' belong?' : 'Tap a length, then its box'), ['90 cm', '1 200 mm', '0,002 km', '450 mm']),
+  'How many square centimetres are in one square metre?', ['10 000', '100'], 0, '100 cm along and 100 cm across: 100 × 100.', () => 100 * 100 === 10000 && 0.002 * 1000 > 1 && 450 / 1000 < 1);
 
-T('time', 'Make the journey arrive the next day.', 'Past midnight the clock starts again at 00:00.', v => +v.h * 60 + +v.m + +v.j >= 1440, { h: 23, m: 30, j: 90 },
-  '<circle cx="160" cy="60" r="50" fill="none"/><path d="M160 25v35l25 15" fill="none"/>',
-  'How many minutes is 2 h 45 min?', ['165', '245'], 0, '2 × 60 = 120, and 45 more.', () => 2 * 60 + 45 === 165 && 23 * 60 + 30 + 90 >= 1440);
+const hand = (x, mins) => { const a = mins / 1440 * 2 * Math.PI; return [W().svg('ellipse', { cx: x, cy: 60, rx: 45, ry: 45, class: 'axis' }), line(x, 60, x + 35 * Math.sin(a), 60 - 35 * Math.cos(a)), txt(x, 14, '0:00')]; };
+T('time', 'Make the journey finish on the next day.', 'Past midnight the clock starts again at 00:00.', v => v.h2 * 60 + +v.m2 < v.h1 * 60 + +v.m1, { h1: 23, m1: 30, h2: 1, m2: 0 },
+  v => W().plate(300, 120, 'Start and finish on a 24-hour dial', hand(80, v.h1 * 60 + +v.m1), hand(220, v.h2 * 60 + +v.m2), txt(80, 118, 'start'), txt(220, 118, 'finish')),
+  'How many minutes is 2 h 45 min?', ['165', '245'], 0, '2 × 60 = 120, and 45 more.', () => 2 * 60 + 45 === 165 && (60 - (23 * 60 + 30) + 1440) % 1440 === 90);
 
 G('area', 'Stretch the triangle until its area is 12 squares.', move('Half of the base times the height. Moving the top sideways changes nothing.', { xr: [-1, 9], yr: [-1, 7], h: 265, label: 'A triangle with base 6', points: spot('the top corner', 2, 2),
   draw: (p, X, Y) => [square(p, X, Y), path('M' + X(1) + ' ' + Y(0) + 'H' + X(7) + 'L' + X(p[0].x) + ' ' + Y(p[0].y) + 'Z', 'area'), txt(X(4), Y(0) + 17, 'base 6')], say: p => 'Area: ' + 3 * Math.abs(p[0].y) + ' squares' },
