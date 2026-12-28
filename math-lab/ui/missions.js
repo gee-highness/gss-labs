@@ -314,7 +314,7 @@ G('units', 'Sort the lengths: shorter than a metre, or longer.', sortW('1 m is 1
 const hand = (x, mins) => { const a = mins / 1440 * 2 * Math.PI; return [W().svg('ellipse', { cx: x, cy: 60, rx: 45, ry: 45, class: 'axis' }), line(x, 60, x + 28 * Math.sin(a), 60 - 28 * Math.cos(a), 'line'), txt(x, 28, '0'), txt(x + 34, 65, '6'), txt(x, 101, '12'), txt(x - 32, 65, '18')]; };
 const clock = (h, m) => String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
 T('time', 'Make the journey finish on the next day.', 'Past midnight the clock starts again at 00:00.', v => v.h2 * 60 + +v.m2 < v.h1 * 60 + +v.m1, { h1: 23, m1: 30, h2: 1, m2: 0 },
-  v => W().plate(300, 120, 'Start and finish on a 24-hour dial', hand(80, v.h1 * 60 + +v.m1), hand(220, v.h2 * 60 + +v.m2), txt(80, 118, 'start ' + clock(v.h1, v.m1)), txt(220, 118, 'finish ' + clock(v.h2, v.m2))),
+  v => W().plate(300, 120, 'Start and finish on a 24-hour dial', hand(80, v.h1 * 60 + +v.m1), hand(220, v.h2 * 60 + +v.m2), txt(150, 14, '24-hour clock', 'small'), txt(80, 118, 'start ' + clock(v.h1, v.m1)), txt(220, 118, 'finish ' + clock(v.h2, v.m2))),
   'How many minutes is 2 h 45 min?', ['165', '245'], 0, '2 × 60 = 120, and 45 more.', () => 2 * 60 + 45 === 165 && (60 - (23 * 60 + 30) + 1440) % 1440 === 90);
 
 G('area', 'Stretch the triangle until its area is 12 squares.', following(s => ({ s: 'triangle', a: 6, b: Math.max(0.1, Math.abs(s.points[0].y)) }), move('Half of the base times the height. Moving the top sideways changes nothing.', { xr: [-1, 9], yr: [-1, 7], h: 265, label: 'A triangle with base 6', points: spot('the top corner', 2, 2),
