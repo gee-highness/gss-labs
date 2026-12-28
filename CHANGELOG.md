@@ -2,7 +2,7 @@
 
 ## All five labs (unreleased)
 - Chemistry and Math labs have first missions, many still plain. Not checked by a teacher.
-- Eight Chemistry labs are now played on a picture: build an atom, fill shells, give away electrons, balance charges and a flame equation, sort particle boxes, order metals by their fizz, move round the Periodic Table.
+- All 52 Chemistry labs have a picture, and 38 are played on it by tapping. Winning keeps the finished picture and says what it showed.
 - Home offers a lab with a mission, with its goal as a question and a picture. Long labs are now three screens or less: later parts open when tapped.
 - Finished missions grow a garden under Me. "Days in a row" is now "days this week". Rewards can be made quiet.
 - Hands-on parts in six of them: build a DNA strand, drag a line onto two stars, solve an equation move by move, sort metals, name a mystery powder, find the driest place on a map.

@@ -9,7 +9,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 
 **Built (28 December 2026):** `dna` `selection` `lines` `equations` `circuits` `projectile` `metalsort` `iontests` `rivers` `southafrica`. Their rows below show what the app asks. `dna` `lines` `equations` `metalsort` `iontests` `southafrica` have their own hands-on part (build, move, next, sort, case, touch). Changed from the draft: `selection` now removes malaria, because the lab opens with the allele already kept; `circuits`, `projectile` and `rivers` use the lab's own controls with a sharper goal. A test (`scripts/check_missions.cjs`) reaches every built goal. No teacher or learner has tried them.
 
-**Not finished (28 December 2026):** all Chemistry and Math labs have missions, but most are not yet played the way named here (see `TODO.md`). Each built row shows what the app asks.
+**Where this stands (28 December 2026):** Chemistry is played the way named here. Math has missions but most are not yet hands-on (see `TODO.md`). Each built row shows what the app asks.
 
 337 labs: Build it 44, Run a test 30, Turn and watch 90, Crack the case 29, Move the point 65, Sort it 35, Touch the picture 25, Tool 6, Next move 13.
 
@@ -270,7 +270,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `limiting` | Next move | Find which gas runs out, and how much water you get | N₂ + 3H₂ → 2NH₃. With 1 mol N₂ and 6 mol H₂, which runs out? |
 | `energychange` | Turn and watch | Find a reaction that gives out heat | Does breaking a bond take in energy or give it out? |
 | `acids` | Crack the case | Name the mystery liquid from the colours it makes | A liquid turns universal indicator red. What is it? |
-| `rate` | Turn and watch | Finish the reaction in 15 seconds or less | Does a catalyst make more gas, or only faster? |
+| `rate` | Turn and watch | Finish the reaction in 15 seconds or less | You use big lumps in place of powder. Faster or slower? |
 | `equilibrium` | Turn and watch | Make more SO₃ by pushing the balance right | What does a catalyst do to the balance point? |
 | `kc` | Move the point | Mark where the HI line will level off | Kc is very large. At the end, is there mostly product or reactant? |
 | `ph` | Turn and watch | Dilute a strong acid to raise its pH to 3 | To raise a strong acid’s pH by 1, how much do you dilute it? |
@@ -280,17 +280,17 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `salts` | Crack the case | A salt will not dissolve. Choose how to make it, after testing | Sodium chloride dissolves and comes from an acid and an alkali. Method? |
 | `iontests` | Crack the case | Name unknown E with as few tests as you can | Sodium hydroxide gives a blue solid. Which ion is it? |
 | `carbonates` | Crack the case | Which gas makes limewater milky? Test the clues | Limestone is heated strongly. What is left behind? |
-| `electrolysis` | Turn and watch | Make chlorine from strong salt water | With molten lead bromide, which electrode gets the lead? |
+| `electrolysis` | Turn and watch | Make chlorine from strong salt water | Molten sodium chloride: which electrode gets the sodium? |
 | `galvanic` | Build it | Build a cell with more than 3 volts | In a zinc and copper cell, which metal dissolves? |
-| `fuelcell` | Turn and watch | Run the fuel cell on 4 mol of hydrogen | What comes out of a hydrogen fuel cell? |
+| `fuelcell` | Turn and watch | Make exactly 72 g of water in the fuel cell | Which two gases feed a hydrogen fuel cell? |
 | `organicnames` | Build it | Build butan-2-ol: four carbons, with OH on the second | Three carbons with OH on the end one. What is its name? |
 | `organicprops` | Sort it | Rank three C₅H₁₂ liquids by boiling point, from their shapes | Which boils higher: methane or octane? |
 | `organicreact` | Crack the case | Find what turns ethene into ethanol | Ethane reacts with bromine. What does it need? |
 | `alcohols` | Build it | Join an alcohol and an acid: what splits off? | Glucose is fermented. Which two substances form? |
 | `polymers` | Build it | Open each double bond and join five units into a chain | Is a small molecule lost when ethene makes poly(ethene)? |
 | `fuels` | Sort it | Send each part of crude oil to its level in the tower | Paraffin boils between petrol and diesel. Where does it come off? |
-| `air` | Run a test | Start with 200 cm³ of air. Take out its oxygen | About how much of the air is oxygen? |
-| `fertiliser` | Turn and watch | Run the Haber process much hotter | At a much higher temperature, is there more or less ammonia? |
+| `air` | Run a test | 200 cm³ of air passes over hot copper. What will the syringe read? | Which gas makes up most of the air? |
+| `fertiliser` | Turn and watch | Find the bag size that holds 22 kg of nitrogen | At a much higher temperature, does the Haber process give more or less ammonia? |
 | `metalsort` | Sort it | Test each sample below, then sort it | A new element is shiny, bends and conducts. Metal or not? |
 | `reactivity` | Sort it | Drop each metal in acid, then put them in order | Will copper push zinc out of its solution? |
 | `corrosion` | Crack the case | What two things does iron need to rust? Test the tubes | Salty water and air. Is rusting faster or slower? |

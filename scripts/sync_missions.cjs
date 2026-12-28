@@ -5,7 +5,7 @@ let doc = fs.readFileSync(file, 'utf8'), n = 0;
 const parts = doc.split(/^(?=## )/m);
 for (const [d, title] of [['apps/desktop', 'Genome'], ['math-lab', 'Math'], ['physics-lab', 'Physics'], ['chemistry-lab', 'Chemistry'], ['geography-lab', 'Geography']]) {
   const at = parts.findIndex(x => x.startsWith('## ' + title)); if (at < 0) throw new Error('no section ' + title);
-  vm.runInNewContext(fs.readFileSync(root + '/' + d + '/ui/missions.js', 'utf8'), { MISSION: { add: (id, m) => {
+  vm.runInNewContext(fs.readFileSync(root + '/' + d + '/ui/missions.js', 'utf8'), { window: {}, MISSION: { list: () => new Proxy({}, { get: () => ({ way: { options: {} } }) }), add: (id, m) => {
     parts[at] = parts[at].replace(new RegExp('^(\\| `' + id + '` \\| [^|]+\\|)[^|]+\\|[^|]+\\|$', 'm'), (_, head) => { n++; return head + ' ' + m.goal.replace(/\.$/, '') + ' | ' + m.ask.replace(/\|/g, '/') + ' |'; });
   } } });
 }

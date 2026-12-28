@@ -22,7 +22,7 @@ M('idealgas', 'Fill 24 dm³ with one mole of gas, near 101 kPa.', v => v.n === 1
 M('energychange', 'Find a reaction that gives out heat.', (v, t) => /Exothermic/.test(t) && v.r !== 'H₂ + Cl₂ → 2HCl', { r: 'H₂ + Br₂ → 2HBr' },
   'Does breaking a bond take in energy or give it out?', ['Takes in', 'Gives out'], 0, 'Breaking bonds takes energy. Making bonds gives it out.');
 M('rate', 'Finish the reaction in 15 seconds or less.', (v, t) => { const m = t.match(/stops at about ([\d.]+) s/); return !!m && +m[1] <= 15; }, { T: 40, cat: 'yes' },
-  'Does a catalyst make more gas, or only faster?', ['More gas', 'Only faster'], 1, 'The same amounts give the same final volume.');
+  'You use big lumps in place of powder. Faster or slower?', ['Faster', 'Slower'], 1, 'Lumps have less surface for the acid to reach.');
 M('equilibrium', 'Make more SO₃ by pushing the balance right.', (v, t) => /Shifts right/.test(t) && v.what !== 'add SO₂', { what: 'raise the pressure' },
   'What does a catalyst do to the balance point?', ['Moves it', 'Leaves it'], 1, 'It speeds up both directions equally.');
 M('ph', 'Dilute a strong acid to raise its pH to 3.', (v, t) => v.kind === 'strong acid' && /pH = 3\b/.test(t), { c: 0.001 },
@@ -30,11 +30,11 @@ M('ph', 'Dilute a strong acid to raise its pH to 3.', (v, t) => v.kind === 'stro
 M('titration', 'Stop exactly at the end point.', (v, t) => { const m = t.match(/end point is at ([\d.]+) cm/); return !!m && Math.abs(v.vb - +m[1]) < 0.05; }, { vb: 20 },
   'Before the end point, is the flask still acidic?', ['Yes', 'No'], 0, 'There is not yet enough alkali to use up the acid.');
 M('electrolysis', 'Make chlorine from strong salt water.', (v, t) => v.e.startsWith('brine') && v.I > 0 && v.t > 0 && /chlorine/i.test(t), { e: 'brine (strong salt water), carbon' },
-  'With molten lead bromide, which electrode gets the lead?', ['Cathode (−)', 'Anode (+)'], 0, 'Metal ions are positive, so they move to the negative side.');
+  'Molten sodium chloride: which electrode gets the sodium?', ['Cathode (−)', 'Anode (+)'], 0, 'Sodium ions are positive, so they move to the negative side.');
 M('fuelcell', 'Make exactly 72 g of water in the fuel cell.', (v, t) => v.do === 'run the fuel cell' && /\(72 g\)/.test(t), { n: 4 },
-  'What comes out of a hydrogen fuel cell?', ['Carbon dioxide', 'Water'], 1, 'Hydrogen and oxygen make only water.');
+  'Which two gases feed a hydrogen fuel cell?', ['Hydrogen and oxygen', 'Hydrogen and nitrogen'], 0, 'Hydrogen is the fuel and oxygen comes from the air.');
 M('air', '200 cm³ of air passes over hot copper. What will the syringe read?', v => v.do === 'find the oxygen' && v.start === 200 && v.end === 158, { start: 200, end: 158 },
-  'About how much of the air is oxygen?', ['A fifth', 'A half'], 0, 'About 21 in every 100 parts.');
+  'Which gas makes up most of the air?', ['Nitrogen', 'Oxygen'], 0, 'About 78 in every 100 parts are nitrogen.');
 M('fertiliser', 'Find the bag size that holds 22 kg of nitrogen.', (v, t) => v.do === 'read a bag' && /Nitrogen 22 kg/.test(t), { do: 'read a bag', bag: 300 },
   'At a much higher temperature, does the Haber process give more or less ammonia?', ['More', 'Less'], 1, 'Heat favours the backward reaction, though it goes faster.');
 // ---------- hands-on: the learner acts on a picture and the lab below follows ----------
