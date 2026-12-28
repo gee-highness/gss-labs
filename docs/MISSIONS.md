@@ -68,34 +68,34 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `foodweb` | Build it | Keep the top hunter fed | How much energy reaches the third step? |
 | `pollution` | Run a test | Keep oxygen in the pond for the fish | What does more fertiliser do to the pond? |
 | `chemlife` | Crack the case | Find out which food is in the tube | Which test will change colour? |
-| `mitosis` | Sort it | Put the stages in order | How many chromosomes will each new cell have? |
-| `tissues` | Touch the picture | Match three tissues to their jobs | Which tissue carries water up? |
+| `mitosis` | Sort it | Put the pictures of a dividing cell in order | A cell has 46 chromosomes. After mitosis each new cell has? |
+| `tissues` | Touch the picture | Tap the tissue that does each job | Why do xylem tubes have strong walls? |
 | `skeleton` | Turn and watch | Lift the weight by moving where the muscle joins | Does the muscle pull more or less than the load? |
 | `immunity` | Run a test | Get a fast second response | Will the second time be quicker or slower? |
 | `plantrepro` | Run a test | Make the seed sprout | Does a seed need light to sprout? |
-| `animals` | Sort it | Sort six animals into their groups | Which group has jointed legs? |
+| `animals` | Sort it | Put each animal with its own kind | Does a jellyfish have a backbone? |
 | `population` | Turn and watch | Let the herd grow without a crash | What happens near the limit? |
 | `vertrepro` | Crack the case | Find the parent that keeps most of its young alive | Which lays more eggs: a fish or a bird? |
 | `humanevo` | Touch the picture | Find three differences between two skulls | Which came first: walking upright or a large brain? |
 | `senses` | Turn and watch | Focus on something very close | What will the pupil do in bright light? |
-| `living` | Sort it | Sort everything into the right box | Is a wooden chair living, once living or never living? |
-| `parts` | Touch the picture | Touch the part that does each job | Which part drinks water? |
+| `living` | Sort it | Living, once living, or never living? | A cotton shirt is? |
+| `parts` | Touch the picture | Tap the part of the plant that does each job | A seed falls on wet ground. What grows out first? |
 | `plantneeds` | Run a test | Keep the plant healthy for two weeks | What happens with no light? |
-| `habitats` | Sort it | Take each animal home | Could a frog live in the desert? |
-| `lifecycle` | Build it | Put the butterfly's life in a circle | What comes after the caterpillar? |
-| `foodprocess` | Sort it | Choose a way to keep each food | Which lasts longest: warm, cold or frozen? |
+| `habitats` | Sort it | Take each one home | Why do most frogs live near water? |
+| `lifecycle` | Build it | Put the butterfly’s life in a circle | Who lays the butterfly’s eggs? |
+| `foodprocess` | Sort it | Match each food to the way it was kept | Which keeps food longest? |
 | `lifehistory` | Move the point | Put each event at its place in time | How old is a bone with half its carbon-14 left? |
 | `gasexchange` | Turn and watch | Get the most oxygen into the fish | Should the blood flow with or against the water? |
-| `bones` | Touch the picture | Touch the bone that protects the brain | Which bones protect your heart? |
-| `foodchain` | Build it | Build a chain that works | What must a chain start with? |
+| `bones` | Touch the picture | Tap the bone that does each job | What moves your bones? |
+| `foodchain` | Build it | Build the food chain. Start where the energy comes in | In a food chain, which way do the arrows point? |
 | `plantfood` | Run a test | Make the leaf produce starch | What if the plant sits in the dark? |
-| `healthyfood` | Sort it | Put each food in its group | Which food helps you grow? |
+| `healthyfood` | Sort it | What is each food mostly for? | What is a good plate of food? |
 | `ecosystem` | Run a test | Bring the pond back to life | What happens when the frogs disappear? |
-| `digestion` | Touch the picture | Follow the meal from mouth to gut | Where does most food enter the blood? |
-| `nerves` | Build it | Join the nerve path so the hand pulls away | Does the message reach the brain first? |
-| `eyeear` | Touch the picture | Bring a blurry picture into focus | Which lens helps short sight? |
-| `bodysystems` | Touch the picture | Find an organ from every system | Which system carries oxygen round the body? |
-| `biomes` | Sort it | Match each plant to its biome | Which biome gets rain in winter? |
+| `digestion` | Touch the picture | Follow the meal. Tap where it goes, in order | What happens in the small intestine? |
+| `nerves` | Build it | A finger touches a thorn. Build the path that pulls the hand away | Does the hand move before or after you feel the pain? |
+| `eyeear` | Touch the picture | This eye is short-sighted. Tap the lens that brings far things into focus | What does the coloured ring of the eye, the iris, do? |
+| `bodysystems` | Touch the picture | Tap the organ that does each job | Which system carries oxygen round the body? |
+| `biomes` | Sort it | Which place does each plant come from? | Which of these gets most of its rain in winter? |
 | `healthnews` | Crack the case | Find out if a scary headline is a big risk | "Risk doubles" from 1 in 100: what is it now? |
 | `planner` | Tool | No mission: not a lesson |  |
 | `yourdna` | Tool | No mission: not a lesson |  |

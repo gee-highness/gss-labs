@@ -190,3 +190,4 @@ body[data-view=lab] #more-labs{display:none}
 .way-parts.stepper{align-items:center;flex-wrap:nowrap}.stepper span{min-width:9em;text-align:center}
 #lab-view.apart #lab-body>:not(.keep){display:none}.apart-open{min-height:var(--tap);margin:6px 0}
 .title-tools{display:flex;gap:8px;align-items:center}.title-tools button{margin:0}
+.way-groups.tight{grid-template-columns:repeat(4,1fr);gap:4px}.way-groups.tight button{padding:4px}
