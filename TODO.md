@@ -20,7 +20,11 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Task 8: `scripts/check_ease.cjs` records today's numbers in `docs/ease.json` and fails in CI if one gets worse (not yet run on GitHub)
 - [~] Task 9: activity, Family, Display, Teacher and the Little Explorers engine are one shared copy (`shared/ui`, per-app values in `ui/app.js`). Not moved: `learn.js` (the five copies behave differently)
 - [ ] The Genome "labels:" browser test failed now and then with "Cannot read properties of null (reading 'value')" under load; cause not found
-- [ ] Stage 2: one menu and a new Home in all apps, one shared copy of the front-end files
+- [x] Task 10: the menu is Home, Labs, Practise, Me in all five apps; other pages open from Labs or Me; `?lab=` works everywhere; Back works
+- [x] Task 11: first question, then Home (moving picture, Play, Next for you, Today's puzzle, "Not you? Change")
+- [x] Task 12: Me page; each person on a shared device keeps their own grade and marks; the parent PIN stays with the device
+- [x] Task 13: Labs and Practise are closed topic rows; Practise opens on the next lesson
+- [~] Stage 2: one menu and a new Home in all apps, one shared copy of the front-end files
 - [ ] Stage 3: ten showpiece labs, tried by five people before going on
 - [ ] Stage 4: the game
 - [ ] Stage 5: all other labs

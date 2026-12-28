@@ -117,6 +117,21 @@
     const b = G.band(); if (b === 'all' || b === 'young') return true;
     const a = (window.KIT_AGES || {})[id]; return !a || a.includes(b);
   }
+  // closed topic rows: a short page first, everything one tap away. Rows a person opened stay open.
+  const opened = new Set();
+  function fold(name, key, kids, open, cls) {
+    const d = el('details', { class: 'fold', 'data-fold': name }, el('summary', {}, key ? el('span', { class: 'key k-' + key, 'aria-hidden': 'true' }) : null, el('b', { text: name }), el('span', { class: 'n', text: String(kids.length) })), el('ul', { class: cls || 'lablist' }, kids));
+    d.open = open || opened.has(name) || !!window.KIT_ALL_OPEN; d.addEventListener('toggle', () => { if (!d.isConnected) return; d.open ? opened.add(name) : opened.delete(name); }); return d;
+  }
+  const topicOf = id => { const T = window.KIT_CFG.topics; return (T.find(t => t[2].includes(id)) || T[T.length - 1])[1]; };
+  // lessons and questions grouped under the same topic rows as the labs
+  function folds(items, labId, row) {
+    const box = el('div', { class: 'folds' });
+    const fill = (n = 0) => { if (!window.KIT_CFG) { if (n < 600) setTimeout(() => fill(n + 1), 50); return; } // a page can draw its lessons before it has set up its menu
+      const groups = new Map(); for (const x of items) { const t = topicOf(labId(x)); if (!groups.has(t)) groups.set(t, []); groups.get(t).push(x); }
+      box.replaceChildren(...[...groups].map(([t, l]) => fold(t, null, l.map(x => el('li', {}, row(x))), groups.size === 1, 'foldlist'))); };
+    fill(); return box;
+  }
   function catalogue() {
     const C = window.KIT_CFG, pane = $('pane-labs'), pick = $('lab-pick'), body = $('lab-body'), syl = $('lab-syl').closest('p'), solo = !!C.solo;
     const home = el('div', { id: 'lab-home' }), view = el('div', { id: 'lab-view', hidden: true }), title = el('h2', { id: 'lab-title', tabindex: '-1' }), side = el('aside', { id: 'lab-side', 'aria-label': 'More labs on this topic' });
@@ -132,8 +147,8 @@
       top.replaceChildren(strip(all.filter(l => done.has(l.id)).length, all.length, C.start), l0 ? el('p', {}, el('button', { class: 'primary', text: 'Continue: ' + l0.title, onclick: () => window.openLab(l0.id) })) : '');
       const listed = new Set(C.topics.flatMap(t => t[2])), groups = C.topics.map(([k, n, ids]) => [k, n, ids.map(i => shown2.find(l => l.id === i)).filter(Boolean)]); const rest = shown2.filter(l => !listed.has(l.id)); if (rest.length) groups[groups.length - 1][2].push(...rest);
       const out = groups.map(([k, n, ls]) => [k, n, ls.filter(l => !q || (l.full + ' ' + n).toLowerCase().includes(q))]).filter(g => g[2].length);
-      box.replaceChildren(...(out.length ? out.map(([k, n, ls]) => el('section', { class: 'topic' }, el('h3', {}, el('span', { class: 'key k-' + k, 'aria-hidden': 'true' }), n), el('ul', { class: 'lablist' }, ls.map(l => row(l, done, cps))))) : [el('p', {}, 'No lab matches “' + find.value.trim() + '”. '), el('button', { text: 'Show all labs', onclick: () => { find.value = ''; list(); find.focus(); } })]));
-      if (short) box.append(el('p', {}, el('button', { id: 'lab-all', text: 'Show all ' + on.length + ' labs', onclick: () => { every = true; list(); box.querySelector('.lablist button').focus(); } })));
+      box.replaceChildren(...(out.length ? out.map(([k, n, ls]) => fold(n, k, ls.map(l => row(l, done, cps)), !!q || short && out.length === 1)) : [el('p', {}, 'No lab matches “' + find.value.trim() + '”. '), el('button', { text: 'Show all labs', onclick: () => { find.value = ''; list(); find.focus(); } })]));
+      if (short) box.append(el('p', {}, el('button', { id: 'lab-all', text: 'Show all ' + on.length + ' labs', onclick: () => { every = true; list(); box.querySelector('summary').focus(); } })));
     }
     function see(id, focus) {
       document.body.dataset.view = id ? 'lab' : 'home'; home.hidden = !!id || solo; view.hidden = !id && !solo;
@@ -154,5 +169,5 @@
     if (solo) see(pick.value); else see(null);
     KIT.home = () => go(null);
   }
-  const KIT = window.KIT = { forMe, lineChart, bars, ticks, el, fit, ctx, num, strip, tried, nav, catalogue, native: c => [WD.get.call(c), HD.get.call(c)] };
+  const KIT = window.KIT = { forMe, fold, folds, topicOf, lineChart, bars, ticks, el, fit, ctx, num, strip, tried, nav, catalogue, native: c => [WD.get.call(c), HD.get.call(c)] };
 })();

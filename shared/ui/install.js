@@ -34,8 +34,9 @@
     msg = document.createElement('span'); msg.className = 'hint'; msg.setAttribute('role', 'status'); msg.textContent = 'Use it without internet.';
     bar.append(btn, msg);
     // under Settings, so it is never in the way of the first screen
-    const settings = document.querySelector('.prefs .pop, #pane-settings'), head = document.querySelector('body > header');
+    const settings = document.querySelector('#me-settings') || document.querySelector('.prefs .pop, #pane-settings'), head = document.querySelector('body > header');
     settings ? settings.append(bar) : head ? head.after(bar) : document.body.prepend(bar);
   }
-  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', show) : show();
+  // after the page has built its Me page
+  document.readyState === 'complete' ? show() : addEventListener('load', show);
 })();

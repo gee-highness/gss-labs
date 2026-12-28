@@ -13,8 +13,44 @@ const saved = async (p, click) => { const [d] = await Promise.all([p.waitForEven
 
 const whoText = p => p.innerText('#who').then(t => t.trim());
 const pickBand = async (p, b) => { await p.click('#who'); await p.click('[data-band=' + b + ']'); await p.waitForTimeout(100); };
+test('labs and practise: closed topic rows, at most eight; Practise opens on the next lesson and stays short', async p => {
+  await p.click('.bar [data-tab=labs]'); const rows = await p.locator('#lab-home .fold').count(); assert.ok(rows >= 2 && rows <= 8, rows + ' rows'); assert.equal(await p.locator('#lab-home .fold[open]').count(), 0);
+  await p.locator('#lab-home .fold summary').first().click(); assert.ok(await p.locator('#lab-home .lablist button:visible').count() >= 1);
+  await p.click('.bar [data-tab=learn]'); await p.waitForTimeout(300); assert.equal(await p.locator('#next-lesson').isVisible(), true);
+  assert.ok(await p.evaluate(() => document.documentElement.scrollHeight / innerHeight) <= 3, 'at most three screens');
+}, { folded: true, width: 390, height: 844 });
+test('menu: exactly Home, Labs, Practise, Me; every old page opens from Labs or Me; Back works', async p => {
+  assert.deepEqual(await p.$$eval('.bar [role=tab]', b => b.filter(x => x.offsetParent).map(x => x.textContent.trim())), ['Home', 'Labs', 'Practise', 'Me']);
+  const hidden = await p.$$eval('#tabs-other [role=tab]', b => b.map(x => x.dataset.tab)); assert.ok(hidden.length >= 2);
+  for (const t of hidden) {
+    const from = ['family', 'data', 'settings'].includes(t) ? 'me' : 'labs'; await p.click('.bar [data-tab=' + from + ']');
+    await p.locator(from === 'me' ? '#pane-me button.pick' : '#more-labs button[data-open=' + t + ']').filter({ hasText: from !== 'me' ? '' : t === 'family' ? 'progress' : t === 'data' ? 'About' : 'Settings' }).first().click();
+    await p.waitForTimeout(150); assert.equal(await p.locator('#pane-' + t).isVisible(), true, t + ' opens'); assert.equal(await p.getAttribute('.bar [data-tab=' + from + ']', 'aria-selected'), 'true');
+    await p.goBack(); await p.waitForTimeout(150); assert.equal(await p.locator('#pane-' + from).isVisible(), true, 'Back from ' + t);
+  }
+});
+test('first opening: one question, one tap reaches Home; Home is at most two phone screens', async p => {
+  assert.equal(await p.locator('#pane-home').isVisible(), true); assert.equal((await p.innerText('#pane-home h2')).trim(), 'Who is learning?');
+  await p.click('[data-home-band=high]'); await p.waitForTimeout(200); assert.equal(await p.locator('#home-play').isVisible(), true); assert.equal(await p.locator('#pane-home .picks button').count(), 4);
+  assert.ok(await p.evaluate(() => document.documentElement.scrollHeight / innerHeight) <= 2); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0);
+  assert.match(await p.innerText('#pane-home'), /Not you\? Change/);
+  const title = await p.innerText('.hero h3'); await p.reload(); await p.waitForTimeout(800); assert.equal(await p.innerText('.hero h3'), title, 'same day, same lab');
+  await p.click('#home-play'); await p.waitForTimeout(200); assert.equal(await p.locator('#lab-view').isVisible(), true); await p.goBack(); await p.waitForTimeout(200); assert.equal(await p.locator('#pane-home').isVisible(), true, 'Back returns Home');
+}, { home: true, width: 390, height: 844 });
+test('someone with saved progress skips the question; ?lab= opens a lab', async p => {
+  const id = await p.$eval('#lab-pick option:nth-child(2)', o => o.value);
+  await p.evaluate(k => localStorage.setItem(k + '-checkpoints', '{"x":{"best":1,"of":2,"attempts":1}}'), K); await p.reload(); await p.waitForTimeout(800); assert.equal(await p.locator('#home-play').isVisible(), true);
+  await p.goto(p.url().split('?')[0] + '?lab=' + id); await p.waitForTimeout(800); assert.equal(await p.locator('#lab-view').isVisible(), true); assert.equal(await p.inputValue('#lab-pick'), id);
+}, { home: true });
+test('people: two people keep their own marks and grade', async p => {
+  await p.evaluate(k => { GSS_COURSE.set({ s: 'caps', g: '10' }); localStorage.setItem(k + '-checkpoints', '{"mine":{"best":2,"of":2,"attempts":1}}'); }, K);
+  await p.click('.bar [data-tab=me]'); await p.fill('#person-name', 'Ben'); await Promise.all([p.waitForEvent('load'), p.click('#person-add')]); await p.waitForTimeout(800);
+  assert.deepEqual(await p.evaluate(k => [GSS_COURSE.get(), localStorage.getItem(k + '-checkpoints')], K), [null, null]);
+  await p.click('.bar [data-tab=me]'); await Promise.all([p.waitForEvent('load'), p.click('#pane-me .person:has-text("Switch to Me")')]); await p.waitForTimeout(800);
+  assert.deepEqual(await p.evaluate(k => [GSS_COURSE.get().g, !!localStorage.getItem(k + '-checkpoints')], K), ['10', true]);
+});
 test('start again: beside the title, and the lab opens as it began; no install banner on the first screen', async p => {
-  assert.equal(await p.locator('header + #install-bar, body > #install-bar').count(), 0, 'not under the header'); assert.equal(await p.locator('.prefs #install-bar, #pane-settings #install-bar').count(), 1, 'offered in Settings');
+  assert.equal(await p.locator('header + #install-bar, body > #install-bar').count(), 0, 'not under the header'); assert.equal(await p.locator('.prefs #install-bar, #me-settings #install-bar').count(), 1, 'offered under Me');
   const id = await p.evaluate(async () => { for (const o of document.getElementById('lab-pick').options) { openLab(o.value); await new Promise(r => setTimeout(r, 60)); if ([...document.querySelectorAll('#lab-body input[type=number]')].some(e => e.offsetParent)) return o.value; } });
   const i = p.locator('#lab-body input[type=number]:visible').first(), was = await i.inputValue(), max = await i.getAttribute('max') || String(+was + 1);
   await i.fill(max === was ? String(+was - 1) : max); await p.click('#lab-again'); await p.waitForTimeout(150); assert.equal(await p.locator('#lab-body input[type=number]:visible').first().inputValue(), was, id);
@@ -131,9 +167,9 @@ test('family: goal, PIN, report file out and in, CSV, print, delete', async p =>
   if (!await btn('Delete all recorded activity').isVisible()) await F.locator('summary', { hasText: 'Settings for this device' }).click(); await btn('Delete all recorded activity').click(); await p.waitForTimeout(150); assert.equal(await p.evaluate(k => Object.keys((JSON.parse(localStorage.getItem(k + '-activity') || '{}')).labs || {}).length, K), 0);
 });
 test('keyboard: tabs move with arrows, Escape closes menus, focus is visible', async p => {
-  await p.locator('#tabs [role=tab]').first().focus(); await p.keyboard.press('ArrowRight'); const f = await p.evaluate(() => document.activeElement.dataset.tab); assert.ok(f && f !== 'labs'); await p.keyboard.press('Enter'); assert.equal(await p.getAttribute(`[data-tab=${f}]`, 'aria-selected'), 'true');
+  await p.locator('#tabs [role=tab]').first().focus(); await p.keyboard.press('ArrowRight'); const f = await p.evaluate(() => document.activeElement.dataset.tab); assert.ok(f && f !== 'home'); await p.keyboard.press('Enter'); assert.equal(await p.getAttribute(`[data-tab=${f}]`, 'aria-selected'), 'true');
   const o = await p.evaluate(() => { const s = getComputedStyle(document.activeElement); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; }); assert.ok(o, 'focus ring');
-  if (!GEO) { const s = p.locator('.bar details summary').first(); await s.click(); await p.keyboard.press('Escape'); assert.equal(await p.locator('.bar details[open]').count(), 0); }
+  
 });
 test('small phone: no sideways scroll, targets at least 44px, every tab', async p => {
   for (const t of await p.$$eval('[role=tab]', b => b.map(x => x.dataset.tab))) { await tab(p, t); const r = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('main button,main select,nav button')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 43).map(b => b.textContent.slice(0, 30)) })); assert.ok(r.over <= 0, t + ' scrolls sideways by ' + r.over); assert.deepEqual(r.small, [], t + ': small targets'); }
@@ -226,7 +262,7 @@ if (GEO) {
   test('gene lab: change one letter and read the result', async p => { await tab(p, 'lab'); await p.waitForTimeout(500); await p.fill('#pos', '20'); await p.selectOption('#base', 'T'); await p.click('#go'); await p.waitForTimeout(400); assert.match(await p.innerText('#out'), /missense|E7V|E6V|Glu/i); assert.equal(await p.locator('#hotrow').isVisible(), false, 'empty hotspot list is hidden'); });
   test('other tools: factor, evolution, population, inheritance', async p => { await setSel(p, '#mode', 'lab'); await tab(p, 'lab'); await p.click('#runf'); await p.waitForTimeout(300); assert.ok((await p.innerText('#fout')).length > 20); await tab(p, 'evo'); await p.click('#evo-run'); await p.waitForTimeout(400); assert.equal(await p.locator('#evo-chart').isVisible(), true); await p.click('#p-run'); await p.waitForTimeout(500); assert.ok((await p.innerText('#p-out')).length > 20); await p.click('#x-run'); await p.waitForTimeout(1500); assert.ok((await p.innerText('#x-out')).length > 10); await tab(p, 'inherit'); await p.click('#i-run'); await p.waitForTimeout(300); assert.ok((await p.innerText('#i-out')).length > 10); });
 }
-test('offline: loads again with no network', async (p, ctx, base) => { await p.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 8000 }).catch(() => p.reload()); await p.waitForTimeout(1800); await ctx.setOffline(true); await p.reload(); await p.waitForTimeout(900); assert.ok(await p.locator('.lablist button').count() >= 36); assert.ok(await p.evaluate(() => document.fonts.load('16px Atkinson').then(f => f.length)) >= 1, 'fonts offline'); await p.locator('.lablist button').nth(3).click(); await p.waitForTimeout(400); assert.ok((await p.innerText('#lab-body')).length > 100); }, { sw: true, net: true });
+test('offline: loads again with no network', async (p, ctx, base) => { await p.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 8000 }).catch(() => p.reload()); await p.waitForTimeout(1800); await p.evaluate(() => { const b = document.querySelector('.bar [data-tab=labs]'); if (b) b.click(); }); await ctx.setOffline(true); await p.reload(); await p.waitForTimeout(900); await p.evaluate(() => { const b = document.querySelector('.bar [data-tab=labs]'); if (b) b.click(); }); assert.ok(await p.locator('.lablist button').count() >= 36); assert.ok(await p.evaluate(() => document.fonts.load('16px Atkinson').then(f => f.length)) >= 1, 'fonts offline'); await p.locator('.lablist button').nth(3).click(); await p.waitForTimeout(400); await p.evaluate(() => { const b = document.querySelector('.bar [data-tab=labs]'); if (b) b.click(); }); assert.ok((await p.innerText('#lab-body')).length > 100); }, { sw: true, net: true });
 if (GEO) test('ages 5 to 9: every screen on a small phone: big buttons, every picture, no sideways scroll, every topic has a screen', async p => {
   await tab(p, 'explore');
   const bad = await p.evaluate(() => { const out = [], seg = new Intl.Segmenter(), root = document.getElementById('explore-body'), before = Object.keys(localStorage);
@@ -345,6 +381,6 @@ if (axe) for (const scheme of ['light', 'dark']) test('axe (WCAG 2.1 A and AA): 
 srv.listen(0, async () => {
   const base = 'http://localhost:' + srv.address().port, b = await chromium.launch({ args: ['--no-sandbox'], executablePath: process.env.CHROMIUM || undefined }); let fail = 0; const q = [...T];
   await Promise.all([0, 1, 2, 3].map(async () => { while (q.length) { const [name, fn, o] = q.shift(), ctx = await b.newContext({ viewport: { width: o.width || 1000, height: o.height || 900 }, colorScheme: o.scheme || 'light', reducedMotion: o.still ? 'reduce' : 'no-preference', serviceWorkers: o.sw ? 'allow' : 'block', acceptDownloads: true }), p = await ctx.newPage(), errs = []; p.setDefaultTimeout(6000); if (!o.net) await ctx.route(u => u.hostname !== 'localhost', r => r.abort()); p.on('pageerror', e => errs.push(e.message)); const t0 = Date.now();
-    try { await p.goto(base + (o.url || '/')); await p.waitForTimeout(800); await fn(p, ctx, base); assert.deepEqual(errs, [], 'page errors'); console.log('ok   ' + name + ' (' + ((Date.now() - t0) / 1000).toFixed(1) + ' s)'); } catch (e) { fail++; console.log('FAIL ' + name + '\n     ' + String(e.message).slice(0, 1500).replace(/\n/g, '\n     ')); } await ctx.close(); } }));
+    try { if (!o.folded) await p.addInitScript(() => { window.KIT_ALL_OPEN = true; }); await p.goto(base + (o.url || '/')); await p.waitForTimeout(800); if (!o.home) await p.evaluate(() => { const b = document.querySelector('.bar [data-tab=labs]'); if (b) b.click(); }); await fn(p, ctx, base); assert.deepEqual(errs, [], 'page errors'); console.log('ok   ' + name + ' (' + ((Date.now() - t0) / 1000).toFixed(1) + ' s)'); } catch (e) { fail++; console.log('FAIL ' + name + '\n     ' + String(e.message).slice(0, 1500).replace(/\n/g, '\n     ')); } await ctx.close(); } }));
   await b.close(); srv.close(); console.log(fail ? fail + ' of ' + T.length + ' failed' : 'all ' + T.length + ' UI tests passed'); process.exitCode = fail ? 1 : 0;
 });

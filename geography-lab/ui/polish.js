@@ -11,7 +11,7 @@
   window.GEO_POLISH = () => {
     const home = $('lab-home'); let seen = false; try { seen = !!localStorage.getItem('geo-guide'); } catch (e) { }
     if (home && home.firstChild && !seen && !$('guide')) {
-      const card = h('section', { id: 'guide', class: 'card guide', 'aria-label': 'How to use this app' }, h('h3', { text: 'New here?' }), h('ol', {}, h('li', { text: 'Choose your syllabus and grade.' }), h('li', { text: 'Open a lab and change one thing at a time.' }), h('li', { text: 'At the bottom, check what you learned.' }), h('li', { text: 'Parents: the Family tab shows the work done.' })),
+      const card = h('section', { id: 'guide', class: 'card guide', 'aria-label': 'How to use this app' }, h('h3', { text: 'New here?' }), h('ol', {}, h('li', { text: 'Tap the button at the top to say your grade.' }), h('li', { text: 'Open a lab and change one thing at a time.' }), h('li', { text: 'At the bottom, check what you learned.' }), h('li', { text: 'Parents: open Me to see the work done.' })),
         h('button', { text: 'Got it', onclick: () => { try { localStorage.setItem('geo-guide', '1'); } catch (e) { } card.remove(); } }));
       home.querySelector('.home-top').before(card);
     }

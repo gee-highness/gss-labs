@@ -72,6 +72,7 @@ jobs:
       - run: node scripts/test_cell_model.mjs
       - run: node scripts/test_family.mjs
       - run: node scripts/test_touch.mjs
+      - run: node scripts/test_home.mjs
       - run: node scripts/test_protein.mjs
       - run: node scripts/test_data.mjs
       - run: node scripts/check_syllabus.mjs

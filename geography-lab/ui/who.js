@@ -9,7 +9,7 @@
     const c = G().get(); if (c) return c.g === 'adult' ? 'Adult' : G().gradeName(c.g);
     return G().chosen() ? SHORT[G().band()] : 'My grade';
   }
-  const tabNow = () => { const b = document.querySelector('[role=tab][aria-selected=true]'); return b ? b.dataset.tab : null; };
+  const tabNow = () => { if (document.body.dataset.page) return document.body.dataset.page; const b = document.querySelector('[role=tab][aria-selected=true]'); return b ? b.dataset.tab : null; };
   const go = t => { if (!t || !window.showTab) return; const b = document.querySelector('[role=tab][data-tab=' + t + ']'); if (b) window.showTab(t); };
   let btn, sheet, toast, timer;
   const paint = () => { const t = label(); btn.textContent = t; btn.setAttribute('aria-label', 'Who is learning: ' + t + '. Change.'); };
@@ -19,8 +19,8 @@
     timer = setTimeout(() => { toast.hidden = true; }, 30000);
   }
   function pick(change, words) {
-    const was = G().snapshot(), tab = tabNow(); const saved = change(); sheet.close(); paint();
-    if (G().band() === 'young') go('explore'); else if (tab === 'explore') go('labs');
+    const was = G().snapshot(), tab = tabNow(); const saved = change(); if (sheet.open) sheet.close(); paint();
+    if (G().band() === 'young') go('explore'); else if (tab === 'explore') go(document.querySelector('[data-tab=home]') ? 'home' : 'labs');
     said(saved === false ? 'Now showing ' + words() + '. It cannot be saved in this window.' : 'Now showing ' + words() + '.', was, tab);
     btn.focus();
   }
@@ -48,6 +48,6 @@
     G().on(paint); paint();
     try { localStorage.setItem('gss-try', '1'); localStorage.removeItem('gss-try'); } catch (e) { toast.hidden = false; toast.replaceChildren(h('span', { text: 'Progress cannot be saved in this window.' }), h('button', { type: 'button', text: 'OK', onclick: () => { toast.hidden = true; } })); }
   }
-  window.GSS_WHO = { open: () => open(), label };
+  window.GSS_WHO = { open: () => open(), label, bands: BANDS, choose: b => choose(b) };
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', start) : start();
 })();

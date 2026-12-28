@@ -1,6 +1,10 @@
 # Changelog
 
 ## All five labs (unreleased)
+- The same four places in every lab: Home, Labs, Practise, Me. A first opening asks one question: "Who is learning?"
+- Home suggests one lab to play now, three more and a puzzle of the day.
+- Several people can share one device, each with their own grade and marks.
+- Labs and lessons are grouped into topic rows that open when tapped. Practise starts with your next lesson.
 - "Start again" beside the title of every lab.
 - A button at the top of every page shows the grade or age. Two taps change it, with Undo. "Just let me look around" shows everything.
 - The Labs list now shows your grade first, then "Show all labs". Nothing is locked. The old syllabus form on the Labs page is gone.

@@ -56,7 +56,9 @@
       const pickable = own && names.some(n => n.startsWith(own)) ? names.filter(n => n.startsWith(own)) : names; if (!pickable.includes(topic)) topic = pickable[0];
       box.append(h('label', {}, 'Topic ', h('br'), h('select', { id: 'ex-topic', onchange: e => { topic = e.target.value; draw(); } }, ...pickable.map(n => h('option', { value: n, text: n.replace(/^IG /, 'IGCSE: ').replace(/^EG /, 'EGCSE: ').replace(/^C(\d+) /, 'Grade $1: '), selected: n === topic })))));
       items = E.filter(e => (e.topics || ['General']).includes(topic)); }
-    box.append(h('ul', { class: 'learn-list' }, ...items.map(x => h('li', {}, button(x.title + (mode === 'lessons' ? mark(x.id) : ' [' + x.marks + ' marks]' + mark('exam:' + x.id)), () => { open = x; draw(); })))));
+    const row = x => button(x.title + (mode === 'lessons' ? mark(x.id) : ' [' + x.marks + ' marks]' + mark('exam:' + x.id)), () => { open = x; draw(); });
+    if (mode !== 'lessons') { box.append(h('ul', { class: 'learn-list' }, ...items.map(x => h('li', {}, row(x))))); return; }
+    const next = L.find(x => !mark(x.id)) || L[0]; box.append(h('section', { class: 'next-lesson' }, h('h3', { text: 'Your next lesson' }), h('p', {}, h('b', { text: next.title })), h('button', { class: 'primary', id: 'next-lesson', text: 'Start', onclick: () => { open = next; draw(); } })), h('h3', { text: 'All lessons by topic' }), h('div', { class: 'learn-list' }, window.KIT.folds(L, x => x.lab, row)));
   }
   btn.addEventListener('click', () => draw());
   window.GEO_LEARN_UI = { draw };
