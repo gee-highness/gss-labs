@@ -13,22 +13,6 @@ MISSION.add('equations', { goal: 'Get x alone in four moves.', way: { name: 'nex
 // the other labs: the goal is reached by setting the lab's own controls
 const M = (id, goal, reached, solve, ask, options, answer, why) => MISSION.add(id, { goal, reached: s => !!reached(s.v, s.text, s.seen), solve, ask, options, answer, why });
 const near = (a, b) => Math.abs(a - b) < 1e-9;
-M('simultaneous', 'Change the lines so that they never meet.', v => v.two === 'the straight line' && v.a * v.e === v.b * v.d && v.a * v.g !== v.c * v.d, { e: 1 },
-  'x + y = 7 and x − y = 1. What is x?', ['4', '3'], 0, 'Add the two equations: 2x = 8.');
-M('inequalities', 'Make the solution x < 3.', (v, t) => /gives x < 3\b/.test(t), { a: 2 },
-  'You divide by a negative number. What happens to the sign?', ['It turns round', 'It stays'], 0, 'The order of numbers reverses.');
-M('travel', 'Make a journey that covers exactly 1 150 m.', (v, t) => /area under the graph: 1 150 m\b/.test(t), { t2: 50 },
-  'On a speed-time graph, what does the area under it show?', ['Distance', 'Acceleration'], 0, 'Speed times time is distance.');
-M('functions', 'Make f(4) equal 20.', (v, t) => /f\(4\) = 20\b/.test(t), { a: 3, b: 8 },
-  'What undoes f(x) = 2x + 3?', ['(x − 3) ÷ 2', '(x + 3) ÷ 2'], 0, 'Undo the + 3 first, then the × 2.');
-M('curves', 'Move the turning point of the parabola to (−1 ; 3).', v => v.kind.startsWith('parabola') && v.a !== 0 && v.p === -1 && v.q === 3, { p: -1, q: 3 },
-  'In y = (x − 2)² − 1, where is the turning point?', ['(2 ; −1)', '(−2 ; 1)'], 0, 'The bracket is zero at x = 2, where y = −1.');
-M('cubics', 'Make x = 4 a root of the cubic.', v => 64 + v.b * 16 + v.c * 4 + v.d === 0, { b: -7, c: 14, d: -8 },
-  'f(1) = 0. Which is a factor of f(x)?', ['(x − 1)', '(x + 1)'], 0, 'This is the factor theorem.');
-M('calculus', 'Find where the curve x² has a gradient of 10.', v => v.a === 0 && v.b === 1 && v.c === 0 && v.x === 5, { x: 5 },
-  'What is the derivative of x²?', ['2x', 'x'], 0, 'Bring down the power and take one from it.');
-M('matrices', 'Make matrix A have a determinant of zero.', v => v.a * v.d - v.b * v.c === 0, { d: 2.5 },
-  'A determinant is zero. Does the matrix have an inverse?', ['Yes', 'No'], 1, 'You cannot divide by zero.');
 M('shapes', 'Find a shape with exactly five sides.', v => v.s === 'pentagon', { s: 'pentagon' },
   'Does every rhombus have four equal sides?', ['Yes', 'No'], 0, 'That is what makes it a rhombus.');
 M('solids', 'Find a solid with exactly 5 faces.', v => v.s === 'triangular prism' || v.s === 'square pyramid', { s: 'square pyramid' },
@@ -276,3 +260,58 @@ G('quadratics', 'Drag the curve until it touches the x-axis exactly once.', move
   p => p[0].y === 0, [{ name: 'turning point', x: 1, y: 0 }]),
   'A parabola opening upwards floats above the axis. How many real roots?', ['None', 'Two'], 0, 'It never meets the axis.', () => [-5, -1, 0, 2, 5].every(x => x * x + 1 > 0),
   '<path d="M20 90h280M90 20q70 140 140 0" fill="none"/>');
+
+// ---------- batch 4: lines, curves and matrices ----------
+const balance = d => W().plate(300, 90, 'Two equations', txt(150, 28, d ? '2x = 8' : 'x + y = 7'), txt(150, 58, d > 1 ? 'x = 4, y = 3' : d ? 'the y terms have gone' : 'x − y = 1'));
+G('simultaneous', 'Make one letter disappear, then find both.', next('Adding the equations removed y. Then x = 4 and y = 3.', balance, 'x = 4 and y = 3', [
+  step('x + y = 7 and x − y = 1', 'How do you lose y?', 'Add the two equations', ['Subtract them', 'Then x disappears, not y.'], ['Multiply them', 'That makes it harder.']),
+  step('2x = 8', 'So x is?', '4', ['16', 'Divide both sides by 2.']), step('x = 4 and x + y = 7', 'So y is?', '3', ['11', '4 + y = 7.'])]),
+  'Two lines are parallel and apart. How many solutions?', ['None', 'One'], 0, 'They never meet.', () => [0, 1, 5, -3].every(x => x + 1 !== x + 4),
+  '<path d="M40 100L280 20M40 20L280 100" fill="none"/><circle cx="160" cy="60" r="8"/>');
+
+const region = [{ name: 'the point', x: 1, y: 1 }];
+G('inequalities', 'Move to the best point: make 3x + 2y as big as you can.', move('The best point is a corner of the region: (6 ; 4) gives 26.', { xr: [0, 10], yr: [0, 10], h: 220, label: 'Region: x from 0 to 6, y from 0, and x + y at most 10', points: region,
+  draw: (p, X, Y) => [axes(X, Y, 0, 10, 0, 10, 1), path('M' + [[0, 0], [6, 0], [6, 4], [0, 10]].map(c => X(c[0]) + ' ' + Y(c[1])).join('L') + 'Z', 'area')], say: p => { const [x, y] = [p[0].x, p[0].y]; return x > 6 || x + y > 10 ? 'Outside the region.' : '3x + 2y = ' + (3 * x + 2 * y); } },
+  p => p[0].x === 6 && p[0].y === 4, [{ name: 'the point', x: 6, y: 4 }]),
+  'You divide both sides of an inequality by a negative. What happens to the sign?', ['It turns round', 'It stays'], 0, '2 < 3, but −2 > −3.', () => 2 < 3 && -2 > -3,
+  '<path d="M60 100V20L160 60V100z"/><path d="M40 100h240M60 10v100" fill="none"/>');
+
+const car = [{ name: 'top speed', x: 10, y: 10 }, { name: 'start of braking', x: 30, y: 10 }];
+const distance = p => { const v = p[0].y, t1 = p[0].x, t2 = Math.max(t1, p[1].x); return v * t1 / 2 + v * (t2 - t1) + v * (40 - t2) / 2; };
+G('travel', 'Shape the speed graph so the car goes exactly 700 m in 40 s.', move('The area under the graph is the distance: 700 m.', { xr: [0, 40], yr: [0, 30], h: 200, label: 'Speed against time', points: car.map(c => Object.assign({ step: 5, stepY: 1 }, c)),
+  draw: (p, X, Y) => { const v = p[0].y; return [axes(X, Y, 0, 40, 0, 30, 5), path('M' + X(0) + ' ' + Y(0) + 'L' + X(p[0].x) + ' ' + Y(v) + 'L' + X(Math.max(p[0].x, p[1].x)) + ' ' + Y(v) + 'L' + X(40) + ' ' + Y(0) + 'Z', 'area')]; }, say: p => 'Top speed ' + p[0].y + ' m/s. Distance ' + distance(p) + ' m.' },
+  p => p[1].x >= p[0].x && near(distance(p), 700), [{ name: 'top speed', x: 10, y: 25 }, { name: 'start of braking', x: 28, y: 25 }]),
+  'On a speed-time graph, where is the steepest line?', ['Where speed changes fastest', 'Where the car is fastest'], 0, 'Steepness is acceleration.', () => (10 - 0) / 5 > (10 - 0) / 20,
+  '<path d="M40 100h250M40 20v80M40 100l50-60h120l60 60" fill="none"/>');
+
+G('functions', 'Find the input that makes f(x) = 2x + 3 give 11.', move('f(4) = 11. Undoing f: (11 − 3) ÷ 2 = 4.', { xr: [-1, 8], yr: [-1, 20], h: 210, label: 'The function 2x + 3', points: [{ name: 'the input', x: 1, y: 0, fixY: true }],
+  draw: (p, X, Y) => [axes(X, Y, -1, 8, -1, 20, 1), line(X(-1), Y(11), X(8), Y(11), 'ghost'), txt(X(7), Y(11) - 6, '11'), curve(x => 2 * x + 3, -1, 8, X, Y), line(X(p[0].x), Y(0), X(p[0].x), Y(2 * p[0].x + 3), 'ghost'), dot(X(p[0].x), Y(2 * p[0].x + 3))], say: p => 'f(' + p[0].x + ') = ' + (2 * p[0].x + 3) },
+  p => 2 * p[0].x + 3 === 11, [{ name: 'the input', x: 4, y: 0 }]),
+  'Where does a function’s graph meet its inverse, if they cross on the mirror line?', ['On the line y = x', 'On the x-axis'], 0, 'The inverse is the reflection in y = x.', () => 2 * -3 + 3 === -3,
+  '<path d="M40 100L280 20" fill="none"/><path d="M40 60h240" fill="none"/><circle cx="160" cy="60" r="8"/>');
+
+G('curves', 'Fit your curve exactly over the dotted one.', move('Moving p slides the curve sideways, q slides it up: (x + 2)² + 1.', { xr: [-6, 6], yr: [-2, 10], h: 210, label: 'Your parabola and a dotted one', points: [{ name: 'turning point', x: 2, y: 3 }],
+  draw: (p, X, Y) => [axes(X, Y, -6, 6, -2, 10, 1), curve(x => (x + 2) * (x + 2) + 1, -6, 6, X, Y, 'ghost'), curve(x => (x - p[0].x) * (x - p[0].x) + p[0].y, -6, 6, X, Y)], say: p => 'Your turning point: (' + p[0].x + ' ; ' + p[0].y + ')' },
+  p => p[0].x === -2 && p[0].y === 1, [{ name: 'turning point', x: -2, y: 1 }]),
+  'In y = (x − p)² + q, p grows. Which way does the curve move?', ['Right', 'Left'], 0, 'The bottom is at x = p.', () => [1, 3].every(p => (p - p) * (p - p) === 0) && 3 > 1,
+  '<path d="M90 20q50 130 100 0" fill="none"/><path d="M120 20q50 130 100 0" fill="none"/>');
+
+const roots = [{ name: 'first root', x: 0, y: 0, fixY: true }, { name: 'second root', x: 0, y: 0, fixY: true }, { name: 'third root', x: 0, y: 0, fixY: true }];
+G('cubics', 'Make the curve cross the axis three separate times.', move('Three different roots give three crossings.', { xr: [-4, 4], yr: [-12, 12], h: 200, label: 'A cubic with your three roots', points: roots.map((r, i) => Object.assign({}, r, { x: [-1, 0, 0][i] })),
+  draw: (p, X, Y) => [axes(X, Y, -4, 4, -12, 12, 2), curve(x => p.reduce((a, r) => a * (x - r.x), 1), -4, 4, X, Y)], say: p => 'Roots: ' + p.map(r => r.x).sort((a, b) => a - b).join(', ') },
+  p => new Set(p.map(r => r.x)).size === 3, [{ name: 'first root', x: -2, y: 0 }, { name: 'second root', x: 0, y: 0 }, { name: 'third root', x: 3, y: 0 }]),
+  'f(2) = 0 for a cubic f. Which is a factor?', ['(x − 2)', '(x + 2)'], 0, 'The factor theorem.', () => (2 - 2) === 0 && (2 + 2) !== 0,
+  '<path d="M20 60h280M40 100c50-120 90-90 120-40s70 60 120-40" fill="none"/>');
+
+G('calculus', 'Slide the tangent along y = x² until it is flat.', move('The tangent is flat where the gradient 2x is 0: at the turning point.', { xr: [-4, 4], yr: [-4, 16], h: 210, label: 'The curve x squared and its tangent', points: [{ name: 'the touching point', x: 2, y: 0, fixY: true, step: 0.5 }],
+  draw: (p, X, Y) => { const a = p[0].x; return [axes(X, Y, -4, 4, -4, 16, 2), curve(x => x * x, -4, 4, X, Y), curve(x => 2 * a * x - a * a, -4, 4, X, Y, 'ghost'), dot(X(a), Y(a * a))]; }, say: p => 'Gradient here: ' + 2 * p[0].x },
+  p => p[0].x === 0, [{ name: 'the touching point', x: 0, y: 0 }]),
+  'What is the gradient of y = x² at x = 3?', ['6', '9'], 0, 'The derivative is 2x.', () => Math.abs(((3.000001) ** 2 - 9) / 0.000001 - 6) < 0.001,
+  '<path d="M90 20q70 150 140 0M60 90h200" fill="none"/>');
+
+const M22 = ['a', 'b', 'c', 'd'], mul = (a, b) => [a[0] * b[0] + a[1] * b[2], a[0] * b[1] + a[1] * b[3], a[2] * b[0] + a[3] * b[2], a[2] * b[1] + a[3] * b[3]];
+const grid2 = (x, m, label) => [txt(x + 40, 18, label), count(4, i => [rect(x + (i % 2) * 42, 28 + Math.floor(i / 2) * 42, 38, 38, 'block off'), txt(x + 19 + (i % 2) * 42, 53 + Math.floor(i / 2) * 42, String(m[i]))])];
+G('matrices', 'Build a matrix that leaves A unchanged when multiplied.', build('This is the identity matrix: 1s on the diagonal, 0s elsewhere.', M22.map((k, i) => [k, ['top left', 'top right', 'bottom left', 'bottom right'][i], -2, 3, 0]),
+  s => { const m = M22.map(k => s[k]), A = [2, 1, 5, 3]; return [grid2(8, A, 'A'), grid2(108, m, 'yours'), grid2(208, mul(A, m), 'A × yours')]; }, s => mul([2, 1, 5, 3], M22.map(k => s[k])).join() === '2,1,5,3', { a: 1, b: 0, c: 0, d: 1 }, { h: 115 }),
+  'Is A × B always the same as B × A for matrices?', ['No', 'Yes'], 0, 'The order matters.', () => mul([1, 1, 0, 1], [1, 0, 1, 1]).join() !== mul([1, 0, 1, 1], [1, 1, 0, 1]).join(),
+  '<path d="M80 20h-10v80h10M140 20h10v80h-10M180 20h-10v80h10M240 20h10v80h-10" fill="none"/><circle cx="95" cy="40" r="7"/><circle cx="125" cy="80" r="7"/>');

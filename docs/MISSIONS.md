@@ -130,15 +130,15 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `factorising` | Next move | Find the two numbers that factorise x² + 5x + 6 | Which pair multiplies to 12 and adds to 7? |
 | `equations` | Next move | Get x alone in four moves | You add 1 to one side only. Does x stay the same? |
 | `quadratics` | Move the point | Drag the curve until it touches the x-axis exactly once | A parabola opening upwards floats above the axis. How many real roots? |
-| `simultaneous` | Next move | Change the lines so that they never meet | x + y = 7 and x − y = 1. What is x? |
-| `inequalities` | Move the point | Make the solution x < 3 | You divide by a negative number. What happens to the sign? |
+| `simultaneous` | Next move | Make one letter disappear, then find both | Two lines are parallel and apart. How many solutions? |
+| `inequalities` | Move the point | Move to the best point: make 3x + 2y as big as you can | You divide both sides of an inequality by a negative. What happens to the sign? |
 | `lines` | Move the point | Pass the line through both stars | What is the gradient of a flat line? |
-| `travel` | Move the point | Make a journey that covers exactly 1 150 m | On a speed-time graph, what does the area under it show? |
-| `functions` | Move the point | Make f(4) equal 20 | What undoes f(x) = 2x + 3? |
-| `curves` | Move the point | Move the turning point of the parabola to (−1 ; 3) | In y = (x − 2)² − 1, where is the turning point? |
-| `cubics` | Move the point | Make x = 4 a root of the cubic | f(1) = 0. Which is a factor of f(x)? |
-| `calculus` | Move the point | Find where the curve x² has a gradient of 10 | What is the derivative of x²? |
-| `matrices` | Build it | Make matrix A have a determinant of zero | A determinant is zero. Does the matrix have an inverse? |
+| `travel` | Move the point | Shape the speed graph so the car goes exactly 700 m in 40 s | On a speed-time graph, where is the steepest line? |
+| `functions` | Move the point | Find the input that makes f(x) = 2x + 3 give 11 | Where does a function’s graph meet its inverse, if they cross on the mirror line? |
+| `curves` | Move the point | Fit your curve exactly over the dotted one | In y = (x − p)² + q, p grows. Which way does the curve move? |
+| `cubics` | Move the point | Make the curve cross the axis three separate times | f(2) = 0 for a cubic f. Which is a factor? |
+| `calculus` | Move the point | Slide the tangent along y = x² until it is flat | What is the gradient of y = x² at x = 3? |
+| `matrices` | Build it | Build a matrix that leaves A unchanged when multiplied | Is A × B always the same as B × A for matrices? |
 | `shapes` | Build it | Find a shape with exactly five sides | Does every rhombus have four equal sides? |
 | `solids` | Build it | Find a solid with exactly 5 faces | For a cube, what is faces + vertices − edges? |
 | `angles` | Move the point | Make an obtuse angle | What is the angle sum of a hexagon? |
