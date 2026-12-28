@@ -18,20 +18,32 @@ pub type Fetch<'a> = dyn Fn(&str, u64) -> Result<Vec<u8>, String> + 'a;
 type Signed = (Manifest, Vec<u8>, String);
 
 const MANIFEST_MAX: u64 = 4 << 20;
+/// Waits of 1, 2, 3 and so on seconds.
+const TRIES: u64 = 5;
 
 /// The real network.
 pub fn http_fetch(url: &str, max: u64) -> Result<Vec<u8>, String> {
     use std::io::Read;
-    let response = ureq::AgentBuilder::new()
+    let agent = ureq::AgentBuilder::new()
         .timeout(std::time::Duration::from_secs(120))
         .redirects(3)
-        .build()
-        .get(url)
-        .call()
-        .map_err(|e| match e {
-            ureq::Error::Status(404, _) => NOT_THERE.to_string(),
-            _ => NO_NET.to_string(),
-        })?;
+        .build();
+    let mut wait = 0;
+    let response = loop {
+        std::thread::sleep(std::time::Duration::from_secs(wait));
+        match agent.get(url).call() {
+            Ok(r) => break r,
+            Err(ureq::Error::Status(404, _)) => return Err(NOT_THERE.to_string()),
+            // the host's bot check, or a busy moment: it usually passes on another try
+            Err(ureq::Error::Status(code, r))
+                if wait < TRIES
+                    && (code == 429 || code >= 500 || r.header("x-vercel-mitigated").is_some()) =>
+            {
+                wait += 1
+            }
+            Err(_) => return Err(NO_NET.to_string()),
+        }
+    };
     let mut data = Vec::new();
     response
         .into_reader()
