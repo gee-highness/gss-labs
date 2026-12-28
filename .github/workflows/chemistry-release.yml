@@ -25,7 +25,9 @@ jobs:
           bash chemistry-lab/scripts/build_web.sh
           (cd site/chemistry/app && zip -qr "$GITHUB_WORKSPACE/chemistry-lab-offline.zip" .)
       - if: startsWith(github.ref, 'refs/tags/')
-        run: gh release create "$GITHUB_REF_NAME" chemistry-lab-offline.zip --title "Chemistry Lab $GITHUB_REF_NAME" --notes "Unzip the offline copy and open index.html, or use an installer. No teacher has checked the content yet."
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 && gh release upload "$GITHUB_REF_NAME" chemistry-lab-offline.zip --clobber ||
+          gh release create "$GITHUB_REF_NAME" chemistry-lab-offline.zip --title "Chemistry Lab $GITHUB_REF_NAME" --notes "Unzip the offline copy and open index.html, or use an installer. No teacher has checked the content yet."
         env: { GH_TOKEN: "${{ github.token }}" }
   desktop:
     needs: zip
