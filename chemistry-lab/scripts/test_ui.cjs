@@ -13,6 +13,10 @@ const saved = async (p, click) => { const [d] = await Promise.all([p.waitForEven
 const upload = (name, obj) => ({ name, mimeType: 'application/json', buffer: Buffer.from(typeof obj === 'string' ? obj : JSON.stringify(obj)) });
 const BROKEN = /NaN(?![A-Za-z₀-₉])|Infinity|undefined|\[object|TypeError|is not a function|null/;
 
+test('course: a Maths Literacy grade saved by Math Lab still shows here', async p => {
+  await p.evaluate(() => { localStorage.clear(); localStorage.setItem('gss-course', '{"s":"lit","g":"10"}'); }); await p.reload(); await p.waitForTimeout(800);
+  assert.deepEqual(await p.evaluate(() => [GSS_COURSE.get(), GSS_COURSE.band()]), [{ s: 'caps', g: '10' }, 'high']);
+});
 test('touch: a typed value beyond the slider is used', async p => {
   const ids = await p.$$eval('#lab-pick option', o => o.map(x => x.value)); let found = false;
   for (const id of ids) {

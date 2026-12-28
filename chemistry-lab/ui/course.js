@@ -1,12 +1,28 @@
-// The learner's syllabus and grade (shared by Genome Lab and Geography Lab). Topic lists are in topics.js. Kept on this device only.
+// The learner's syllabus, grade and age band. One source for every app (shared/ui). Topic lists are in topics.js. Kept on this device only.
 (function () {
   const el = (t, a, ...kids) => { const e = document.createElement(t); for (const k in a || {}) if (a[k] != null) k === 'text' ? e.textContent = a[k] : k === 'onclick' || k === 'onchange' ? e[k] = a[k] : e.setAttribute(k, a[k]); e.append(...kids.flat().filter(x => x != null && x !== '')); return e; };
   const KEY = 'gss-course', SYL = { egcse: ['Eswatini EGCSE', ['45']], caps: ['South Africa CAPS', ['4', '5', '6', '7', '8', '9', '10', '11', '12']], ieb: ['South Africa IEB', ['10', '11', '12']], igcse: ['Cambridge IGCSE', ['ig']] };
   const gradeName = g => g === 'adult' ? 'after school' : g === '45' ? 'Form 4 and 5' : g === 'ig' ? 'Years 10 and 11' : 'Grade ' + g;
-  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
-  const get = () => { const c = read(); return c && SYL[c.s] && SYL[c.s][1].includes(c.g) ? c : null; };
+  // Maths Literacy, Technical and Additional Maths exist only in Math Lab. The other labs keep the grade, under the syllabus that holds it.
+  const SHARE = { lit: g => ({ s: 'caps', g }), tm: g => ({ s: 'caps', g }), add: () => ({ s: 'igcse', g: 'ig' }) }, MATHS = 'gss-course-math', BAND = 'gss-band';
+  const item = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const valid = c => !!(c && SYL[c.s] && SYL[c.s][1].includes(c.g));
+  const read = () => { const c = item(KEY); return c && SHARE[c.s] ? Object.assign(SHARE[c.s](c.g), { own: c }) : c; }; // own: saved by a version that shared it
+  function get() {
+    const c = read(); if (!c) return null;
+    const m = c.own || item(MATHS);
+    if (m && valid(m) && SHARE[m.s]) { const to = SHARE[m.s](m.g); if (to.s === c.s && to.g === c.g) return m; }
+    return valid(c) ? { s: c.s, g: c.g } : null;
+  }
+  const bandOf = c => !c ? 'all' : c.g === 'adult' ? 'adult' : /^[1-3]$/.test(c.g) ? 'young' : /^[4-7]$/.test(c.g) ? 'primary' : 'high';
+  const BANDS = ['young', 'primary', 'high', 'adult', 'all'];
+  const band = () => { const b = item(BAND); return BANDS.includes(b) ? b : bandOf(get()); };
   const listeners = [], on = f => listeners.push(f);
-  const set = c => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { } listeners.forEach(f => f(get())); };
+  const put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+  const tell = () => listeners.forEach(f => f(get()));
+  const set = c => { put(KEY, SHARE[c.s] ? SHARE[c.s](c.g) : c); put(MATHS, SHARE[c.s] ? c : null); put(BAND, bandOf(c)); tell(); };
+  // a band alone (the grade button): an exact grade from another band no longer applies
+  const setBand = b => { const c = get(); if (c && b !== 'all' && bandOf(c) !== b) { put(KEY, {}); put(MATHS, null); } const ok = put(BAND, b); tell(); return ok; };
   const name = c => SYL[c.s][0] + ', ' + gradeName(c.g);
   // IEB examines the CAPS content, so it uses the CAPS topic list
   const topics = c => ((window.GSS_TOPICS || {})[c.s === 'ieb' ? 'caps' : c.s] || {})[c.g] || [];
@@ -51,5 +67,5 @@
   }
   // the chosen grade's topic names that use this lab
   const topicsOf = id => { const c = get(); return c ? topics(c).filter(t => t[2].includes(id)).map(t => t[0]) : []; };
-  window.GSS_COURSE = { get, set, on, topics, topicsOf, gradeName, panel, report, SYL };
+  window.GSS_COURSE = { get, set, band, setBand, on, topics, topicsOf, gradeName, panel, report, SYL };
 })();

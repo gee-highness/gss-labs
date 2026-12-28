@@ -1,6 +1,7 @@
 # Changelog
 
 ## All five labs (unreleased)
+- Choosing Maths Literacy, Technical or Additional Mathematics no longer removes your grade in the other labs.
 - Genome Lab: the calculating labs change as you move a slider.
 - Math, Physics and Chemistry labs change while you move a slider. No Run button. The picture now sits above the controls.
 - The "Install app" button moved into Settings.

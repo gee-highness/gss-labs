@@ -29,6 +29,16 @@ test('catalogue: every lab listed once, search works, Back returns', async p => 
   await p.fill('#lab-find', 'circle'); assert.ok(await p.locator('.lablist button').count() >= 2); await p.fill('#lab-find', 'zzzz'); assert.match(await p.innerText('#lab-home'), /No lab matches/); await p.click('button:has-text("Show all labs")');
   await p.locator('.lablist button').first().click(); await p.waitForTimeout(200); await p.goBack(); await p.waitForTimeout(200); assert.equal(await p.locator('#lab-home').isVisible(), true);
 });
+test('course: a Maths Literacy choice keeps the grade in every lab', async p => {
+  await p.evaluate(() => GSS_COURSE.set({ s: 'lit', g: '10' })); await p.reload(); await p.waitForTimeout(800);
+  assert.deepEqual(await p.evaluate(() => GSS_COURSE.get()), { s: 'lit', g: '10' }); assert.equal(await p.evaluate(() => GSS_COURSE.band()), 'high');
+  assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem('gss-course'))), { s: 'caps', g: '10' }, 'what the other labs read');
+  await tab(p, 'learn'); await p.waitForTimeout(300); assert.equal(await p.inputValue('#learn-syl'), 'CAPS');
+});
+test('course: an old saved grade still reads, with its band', async p => {
+  await p.evaluate(() => { localStorage.clear(); localStorage.setItem('gss-course', '{"s":"caps","g":"10"}'); }); await p.reload(); await p.waitForTimeout(800);
+  assert.deepEqual(await p.evaluate(() => [GSS_COURSE.get(), GSS_COURSE.band()]), [{ s: 'caps', g: '10' }, 'high']);
+});
 test('live: every lab reacts without Run', async p => {
   const still = [];
   for (const id of await ids(p)) {

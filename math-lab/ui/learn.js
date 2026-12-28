@@ -111,7 +111,7 @@
   window.setupLearn = function () {
     const pane = $('learn-body'); if (!pane) return;
     const sel = h('select', { id: 'learn-syl', 'aria-label': 'Syllabus' }); for (const [v, t] of SYL) sel.append(new Option(t, v));
-    const fromCourse = c => !c ? '' : c.s.toUpperCase();
+    const fromCourse = c => !c || c.s === 'adult' ? '' : ({ lit: 'CAPS', tm: 'CAPS', add: 'IGCSE' })[c.s] || c.s.toUpperCase();
     try { sel.value = localStorage.getItem('ml-syl') || fromCourse(window.GSS_COURSE && GSS_COURSE.get()); } catch (e) { }
     if (window.GSS_COURSE) GSS_COURSE.on(c => { if (c) { sel.value = fromCourse(c); mine.checked = true; home(); } });
     const list = h('div'), exam = h('div'), prog = h('div'), mine = h('input', { type: 'checkbox', id: 'learn-mine' }); mine.checked = true;
