@@ -45,11 +45,23 @@
       p.puzzle ? el('h3', { text: 'Today’s puzzle: what happens if you change it?' }) : '', p.puzzle ? el('ul', { class: 'picks' }, card(labOf(p.puzzle))) : '');
   }
 
+  // a picture that gains a flower with each mission done, one bed per topic; opening a lab earns nothing
+  function garden() {
+    if (!window.MISSION) return null;
+    const C = window.KIT_CFG, ids = Object.keys(MISSION.list()), beds = C.topics.map(t => [t[1], t[2].filter(i => ids.includes(i))]).filter(b => b[1].length);
+    return el('section', { class: 'garden', 'aria-label': 'My garden of missions' }, el('h3', { text: 'My garden' }), el('p', { class: 'hint', text: 'Each mission you finish grows a flower.' }), beds.map(([name, labs]) => {
+      const on = labs.reduce((n, i) => n + MISSION.marks(i).filter(Boolean).length, 0), all = labs.length * 3, d = el('div', { role: 'img', 'aria-label': name + ': ' + on + ' of ' + all + ' flowers' });
+      d.innerHTML = '<svg viewBox="0 0 ' + all * 24 + ' 40">' + Array.from({ length: all }, (_, i) => '<path d="M' + (i * 24 + 12) + ' 40v-' + (i < on ? 22 : 6) + '"/>' + (i < on ? '<circle cx="' + (i * 24 + 12) + '" cy="14" r="8"/>' : '')).join('') + '</svg>';
+      return el('div', {}, el('span', { text: name + ': ' + on + ' of ' + all }), d);
+    }));
+  }
+  const quiet = () => { try { return localStorage.getItem('gss-quiet') === '1'; } catch (e) { return false; } };
   function drawMe() {
     const box = $('me-top'), P = window.PEOPLE, link = (t, tab) => el('li', {}, el('button', { type: 'button', class: 'pick', onclick: () => goto(tab) }, el('b', { text: t })));
     const l = P && P.list ? P.list() : null, msg = el('p', { class: 'hint', role: 'status' }), name = el('input', { type: 'text', id: 'person-name', maxlength: '20', size: '16' });
     const use = id => { if (P.use(id)) location.reload(); else msg.textContent = 'Could not switch: this window cannot save. Nothing changed.'; };
-    box.replaceChildren(el('h2', { text: 'Me' }), el('p', { text: window.KIT.tried().size + ' of ' + allIds().length + ' labs tried.' }),
+    box.replaceChildren(el('h2', { text: 'Me' }), window.KIT.tried().size ? el('p', { text: window.KIT.tried().size + ' of ' + allIds().length + ' labs tried.' }) : null,
+      quiet() ? null : garden(),
       el('ul', { class: 'picks' }, link('My progress and parent view', 'family'), $('pane-data') ? link('About ' + A.name, 'data') : null, $('pane-settings') ? link('Settings and help', 'settings') : null),
       l ? el('section', { 'aria-label': 'People' }, el('h3', { text: 'Who uses this device' }), el('ul', { class: 'picks' }, l.all.map(x => el('li', {}, el('button', { type: 'button', class: 'pick person', 'aria-pressed': String(x.id === l.cur), onclick: () => use(x.id) }, el('b', { text: x.name }), el('span', { text: x.id === l.cur ? 'Now using' : 'Switch to ' + x.name }))))),
         el('p', {}, el('label', {}, el('span', { text: 'Nickname of another person' }), el('br'), name), ' ', el('button', { type: 'button', id: 'person-add', text: 'Add and switch', onclick: () => { if (!name.value.trim()) { msg.textContent = 'Type a nickname first.'; name.focus(); return; } const id = P.add(name.value); if (id) use(id); else msg.textContent = 'Could not save.'; } })), msg) : '');
@@ -70,6 +82,8 @@
     const me = $('pane-me'), prefs = document.querySelector('.bar .prefs');
     me.append(el('div', { id: 'me-top' })); const set = el('section', { id: 'me-settings', class: 'top' }, prefs ? el('h3', { text: 'Display and settings' }) : null); me.append(set);
     if (prefs) { set.append(...prefs.querySelector('.pop').childNodes); prefs.remove(); }
+    const q = el('input', { type: 'checkbox', id: 'quiet-rewards', onchange: e => { try { localStorage.setItem('gss-quiet', e.target.checked ? '1' : '0'); } catch (x) { } document.body.classList.toggle('quiet', e.target.checked); drawMe(); } });
+    q.checked = quiet(); document.body.classList.toggle('quiet', quiet()); set.append(el('label', { class: 'chk' }, q, ' Quiet rewards: no garden or mission dots'));
     const more2 = [...rest.children].filter(b => !FROM_ME.includes(b.dataset.tab));
     if (more2.length && $('lab-home')) $('lab-home').after(el('section', { id: 'more-labs' }, el('h3', { text: 'More to explore' }), el('ul', { class: 'picks' }, more2.map(b => el('li', {}, el('button', { type: 'button', class: 'pick', 'data-open': b.dataset.tab, onclick: () => { push(b.dataset.tab); b.click(); scrollTo(0, 0); } }, el('b', { text: b.textContent || b.dataset.tab })))))));
     const plain = window.showTab;

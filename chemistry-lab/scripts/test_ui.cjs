@@ -16,6 +16,12 @@ const BROKEN = /NaN(?![A-Za-z₀-₉])|Infinity|undefined|\[object|TypeError|is 
 const whoText = p => p.innerText('#who').then(t => t.trim());
 const pickBand = async (p, b) => { await p.click('#who'); await p.click('[data-band=' + b + ']'); await p.waitForTimeout(100); };
 const K = 'cl';
+test('garden: opening a lab grows nothing, a mission does; quiet rewards hides it', async p => {
+  await p.click('.bar [data-tab=me]'); const flowers = () => p.$$eval('.garden circle', c => c.length); assert.equal(await flowers(), 0);
+  await p.evaluate(() => { openLab(Object.keys(MISSION.list())[0]); }); await p.waitForTimeout(200); await p.click('.bar [data-tab=me]'); assert.equal(await flowers(), 0);
+  await p.evaluate(() => localStorage.setItem(window.KIT_APP.key + '-missions', JSON.stringify({ [Object.keys(MISSION.list())[0]]: [1, 1] }))); await p.click('.bar [data-tab=home]'); await p.click('.bar [data-tab=me]'); assert.equal(await flowers(), 2);
+  await p.check('#quiet-rewards'); assert.equal(await p.locator('.garden').count(), 0);
+});
 test('ways: every way to play answers to a tap and to the keyboard', async p => {
   const names = await p.evaluate(() => Object.keys(window.WAY).filter(k => !['el', 'make'].includes(k)).sort()); assert.deepEqual(names, ['build', 'case', 'move', 'next', 'run', 'sort', 'touch', 'turn']);
   await p.evaluate(() => { const o = { turn: { controls: [{ key: 'a', label: 'A', min: 0, max: 9, value: 1 }] }, build: { given: ['A'], parts: ['T'], label: i => 'Place ' + i }, sort: { items: ['x'], groups: ['g'] }, touch: { label: 'm', places: [{ name: 'here', x: 40, y: 40 }] }, move: { min: 0, max: 5, points: [{ name: 'A', x: 1, y: 1 }], stars: [[2, 2]] }, run: { start: 's', step: n => 'step ' + n }, case: { answer: 'y', suspects: ['y'], tests: [{ name: 't', clue: 'c' }] }, next: { end: 'e', steps: [{ show: 's', ask: 'a', choices: [{ text: 'go', right: true }] }] } };

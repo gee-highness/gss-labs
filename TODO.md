@@ -30,6 +30,11 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Task 15: eight ways to play (`shared/ui/ways/`), each answers to tap and keyboard
 - [x] Task 16: the ten showpiece labs (two per subject), goals and science checked by tests. **Waiting on people: nobody has tried them**
 - [ ] Stage 4: the game
+- [~] Task 17: missions fill a garden under Me, one bed per topic; opening a lab grows nothing; "days this week" replaces the streak; Quiet rewards switch. Not done: fact cards (only 4 checkpoint facts are marked confirmed in docs/CHECKS.tsv, too few)
+- [ ] Task 18: today's puzzle is on Home (chosen by date). Not done: challenge codes ("make your own"), two players
+- [ ] Task 19: missions for the other 327 labs, one subject at a time (Chemistry first), each with a `solve` in `ui/missions.js` so `check_missions` can reach it
+- [ ] Task 20: more picture topics for ages 5 to 9 (Geography has one), adults' everyday missions, parent and teacher views, website pictures and words, LMS packages
+- [ ] Look again: tools and settings on Android, Windows, macOS and a real phone
 - [ ] Stage 5: all other labs
 - [ ] Stage 6: youngest and adults
 

@@ -1,6 +1,6 @@
 # Easy and fun: a plan for all five labs
 
-Status: waiting for the owner's approval. Nothing here is built.
+Status: approved by the owner. Stages 1 to 3 are built (see `TODO.md` for the exact state). No learner or teacher has tried them.
 
 **Aim.** A new person understands the app at first sight, does something interesting within seconds, and wants to try one more thing. Learning the app should take no effort, so all of it goes to the subject.
 

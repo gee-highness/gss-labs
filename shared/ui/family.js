@@ -27,7 +27,7 @@
     const r = current();
     root.append(h('h3', { text: r.name === 'You' ? 'My progress' : r.name + '’s progress' }),
       window.KIT.strip(r.touched, r.labs.length),
-      facts([[r.week.minutes + ' of ' + r.goal + ' min', 'this week’s goal'], [r.streak ? days(r.streak) : 'Not started', r.streak ? 'in a row' : 'Do 1 minute today to start a streak'], [r.marks.overall == null ? 'No marks yet' : pct(r.marks.overall), r.marks.overall == null ? 'Answer a quiz or a checkpoint' : 'average mark']]),
+      facts([[r.week.minutes + ' of ' + r.goal + ' min', 'this week’s goal'], [r.week.activeDays ? days(r.week.activeDays) : 'Not started', r.week.activeDays ? 'active this week' : 'Do 1 minute today to start'], [r.marks.overall == null ? 'No marks yet' : pct(r.marks.overall), r.marks.overall == null ? 'Answer a quiz or a checkpoint' : 'average mark']]),
       h('h4', { text: 'Minutes, last 7 days' }), weekRow(r),
       r.badges.length ? h('ul', { class: 'badges', 'aria-label': 'Badges' }, r.badges.map(b => h('li', {}, h('span', { class: 'ic badge-ic', 'aria-hidden': 'true' }), b))) : h('p', { text: 'Try a lab to earn your first badge.' }),
       h('h4', { text: 'Your next steps' }));

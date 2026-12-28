@@ -15,7 +15,7 @@ assert.equal(r.week.minutes, 77); // 5 x 15 min + 1.5 min rounds per day sums to
 assert.equal(r.labs.find(l => l.id === 'dna').status, 'mastered'); assert.equal(r.labs.find(l => l.id === 'hw').status, 'practised'); assert.equal(r.labs.find(l => l.id === 'lac').status, 'not started');
 assert.deepEqual(r.strengths, ['DNA']); assert.ok(r.needsHelp.includes('HW') && r.needsHelp.includes('exam:x'));
 assert.equal(r.marks.lessons.pct, 75); assert.equal(r.marks.exams.pct, 45); assert.equal(r.marks.checkpoints.pct, 75); assert.equal(r.marks.games.pct, 80);
-assert.equal(r.marks.overall, Math.round((75 + 45 + 75 + 80) / 4)); assert.equal(r.topLab, 'dna'); assert.ok(r.badges.includes('3-day streak') && r.badges.includes('First lab'));
+assert.equal(r.marks.overall, Math.round((75 + 45 + 75 + 80) / 4)); assert.equal(r.topLab, 'dna'); assert.ok(r.badges.includes('3 days this week') && r.badges.includes('First lab'));
 // a quiet week; idle seconds under a minute do not make an active day
 act = {}; F.track(act, 'lab:dna', 59, NOW); r = F.report({ labs, activity: act }, NOW); assert.equal(r.week.activeDays, 0); assert.equal(r.status.level, 'quiet');
 act = {}; F.track(act, 'lab:dna', 1200, NOW); r = F.report({ labs, activity: act, goal: 60 }, NOW); assert.equal(r.status.level, 'quiet'); assert.equal(r.streak, 1);

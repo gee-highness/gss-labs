@@ -144,7 +144,7 @@
     let every = false;
     function list() {
       if (solo) return; const done = tried(), cps = store(C.key + '-checkpoints') || {}, q = find.value.trim().toLowerCase(), all = labs(), on = all.filter(l => !l.hidden), mine = on.filter(l => forMe(l.id)), short = !q && !every && mine.length > 0 && mine.length < on.length, shown2 = short ? mine : on, last = store('kit-last-' + C.key), l0 = on.find(l => l.id === last);
-      top.replaceChildren(strip(all.filter(l => done.has(l.id)).length, all.length, C.start), l0 ? el('p', {}, el('button', { class: 'primary', text: 'Continue: ' + l0.title, onclick: () => window.openLab(l0.id) })) : '');
+      const tried_ = all.filter(l => done.has(l.id)).length; top.replaceChildren(tried_ ? strip(tried_, all.length, C.start) : el('p', { class: 'hint', text: C.start }),  l0 ? el('p', {}, el('button', { class: 'primary', text: 'Continue: ' + l0.title, onclick: () => window.openLab(l0.id) })) : '');
       const listed = new Set(C.topics.flatMap(t => t[2])), groups = C.topics.map(([k, n, ids]) => [k, n, ids.map(i => shown2.find(l => l.id === i)).filter(Boolean)]); const rest = shown2.filter(l => !listed.has(l.id)); if (rest.length) groups[groups.length - 1][2].push(...rest);
       const out = groups.map(([k, n, ls]) => [k, n, ls.filter(l => !q || (l.full + ' ' + n).toLowerCase().includes(q))]).filter(g => g[2].length);
       box.replaceChildren(...(out.length ? out.map(([k, n, ls]) => fold(n, k, ls.map(l => row(l, done, cps)), !!q || short && out.length === 1)) : [el('p', {}, 'No lab matches “' + find.value.trim() + '”. '), el('button', { text: 'Show all labs', onclick: () => { find.value = ''; list(); find.focus(); } })]));
