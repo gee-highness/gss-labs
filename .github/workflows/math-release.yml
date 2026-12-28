@@ -8,6 +8,8 @@ on:
     branches: ["claude/**", "ccr-*"]
     paths: [".github/workflows/math-release.yml", "math-lab/desktop/**"]
   workflow_dispatch:
+env:
+  LAB_UPDATE_URL: ${{ vars.LAB_UPDATE_URL }}
 jobs:
   zip:
     permissions: { contents: write }
@@ -103,4 +105,6 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - run: gh workflow run pages.yml -R "$GITHUB_REPOSITORY" --ref main
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - run: gh workflow run updates-site.yml -R "$GITHUB_REPOSITORY" --ref main -f tag="$GITHUB_REF_NAME" -f lab=math-lab/desktop
         env: { GH_TOKEN: "${{ github.token }}" }

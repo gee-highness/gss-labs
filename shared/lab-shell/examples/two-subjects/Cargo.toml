@@ -1,0 +1,19 @@
+# A test-only app: two subjects in one, or one when built with LAB_EXAMPLE=single. Not shipped.
+[package]
+name = "lab-shell-example"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[features]
+single = []
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+lab-shell = { path = "../.." }
+tauri = { version = "2", features = ["custom-protocol"] }
+
+[workspace]

@@ -1,0 +1,48 @@
+# Rebuilds the static update site from the releases and puts it on Vercel. The publish, promote and app release
+# workflows start it. With `tag` and `lab` it first records a new app release in latest.json.
+# Secrets: CONTENT_SIGNING_KEY, VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID (docs/UPDATES.md).
+name: Update site
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: "New app release tag (leave empty for lessons)", required: false }
+      lab: { description: "Its folder: apps/desktop or <name>-lab/desktop", required: false }
+concurrency: { group: updates-site, cancel-in-progress: false }
+jobs:
+  site:
+    permissions: { contents: write }
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CONTENT_SIGNING_KEY: ${{ secrets.CONTENT_SIGNING_KEY }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update && sudo apt-get install -y minisign
+      - name: Record a new app release
+        if: inputs.tag != ''
+        env: { TAG: "${{ inputs.tag }}", LAB: "${{ inputs.lab }}" }
+        run: |
+          [ -n "$CONTENT_SIGNING_KEY" ] || { echo "::warning::No signing key yet: apps will not be told about this release."; exit 0; }
+          [[ "$LAB" =~ ^(apps/desktop|[a-z]+-lab/desktop)$ ]] || { echo "::error::Unknown lab folder."; exit 1; }
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets | node scripts/latest_json.mjs "$LAB" latest
+          umask 077; printf '%s\n' "$CONTENT_SIGNING_KEY" > "$RUNNER_TEMP/key"
+          f=$(ls latest/latest-*.json); minisign -S -s "$RUNNER_TEMP/key" -m "$f" -x "$f.sig"
+          rm "$RUNNER_TEMP/key"
+          gh release view apps-latest -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create apps-latest -R "$GITHUB_REPOSITORY" --prerelease --title "Newest app versions" --notes "Read by the apps' update check."
+          gh release upload apps-latest "$f" "$f.sig" -R "$GITHUB_REPOSITORY" --clobber
+      - name: Put the site together
+        run: |
+          mkdir -p releases site
+          for tag in $(gh release list -R "$GITHUB_REPOSITORY" --limit 500 --json tagName -q '.[].tagName | select(startswith("content-") or . == "apps-latest")'); do
+            gh release download "$tag" -R "$GITHUB_REPOSITORY" -D "releases/$tag"
+          done
+          node scripts/build_updates_site.mjs releases site
+      - name: Publish on Vercel
+        run: |
+          [ -n "$VERCEL_TOKEN" ] || { echo "::warning::No VERCEL_TOKEN yet: the site was built but not published."; exit 0; }
+          npx --yes vercel@latest deploy site --prod --yes --token "$VERCEL_TOKEN"

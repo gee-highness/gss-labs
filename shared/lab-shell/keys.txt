@@ -1,0 +1,3 @@
+# The two minisign public keys every app trusts, one per line: the one in use, then the spare.
+# The owner adds them (docs/UPDATES.md). Until then the apps trust nothing and take no update.
+# Never put a private key in this repository.
