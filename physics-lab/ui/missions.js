@@ -253,7 +253,7 @@ G('statechange', '0.5 kg of ice at 0 °C gets 1 000 W. It takes 334 000 J per kg
   'What does the temperature do while the ice melts?', ['It stays at 0 °C', 'It rises steadily'], 0, 'The energy is pulling the particles apart.', () => true);
 
 G('heatflow', 'A 10 m² wall holds in 15 °C. Find the thinnest glass wool (k = 0.04) that loses no more than 200 W.', turner('0.04 × 10 × 15 ÷ 0.03 = 200 W, so 3 cm.', [['d', 'thickness in cm', 1, 20, 10, 0.5]],
-  s => W().plate(300, 90, 'A wall ' + s.d + ' cm thick, warm on one side', txt(60, 48, 'warm'), txt(240, 48, 'cold'), rect(150 - s.d * 3, 10, s.d * 6, 65, 'block'), txt(150, 88, s.d + ' cm')), s => s.d === 3, { d: 3 }, s => ({ mat: 'glass wool', A: 10, dT: 15, d: s.d })),
+  s => W().plate(300, 90, 'A wall ' + s.d + ' cm thick, warm on one side', txt(60, 30, 'warm'), txt(240, 30, 'cold'), rect(150 - s.d * 3, 10, s.d * 6, 65, 'block'), arrow(40, 55, 140 - s.d * 3, 55, 'line'), arrow(160 + s.d * 3, 55, 250, 55, 'ghost'), txt(150, 88, s.d + ' cm')), s => s.d === 3, { d: 3 }, s => ({ mat: 'glass wool', A: 10, dT: 15, d: s.d })),
   'Which keeps heat in better: glass or glass wool?', ['Glass wool', 'Glass'], 0, 'The trapped air carries heat badly.', () => near(0.04 * 10 * 15 / 0.03, 200) && 0.04 < 1);
 
 G('gaslaws', 'A gas is at 100 kPa, 3 L and 27 °C. Warmed to 127 °C, what volume gives 200 kPa?', turner('Use kelvin: 100 × 3 ÷ 300 = 200 × V ÷ 400, so V = 2 L.', [['V', 'volume in L', 0.5, 4, 3, 0.5]],

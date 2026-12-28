@@ -421,7 +421,7 @@ G('litmeasure', 'Measure out 45 mm with the marker.', move('45 mm is 4,5 cm.', {
   p => p[0].x === 4.5, [{ name: 'the marker', x: 4.5, y: 2 }]),
   'How many millilitres are in 2,5 litres?', ['2 500', '250'], 0, '1 litre is 1 000 ml.', () => 2.5 * 1000 === 2500 && 45 / 10 === 4.5);
 
-G('litshape', 'Fence 20 m of rope into the biggest floor you can.', turns('A square, 5 m by 5 m, gives the most floor: 25 m².', [['w', 'width in m', 1, 9, 2]], s => s.w === 5, { solve: { w: 5 }, options: { controls: [{ key: 'w', label: 'width in m', min: 1, max: 9, value: 2 }], art: s => W().plate(300, 190, 'A rectangle with a fence of 20 metres', rect(150 - s.w * 9, 95 - (10 - s.w) * 9, s.w * 18, (10 - s.w) * 18, 'area'), txt(150, 186, s.w + ' m × ' + (10 - s.w) + ' m = ' + s.w * (10 - s.w) + ' m²')) } }),
+G('litshape', 'Fence 20 m of rope into the biggest floor you can.', turns('A square, 5 m by 5 m, gives the most floor: 25 m².', [['w', 'width in m', 1, 9, 2]], s => s.w === 5, { solve: { w: 5 }, options: { controls: [{ key: 'w', label: 'width in m', min: 1, max: 9, value: 2 }], art: s => W().plate(300, 190, 'A rectangle with a fence of 20 metres', rect(150 - s.w * 9, 95 - (10 - s.w) * 9, s.w * 18, (10 - s.w) * 18, 'area'), ...[-1, 1].flatMap(i => [-1, 1].map(j => dot(150 + i * s.w * 9, 95 + j * (10 - s.w) * 9, 5))), txt(150, 186, s.w + ' m × ' + (10 - s.w) + ' m = ' + s.w * (10 - s.w) + ' m²')) } }),
   'A tin of paint covers 8 m². A 30 m² wall needs how many tins?', ['4', '3'], 0, '3 tins cover only 24 m².', () => Math.ceil(30 / 8) === 4 && [1, 2, 3, 4, 6, 7, 8, 9].every(w => w * (10 - w) < 25));
 
 // ---------- batch 9: maps, data, technical and advanced maths ----------

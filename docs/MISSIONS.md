@@ -29,17 +29,17 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `drift` | Run a test | Lose an allele by luck alone | Which loses alleles faster: 10 people or 1000? |
 | `course` | Run a test | Clear every microbe | What happens if treatment stops early? |
 | `breeding` | Run a test | Raise the average as far as you can in 15 generations | Does choosing fewer parents speed up change? |
-| `tree` | Build it | Order these by how closely their cytochrome c matches ours | Which of these has a cytochrome c closest to ours? |
-| `align` | Move the point | Slide the lower sequence until the fewest letters mismatch | Can adding a gap ever make two sequences match better? |
+| `tree` | Build it | Put each species on its tip: the closer its cytochrome c, the nearer to us | Did humans come from chimpanzees? |
+| `align` | Move the point | Slide the lower sequence until the fewest letters mismatch | MVHLT and MVLT: does a gap (MV-LT) give more matching letters than sliding? |
 | `gel` | Run a test | Cut the DNA into exactly three pieces | Which piece travels furthest? |
 | `enzyme` | Turn and watch | Find the fastest temperature and pH | What happens at 80 °C? |
 | `lac` | Turn and watch | Switch the gene fully on | Will it switch on with both sugars present? |
 | `zoom` | Turn and watch | Stop at the size of one cell | Which is bigger: a virus or a ribosome? |
-| `timeline` | Sort it | Put these five events in order, oldest first | Which came first: land plants or dinosaurs? |
+| `timeline` | Sort it | Put these five events in order on the line of time | Which came first: land plants or dinosaurs? |
 | `biotech` | Build it | Cut the gene and the plasmid so their ends match, then join them | The two cut ends do not match. What happens? |
 | `karyotype` | Sort it | Pair up these chromosomes and find which there are three of | This set has two X chromosomes. What can you say? |
 | `fix` | Crack the case | One DNA letter changed here. Test the three letters and name the change | One letter is swapped for another, with no stop made. The protein is? |
-| `browser` | Touch the picture | Tap the chromosome that carries the human insulin gene, INS | Which of these chromosomes is the longest? |
+| `browser` | Touch the picture | INS, the insulin gene, is on a chromosome about 135 million letters long. Tap it | Which of these chromosomes is the longest? |
 | `pgx` | Crack the case | Which gene’s enzyme turns codeine into morphine? A teaching model, not medical advice | Why can two people break down one drug at different speeds? |
 | `cases` | Crack the case | A made-up family: two healthy parents, a child with cystic fibrosis. What is the chance for the next child? | Their next two children are healthy. The chance for one more child is? |
 | `smallgenomes` | Move the point | Find a named gene in a small genome | Which has more genes: a virus or a bacterium? |

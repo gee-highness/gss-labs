@@ -38,10 +38,12 @@ const named = app => Object.fromEntries([...sections.find(x => x.startsWith('## 
     if (app !== 'geography') { const r = await p.evaluate(() => { const all = Object.entries(MISSION.list()), ids = f => all.filter(f).map(x => x[0]); return { goals: ids(([, m]) => m.goalProof && m.goalProof() === true), badGoals: ids(([, m]) => m.goalProof && m.goalProof() !== true), facts: ids(([, m]) => m.fact), wrong: ids(([, m]) => !m.fact && (!m.proof || m.proof() !== true)) }; }); console.log('     ' + app + ': ' + r.goals.length + ' goals worked out, ' + (ids.length - r.wrong.length - r.facts.length) + ' questions worked out, ' + r.facts.length + ' facts'); if (r.wrong.length || r.badGoals.length) { bad++; console.log('FAIL ' + app + ' not proved: ' + r.wrong.concat(r.badGoals.map(x => x + ' (goal)')).join(' ')); } }
     // hands-on ways and pictures, over every lesson of the subject
     const need = named(app), have = await p.evaluate(() => Object.fromEntries(Object.entries(MISSION.list()).map(([k, m]) => [k, m.way ? m.way.name : null])));
-    const missing = Object.keys(need).filter(k => have[k] !== need[k]), plain = [];
+    const missing = Object.keys(need).filter(k => have[k] !== need[k]), plain = [], wordy = [];
     const all = await p.$$eval('#lab-pick option', o => o.map(x => x.value));
     await share(all, async (p, id) => {
       await p.evaluate(id => { localStorage.clear(); openLab(id); }, id); await p.waitForTimeout(500); // as a newcomer sees it
+      // touching, dragging and turning promise a picture: the board must draw shapes, not only words
+      if (['touch', 'move', 'turn'].includes(have[id]) && await p.evaluate(() => document.querySelectorAll('#mission .way svg :is(rect, circle, ellipse, path, line, polygon)').length < 2)) wordy.push(id);
       if (!await p.evaluate(() => [...document.querySelectorAll('#lab-view svg, #lab-view canvas, #lab-view img')].some(e => { const r = e.getBoundingClientRect(); return r.width > 100 && r.height > 60; }))) plain.push(id);
     });
     // the right choice must not sit in the first place more than chance allows
@@ -49,6 +51,7 @@ const named = app => Object.fromEntries([...sections.find(x => x.startsWith('## 
     console.log('     ' + app + ': the right choice is shown first ' + first[0] + ' of ' + first[1] + ' times');
     if (first[1] >= 8 && first[0] / first[1] > 0.65) { bad++; console.log('FAIL ' + app + ' the right choice is usually first'); }
     console.log('     ' + app + ': ' + (Object.keys(need).length - missing.length) + ' of ' + Object.keys(need).length + ' hands-on lessons use their way; ' + plain.length + ' of ' + all.length + ' lessons have no picture' + (process.env.WHICH ? ': ' + plain.join(' ') : ''));
+    if (wordy.length) { bad++; console.log('FAIL ' + app + ' promises a picture and shows only words: ' + wordy.join(' ')); }
     if (missing.length) { bad++; console.log('FAIL ' + app + ' needs a way to play: ' + missing.join(' ')); }
     for (const pg of pages) await pg.close(); srv.close();
   }));
