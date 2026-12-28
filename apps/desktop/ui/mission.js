@@ -21,11 +21,12 @@
   const dots = m => el('span', { class: 'marks', role: 'img', 'aria-label': m.filter(Boolean).length + ' of 3 missions done' }, m.map(on => el('i', { class: 'mission-mark' + (on ? ' on' : '') })));
   function draw(guess) {
     const id = now, q = all[id], m = marks(id), at = m.indexOf(false);
-    const head = el('p', { class: 'mission-head' }, el('b', { text: at < 0 ? 'All three missions done' : 'Mission ' + (at + 1) + ' of 3' }), dots(m));
-    const kids = [head];
-    if (at === 0) kids.push(el('p', { class: 'mission-goal', text: q.goal }), q.way ? play(id, q.way) : null);
-    else if (at === 1) kids.push(el('p', { class: 'mission-goal', text: 'Guess first: ' + q.ask }), el('div', { class: 'row' }, q.options.map((o, i) => el('button', { type: 'button', 'data-guess': String(i), text: o, onclick: () => { save(id, 1); draw(i); } }))));
-    else if (at === 2) kids.push(el('p', { class: 'mission-goal', text: 'Explain it: answer the two questions under the lab.' }), el('button', { type: 'button', text: 'Show the questions', onclick: () => { const d = $('cp-box'); if (d) { const x = d.tagName === 'DETAILS' ? d : d.querySelector('details'); if (x) x.open = true; d.scrollIntoView(); } } }));
+    const head = (words, cls) => el('p', { class: cls }, dots(m), el('b', { text: at < 0 ? 'All three missions done' : 'Mission ' + (at + 1) + ' of 3: ' }), words ? el('span', { text: words }) : null);
+    const kids = [];
+    if (at === 0) kids.push(head(q.goal, 'mission-goal'), q.way ? play(id, q.way) : null);
+    else if (at === 1) kids.push(head('Guess first. ' + q.ask, 'mission-goal'), el('div', { class: 'row' }, q.options.map((o, i) => el('button', { type: 'button', 'data-guess': String(i), text: o, onclick: () => { save(id, 1); draw(i); } }))));
+    else if (at === 2) kids.push(head('Explain it: answer the two questions under the lab.', 'mission-goal'), el('button', { type: 'button', text: 'Show the questions', onclick: () => { const d = $('cp-box'); if (d) { const x = d.tagName === 'DETAILS' ? d : d.querySelector('details'); if (x) x.open = true; d.scrollIntoView(); } } }));
+    else kids.push(head('', 'mission-goal'));
     if (guess != null) kids.push(el('p', { class: 'mission-why', text: (guess === q.answer ? 'You were right. ' : 'Good try. ') + q.why }));
     kids.push(el('p', { class: 'hint', role: 'status', text: at === 1 && m[0] && guess == null ? 'You did it.' : '' }));
     card.replaceChildren(...kids.filter(Boolean));
@@ -47,7 +48,7 @@
   const soon = () => { if (!due) due = setTimeout(check, 350); };
   function fold(body) {
     const p = body.querySelector(':scope > p'); if (!p || p.closest('.about-lab') || /safety/i.test(p.textContent)) return;
-    const d = el('details', { class: 'about-lab' }, el('summary', { text: 'About this lab' })); p.before(d); d.append(p); if (window.KIT_ALL_OPEN) d.open = true;
+    const d = el('details', { class: 'about-lab' }, el('summary', { text: 'About this lab' })); d.append(p); body.append(d); if (window.KIT_ALL_OPEN) d.open = true;
     const more = d.nextElementSibling; if (more && more.classList.contains('more-intro')) d.append(more);
   }
   function open() {

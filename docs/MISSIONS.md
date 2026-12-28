@@ -9,6 +9,8 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 
 **Built (28 December 2026):** `dna` `selection` `lines` `equations` `circuits` `projectile` `metalsort` `iontests` `rivers` `southafrica`. Their rows below show what the app asks. `dna` `lines` `equations` `metalsort` `iontests` `southafrica` have their own hands-on part (build, move, next, sort, case, touch). Changed from the draft: `selection` now removes malaria, because the lab opens with the allele already kept; `circuits`, `projectile` and `rivers` use the lab's own controls with a sharper goal. A test (`scripts/check_missions.cjs`) reaches every built goal. No teacher or learner has tried them.
 
+**Chemistry is complete (28 December 2026):** all 52 labs have missions. Where the draft asked for something a lab cannot do, the goal was changed to something its controls can show; each row now shows what the app asks.
+
 337 labs: Build it 44, Run a test 30, Turn and watch 90, Crack the case 29, Move the point 65, Sort it 35, Touch the picture 25, Tool 6, Next move 13.
 
 ## Genome (82)
@@ -21,7 +23,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `pedigree` | Crack the case | Work out who must be a carrier | Can two unaffected parents have an affected child? |
 | `hw` | Run a test | Set counts that match the balanced pattern exactly | Will too few Aa people pass the test? |
 | `dihybrid` | Build it | Choose parents whose young show all four types | What changes when the genes sit close together? |
-| `selection` | Run a test | Take malaria away and run it again | Do small populations differ more or less? |
+| `selection` | Run a test | Take malaria away, then run it again | In a small population, do the separate lines differ more or less? |
 | `drift` | Run a test | Lose an allele by luck alone | Which loses alleles faster: 10 people or 1000? |
 | `course` | Run a test | Clear every microbe | What happens if treatment stops early? |
 | `breeding` | Run a test | Raise the average as far as you can in 15 generations | Does choosing fewer parents speed up change? |
@@ -55,7 +57,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `diet` | Build it | Build a day that meets every need | Which nutrient is missing from this plate? |
 | `respiration` | Turn and watch | Push the runner until lactic acid builds up | When will breathing return to normal? |
 | `cellbasics` | Touch the picture | Find three parts an animal cell does not have | Which cell has no nucleus? |
-| `classify` | Sort it | Use the key to name the mystery animal | Is a crocodile closer to a frog or a lizard? |
+| `classify` | Sort it | Find a compound | Is air a compound? |
 | `heart` | Turn and watch | Pump 10 litres in one minute | Which side has the thicker wall? |
 | `kidney` | Turn and watch | Make the urine as dark as possible | What happens after a long hot run? |
 | `control` | Turn and watch | Bring blood sugar back to normal after a meal | Which hormone will rise first? |
@@ -124,7 +126,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `series` | Turn and watch | Make a series that never passes 16 | What if the ratio is bigger than 1? |
 | `expressions` | Next move | Multiply out two brackets, one tile at a time | What sign will the last term have? |
 | `factorising` | Next move | Find the two numbers that add to 5 and multiply to 6 | Which pair will work? |
-| `equations` | Next move | Get x alone in four moves | If you add 1 to one side only, does x stay the same? |
+| `equations` | Next move | Get x alone in four moves | You add 1 to one side only. Does x stay the same? |
 | `quadratics` | Move the point | Drag the curve until it touches the axis once | How many roots when it floats above the axis? |
 | `simultaneous` | Next move | Make one letter disappear | What if the two lines are parallel? |
 | `inequalities` | Move the point | Find the best point in the shaded region | What happens to the sign when you divide by a negative? |
@@ -135,7 +137,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `cubics` | Move the point | Make the curve cross the axis three times | Which number makes the cubic zero? |
 | `calculus` | Move the point | Slide the tangent until it is flat | What is the gradient at the turning point? |
 | `matrices` | Build it | Find a matrix that leaves the other unchanged | Does A × B equal B × A? |
-| `shapes` | Build it | Turn a square into a rhombus | Is every square a rectangle? |
+| `shapes` | Build it | Find a molecule shaped by four bonding pairs | Is a water molecule straight or bent? |
 | `solids` | Build it | Fold the net into a solid | How many edges does a cube have? |
 | `angles` | Move the point | Open the angle until it is reflex | What do the outside angles of any polygon add to? |
 | `construct` | Move the point | Build a triangle with compass and ruler | Can sides 2, 3 and 6 make a triangle? |
@@ -191,11 +193,11 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `energycons` | Turn and watch | Drop the ball so it lands at 10 m/s | Does a heavier ball land faster? |
 | `workpower` | Turn and watch | Move the crate with the least work | Does pulling at an angle help or waste? |
 | `ohm` | Turn and watch | Light the lamp without burning it out | Is a hot lamp's resistance higher or lower? |
-| `circuits` | Build it | Wire the lamps so each gets the full 12 V | One lamp in parallel breaks. What do the others do? |
+| `circuits` | Build it | Wire the lamps so that each one gets the full 12 V | Lamps are in parallel. One breaks. What do the others do? |
 | `homepower` | Turn and watch | Cut the bill in half | Which costs more: a geyser or a light left on? |
 | `waves` | Turn and watch | Fit exactly three waves on the rope | If the frequency doubles, what does the wavelength do? |
 | `momentum` | Run a test | Crash the trolleys so both stop | Does a softer stop take more or less time? |
-| `projectile` | Run a test | From the ground, land the ball after exactly 5 seconds | Twice the speed: how high now? |
+| `projectile` | Run a test | Land the ball after 5 seconds | You throw it twice as fast. How high does it go now? |
 | `doppler` | Turn and watch | Hear a higher note than the siren makes | What changes as it drives past? |
 | `internalr` | Turn and watch | Get the most power out of the battery | Why does the voltage drop when the load is on? |
 | `induction` | Turn and watch | Light the lamp with the magnet | Does a still magnet make a voltage? |
@@ -242,58 +244,58 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 
 | Lab | Way to play | Do it | Predict it |
 |---|---|---|---|
-| `atom` | Build it | Build a neutral chlorine atom | What do you get with one more electron? |
-| `electrons` | Build it | Fill the shells of calcium | How many are in the outer shell? |
-| `periodic` | Move the point | Find the element that grips electrons hardest | Do atoms get bigger or smaller across a period? |
+| `atom` | Build it | Build a neutral chlorine atom with 20 neutrons | You add one more electron. What do you get? |
+| `electrons` | Build it | Fill the shells of a calcium atom | How many electrons are in calcium’s outer shell? |
+| `periodic` | Move the point | Along period 3, show electronegativity | Across a period, do atoms get bigger or smaller? |
 | `classify` | Sort it | Sort by looking only at the particles | Is air a compound? |
-| `diffusion` | Move the point | Mark where the two gases will meet | Which gas travels faster? |
-| `materials` | Sort it | Choose a material for each job | Would a glass bridge work? |
-| `states` | Turn and watch | Turn it into a liquid | Is bromine a solid, liquid or gas in this room? |
-| `groups` | Sort it | Put three metals in order of how hard they react | Which reacts more: lithium or potassium? |
-| `separate` | Run a test | Get clean salt from salty, sandy water | Will a filter catch dissolved salt? |
-| `purity` | Crack the case | Find which ink is in the note | Does a pure solid melt at one temperature or over a range? |
-| `solutions` | Turn and watch | Make exactly 0.2 mol/dm³ | Does stirring dissolve more, or only faster? |
-| `water` | Build it | Build a treatment line for river water | Does clear water mean safe water? |
-| `ionic` | Build it | Give away electrons until both are happy | How many chlorine atoms does magnesium need? |
-| `covalent` | Build it | Share electrons to build water | How many pairs join two nitrogen atoms? |
-| `metallic` | Turn and watch | Make the metal harder to bend | Why do layers slide in a pure metal? |
-| `structures` | Sort it | Sort solids by what holds them together | Which one conducts: diamond or graphite? |
+| `diffusion` | Move the point | Make the tube 200 cm long, then find the white ring | Which gas travels faster? |
+| `materials` | Sort it | Pick a material that conducts for an electric wire | Is glass see-through and waterproof? |
+| `states` | Turn and watch | Heat iron until it is a liquid | Is bromine a solid, liquid or gas at 25 °C? |
+| `groups` | Sort it | Try all three group 1 metals in water | Which reacts more: lithium or potassium? |
+| `separate` | Run a test | Get the salt out of salt water | Will a filter catch dissolved salt? |
+| `purity` | Crack the case | Find a spot with an Rf of 0.5 | How does a pure solid melt? |
+| `solutions` | Turn and watch | Make a solution of exactly 0.4 mol/dm³ salt | Does stirring dissolve more salt, or only faster? |
+| `water` | Build it | Make river water clear and safe from germs | Does clear water mean safe water? |
+| `ionic` | Build it | Join magnesium with chlorine | How many chlorine atoms does one magnesium atom need? |
+| `covalent` | Build it | Share electrons to make water | How many shared pairs join two nitrogen atoms? |
+| `metallic` | Turn and watch | Make copper harder by adding other atoms | Why do layers slide in a pure metal? |
+| `structures` | Sort it | Find a solid form of carbon that conducts | Which one conducts electricity: diamond or graphite? |
 | `shapes` | Build it | Spread the pairs as far apart as they go | Is water straight or bent? |
-| `imf` | Sort it | Rank them by boiling point | Why does water boil so high for its size? |
-| `idealgas` | Turn and watch | Fill the balloon to 24 litres | What happens in the freezer? |
-| `formulas` | Build it | Balance the charges | How many chlorides go with calcium? |
-| `balance` | Next move | Balance it in the fewest moves | May you change the small numbers? |
-| `mole` | Next move | Go from grams to moles to particles | Which has more particles: 18 g of water or 18 g of salt? |
-| `reactions` | Sort it | Sort: new substance or not? | Is melting ice a chemical change? |
-| `limiting` | Next move | Use up both gases with nothing left | Which runs out first? |
-| `energychange` | Turn and watch | Find a reaction that gives out heat | Does breaking a bond take in or give out energy? |
-| `acids` | Crack the case | Name the liquid from its colours | What gas comes from acid and a carbonate? |
-| `rate` | Turn and watch | Finish the reaction in the shortest time | Does a catalyst make more gas, or only faster? |
-| `equilibrium` | Turn and watch | Make more product | What does a catalyst do to the balance? |
-| `kc` | Move the point | Mark where the lines will level off | Which side wins when Kc is large? |
-| `ph` | Turn and watch | Raise the pH from 1 to 2 | How much water does that take: twice or ten times? |
-| `titration` | Run a test | Stop exactly when the colour changes | Will a weak acid need more alkali than a strong one? |
-| `redox` | Next move | Follow the electrons from one metal to the other | Which one is oxidised? |
-| `oxides` | Sort it | Sort oxides into acid and base | What colour will litmus turn with burnt sulfur? |
-| `salts` | Crack the case | Pick the right method for the salt | Will this salt dissolve? |
-| `iontests` | Crack the case | Name unknown E with as few tests as you can | Does the aluminium white solid dissolve in extra alkali? |
-| `carbonates` | Crack the case | Turn limestone into limewater | What turns limewater milky? |
-| `electrolysis` | Turn and watch | Collect a metal at one side | Which side does the metal go to? |
-| `galvanic` | Build it | Build the cell with the highest voltage | Which metal will dissolve? |
-| `fuelcell` | Turn and watch | Run the car on hydrogen | What comes out of the exhaust? |
-| `organicnames` | Build it | Build butan-2-ol | Which end do you count from? |
-| `organicprops` | Sort it | Rank the liquids by boiling point | Do branches raise or lower it? |
-| `organicreact` | Crack the case | Choose what turns ethene into ethanol | Does it need light, heat or a catalyst? |
-| `alcohols` | Build it | Join an acid and an alcohol | What small molecule is left over? |
-| `polymers` | Build it | Join ten units into a chain | What happens to the double bond? |
-| `fuels` | Sort it | Send each part of crude oil to its level | Which has the shorter chains: petrol or diesel? |
-| `air` | Run a test | Find how much of the air is oxygen | What will the syringe read at the end? |
-| `fertiliser` | Turn and watch | Make the most ammonia for the least cost | Does hotter give more or less ammonia? |
-| `metalsort` | Sort it | Test each sample and sort it | Is graphite a metal? |
-| `reactivity` | Sort it | Put the metals in order by testing them | Will copper push zinc out of its solution? |
-| `corrosion` | Crack the case | Keep one nail shiny for a week | Which tube will rust first? |
-| `extraction` | Crack the case | Choose how to get each metal out | Why not use carbon for aluminium? |
-| `homesafety` | Crack the case | Choose the safe thing to do | Which two cleaners must never be mixed? |
+| `imf` | Sort it | Compare water with hydrogen sulfide | Why does water boil so high for its size? |
+| `idealgas` | Turn and watch | Fill 24 dm³ with one mole of gas, near 101 kPa | You cool the gas and keep its volume. What happens to the pressure? |
+| `formulas` | Build it | Make the formula of calcium chloride | How many chloride ions go with one calcium ion? |
+| `balance` | Next move | Balance hydrogen burning in oxygen | To balance an equation, may you change the small numbers? |
+| `mole` | Next move | Weigh out exactly one mole of water | Which has more particles: 18 g of water or 18 g of salt? |
+| `reactions` | Sort it | Find a change that makes a new substance | Is melting ice a chemical change? |
+| `limiting` | Next move | Use up both gases with nothing left over | With 10 mol of H₂ and 3 mol of O₂, which runs out first? |
+| `energychange` | Turn and watch | Find a reaction that gives out heat | Does breaking a bond take in energy or give it out? |
+| `acids` | Crack the case | Find a liquid that turns red litmus blue | Which gas forms when acid meets a carbonate? |
+| `rate` | Turn and watch | Finish the reaction in 15 seconds or less | Does a catalyst make more gas, or only faster? |
+| `equilibrium` | Turn and watch | Make more SO₃ by pushing the balance right | What does a catalyst do to the balance point? |
+| `kc` | Move the point | Start with 0.5 of H₂ and 0.5 of I₂ | Kc is much bigger than 1. Which side has more? |
+| `ph` | Turn and watch | Dilute a strong acid to raise its pH to 3 | To raise a strong acid’s pH by 1, how much do you dilute it? |
+| `titration` | Run a test | Stop exactly at the end point | Before the end point, is the flask still acidic? |
+| `redox` | Next move | Find the reaction where copper gives electrons to silver | In that reaction, which metal is oxidised? |
+| `oxides` | Sort it | Make an oxide from a non-metal | Burnt sulfur dissolves in water. What colour does litmus turn? |
+| `salts` | Crack the case | Find a salt that does not dissolve | Will copper(II) sulfate dissolve in water? |
+| `iontests` | Crack the case | Name unknown E with as few tests as you can | Aluminium ions give a white solid with sodium hydroxide. Add more. What happens? |
+| `carbonates` | Crack the case | Bubble carbon dioxide through limewater | Which gas turns limewater milky? |
+| `electrolysis` | Turn and watch | Make chlorine from strong salt water | With molten lead bromide, which electrode gets the lead? |
+| `galvanic` | Build it | Build a cell with more than 3 volts | In a zinc and copper cell, which metal dissolves? |
+| `fuelcell` | Turn and watch | Run the fuel cell on 4 mol of hydrogen | What comes out of a hydrogen fuel cell? |
+| `organicnames` | Build it | Build butan-2-ol | From which end of the chain do you count? |
+| `organicprops` | Sort it | Compare branched molecules with a straight one | Does branching raise or lower the boiling point? |
+| `organicreact` | Crack the case | Find the reaction that turns ethene into ethanol | Ethane reacts with bromine. What does it need? |
+| `alcohols` | Build it | Join an acid and an alcohol | What small molecule is left over when an ester forms? |
+| `polymers` | Build it | Join ten units into a chain | In addition polymerisation, what happens to the double bond? |
+| `fuels` | Sort it | Burn a fuel with too little air | Which has shorter chains: petrol or diesel? |
+| `air` | Run a test | Start with 200 cm³ of air. Take out its oxygen | About how much of the air is oxygen? |
+| `fertiliser` | Turn and watch | Run the Haber process much hotter | At a much higher temperature, is there more or less ammonia? |
+| `metalsort` | Sort it | Test each sample below, then sort it | Graphite conducts electricity. Is that enough to make it a metal? |
+| `reactivity` | Sort it | Find a metal that does nothing in cold water | Will copper push zinc out of its solution? |
+| `corrosion` | Crack the case | Keep the nail from rusting | Iron rusts when it has water and what else? |
+| `extraction` | Crack the case | Find how aluminium is taken from its ore | Why is carbon not used to get aluminium? |
+| `homesafety` | Crack the case | Learn what to do when someone swallows a cleaner | Is it safe to mix bleach with another cleaner? |
 
 ## Geography (73)
 
@@ -313,7 +315,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `warming` | Turn and watch | Keep warming under 2 °C | Does doubling it again add the same or more? |
 | `biomes` | Sort it | Match each climate to its biome | What grows where it is warm and dry? |
 | `quakes` | Touch the picture | Find the edge of a plate from its earthquakes | Where are there almost none? |
-| `rivers` | Turn and watch | Get the peak flow to 60 m³/s or less | Does paving make the peak sooner or later? |
+| `rivers` | Turn and watch | Stop the flood: get the peak flow to 60 m³/s or less | You pave more land. Does the flood peak come sooner or later? |
 | `tectonics` | Turn and watch | Push until the rock folds | What does pulling make: a fold or a gap? |
 | `slope` | Turn and watch | Make the slope safe again | Will rain hold it together or loosen it? |
 | `coasts` | Turn and watch | Build a sandy spit | Which way will the sand travel? |
@@ -326,7 +328,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `food` | Turn and watch | Choose the best month to plant | Which month is too dry? |
 | `risk` | Turn and watch | Cut the risk without stopping the storm | Same storm, two towns: is the risk the same? |
 | `eswatini` | Touch the picture | Travel from west to east and name each region | Which region is hottest? |
-| `southafrica` | Touch the picture | Find the driest place on the map | Which side is wetter: east or west? |
+| `southafrica` | Touch the picture | Find the driest place on the map | Which side of southern Africa is wetter? |
 | `myplace` | Move the point | Put your own place on the map | Is it wetter or drier than Mbabane? |
 | `fieldwork` | Build it | Plan a fair survey of the river | Will 3 sites or 30 give a truer answer? |
 | `graphs` | Sort it | Match each set of data to a graph | Which graph shows change over time? |

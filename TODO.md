@@ -33,7 +33,9 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [~] Task 17: missions fill a garden under Me, one bed per topic; opening a lab grows nothing; "days this week" replaces the streak; Quiet rewards switch. Not done: fact cards (only 4 checkpoint facts are marked confirmed in docs/CHECKS.tsv, too few)
 - [x] Review of the branch: Home leads with a mission lab and asks its goal; each card shows a picture; pictures on the age choice; lab introductions fold under missions; Undo message goes when you move on; no lab is longer than three screens
 - [ ] Task 18: today's puzzle is on Home (chosen by date). Not done: challenge codes ("make your own"), two players
-- [ ] Task 19: missions for the other 327 labs, one subject at a time (Chemistry first), each with a `solve` in `ui/missions.js` so `check_missions` can reach it
+- [~] Task 19: missions, one subject at a time, each with a `solve` so `check_missions` can reach it
+  - [x] Chemistry: all 52 labs. Not checked by a teacher
+  - [ ] Math (73 left), Physics (53), Genome (80), Geography (71)
 - [ ] Task 20: more picture topics for ages 5 to 9 (Geography has one), adults' everyday missions, parent and teacher views, website pictures and words, LMS packages
 - [ ] Look again: tools and settings on Android, Windows, macOS and a real phone
 - [ ] Stage 5: all other labs
