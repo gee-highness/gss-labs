@@ -141,7 +141,7 @@
     pick.addEventListener('change', () => { push(pick.value); see(pick.value, false); });
     window.addEventListener('popstate', e => { const id = (e.state || {}).lab; if (id && !pane.hidden) { see(id); open(id); see(id, true); } else see(null); });
     const tab = document.querySelector('[data-tab=labs]'); let was = false; if (tab) { tab.addEventListener('pointerdown', () => { was = !pane.hidden; }); tab.addEventListener('keydown', () => { was = !pane.hidden; }); tab.addEventListener('click', () => { if (was && document.body.dataset.view === 'lab') go(null); else if (document.body.dataset.view !== 'lab') list(); was = false; }); }
-    let due = 0; new MutationObserver(() => { if (!due) due = requestAnimationFrame(() => { due = 0; rank(body); }); }).observe(body, { childList: true, subtree: true });
+    let due = 0; new MutationObserver(() => { if (!due) due = requestAnimationFrame(() => { due = 0; rank(body); if (window.KIT_TOUCH) KIT_TOUCH.attach(body); }); }).observe(body, { childList: true, subtree: true });
     if (solo) see(pick.value); else see(null);
     KIT.home = () => go(null);
   }

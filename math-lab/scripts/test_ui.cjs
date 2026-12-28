@@ -13,6 +13,17 @@ const saved = async (p, click) => { const [d] = await Promise.all([p.waitForEven
 const upload = (name, obj) => ({ name, mimeType: 'application/json', buffer: Buffer.from(typeof obj === 'string' ? obj : JSON.stringify(obj)) });
 const BROKEN = /NaN|Infinity|undefined|\[object|TypeError|is not a function|null/;
 
+test('touch: a typed value beyond the slider is used', async p => {
+  const ids = await p.$$eval('#lab-pick option', o => o.map(x => x.value)); let found = false;
+  for (const id of ids) {
+    await p.evaluate(id => openLab(id), id); await p.waitForTimeout(80);
+    found = await p.evaluate(() => { for (const r of document.querySelectorAll('#lab-body input.slide')) { const n = r.nextElementSibling; if (n && n.offsetParent && +n.max > +r.max) { n.value = String(+r.max + 1); n.dispatchEvent(new Event('input', { bubbles: true })); n.dispatchEvent(new Event('change', { bubbles: true })); n.dataset.probe = '1'; return true; } } return false; });
+    if (found) break;
+  }
+  assert.ok(found, 'a box wider than its slider'); await p.waitForTimeout(200);
+  const [typed, at, max, bad] = await p.$eval('[data-probe]', n => [+n.value, +n.previousElementSibling.value, +n.previousElementSibling.max, n.getAttribute('aria-invalid')]);
+  assert.equal(typed, max + 1, 'the typed value stays'); assert.equal(at, max, 'the slider rests at its end'); assert.equal(bad, null);
+});
 test('catalogue: every lab listed once, search works, Back returns', async p => {
   const n = (await ids(p)).length; assert.equal(n, 75); assert.equal(await p.locator('#lab-home .lablist button').count(), n);
   await p.fill('#lab-find', 'circle'); assert.ok(await p.locator('.lablist button').count() >= 2); await p.fill('#lab-find', 'zzzz'); assert.match(await p.innerText('#lab-home'), /No lab matches/); await p.click('button:has-text("Show all labs")');
@@ -24,7 +35,7 @@ test('every lab: each field with blank, extreme and nonsense values, each choice
     const check = async what => { const t = await body.locator('form + .out').innerText(); assert.doesNotMatch(t, BROKEN, id + ' ' + what); assert.ok(t.length > 0 || await body.locator('form + .out svg, form + .out canvas').count(), id + ' shows nothing for ' + what); assert.doesNotMatch(await body.innerText(), /TypeError|ReferenceError/, id); };
     await check('start');
     for (const s of await body.locator('form select').all()) { for (const v of await s.locator('option').evaluateAll(o => o.map(x => x.value))) { await s.selectOption(v); await run.click(); await check(v); } await s.selectOption({ index: 0 }); }
-    for (const i of await body.locator('form input').all()) { const num = await i.getAttribute('type') === 'number', def = await i.inputValue();
+    for (const i of await body.locator('form input:not(.slide)').all()) { const num = await i.getAttribute('type') === 'number', def = await i.inputValue();
       for (const v of num ? ['', '-99999999999', '99999999999', '0', '1', await i.getAttribute('min'), await i.getAttribute('max'), '2.5'] : ['', 'abc', '0', '-1', '1,2', '<b>x</b>', '9'.repeat(30), '1,1,1,1,1,1,1,1,1,1,1,1']) { await i.fill(v); await run.click(); await check(JSON.stringify(v)); }
       if (num) { await i.fill('-99999999999'); await run.click(); assert.equal(await i.getAttribute('aria-invalid'), 'true', id + ' marks a number out of range'); } await i.fill(def); await run.click(); }
     for (const i of await body.locator('form input[type=number]').all()) await i.fill(await i.getAttribute('max')); await run.click(); await check('all highest');

@@ -129,3 +129,5 @@ table.t td,table.t th,main table th,main table td{padding:7px 12px 7px 0;text-al
 .course{margin:16px 0 0;max-width:720px}.course summary{min-height:var(--tap);padding:10px 0;cursor:pointer;font-weight:650}.courselist{list-style:none;margin:0;padding:0}.courselist li{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.courselist .hint{margin:0}.courselist .row{display:flex;flex-wrap:wrap;gap:8px}.courselist button{white-space:normal;text-align:left}
 .report{margin:var(--section,28px) 0 0;max-width:720px}.report summary{min-height:var(--tap);padding:10px 0;cursor:pointer}.report textarea{width:100%;box-sizing:border-box}.report .row{display:flex;flex-wrap:wrap;gap:10px}
 .report label{display:block}
+/* sliders beside number boxes (touch.js) */
+#lab-body label:has(>.slide){flex:1 1 260px;max-width:360px}input.slide{display:inline-block;width:calc(100% - 8rem);max-width:240px;vertical-align:middle;margin-right:10px}.slide+input{width:7rem}

@@ -1,6 +1,7 @@
 # Changelog
 
 ## All five labs (unreleased)
+- A slider beside every number box that has limits. Typing an exact value still works, also beyond the end of the slider.
 - Links to the site and each lab now show a designed preview card when shared.
 - Every web app has an "Install app" button that saves the lab for use without internet, then installs it.
 - The website shows screenshots for all five labs and says Android installers are coming soon; releases skip Android for now.

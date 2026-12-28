@@ -11,6 +11,17 @@ const setSel = (p, sel, v) => p.evaluate(([s, v]) => { const e = document.queryS
 const upload = (name, obj) => ({ name, mimeType: 'application/json', buffer: Buffer.from(typeof obj === 'string' ? obj : JSON.stringify(obj)) });
 const saved = async (p, click) => { const [d] = await Promise.all([p.waitForEvent('download'), click()]); return { name: d.suggestedFilename(), text: fs.readFileSync(await d.path(), 'utf8') }; };
 
+test('touch: a typed value beyond the slider is used', async p => {
+  const ids = await p.$$eval('#lab-pick option', o => o.map(x => x.value)); let found = false;
+  for (const id of ids) {
+    await p.evaluate(id => openLab(id), id); await p.waitForTimeout(80);
+    found = await p.evaluate(() => { for (const r of document.querySelectorAll('#lab-body input.slide')) { const n = r.nextElementSibling; if (n && n.offsetParent && +n.max > +r.max) { n.value = String(+r.max + 1); n.dispatchEvent(new Event('input', { bubbles: true })); n.dispatchEvent(new Event('change', { bubbles: true })); n.dataset.probe = '1'; return true; } } return false; });
+    if (found) break;
+  }
+  assert.ok(found, 'a box wider than its slider'); await p.waitForTimeout(200);
+  const [typed, at, max, bad] = await p.$eval('[data-probe]', n => [+n.value, +n.previousElementSibling.value, +n.previousElementSibling.max, n.getAttribute('aria-invalid')]);
+  assert.equal(typed, max + 1, 'the typed value stays'); assert.equal(at, max, 'the slider rests at its end'); assert.equal(bad, null);
+});
 test('catalogue: opens on the list, search, empty result, open, switch, Back', async p => {
   assert.equal(await p.locator('#lab-home').isVisible(), true, 'catalogue first'); const n = await p.locator('.lablist button').count(); assert.ok(n >= 36, n + ' labs listed');
   await p.fill('#lab-find', GEO ? 'river' : 'gel'); const m = await p.locator('.lablist button').count(); assert.ok(m >= 1 && m < n, 'search narrows');
