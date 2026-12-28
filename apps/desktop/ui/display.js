@@ -33,7 +33,7 @@ body.d-kiosk main{font-size:20px}body.d-kiosk button,body.d-kiosk select{min-hei
     const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Save picture (PNG)'; b.className = 'savepng'; 
     b.onclick = () => { const w = document.createElement('canvas'); [w.width, w.height] = KIT.native(c); const x = w.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w.width, w.height); x.drawImage(c, 0, 0);
       w.toBlob(bl => { const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = 'genome-lab-' + c.id + '.png'; document.body.append(a); a.click(); a.remove(); }); };
-    c.after(b);
+    const res = c.closest('.result'), more = res && res.parentElement.querySelector('.out.more'); more ? more.append(b) : c.after(b); // below the controls in engine labs
   };
   const scan = () => document.querySelectorAll('canvas').forEach(addBtn);
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });

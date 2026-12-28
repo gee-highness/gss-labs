@@ -29,19 +29,55 @@ test('catalogue: every lab listed once, search works, Back returns', async p => 
   await p.fill('#lab-find', 'atom'); assert.ok(await p.locator('.lablist button').count() >= 1); await p.fill('#lab-find', 'zzzz'); assert.match(await p.innerText('#lab-home'), /No lab matches/); await p.click('button:has-text("Show all labs")');
   await p.locator('.lablist button').first().click(); await p.waitForTimeout(200); await p.goBack(); await p.waitForTimeout(200); assert.equal(await p.locator('#lab-home').isVisible(), true);
 });
+test('live: every lab reacts without Run', async p => {
+  const still = [];
+  for (const id of await ids(p)) {
+    await open(p, id); await p.waitForTimeout(400);
+    if (await p.locator('#lab-body form button[type=submit]').count()) continue; // press labs
+    const ok = await p.evaluate(async () => {
+      const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), body = document.querySelector('#lab-body');
+      const shot = () => [...body.querySelectorAll('.out')].map(o => o.innerHTML + [...o.querySelectorAll('canvas')].map(c => c.toDataURL()).join('')).join('');
+      const before = shot(), fire = (e, v, t) => { e.value = v; e.dispatchEvent(new Event(t, { bubbles: true })); };
+      for (const c of body.querySelectorAll('form input.slide, form select, form input:not(.slide)')) {
+        if (c.closest('[hidden]')) continue; const was = c.value;
+        const tries = c.tagName === 'SELECT' ? [...c.options].map(o => o.value) : c.type === 'range' ? [c.max, c.min, String((+c.min + +c.max) / 2)] : c.type === 'number' ? [String(+was + 1), String(+was - 1), String(+was * 2 + 3)] : [was + ',7', '7', '12,15,18'];
+        for (const v of tries) { fire(c, v, c.type === 'range' ? 'input' : 'change'); await frame(); if (shot() !== before) return true; }
+        fire(c, was, c.type === 'range' ? 'input' : 'change'); await frame();
+      }
+      return false;
+    });
+    if (!ok) still.push(id);
+  }
+  assert.deepEqual(still, []);
+}, { long: true });
+test('live: an empty box waits', async p => {
+  let id; for (id of await ids(p)) { await open(p, id); await p.waitForTimeout(100); if (await p.locator('#lab-body form input[type=number]').count()) break; }
+  const i = p.locator('#lab-body form input[type=number]').first(), box = p.locator('#lab-body .out.result'), was = await box.innerHTML();
+  await i.fill(''); await p.waitForTimeout(300); assert.equal(await i.inputValue(), ''); assert.equal(await box.innerHTML(), was, 'the last result stays');
+  await i.blur(); await p.waitForTimeout(200); assert.match(await p.locator('#lab-body .fix').first().innerText(), /Empty. Using/);
+});
+test('live: the first control and the first line of the result are on the first screen', async p => {
+  const low = [];
+  for (const id of await ids(p)) {
+    await open(p, id); await p.waitForTimeout(150); await p.evaluate(() => scrollTo(0, 0));
+    const [c, r] = await p.evaluate(() => { const at = s => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const c = at('#lab-body form input, #lab-body form select'), r = at('#lab-body .out.result > *'); return [c ? Math.round(c.bottom) : 0, r ? Math.round(r.top + 24) : 0]; });
+    if (c > 844 || r > 844) low.push(id + ' control ' + c + ' result ' + r);
+  }
+  assert.deepEqual(low, []);
+}, { width: 390, height: 844, long: true });
 test('every lab: each field with blank, extreme and nonsense values, each choice, the button', async p => {
   for (const id of await ids(p)) {
-    await open(p, id); const body = p.locator('#lab-body'), run = body.locator('form button[type=submit]'), errs = [];
+    await open(p, id); const body = p.locator('#lab-body'), run = () => body.locator('form').dispatchEvent('submit'), errs = [];
     const all = () => p.evaluate(() => document.querySelectorAll('#lab-body form label[hidden]').forEach(l => l.hidden = false));
-    const check = async what => { const t = await body.locator('form + .out').innerText(); assert.doesNotMatch(t, BROKEN, id + ' ' + what); assert.ok(t.length > 0 || await body.locator('form + .out svg, form + .out canvas').count(), id + ' shows nothing for ' + what); assert.doesNotMatch(await body.innerText(), /TypeError|ReferenceError/, id); };
+    const check = async what => { const t = await body.locator('.out.result').innerText(); assert.doesNotMatch(t, BROKEN, id + ' ' + what); assert.ok(t.length > 0 || await body.locator('.out.result svg, .out.result canvas').count(), id + ' shows nothing for ' + what); assert.doesNotMatch(await body.innerText(), /TypeError|ReferenceError/, id); };
     await check('start');
-    for (const s of await body.locator('form select').all()) { for (const v of await s.locator('option').evaluateAll(o => o.map(x => x.value))) { await all(); await s.selectOption(v); await run.click(); await check(v); } await all(); await s.selectOption({ index: 0 }); }
+    for (const s of await body.locator('form select').all()) { for (const v of await s.locator('option').evaluateAll(o => o.map(x => x.value))) { await all(); await s.selectOption(v); await run(); await check(v); } await all(); await s.selectOption({ index: 0 }); }
     await all();
     for (const i of await body.locator('form input:not(.slide)').all()) { await all(); const num = await i.getAttribute('type') === 'number', def = await i.inputValue();
-      for (const v of num ? ['', '-99999999999', '99999999999', '0', '1', await i.getAttribute('min'), await i.getAttribute('max'), '2.5'] : ['', 'abc', '0', '-1', '1,2', '<b>x</b>', '9'.repeat(30), '1,1,1,1,1,1,1,1,1,1,1,1']) { await i.fill(v); await run.click(); await check(JSON.stringify(v)); }
-      if (num) { await i.fill('-99999999999'); await run.click(); assert.equal(await i.getAttribute('aria-invalid'), 'true', id + ' marks a number out of range'); } await i.fill(def); await run.click(); }
-    for (const i of await body.locator('form input[type=number]').all()) await i.fill(await i.getAttribute('max')); await run.click(); await check('all highest');
-    for (const i of await body.locator('form input[type=number]').all()) await i.fill(await i.getAttribute('min')); await run.click(); await check('all lowest');
+      for (const v of num ? ['', '-99999999999', '99999999999', '0', '1', await i.getAttribute('min'), await i.getAttribute('max'), '2.5'] : ['', 'abc', '0', '-1', '1,2', '<b>x</b>', '9'.repeat(30), '1,1,1,1,1,1,1,1,1,1,1,1']) { await i.fill(v); await run(); await check(JSON.stringify(v)); }
+      if (num) { await i.fill('-99999999999'); await run(); assert.equal(await i.getAttribute('aria-invalid'), 'true', id + ' marks a number out of range'); } await i.fill(def); await run(); }
+    for (const i of await body.locator('form input[type=number]').all()) await i.fill(await i.getAttribute('max')); await run(); await check('all highest');
+    for (const i of await body.locator('form input[type=number]').all()) await i.fill(await i.getAttribute('min')); await run(); await check('all lowest');
     await p.evaluate(() => document.activeElement.blur()); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, id + ' scrolls sideways');
     assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('[id]')].map(e => e.id).filter((x, i, a) => a.indexOf(x) !== i)), [], id + ' has two controls with one id');
   }

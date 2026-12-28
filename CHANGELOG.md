@@ -1,6 +1,8 @@
 # Changelog
 
 ## All five labs (unreleased)
+- Math, Physics and Chemistry labs change while you move a slider. No Run button. The picture now sits above the controls.
+- The "Install app" button moved into Settings.
 - A slider beside every number box that has limits. Typing an exact value still works, also beyond the end of the slider.
 - Links to the site and each lab now show a designed preview card when shared.
 - Every web app has an "Install app" button that saves the lab for use without internet, then installs it.

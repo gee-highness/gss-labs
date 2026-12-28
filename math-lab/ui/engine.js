@@ -83,21 +83,25 @@
   // ---------- one lab on screen ----------
   ML.values = (d, raw) => Object.fromEntries(d.in.map(([k, , def]) => [k, raw && k in raw ? raw[k] : Array.isArray(def) ? def[0] : def]));
   function build(d, body) {
-    const { h, field, num, val, table, out, C } = root.GLH, box = out(), id = k => 'in-' + d.id + '-' + k;
+    const { h, field, num, val, table, out, C } = root.GLH, box = out(), more = h('div', { class: 'out more' }), id = k => 'in-' + d.id + '-' + k;
     const fields = d.in.map(([k, label, def, min, max, step]) => Array.isArray(def) ? field(id(k), label, 'select', def[0], { options: def.map(v => [v, v]) }) : typeof def === 'string' ? field(id(k), label, 'text', def, { size: 24 }) : field(id(k), label, 'number', def, { min, max, step: step || 1 }));
     const go = () => {
       const v = Object.fromEntries(d.in.map(([k, , def]) => [k, typeof def === 'number' ? num(id(k)) : val(id(k))]));
-      box.replaceChildren();
+      box.replaceChildren(); more.replaceChildren();
       try {
         const r = d.run(v);
-        for (const s of r.say || []) box.append(h('p', { text: s }));
-        if (r.svg) box.append(ML.svg(r.svg, (r.say || [])[0]));
-        if (r.line) { const c = root.GLH.canvas('ml-line', 520, 260, r.line.o.label); box.append(c); root.KIT.lineChart(c, r.line.series.map((s, i) => Object.assign({ color: [C.purple, C.teal, C.orange][i % 3] }, s)), r.line.o); }
-        if (r.bars) { const c = root.GLH.canvas('ml-bars', 520, 240, r.bars.label); box.append(c); root.KIT.bars(c, r.bars.cats, r.bars.series.map((s, i) => Object.assign({ color: [C.purple, C.teal][i % 2] }, s)), { label: r.bars.label }); }
-        if (r.table) box.append(h('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Table of values' }, table(r.table.head, r.table.rows)));
+        (r.say || []).forEach((s, i) => (i < 3 ? box : more).append(h('p', { text: s })));
+        const fig = () => box.querySelector('svg.fig, canvas') ? more : box; // one picture above the controls
+        if (r.svg) fig().append(ML.svg(r.svg, (r.say || [])[0]));
+        if (r.line) { const c = root.GLH.canvas('ml-line', 520, 260, r.line.o.label); fig().append(c); root.KIT.lineChart(c, r.line.series.map((s, i) => Object.assign({ color: [C.purple, C.teal, C.orange][i % 3] }, s)), r.line.o); }
+        if (r.bars) { const c = root.GLH.canvas('ml-bars', 520, 240, r.bars.label); fig().append(c); root.KIT.bars(c, r.bars.cats, r.bars.series.map((s, i) => Object.assign({ color: [C.purple, C.teal][i % 2] }, s)), { label: r.bars.label }); }
+        if (r.table) more.append(h('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Table of values' }, table(r.table.head, r.table.rows)));
       } catch (e) { box.append(h('div', { class: 'err', text: e.message })); }
     };
-    body.append(h('p', { text: d.about }), h('p', {}, h('small', { text: 'The facts here are not yet checked against two sources.' })), h('form', { class: 'row', novalidate: true, onsubmit: e => { e.preventDefault(); go(); } }, ...fields, h('button', { type: 'submit', class: 'primary', text: 'Run' })), box);
+    box.removeAttribute('aria-live'); box.classList.add('result');
+    const form = h('form', { class: 'row', novalidate: true }, ...fields, d.press ? h('button', { type: 'submit', class: 'primary', text: 'Run' }) : null);
+    body.append(h('p', { text: d.about }), box, form, more, h('p', {}, h('small', { text: 'Sources for the facts here are still being checked.' })));
+    root.KIT_TOUCH.live(form, go, box);
     go();
     if (d.extra) d.extra(body);
   }

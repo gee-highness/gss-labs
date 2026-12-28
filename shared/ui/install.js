@@ -29,12 +29,13 @@
   }
   function show() {
     bar = document.createElement('div'); bar.id = 'install-bar';
-    bar.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 12px';
+    bar.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0';
     btn = document.createElement('button'); btn.type = 'button'; btn.id = 'install-app'; btn.textContent = 'Install app'; btn.onclick = install;
     msg = document.createElement('span'); msg.className = 'hint'; msg.setAttribute('role', 'status'); msg.textContent = 'Use it without internet.';
     bar.append(btn, msg);
-    const head = document.querySelector('body > header');
-    head ? head.after(bar) : document.body.prepend(bar);
+    // under Settings, so it is never in the way of the first screen
+    const settings = document.querySelector('.prefs .pop'), head = document.querySelector('body > header');
+    settings ? settings.append(bar) : head ? head.after(bar) : document.body.prepend(bar);
   }
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', show) : show();
 })();

@@ -11,6 +11,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [-] Stage 0 (clickable model): skipped on the owner's instruction; stage 1 in the real apps takes its place
 - [~] Stage 1: 182 Math, Physics and Chemistry labs react as you touch them; grade button on every page (today the choice is nearly impossible to change); Maths Literacy in Math Lab clears the grade in other labs and blanks the Learn syllabus box; install banner; "Start again"
 - [x] Task 1: sliders beside number boxes in all five apps (`shared/ui/touch.js`)
+- [x] Task 2: all 182 Math, Physics and Chemistry labs react as you touch them; words and picture above the controls. No lab needed a Run button (all their sums are repeatable)
 - [ ] Stage 2: one menu and a new Home in all apps, one shared copy of the front-end files
 - [ ] Stage 3: ten showpiece labs, tried by five people before going on
 - [ ] Stage 4: the game

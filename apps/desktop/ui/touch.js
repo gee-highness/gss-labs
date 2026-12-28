@@ -26,5 +26,19 @@
       n.before(r);
     }
   }
-  window.KIT_TOUCH = { range, attach };
+  // the result follows the controls: sliders while they move, lists when chosen, typed boxes when left
+  function live(form, go, box) {
+    let due = 0, say = 0; const status = document.createElement('div'); status.className = 'sr-only'; status.setAttribute('role', 'status'); form.after(status);
+    const draw = () => {
+      due = 0; if (!form.isConnected) return; // another lab is open now
+      box.style.minHeight = box.offsetHeight + 'px'; // the controls below must not jump under a finger
+      go();
+      clearTimeout(say); say = setTimeout(() => { const t = box.querySelector('p, .err'); status.textContent = t ? t.textContent : ''; }, 600);
+    };
+    const soon = () => { if (!due) due = requestAnimationFrame(draw); };
+    form.addEventListener('input', e => { if (e.target.classList.contains('slide')) soon(); });
+    form.addEventListener('change', e => { if (e.target.classList.contains('slide')) box.style.minHeight = ''; else { if (e.target.tagName === 'SELECT') box.style.minHeight = ''; soon(); } });
+    form.addEventListener('submit', e => { e.preventDefault(); box.style.minHeight = ''; go(); });
+  }
+  window.KIT_TOUCH = { range, attach, live };
 })();

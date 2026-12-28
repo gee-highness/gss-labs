@@ -131,3 +131,5 @@ table.t td,table.t th,main table th,main table td{padding:7px 12px 7px 0;text-al
 .report label{display:block}
 /* sliders beside number boxes (touch.js) */
 #lab-body label:has(>.slide){flex:1 1 260px;max-width:360px}input.slide{display:inline-block;width:calc(100% - 8rem);max-width:240px;vertical-align:middle;margin-right:10px}.slide+input{width:7rem}
+#lab-body .result svg.fig{max-height:300px;width:100%}#lab-body .result>p{margin:4px 0}
+@media (max-width:600px){#lab-body .result svg.fig,#lab-body .result canvas{max-height:210px;width:auto;max-width:100%!important;margin-inline:auto;display:block}}
