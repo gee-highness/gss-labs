@@ -36,6 +36,7 @@ const next = (won, draw, end, steps, extra) => Object.assign({ name: 'next', won
 const note = words => W().plate(300, 64, words, txt(150, 38, words));
 
 // ---------- batch 1: numbers ----------
+const words8 = k => (typeof WORDS === 'undefined' ? '' : WORDS[k]); // the checking scripts read this file without the words
 // the lab below shows the same case as the picture, from the start
 const following = (sync, way) => Object.assign(way, { sync, start: sync(way.options.board ? { points: way.options.board.points } : way.options.start || {}) });
 const DIGITS = [2, 7, 4, 9, 5], digits = p => p.map((q, i) => [q.x, DIGITS[i]]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
@@ -202,7 +203,7 @@ G('travel', 'Shape the speed graph so the car goes exactly 700 m in 40 s.', move
   'On a speed-time graph, where is the steepest line?', ['Where speed changes fastest', 'Where the car is fastest'], 0, 'Steepness is acceleration.', () => (10 - 0) / 5 > (10 - 0) / 20,
   '<path d="M40 100h250M40 20v80M40 100l50-60h120l60 60" fill="none"/>');
 
-G('functions', 'Find the input that makes f(x) = 2x + 3 give 11.', following(s => ({ kind: WORDS['math.726'], a: 2, b: 3, x: s.points[0].x }), move('f(4) = 11. Undoing f: (11 − 3) ÷ 2 = 4.', { xr: [-1, 8], yr: [-1, 20], h: 210, label: 'The function 2x + 3', points: [{ name: 'the input', x: 1, y: 0, fixY: true }],
+G('functions', 'Find the input that makes f(x) = 2x + 3 give 11.', following(s => ({ kind: words8('math.726'), a: 2, b: 3, x: s.points[0].x }), move('f(4) = 11. Undoing f: (11 − 3) ÷ 2 = 4.', { xr: [-1, 8], yr: [-1, 20], h: 210, label: 'The function 2x + 3', points: [{ name: 'the input', x: 1, y: 0, fixY: true }],
   draw: (p, X, Y) => [axes(X, Y, -1, 8, -1, 20, 1), line(X(-1), Y(11), X(8), Y(11), 'ghost'), txt(X(7), Y(11) - 6, '11'), curve(x => 2 * x + 3, -1, 8, X, Y), line(X(p[0].x), Y(0), X(p[0].x), Y(2 * p[0].x + 3), 'ghost'), dot(X(p[0].x), Y(2 * p[0].x + 3))], say: p => 'f(' + p[0].x + ') = ' + (2 * p[0].x + 3) },
   p => 2 * p[0].x + 3 === 11, [{ name: 'the input', x: 4, y: 0 }])),
   'f adds 5 to a number. What does the inverse of f do?', ['Takes 5 away', 'Adds 5'], 0, 'The inverse undoes what f did.', () => (7 + 5) - 5 === 7,
@@ -383,7 +384,7 @@ G('probability', 'Toss the coin 10, 100, then 1 000 times. Watch the share of he
   'A fair coin has landed heads 5 times running. The chance of heads next is?', ['1 in 2', 'Less than 1 in 2'], 0, 'The coin has no memory.', () => Math.abs(heads(1000) / 1000 - 0.5) < 0.05);
 
 const ORDER = ['red', 'red', 'blue', 'red', 'blue'];
-G('combined', 'Empty the bag without putting balls back.', { name: 'run', sync: () => ({ r: 3, b: 2, back: WORDS['math.1585'] }), start: { r: 3, b: 2, back: WORDS['math.1585'] }, won: 'Each ball you keep out changes the chance for the next one.', options: { art: n => W().plate(300, 70, 'Five balls, the ones taken out faded', ORDER.map((c, i) => [W().svg('ellipse', { cx: 50 + i * 50, cy: 35, rx: 20, ry: 20, class: i < n ? 'block off' : c === 'red' ? 'block' : 'block alt' }), txt(50 + i * 50, 66, c)])), start: 'In the bag: 3 red, 2 blue.', step: n => { const k = Math.min(n, 5), left = ORDER.slice(k), r = left.filter(c => c === 'red').length; return k + ' out, last one ' + ORDER[k - 1] + '. ' + (left.length ? 'Chance of red next: ' + r + ' out of ' + left.length + '.' : 'The bag is empty.'); } }, reached: s => s.n >= 5, solve: { n: 5 } },
+G('combined', 'Empty the bag without putting balls back.', { name: 'run', sync: () => ({ r: 3, b: 2, back: words8('math.1585') }), start: { r: 3, b: 2, back: words8('math.1585') }, won: 'Each ball you keep out changes the chance for the next one.', options: { art: n => W().plate(300, 70, 'Five balls, the ones taken out faded', ORDER.map((c, i) => [W().svg('ellipse', { cx: 50 + i * 50, cy: 35, rx: 20, ry: 20, class: i < n ? 'block off' : c === 'red' ? 'block' : 'block alt' }), txt(50 + i * 50, 66, c)])), start: 'In the bag: 3 red, 2 blue.', step: n => { const k = Math.min(n, 5), left = ORDER.slice(k), r = left.filter(c => c === 'red').length; return k + ' out, last one ' + ORDER[k - 1] + '. ' + (left.length ? 'Chance of red next: ' + r + ' out of ' + left.length + '.' : 'The bag is empty.'); } }, reached: s => s.n >= 5, solve: { n: 5 } },
   'A ball goes back before the next draw. Are the two draws independent?', ['Yes', 'No'], 0, 'The bag is the same for the second draw.', () => ORDER.filter(c => c === 'red').length === 3 && near(3 / 5 * 3 / 5, 0.36));
 
 // ---------- batch 8: counting and maths literacy ----------

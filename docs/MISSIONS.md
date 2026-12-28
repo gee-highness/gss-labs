@@ -121,7 +121,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `annuity` | Turn and watch | Borrow 100 000 at 12%: find the fewest months with payments under 10 000 | Over more months, is the total paid back more or less? |
 | `powers` | Build it | Write 64 as a power in three different ways | What is any number (not 0) to the power 0? |
 | `surds` | Next move | Simplify √50, one move at a time | Which square number is hidden in 72, the biggest one? |
-| `bounds` | Turn and watch | Choose whole sides whose area could be 100, or under 60 | A length is 7 to the nearest 1. What is the smallest it can be? |
+| `bounds` | Turn and watch | Sides are measured to the nearest 1. Pick two so the true area might be over 100, or under 60 | A length is 7 to the nearest 1. What is the smallest it can be? |
 | `sets` | Sort it | Drop each number in the right part of the two circles | With 30 learners, 25 are in at least one of the two sets. How many in neither? |
 | `patterns` | Build it | Build a rule whose sixth term is 31 | In 3, 7, 11, 15, what is the tenth number? |
 | `sequences` | Move the point | Drag the dots to match the rule n² | In 1, 4, 9, 16, do the second differences stay the same? |
