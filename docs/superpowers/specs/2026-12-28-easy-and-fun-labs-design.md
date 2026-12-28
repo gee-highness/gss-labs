@@ -111,6 +111,8 @@ Home fits in two phone screens. No long list, no form, no install banner (it mov
 - It takes effect everywhere at once: Home, Labs, Practise and Me.
 - Labs shows that grade first, then "Show all 82 labs". Nothing is ever locked.
 - Progress is kept when the choice changes.
+- No age group is ever harder to leave than another. For the first three openings, Home also says "Not you? Change" beside the button.
+- **Sharing a phone:** the same button lists the people who use it (a nickname and a picture, kept on the device). Each has their own grade and progress. Nobody has to add a name.
 - Maths Literacy, Technical and Additional Maths stay inside Math Lab. Other apps keep the grade.
 
 ### Labs and Practise
@@ -168,6 +170,7 @@ The full list is in section 9.
 | A picture that grows | Each topic has a scene that gains colour and life with each mission: a heart starts beating, a city lights up, a reef fills with fish. The DNA strip stays in Genome Lab |
 | Collection | Missions uncover fact cards kept in Me. Each fact needs a source like all others |
 | Today's puzzle | One "What happens if...?" a day, chosen by the date, so it works offline. Missing a day costs nothing |
+| Make your own | After three missions, a learner sets a challenge in that lab ("Can you land it here?") and passes it on as a short code that works offline |
 | Play together | Two people, one phone, taking turns to predict |
 | Ready for the test | For exam grades: each topic shows what is strong and what to repeat, from practice marks only |
 | Finish | A short movement and a true sentence about what was learnt. Off when the phone asks for less movement |
@@ -178,7 +181,7 @@ The full list is in section 9.
 
 | Who | Their version |
 |---|---|
-| Ages 5 to 9 | Pictures only, one touch at a time, a sticker for each finished set. No marks, no wrong-answer count. Leaving needs the grown-up to press and hold |
+| Ages 5 to 9 | Pictures only, one touch at a time, a sticker for each finished set. No marks, no wrong-answer count. The same "Ages 5 to 9" button stays at the top, so a wrong tap is undone like any other |
 | Grades 4 to 7 | Full game, short words, building and sorting first |
 | Grades 8 to 12 | Full game, plus Ready for the test |
 | Adults | Everyday questions first (loans, medicines, power bills, weather). Quieter rewards, which can be switched off |
@@ -191,11 +194,12 @@ Each stage ends in something you can open and judge.
 
 | Stage | Work | Finished when |
 |---|---|---|
+| **0. Try it first** | A throwaway clickable model of the first question, Home, the grade button and one real mission, for a phone. It is not built into the apps | You have used it and said what is dull or confusing. The plan changes before the apps do |
 | **1. Unblock** | Grade button at the top of all apps; two-tap change with Undo; the grade really shortens the list; both Maths Literacy faults; install banner moved; "Start again" in every lab | The trap is gone in all five apps and tests prove it |
 | **2. New front** | Bring the front-end files that have drifted apart (Learn, Family, Display, Explorers) back to one shared copy. Then the four places, first question, Home, closed topics, short Practise | All five apps have the same menu; Home fits two screens |
 | **3. Ten showpiece labs** | Two in each subject, covering all eight ways to play, with missions | You and five learners try them. **We do not go on until they are fun** |
 | **4. The game** | Growing scenes, collection, today's puzzle, play together | Rewards only come from missions |
-| **5. All other labs** | In batches, weakest first: Chemistry (36 of 52 open without a picture), Math (37 of 75), Physics (19 of 55), Genome (10 of 82), Geography (5 of 73) | Every lab passes the checks in section 7 |
+| **5. All other labs** | For each subject, first play every lab and write its three missions for you to read. Then build in batches, weakest first: Chemistry (36 of 52 open without a picture), Math (37 of 75), Physics (19 of 55), Genome (10 of 82), Geography (5 of 73) | Every lab passes the checks in section 7 |
 | **6. Youngest and adults** | More topics for ages 5 to 9, Geography first; everyday adult missions; parent and teacher views | Each group has a full Home |
 
 **Showpiece labs:** Genome `dna` (build), `selection` (run a test); Math `lines` (move the point), `equations` (next move); Physics `circuits` (build), `projectile` (run a test); Chemistry `metalsort` (sort), `iontests` (crack the case); Geography `rivers` (turn and watch), `southafrica` (touch the picture).
@@ -298,4 +302,9 @@ Approving this plan changes four rules in `docs/DESIGN.md`:
 
 These stay: offline, no accounts, no tracking, English only, no voices, no medical advice, sources for every fact, and lab links used by the LMS.
 
-**Not in this plan:** new syllabus topics, separate apps for each age, and several named learners on one phone. The last would suit families who share a phone and could follow stage 4.
+**Not in this plan:** new syllabus topics and separate apps for each age.
+
+## 11. What is still weak
+- The ways to play in section 9 were chosen from lab titles, not by playing each lab. Some will change.
+- Only the ideas for missions exist, not the missions. They decide whether a lab is fun, so stage 5 writes them before any code.
+- No learner has seen any of this. Stages 0, 2 and 3 are there to prove it wrong early.

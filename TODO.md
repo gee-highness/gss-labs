@@ -6,6 +6,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 ## Easy and fun (plan: docs/superpowers/specs/2026-12-28-easy-and-fun-labs-design.md)
 - [x] All five apps and 337 labs opened and measured on a phone-sized screen
 - [owner] Approve the plan
+- [ ] Stage 0: a throwaway clickable model for the owner to try before the apps change
 - [ ] Stage 1: grade button on every page (today the choice is nearly impossible to change); Maths Literacy in Math Lab clears the grade in other labs and blanks the Learn syllabus box; install banner; "Start again"
 - [ ] Stage 2: one menu and a new Home in all apps, one shared copy of the front-end files
 - [ ] Stage 3: ten showpiece labs, tried by five people before going on
