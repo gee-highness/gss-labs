@@ -219,7 +219,7 @@ g('gamecapitals', 'Ten capitals. Beat your own best.', rounds('sort', 'capitals'
   'How many capital cities does South Africa have?', ['Three', 'One'], 0, 'Pretoria, Cape Town and Bloemfontein share the job.');
 
 const QUARTERS = ['north and west', 'north and east', 'south and west', 'south and east'];
-const coordQs = r => need('climate') && mixed(need('climate').places.filter(p => Math.abs(p.lat) > 5 && Math.abs(p.lon) > 5 && Math.abs(p.lat) < 70), r).slice(0, 10).map(p => ({ q: 'Tap the quarter of the world where ' + p.name + ' is.', ok: [(p.lat > 0 ? 'north' : 'south') + ' and ' + (p.lon > 0 ? 'east' : 'west')] }));
+const coordQs = r => need('climate') && mixed(need('climate').places.filter(p => Math.abs(p.lat) > 5 && Math.abs(p.lon) > 5 && Math.abs(p.lat) < 70), r).slice(0, 10).map(p => ({ q: 'Tap the quarter of the world where ' + p.name + ', ' + p.country + ', is.', ok: [(p.lat > 0 ? 'north' : 'south') + ' and ' + (p.lon > 0 ? 'east' : 'west')] }));
 const quarterBoard = (s, q, pick) => { const X = lon => (lon + 180) / 360 * 300, Y = lat => (80 - lat) / 160 * 190; return W().el('div', {}, marks(s), q ? W().el('p', { class: 'way-show', text: q.q }) : null,
   W().plate(300, 190, 'A world map cut in four by the equator and the zero line', land(X, Y, [-180, 180, -80, 80]), line(150, 0, 150, 190), line(0, 95, 300, 95), txt(178, 12, '0° line', 'small'), txt(30, 92, 'equator', 'small'),
     ...QUARTERS.map((n, i) => q ? W().hit(svg('g', {}, rect(i % 2 * 150 + 3, (i > 1) * 95 + 3, 144, 89, 'clear')), n, n, () => pick(n)) : null))); };
@@ -265,8 +265,8 @@ g('tourism', 'Keep at least R60 of every R100 a visitor spends in the town.', tu
 
 const USES = ['shops', 'factories', 'homes'], RING = ['centre', 'middle ring', 'outer ring'], MODEL = ['shops', 'factories', 'homes'];
 g('townmodels', 'Build the simple ring model: shops in the centre, factories next, homes outside.', { name: 'build', won: 'That is the ring model. Real towns differ.', options: { start: { r: ['', '', ''], at: 0 }, scene: (s, change) => [
-  W().plate(300, 190, 'A town in three rings', ...[[92, 2], [62, 1], [32, 0]].map(([rad, i]) => [oval(150, 95, rad, rad, s.r[i] ? ['c5', 'c7', 'c2'][USES.indexOf(s.r[i])] : 'ghost'), txt(150, 95 - rad + 17, s.r[i] || RING[i], 'small')])),
-  picks('Fill', RING, RING[s.at], 'at', v => change({ at: RING.indexOf(v) })), picks('with', USES, s.r[s.at], 'u', v => { const r = s.r.slice(); r[s.at] = v; change({ r, at: Math.min(2, s.at + 1) }); }),
+  W().plate(300, 190, 'A town in three rings', ...[[92, 2], [62, 1], [32, 0]].map(([rad, i]) => W().hit(svg('g', {}, oval(150, 95, rad, rad, s.r[i] ? ['c5', 'c7', 'c2'][USES.indexOf(s.r[i])] : 'ghost'), s.at === i ? dot(150, 95 - rad + 28, 4) : null, txt(150, 95 - rad + 17, s.r[i] || RING[i], 'small')), RING[i], 'r' + i, () => change({ at: i })))),
+  picks('Tap a ring, then fill it with', USES, s.r[s.at], 'u', v => { const r = s.r.slice(); r[s.at] = v; change({ r, at: Math.min(2, s.at + 1) }); }),
   say('A model only. Southern African towns were also shaped by colonial planning and apartheid, whose laws decided where people could live.')] }, reached: s => MODEL.every((u, i) => s.r[i] === u), solve: { r: MODEL, at: 2 } },
   'Who usually pays most to be in the centre?', ['Shops', 'Farms'], 0, 'Shops want the most passers-by.');
 
@@ -275,7 +275,7 @@ const dam = use => DRY.reduce((a, [, rain]) => a.concat(a[a.length - 1] + rain -
 g('water', 'Use as much water a month as you can and still have some left after six dry months.', { name: 'run', won: 'Eight a month lasts, with a little left. Nine would run dry. Made-up figures.', options: { start: { use: 12, ran: false }, scene: (s, change) => { const L = dam(s.use);
   return [W().plate(300, 130, s.ran ? 'Water in the dam month by month' : 'A dam holding 60 units', ...(s.ran ? L.slice(1).map((v, i) => [rect(18 + i * 46, 100 - Math.max(0, v), 36, Math.max(0, v), 'c3'), txt(36 + i * 46, 115, DRY[i][0], 'small'), txt(36 + i * 46, 94 - Math.max(0, v), Math.max(0, v), 'small')]) : [rect(100, 40, 100, 60, 'c3'), line(90, 100, 210, 100), txt(150, 115, '60 units', 'small')])),
     slide('water used each month', 'use', s, (c) => change(Object.assign({ ran: false }, c)), 5, 12, 1), chip('Run the six months', false, 'go', () => change({ ran: true })),
-    say(!s.ran ? 'Each month 4 units also evaporate.' : 'Rain in: 13. Used: ' + 6 * s.use + '. Evaporated: ' + 6 * EVAP + '. ' + (L[6] > 0 ? 'Left: ' + L[6] + '.' : 'The dam ran dry.'))]; } }, reached: s => s.ran && s.use === 8, solve: { use: 8, ran: true } },
+    say(!s.ran ? 'Each month 4 units also evaporate.' : 'Rain in: 13. Used: ' + 6 * s.use + '. Evaporated: ' + 6 * EVAP + '. ' + (L[6] > 0 ? (s.use < 8 ? 'It lasted. Could you use a little more?' : 'Left: ' + L[6] + '.') : 'The dam ran dry.'))]; } }, reached: s => s.ran && s.use === 8, solve: { use: 8, ran: true } },
   'On a hot, windy day, does a dam lose more water or less?', ['More', 'Less'], 0, 'Heat and wind speed up evaporation.');
 
 const SANTIAGO = [8, 8, 10, 12, 44, 63, 47, 40, 15, 12, 9, 7];
@@ -287,8 +287,8 @@ const spread = (meet, seed) => { const r = rand(seed), out = [8]; for (let i = 0
 g('pandemics', 'Stop a made-up illness, the Zib sniffles: each sick person must pass it to fewer than one other.', { name: 'run', won: 'Under one each, so it shrinks. Luck changes each run, not the trend.', options: { start: { meet: 8, seed: 0 }, scene: (s, change) => { const L = s.seed ? spread(s.meet, s.seed) : [8], top = Math.max(...L, 8);
   return [W().plate(300, 130, 'Sick people, round by round', ...count(7, i => { const v = L[i]; return [rect(14 + i * 40, 105 - (v === undefined ? 0 : v / top * 85), 30, v === undefined ? 0 : v / top * 85, 'c5'), line(14 + i * 40, 105, 44 + i * 40, 105), v === undefined ? null : txt(29 + i * 40, 99 - v / top * 85, v, 'small'), txt(29 + i * 40, 122, i, 'small')]; })),
     slide('others each sick person meets', 'meet', s, (c) => change(Object.assign({ seed: 0 }, c)), 1, 8, 1), chip('Run six rounds', false, 'go', () => change({ seed: newSeed() })),
-    say('Each one met catches it 1 time in 4, so on average each sick person passes it to ' + s.meet / 4 + '.')]; } }, reached: s => !!s.seed && s.meet < 4, solve: { meet: 3, seed: 7 } },
-  'If each sick person infects fewer than one other, what happens?', ['The outbreak shrinks', 'The outbreak grows'], 0, 'Fewer new cases than old ones, round after round.');
+    say('Each one met catches it 1 time in 4, so on average each sick person passes it to ' + s.meet / 4 + '.'), say('HIV does not spread this way. It is not passed on by meeting, touching or sharing food.')]; } }, reached: s => !!s.seed && s.meet < 4, solve: { meet: 3, seed: 7 } },
+  'Can you get HIV by sharing food?', ['No', 'Yes'], 0, 'HIV is not passed on by meeting, touching or sharing food.');
 
 const BORN = 30, DIED = 18, change_ = s => BORN - DIED + s.in - s.out;
 g('popdeep', 'Hold this made-up town steady: 30 born and 18 die each year.', turn('Births − deaths + arrivals − departures = 0.', { in: 10, out: 5 }, (s, change) => [
@@ -326,6 +326,117 @@ g('localclimate', 'A still, clear night. Put the house in the warmest part of th
   say: p => 'Here it is about ' + VALLEY[p[0].x][2] + '° tonight.' }, p => VALLEY[p[0].x][2] === 11, [{ name: 'the house', x: 2, y: 0.5 }]),
   'South of the equator, which slope gets more sun?', ['A north-facing slope', 'A south-facing slope'], 0, 'The midday sun is to the north.');
 
+// ---------- batch 6: the last nineteen ----------
+const ore = p => 100 * p, DIG = 500, MEND = 300;
+g('mining', 'Find the lowest price at which this ore is worth digging, repairs included.', turn('At R9 a tonne the ore is worth more than digging it and mending the land. Made-up figures.', { p: 4 }, (s, change) => [
+  W().plate(300, 120, 'Value of the ore against the cost', rect(20, 100 - ore(s.p) / 14, 70, ore(s.p) / 14, 'c2'), rect(130, 100 - DIG / 14, 70, DIG / 14, 'c7'), rect(130, 100 - (DIG + MEND) / 14, 70, MEND / 14, 'c5'), txt(55, 115, 'value R' + ore(s.p), 'small'), txt(165, 115, 'cost R' + (DIG + MEND), 'small'), txt(245, 62, 'repairs R' + MEND, 'small'), txt(245, 90, 'digging R' + DIG, 'small')),
+  slide('price of one tonne (100 tonnes in the ground)', 'p', s, change, 2, 12, 1, 'R' + s.p), say(ore(s.p) > DIG + MEND ? 'Worth digging.' : 'Not worth digging.')], s => s.p === 9, { p: 9 }),
+  'What if the price halves?', ['It may not pay any more', 'It pays even more'], 0, 'The costs stay, but the value drops.');
+
+g('synoptic', 'Read a South African weather map: find the cold front and the two winds.', hunt('The front comes from the west. North-westerly wind before it, south-westerly and colder after it.', 'A simple weather map with a cold front', 190, [['Tap the cold front.', 'front'], ['Tap where the front has not arrived yet.', 'ahead'], ['Tap where it has passed and the air is colder.', 'behind']], tap => [
+  tap('behind', 'bh', rect(4, 4, 110, 182, 'c3'), txt(58, 20, 'west', 'small'), path('M25 150l40-30m0 0l-15 2m15-2l-6 14', 'line')),
+  tap('ahead', 'ah', rect(186, 4, 110, 182, 'c6'), txt(240, 20, 'east', 'small'), path('M215 60l40 30m0 0l-6-14m6 14l-15-2', 'line')),
+  tap('front', 'fr', rect(118, 4, 64, 182, 'block off'), path('M130 10q40 80 10 170', 'line'), ...[30, 70, 110, 150].map(y => path('M' + (146 + (y > 40 && y < 140 ? 6 : 0)) + ' ' + (y - 8) + 'l14 8-14 8z', 'c3')))]),
+  'After a cold front passes in South Africa, the wind is usually', ['South-westerly and colder', 'North-westerly and warmer'], 0, 'It swings from north-west to south-west.');
+
+const AIR = [[0, 15], [11, -56], [20, -56], [50, -2], [85, -90], [100, -75]];
+const degAt = h => { const i = Math.max(1, AIR.findIndex(a => a[0] >= h)), [h0, t0] = AIR[i - 1], [h1, t1] = AIR[i]; return Math.round(t0 + (t1 - t0) * (h - h0) / (h1 - h0)); };
+g('atmosphere', 'Send the balloon to the coldest place on this chart.', move('The top of the mesosphere, about 85 km up, is the coldest.', { xr: [-120, 70], yr: [0, 100], h: 260, label: 'Temperature from the ground up to 100 km', points: [{ name: 'the balloon', x: -105, y: 5, step: 5 }],
+  draw: (p, X, Y) => [path('M' + AIR.map(([h, t]) => X(t) + ' ' + Y(h)).join('L'), 'line'), ...[[12, 'troposphere'], [50, 'stratosphere'], [85, 'mesosphere']].map(([h, n]) => [line(X(-120), Y(h), X(70), Y(h), 'grid'), txt(X(44), Y(h) + 13, n, 'small')]), ...[0, 50, 100].map(h => txt(X(-112), Y(h) - 2, h + ' km', 'small')), line(X(degAt(p[0].y)), Y(p[0].y), X(p[0].x), Y(p[0].y), 'grid'), dot(X(degAt(p[0].y)), Y(p[0].y), 5, 'block alt')],
+  say: p => 'At ' + p[0].y + ' km it is about ' + degAt(p[0].y) + ' °C.' }, p => p[0].y >= 80 && p[0].y <= 90, [{ name: 'the balloon', x: -90, y: 85 }]),
+  'Does it always get colder as you go up?', ['No', 'Yes'], 0, 'It gets warmer going up through the stratosphere.');
+
+const belt = m => Math.round(-10 * Math.cos((m - 1) * Math.PI / 6));
+g('circulation', 'Move the rain belt as far south as it goes.', turn('Around January the rain belt is south. Around July it is north.', { m: 6 }, (s, change) => { const y = 75 - belt(s.m) * 4; return [
+  W().plate(300, 150, 'Africa’s rain belt by month', line(0, 75, 300, 75), txt(30, 70, 'equator', 'small'), txt(270, 14, 'north', 'small'), txt(270, 146, 'south', 'small'), rect(40, y - 14, 220, 28, 'c3'), ...count(10, i => path('M' + (55 + i * 21) + ' ' + (y - 6) + 'q5 7 0 10q-5-3 0-10z', 'axis'))),
+  slide('month', 'm', s, change, 1, 12, 1, MONTHS[s.m - 1])]; }, s => belt(s.m) <= -10, { m: 1 }),
+  'Which month brings rain to the south of Africa’s belt?', ['January', 'July'], 0, 'January is summer south of the equator.');
+
+const soilW = s => count(9, w => 40 + w * (5 + s.add - 8 - (s.mulch === 'yes' ? 3 : 6)));
+g('drought', 'Keep the soil wet enough for eight weeks, adding at most 3 units of water a week.', { name: 'run', won: 'Straw slows drying, so 3 units are enough. Made-up figures.', options: { start: { add: 0, mulch: 'no', ran: false }, scene: (s, change) => { const L = soilW(s), dry = L.findIndex(v => v <= 10), c = o => change(Object.assign({ ran: false }, o));
+  return [W().plate(300, 120, 'Water in the soil week by week', line(10, 90, 290, 90, 'grid'), txt(280, 86, 'wilts', 'small'), ...count(9, i => [rect(14 + i * 31, 100 - (s.ran || !i ? Math.max(0, L[i]) : 0), 24, s.ran || !i ? Math.max(0, L[i]) : 0, 'c3'), txt(26 + i * 31, 115, i, 'small')])),
+    slide('water added each week', 'add', s, c, 0, 8, 1), picks('Straw on the soil?', ['yes', 'no'], s.mulch, 'm', v => c({ mulch: v })), chip('Run eight weeks', false, 'go', () => change({ ran: true })),
+    say(!s.ran ? 'Each week: 5 units of rain, plants use 8, and some evaporates.' : dry < 0 ? 'The crop lasted.' : 'The crop wilts in week ' + dry + '.')]; } }, reached: s => s.ran && s.add <= 3 && soilW(s)[8] > 10, solve: { add: 3, mulch: 'yes', ran: true } },
+  'What does straw on the soil slow down?', ['Evaporation', 'Rain'], 0, 'Less water is lost to the air.');
+
+g('rocks', 'Make a cuesta: tilt the layers gently, with hard rock on top.', turn('One gentle side along the hard layer, one steep side across the layers.', { tilt: 0, top: 'soft' }, (s, change) => { const t = Math.tan(s.tilt * Math.PI / 180), hard = s.top === 'hard', cuesta = hard && s.tilt >= 10 && s.tilt <= 20; return [
+  W().plate(300, 130, cuesta ? 'A cuesta' : 'Rock layers', cuesta ? [path('M10 100L220 ' + (100 - 210 * t * 0.9) + 'L232 105H290V120H10z', 'c6'), path('M10 100L220 ' + (100 - 210 * t * 0.9) + 'l4 12L14 112z', 'c5'), txt(100, 45, 'gentle side', 'small'), txt(262, 70, 'steep side', 'small')] : [0, 1, 2].map(i => path('M10 ' + (60 + i * 20 + Math.min(40, 140 * t)) + 'L290 ' + (60 + i * 20 - Math.min(40, 140 * t)) + 'v18L10 ' + (78 + i * 20 + Math.min(40, 140 * t)) + 'z', (i === 0) === hard ? 'c5' : 'c6'))),
+  slide('tilt in degrees', 'tilt', s, change, 0, 60, 5), picks('The top layer is', ['hard', 'soft'], s.top, 't', v => change({ top: v }))]; }, s => s.top === 'hard' && s.tilt >= 10 && s.tilt <= 20, { tilt: 15, top: 'hard' }),
+  'Which layer wears away first?', ['The soft one', 'The hard one'], 0, 'Hard rock stands out as a ridge.');
+
+const MOVES = ['soil creep', 'slump', 'mudflow', 'rockfall'], SPEED = ['1 slowest', '2', '3', '4 fastest'];
+const slopeArt = k => svg('svg', { viewBox: '0 0 64 48', width: 56, height: 42, class: 'way-plate', 'aria-hidden': 'true' }, path('M4 44H60V8z', 'c5'), k === 'rockfall' ? [dot(14, 14, 6), path('M14 22v14', 'line')] : k === 'mudflow' ? path('M44 20q-4 12-14 14t-24 10', 'line') : k === 'slump' ? path('M50 14q2 18-20 20', 'line') : [20, 34, 48].map(x => path('M' + x + ' ' + (48 - x * 0.7) + 'v-9', 'line')));
+g('slopes', 'Sort these slope movements from slowest to fastest.', cards('Creep, then slump, then mudflow, then rockfall.', { 'soil creep': SPEED[0], slump: SPEED[1], mudflow: SPEED[2], rockfall: SPEED[3] }, SPEED, MOVES, slopeArt),
+  'Which one is too slow to see?', ['Soil creep', 'Rockfall'], 0, 'It moves a few centimetres a year or less.');
+
+const CAUSE = 'Gases from people';
+g('climatechange', 'Test each suspect for today’s warming.', kase('Greenhouse gases from people are the main cause.', [{ name: 'The Sun', clue: 'its output has not risen in step with the warming' }, { name: 'Volcanoes', clue: 'they give under 1% as much carbon dioxide as people do' }, { name: 'Burning fuel', clue: 'it adds carbon dioxide, which traps heat' }], ['The Sun', 'Volcanoes', CAUSE], CAUSE, 'What is the main cause?', s => W().plate(300, 90, 'Three suspects', ...[['Sun', 50], ['volcanoes', 150], ['people', 250]].map(([n, x], i) => [oval(x, 36, 28, 28, s.used.includes(i) ? (i === 2 ? 'c5' : 'c7') : 'ghost'), txt(x, 82, n, 'small')])), { reached: s => s.guess === CAUSE && s.used.length >= 2, solve: { used: [0, 2], guess: CAUSE } }),
+  'Did the Sun cause today’s warming?', ['No', 'Yes'], 0, 'The Sun has not grown stronger in step with it.');
+
+const SAVE = { groynes: ['Your beach grows. The next beach is starved of sand.', 40, 6], 'a sea wall': ['The land is held, but the beach in front washes away.', 6, 18], 'added sand': ['Both beaches keep sand. It must be topped up.', 30, 26], 'dune plants': ['Both beaches keep sand, slowly.', 26, 26] };
+g('coastmanage', 'Save your beach without harming the next one.', { name: 'build', won: 'Both beaches keep their sand. Every plan has a cost.', options: { start: { plan: '' }, scene: (s, change) => { const v = SAVE[s.plan] || ['Sand drifts east, from your beach to the next.', 14, 24]; return [
+  W().plate(300, 120, 'Two beaches', rect(0, 60, 300, 60, 'water'), rect(10, 60, 130, v[1], 'c6'), rect(160, 60, 130, v[2], 'c6'), path('M0 0H300V60H0z', 'c2'), txt(75, 40, 'yours', 'small'), txt(225, 40, 'next door', 'small'), ...(s.plan === 'groynes' ? [50, 95, 138].map(x => rect(x, 60, 6, 46, 'c7')) : []), ...(s.plan === 'a sea wall' ? [rect(10, 56, 130, 8, 'c7')] : [])),
+  picks('Build', Object.keys(SAVE), s.plan, 'b', p => change({ plan: p })), say(v[0])]; } }, reached: s => s.plan === 'added sand' || s.plan === 'dune plants', solve: { plan: 'added sand' } },
+  'With groynes, what happens further along the coast?', ['The next beach loses sand', 'The next beach gains sand'], 0, 'The sand is trapped before it gets there.');
+
+const PARTS = { health: 0.8, schooling: 0.4, income: 0.6 };
+const index = k => Math.round(Math.cbrt(Object.entries(PARTS).reduce((a, [n, v]) => a * (v + (n === k ? 0.2 : 0)), 1)) * 100) / 100;
+g('developmentdeep', 'This made-up country can make one change. Raise its index the most.', turn('The weakest part, schooling, lifts the index most.', { k: '' }, (s, change) => [
+  W().plate(300, 130, 'Three parts of the index', ...Object.entries(PARTS).map(([n, v], i) => { const now = v + (s.k === n ? 0.2 : 0); return [rect(30 + i * 90, 100 - now * 90, 60, now * 90, s.k === n ? 'c2' : 'c3'), txt(60 + i * 90, 118, n, 'small')]; })),
+  picks('Improve', Object.keys(PARTS), s.k, 'k', v => change({ k: v })), say('Index: ' + index(s.k) + ' (0 to 1).')], s => s.k === 'schooling', { k: 'schooling' }),
+  'Can more money alone lift it all the way?', ['No, only part of the way', 'Yes'], 0, 'Health and schooling count as well.');
+
+const AGES = ['children', 'adults', 'old'];
+g('pyramids', 'Shape the pyramid for an ageing country.', move('A narrow base and a wider top: few children, many older people.', { xr: [-10, 10], yr: [0, 6], h: 200, label: 'Three age bars', points: AGES.map((n, i) => ({ name: n, x: 8 - i * 3, y: 1 + i * 2, step: 1, fixY: true })),
+  draw: (p, X, Y) => p.map((q, i) => [rect(X(-q.x), Y(1 + i * 2) - 14, X(q.x) - X(-q.x), 28, ['c2', 'c3', 'c5'][i]), txt(X(-8.6), Y(1 + i * 2) - 18, AGES[i], 'small')]), say: p => 'Bar widths: children ' + p[0].x + ', adults ' + p[1].x + ', old ' + p[2].x + '.' }, p => p[0].x > 0 && p[2].x > p[0].x && p[1].x > p[0].x, AGES.map((n, i) => ({ name: n, x: [3, 7, 6][i], y: 1 + i * 2 }))),
+  'What does a wide base tell you?', ['There are many children', 'There are many old people'], 0, 'The bottom bar is the youngest group.');
+
+const earn = s => s.sell === 'chocolate' ? 40 : 20;
+g('trade', 'Earn at least 30, and keep earning if one buyer stops.', turn('Making chocolate earns more, and many buyers are safer. Made-up figures.', { sell: 'cocoa beans', who: 'one' }, (s, change) => { const left = s.who === 'one' ? 0 : Math.round(earn(s) * 2 / 3); return [
+  W().plate(300, 110, 'Earnings now and if a buyer stops', rect(50, 90 - earn(s) * 2, 70, earn(s) * 2, 'c2'), rect(180, 90 - left * 2, 70, left * 2, 'c5'), line(30, 90, 270, 90), txt(85, 106, 'now: ' + earn(s), 'small'), txt(215, 106, 'one stops: ' + left, 'small')),
+  picks('Sell', ['cocoa beans', 'chocolate'], s.sell, 's', v => change({ sell: v })), picks('Buyers', ['one', 'three'], s.who, 'w', v => change({ who: v }))]; }, s => earn(s) >= 30 && s.who === 'three', { sell: 'chocolate', who: 'three' }),
+  'What happens if imports cost more?', ['The country can buy less', 'The country can buy more'], 0, 'The same earnings pay for fewer goods.');
+
+g('placesgr4', 'Find the clinic in block C3.', move('C first, then 3. You found it.', { xr: [-0.5, 4.5], yr: [-0.5, 3.5], h: 250, label: 'A grid with letters along the bottom and numbers up the side', points: [{ name: 'you', x: 0, y: 0, step: 1 }],
+  draw: (p, X, Y) => [...count(6, i => line(X(i - 0.5), Y(-0.5), X(i - 0.5), Y(3.5))), ...count(5, i => line(X(-0.5), Y(i - 0.5), X(4.5), Y(i - 0.5))), ...count(5, i => txt(X(i), Y(-0.5) - 4, 'ABCDE'[i])), ...count(4, i => txt(X(-0.5) + 8, Y(i) + 4, i + 1))], say: p => 'You are in block ' + 'ABCDE'[p[0].x] + (p[0].y + 1) + '.' }, p => p[0].x === 2 && p[0].y === 2, [{ name: 'you', x: 2, y: 2 }]),
+  'Which do you say first?', ['The letter', 'The number'], 0, 'Along first, then up.');
+
+const AFX = lon => (lon + 20) / 72 * 300, AFY = lat => (38 - lat) / 74 * 300;
+g('sagr5', 'Find Africa’s highest mountain, then its great desert.', hunt('Kilimanjaro, in Tanzania, and the Sahara in the north.', 'A map of Africa with four places marked', 300, [['Tap Africa’s highest mountain.', 'Kilimanjaro'], ['Tap the great desert.', 'Sahara']], tap => [land(AFX, AFY, [-18, 51, -35, 37]),
+  ...[['Lake Victoria', 33, -1, 'v'], ['Drakensberg', 29.3, -29.3, 'd'], ['Sahara', 10, 23, 's'], ['Kilimanjaro', 37.4, -3.1, 'k']].map(([n, lon, lat, k]) => tap(n, k, rect(AFX(lon) - 14, AFY(lat) - 14, 28, 28, 'clear'), dot(AFX(lon), AFY(lat), 5), txt(AFX(lon) + (n === 'Lake Victoria' ? -30 : 0), AFY(lat) + (n === 'Lake Victoria' ? 20 : -9), n, 'small')))]),
+  'Which is bigger?', ['The Sahara desert', 'Lake Victoria'], 0, 'The desert covers much of the north.');
+
+const STEPS = ['farm', 'ship', 'factory', 'shop'];
+g('worldgr6', 'Move the cocoa to where it is made into chocolate.', move('The beans are grown on farms, shipped, then made into chocolate in a factory.', { xr: [-0.5, 3.5], yr: [0, 2], h: 110, label: 'From farm to shop', points: [{ name: 'the cocoa', x: 0, y: 1, step: 1, fixY: true }],
+  draw: (p, X, Y) => [line(X(0), Y(1), X(3), Y(1)), ...STEPS.map((n, i) => [rect(X(i) - 14, Y(1) - 14, 28, 28, ['c2', 'c3', 'c5', 'c7'][i]), txt(X(i), Y(0) + 4, n, 'small')])], say: p => 'The cocoa is at the ' + STEPS[p[0].x] + '.' }, p => p[0].x === 2, [{ name: 'the cocoa', x: 2, y: 1 }]),
+  'How much of the shop price does a cocoa farmer get?', ['Often a small part', 'Nearly all of it'], 0, 'Shipping, making and selling take shares too.');
+
+const fish = c => count(10, () => 0).reduce(a => a.concat(Math.max(0, Math.min(100, Math.round((a[a.length - 1] - c) * 1.25)))), [100]);
+g('resourcesgr7', 'Catch as many fish as you can each year and never run out.', { name: 'run', won: '20 a year is made up again by the fish that are left. More than that, and they run out.', options: { start: { c: 40, ran: false }, scene: (s, change) => { const L = fish(s.c);
+  return [W().plate(300, 130, 'Fish in the lake, year by year', ...count(11, i => { const v = s.ran || !i ? L[i] : 0; return [rect(8 + i * 26, 105 - v * 0.9, 20, v * 0.9, 'c3'), txt(18 + i * 26, 122, i, 'small')]; })),
+    slide('fish caught each year', 'c', s, o => change(Object.assign({ ran: false }, o)), 5, 40, 5), chip('Fish for ten years', false, 'go', () => change({ ran: true })),
+    say(!s.ran ? 'Each year the fish left behind grow by a quarter. The lake holds 100.' : L[10] === 100 ? 'The lake stays full. Can you catch more?' : L[10] ? 'Fish left: ' + L[10] + ', and falling.' : 'No fish are left.')]; } }, reached: s => s.ran && s.c === 20, solve: { c: 20, ran: true } },
+  'What happens if you catch twice as many?', ['The fish run out', 'You get twice as many for ever'], 0, 'Too few are left to breed.');
+
+const loadArt = k => svg('svg', { viewBox: '0 0 64 48', width: 56, height: 42, class: 'way-plate', 'aria-hidden': 'true' }, k === 'fresh flowers' ? [20, 32, 44].map(x => [line(x, 24, x, 44), oval(x, 18, 6, 6, 'c5')]) : k === 'medicine' ? [rect(16, 12, 32, 30, 'c3'), path('M32 18v18M23 27h18', 'axis')] : path('M6 42q14-30 26-26t26 26z', k === 'coal' ? 'ink' : 'c5'));
+g('transportgr8', 'Send each load the best way.', cards('Light and urgent goes by air. Heavy and not urgent goes by rail or ship.', { 'fresh flowers': 'By air', coal: 'By rail or ship', medicine: 'By air', 'iron ore': 'By rail or ship' }, ['By air', 'By rail or ship'], ['fresh flowers', 'coal', 'medicine', 'iron ore'], loadArt),
+  'Which way for fresh flowers going far?', ['By air', 'By ship'], 0, 'They wilt quickly.');
+
+g('earthgr7', 'Find where the earthquake starts, then the place right above it.', hunt('It starts at the focus, underground. The epicentre is on the ground above.', 'A slice through the ground', 190, [['Tap where the earthquake starts.', 'focus'], ['Tap the ground right above that.', 'epicentre']], tap => [rect(0, 50, 300, 140, 'c6'), line(0, 50, 300, 50), path('M90 190L200 50', 'axis'),
+  tap('epicentre', 'ep', rect(125, 26, 44, 34, 'clear'), house(142, 42), line(147, 50, 147, 120, 'grid')),
+  tap('focus', 'fo', oval(147, 122, 22, 22, 'c5'), dot(147, 122, 6)),
+  tap('a town far away', 'fa', rect(238, 26, 44, 34, 'clear'), house(255, 42))]),
+  'Which place usually shakes most?', ['The epicentre', 'A town far away'], 0, 'It is closest to the focus.');
+
+// [plan, people, money, nature]
+const PLANS = [['a mine, no repairs', 1, 1, 0], ['close all farms', 0, 0, 1], ['guided nature walks', 1, 1, 1], ['farming that rests the soil', 1, 1, 1]], ASKS = ['people', 'money', 'nature'];
+g('sustain', 'Choose a plan that works for people, money and nature.', { name: 'case', won: 'This plan passes all three. More than one plan can.', options: { start: { used: [], guess: '' }, scene: (s, change) => [
+  W().plate(300, 112, 'Four plans and three checks', ...PLANS.map((p, i) => [txt(75, 24 + i * 26, p[0], 'small'), ...ASKS.map((a, j) => oval(180 + j * 45, 20 + i * 26, 9, 9, !s.used.includes(j) ? 'ghost' : p[j + 1] ? 'c2' : 'c5'))]), ...ASKS.map((a, j) => txt(180 + j * 45, 110, a, 'small'))),
+  W().el('div', { class: 'way-parts', role: 'group', 'aria-label': 'Checks' }, ASKS.map((a, j) => chip('Check ' + a, s.used.includes(j), 't' + j, () => change({ used: s.used.includes(j) ? s.used : s.used.concat(j) })))),
+  say(s.used.length ? 'Green passes. Brown fails.' : 'Check before you choose.'),
+  picks('Choose', PLANS.map(p => p[0]), s.guess, 'a', v => change({ guess: v }))] }, reached: s => s.used.length === 3 && PLANS.some(p => p[0] === s.guess && p[1] && p[2] && p[3]), solve: { used: [0, 1, 2], guess: 'guided nature walks' } },
+  'Which plan fails one of the three?', ['A mine with no repairs', 'Farming that rests the soil'], 0, 'It harms nature.');
+
 const M = MISSION.list();
 M.coords.goalProof = () => Math.abs(-26.32 + 26.3) < 0.1 && Math.abs(31.14 - 31.1) < 0.1; // Mbabane in climate.json
 M.scale.goalProof = () => 4 * 50000 / 100000 === 2;
@@ -361,6 +472,10 @@ M.pandemics.goalProof = () => 3 * 0.25 < 1 && 4 * 0.25 === 1;
 M.popdeep.goalProof = () => 30 - 18 + 10 - 22 === 0;
 M.thermal.goalProof = () => Math.round(100 / 0.42) <= 250;
 M.economy.goalProof = () => 1 / (1 - 0.7) >= 3 && 1 / (1 - 0.6) < 3;
+M.mining.goalProof = () => ore(9) > DIG + MEND && ore(8) <= DIG + MEND;
+M.drought.goalProof = () => soilW({ add: 3, mulch: 'yes' })[8] > 10 && soilW({ add: 3, mulch: 'no' })[8] <= 10;
+M.developmentdeep.goalProof = () => index('schooling') > Math.max(index('health'), index('income'));
+M.resourcesgr7.goalProof = () => fish(20)[10] === 100 && fish(25)[10] === 0;
 M.climateregions.figures = { rain: { Santiago: SANTIAGO } };
 for (const m of Object.values(M)) if (!m.proof) m.fact = 'source not yet opened';
 })();

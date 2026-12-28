@@ -33,9 +33,10 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [~] Task 17: missions fill a garden under Me, one bed per topic; opening a lab grows nothing; "days this week" replaces the streak; Quiet rewards switch. Not done: fact cards (only 4 checkpoint facts are marked confirmed in docs/CHECKS.tsv, too few)
 - [x] Review of the branch: Home leads with a mission lab and asks its goal; each card shows a picture; pictures on the age choice; lab introductions fold under missions; Undo message goes when you move on; no lab is longer than three screens
 - [ ] Task 18: today's puzzle is on Home (chosen by date). Not done: challenge codes ("make your own"), two players
-- [~] Task 19: missions, one subject at a time. `scripts/check_missions.cjs` now fails until every lesson `docs/MISSIONS.md` names Build, Sort, Move, Touch, Case or Next move is played that way (CI is red on this branch until then)
+- [x] Task 19: missions, one subject at a time. `scripts/check_missions.cjs` now fails until every lesson `docs/MISSIONS.md` names Build, Sort, Move, Touch, Case or Next move is played that way (all five subjects now pass)
   - [x] Chemistry: 38 of 38 hands-on lessons use their way, all 52 have a picture, won screen with Next. Checked by tests and screenshots only: **no learner or teacher has tried them**
-  - [x] Genome: all 78 planned lessons have a mission with a drawing, as `docs/MISSIONS.md` names them. Facts have no source opened yet (rows `fact:` in `docs/CHECKS.tsv`). Not tried by a teacher or learner. Geography missions are next
+  - [x] Genome: all 78 planned lessons have a mission with a drawing, as `docs/MISSIONS.md` names them. Facts have no source opened yet (rows `fact:` in `docs/CHECKS.tsv`). Not tried by a teacher or learner. 
+  - [x] Geography: all 71 planned lessons have a mission. Two follow-up facts (HIV, causes of warming) have opened sources; the rest have none yet. Not tried by a teacher or learner
   - [x] Math: all 75 have a mission played as `docs/MISSIONS.md` names it (62 of 62 hands-on) and a picture; every answer is worked out again in a test. Not tried by a teacher or learner
   - [x] Physics: all 55 have a mission played as `docs/MISSIONS.md` names it, with a picture. Sums are worked out in a test; facts have no source opened yet (rows `fact:` in each `docs/CHECKS.tsv`). Not tried by a teacher or learner
 - [ ] Task 20: more picture topics for ages 5 to 9 (Geography has one), adults' everyday missions, parent and teacher views, website pictures and words, LMS packages

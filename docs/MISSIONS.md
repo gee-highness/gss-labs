@@ -348,31 +348,31 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `townmodels` | Build it | Build the simple ring model: shops in the centre, factories next, homes outside | Who usually pays most to be in the centre? |
 | `water` | Run a test | Use as much water a month as you can and still have some left after six dry months | On a hot, windy day, does a dam lose more water or less? |
 | `climateregions` | Crack the case | Name the mystery city from its climate | Which city has its rain in winter? |
-| `pandemics` | Run a test | Stop a made-up illness, the Zib sniffles: each sick person must pass it to fewer than one other | If each sick person infects fewer than one other, what happens? |
+| `pandemics` | Run a test | Stop a made-up illness, the Zib sniffles: each sick person must pass it to fewer than one other | Can you get HIV by sharing food? |
 | `popdeep` | Turn and watch | Hold this made-up town steady: 30 born and 18 die each year | If 30 are born, 18 die and nobody moves, what happens? |
 | `tectonicdeep` | Turn and watch | Make a rift valley: move the two plates | How much more energy has a magnitude 7 quake than a 6? |
 | `thermal` | Turn and watch | Make 100 units of electricity from 250 units of coal or less | Where does most of the heat in a coal station go? |
 | `cyclonedeep` | Touch the picture | Find the calm place in the storm, then the worst wind | Which storm has an eye? |
 | `economy` | Turn and watch | Make R1 spent in town cause at least R3 of spending | If people save more, what happens to the multiplier? |
 | `localclimate` | Turn and watch | A still, clear night. Put the house in the warmest part of this valley | South of the equator, which slope gets more sun? |
-| `mining` | Turn and watch | Decide if the ore is worth digging | What if the price halves? |
-| `synoptic` | Touch the picture | Find the cold front | What will the wind do after it passes? |
-| `atmosphere` | Move the point | Send the balloon to the coldest layer | Does it always get colder as you go up? |
-| `circulation` | Turn and watch | Move the rain belt south | Which month brings rain to the south? |
-| `drought` | Run a test | Keep the soil from drying out | How many weeks until the crop wilts? |
-| `rocks` | Turn and watch | Tilt the layers to make a cuesta | Which layer wears away first? |
-| `slopes` | Sort it | Sort the movements from slow to fast | Which one is too slow to see? |
-| `climatechange` | Crack the case | Test each suspect for today's warming | Did the Sun do it? |
-| `coastmanage` | Build it | Save the beach without harming the next one | What happens further along the coast? |
-| `developmentdeep` | Turn and watch | Raise the index with one change | Can money alone lift it? |
-| `pyramids` | Move the point | Shape a pyramid for an ageing country | What does a wide base tell you? |
-| `trade` | Turn and watch | Make trade work better for this country | What if imports cost more? |
-| `placesgr4` | Move the point | Find the clinic by letter and number | Which do you say first? |
-| `sagr5` | Touch the picture | Find Africa's highest mountain | Which is bigger: a lake or a desert here? |
-| `worldgr6` | Move the point | Follow cocoa from farm to shop | Who earns most along the way? |
-| `resourcesgr7` | Run a test | Catch fish every year without running out | What happens if you catch twice as many? |
-| `transportgr8` | Sort it | Send each load the best way | Which way for fresh flowers? |
-| `earthgr7` | Touch the picture | Find where the earthquake starts | Which place shakes most? |
+| `mining` | Turn and watch | Find the lowest price at which this ore is worth digging, repairs included | What if the price halves? |
+| `synoptic` | Touch the picture | Read a South African weather map: find the cold front and the two winds | After a cold front passes in South Africa, the wind is usually |
+| `atmosphere` | Move the point | Send the balloon to the coldest place on this chart | Does it always get colder as you go up? |
+| `circulation` | Turn and watch | Move the rain belt as far south as it goes | Which month brings rain to the south of Africa’s belt? |
+| `drought` | Run a test | Keep the soil wet enough for eight weeks, adding at most 3 units of water a week | What does straw on the soil slow down? |
+| `rocks` | Turn and watch | Make a cuesta: tilt the layers gently, with hard rock on top | Which layer wears away first? |
+| `slopes` | Sort it | Sort these slope movements from slowest to fastest | Which one is too slow to see? |
+| `climatechange` | Crack the case | Test each suspect for today’s warming | Did the Sun cause today’s warming? |
+| `coastmanage` | Build it | Save your beach without harming the next one | With groynes, what happens further along the coast? |
+| `developmentdeep` | Turn and watch | This made-up country can make one change. Raise its index the most | Can more money alone lift it all the way? |
+| `pyramids` | Move the point | Shape the pyramid for an ageing country | What does a wide base tell you? |
+| `trade` | Turn and watch | Earn at least 30, and keep earning if one buyer stops | What happens if imports cost more? |
+| `placesgr4` | Move the point | Find the clinic in block C3 | Which do you say first? |
+| `sagr5` | Touch the picture | Find Africa’s highest mountain, then its great desert | Which is bigger? |
+| `worldgr6` | Move the point | Move the cocoa to where it is made into chocolate | How much of the shop price does a cocoa farmer get? |
+| `resourcesgr7` | Run a test | Catch as many fish as you can each year and never run out | What happens if you catch twice as many? |
+| `transportgr8` | Sort it | Send each load the best way | Which way for fresh flowers going far? |
+| `earthgr7` | Touch the picture | Find where the earthquake starts, then the place right above it | Which place usually shakes most? |
 | `sustain` | Crack the case | Choose a plan that works for people, money and nature | Which plan fails one of the three? |
 | `packs` | Tool | No mission: not a lesson |  |
 | `teacher` | Tool | No mission: not a lesson |  |
