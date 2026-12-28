@@ -163,14 +163,14 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `scatter` | Move the point | Move the two ends until the line runs through every dot | The dots rise from left to right. The correlation is? |
 | `probability` | Run a test | Toss the coin 10, 100, then 1 000 times. Watch the share of heads | A fair coin has landed heads 5 times running. The chance of heads next is? |
 | `combined` | Run a test | Empty the bag without putting balls back | A ball goes back before the next draw. Are the two draws independent? |
-| `counting` | Build it | Make exactly 1 000 codes with repeats | In how many ways can the letters of MATHS be arranged? |
-| `litdocs` | Crack the case | Make the business break even at 50 items | At break-even, what is the profit? |
-| `litbank` | Turn and watch | Make 1 000 earn compound interest for 10 years | Which gives more over 3 years at 10%? |
-| `littax` | Crack the case | Find the price with VAT when it comes to 345 | Is VAT added to the price, or taken off? |
-| `litnumbers` | Sort it | Share 600 so that one part is 500 | You drive 120 km in 1.5 hours. What is the average speed? |
-| `litgraphs` | Move the point | Make each step rise by 20 | More people share the same bill. Does each pay more or less? |
-| `litmeasure` | Move the point | Set the clock to arrive at 10:00 | How many grams are in 1.2 kg? |
-| `litshape` | Turn and watch | Make a room with a floor of 30 m² | Which needs more paint: a higher room or a lower one? |
+| `counting` | Build it | Choose the letters and digits so there are exactly 60 codes | In how many orders can the letters A, B and C be written? |
+| `litdocs` | Crack the case | This till slip is wrong. Find which line | A budget has income 500 and spending 540. This is a? |
+| `litbank` | Turn and watch | Set the rate and years so that 1 000 more than doubles | You borrow 1 000 at 10% simple interest for 2 years. You pay back? |
+| `littax` | Crack the case | The price before tax was 200. Find what the shop did | With 15% VAT included, you pay 115. The price without VAT is? |
+| `litnumbers` | Sort it | Sort these into more than a half, or less | A recipe for 4 needs 2 cups. For 10 people you need? |
+| `litgraphs` | Move the point | A taxi costs 20, plus 10 a km. Drag the line to match | A line on a distance graph goes flat. The traveller is? |
+| `litmeasure` | Move the point | Measure out 45 mm with the marker | How many millilitres are in 2,5 litres? |
+| `litshape` | Turn and watch | Fence 20 m of rope into the biggest floor you can | A tin of paint covers 8 m². A 30 m² wall needs how many tins? |
 | `litmaps` | Move the point | Make the plan distance stand for 5 km | On a 1 : 50 000 plan, what does 1 cm stand for? |
 | `litdata` | Crack the case | Make the range of the list 20 | What is the range of 11 to 20? |
 | `litchance` | Run a test | Make the chance exactly one half | You expect 10 sixes in 60 rolls. Are you sure to get 10? |

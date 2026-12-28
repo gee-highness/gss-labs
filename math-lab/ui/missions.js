@@ -13,22 +13,6 @@ MISSION.add('equations', { goal: 'Get x alone in four moves.', way: { name: 'nex
 // the other labs: the goal is reached by setting the lab's own controls
 const M = (id, goal, reached, solve, ask, options, answer, why) => MISSION.add(id, { goal, reached: s => !!reached(s.v, s.text, s.seen), solve, ask, options, answer, why });
 const near = (a, b) => Math.abs(a - b) < 1e-9;
-M('counting', 'Make exactly 1 000 codes with repeats.', v => Math.pow(v.n, v.k) === 1000, { n: 10, k: 3 },
-  'In how many ways can the letters of MATHS be arranged?', ['120', '25'], 0, '5 × 4 × 3 × 2 × 1.');
-M('litdocs', 'Make the business break even at 50 items.', v => v.sell > v.make && v.costs / (v.sell - v.make) === 50, { costs: 300 },
-  'At break-even, what is the profit?', ['Zero', 'The whole income'], 0, 'Income is exactly the same as cost.');
-M('litbank', 'Make 1 000 earn compound interest for 10 years.', v => v.p === 1000 && v.t === 10, { t: 10 },
-  'Which gives more over 3 years at 10%?', ['Simple', 'Compound'], 1, 'Compound interest earns interest on interest.');
-M('littax', 'Find the price with VAT when it comes to 345.', (v, t) => /Price with VAT: 345\b/.test(t), { price: 300 },
-  'Is VAT added to the price, or taken off?', ['Added', 'Taken off'], 0, '200 becomes 230 with 15% VAT.');
-M('litnumbers', 'Share 600 so that one part is 500.', v => v.amount === 600 && (v.a === 5 * v.b || v.b === 5 * v.a), { a: 1, b: 5 },
-  'You drive 120 km in 1.5 hours. What is the average speed?', ['80 km/h', '120 km/h'], 0, 'Divide distance by time.');
-M('litgraphs', 'Make each step rise by 20.', v => v.per === 20, { per: 20 },
-  'More people share the same bill. Does each pay more or less?', ['More', 'Less'], 1, 'This is inverse proportion.');
-M('litmeasure', 'Set the clock to arrive at 10:00.', (v, t) => /arrive at 10:00/.test(t), { mins: 135 },
-  'How many grams are in 1.2 kg?', ['120', '1 200'], 1, 'There are 1 000 g in 1 kg.');
-M('litshape', 'Make a room with a floor of 30 m².', v => v.l * v.w === 30, { l: 6, w: 5 },
-  'Which needs more paint: a higher room or a lower one?', ['Higher', 'Lower'], 0, 'The walls have more area.');
 M('litmaps', 'Make the plan distance stand for 5 km.', v => v.on * v.scale === 500000, { on: 10 },
   'On a 1 : 50 000 plan, what does 1 cm stand for?', ['500 m', '50 m'], 0, '50 000 cm is 500 m.');
 M('litdata', 'Make the range of the list 20.', v => { const n = v.list.split(',').map(Number); return Math.max(...n) - Math.min(...n) === 20; }, { list: '10, 15, 11, 15, 20, 30' },
@@ -418,3 +402,40 @@ G('probability', 'Toss the coin 10, 100, then 1 000 times. Watch the share of he
 const ORDER = ['red', 'red', 'blue', 'red', 'blue'];
 G('combined', 'Empty the bag without putting balls back.', { name: 'run', won: 'Each ball you keep out changes the chance for the next one.', options: { art: n => W().plate(300, 70, 'Five balls, the ones taken out faded', ORDER.map((c, i) => [W().svg('ellipse', { cx: 50 + i * 50, cy: 35, rx: 20, ry: 20, class: i < n ? 'block off' : c === 'red' ? 'block' : 'block alt' }), txt(50 + i * 50, 66, c)])), start: 'In the bag: 3 red, 2 blue.', step: n => { const k = Math.min(n, 5), left = ORDER.slice(k), r = left.filter(c => c === 'red').length; return k + ' out, last one ' + ORDER[k - 1] + '. ' + (left.length ? 'Chance of red next: ' + r + ' out of ' + left.length + '.' : 'The bag is empty.'); } }, reached: s => s.n >= 5, solve: { n: 5 } },
   'A ball goes back before the next draw. Are the two draws independent?', ['Yes', 'No'], 0, 'The bag is the same for the second draw.', () => ORDER.filter(c => c === 'red').length === 3 && near(3 / 5 * 3 / 5, 0.36));
+
+// ---------- batch 8: counting and maths literacy ----------
+const kase = (won, tests, suspects, answer, prompt, art, extra) => Object.assign({ name: 'case', won, options: { tests, suspects, answer, prompt, art }, reached: s => s.guess === answer && s.used.length > 0, solve: { used: [0], guess: answer } }, extra);
+const turns = (won, controls, reached, extra) => Object.assign({ name: 'turn', won, options: { controls: controls.map(([key, label, min, max, value, step]) => ({ key, label, min, max, value, step })) }, reached: s => !!reached(s) }, extra);
+const slip = rows => () => W().plate(300, 30 + rows.length * 24, 'A slip of paper', rect(40, 4, 220, 22 + rows.length * 24, 'block off'), rows.map((r, i) => [txt(100, 28 + i * 24, r[0]), txt(220, 28 + i * 24, r[1])]));
+
+G('counting', 'Choose the letters and digits so there are exactly 60 codes.', build('A letter, then a digit: multiply the choices. 6 × 10 = 60.', [['l', 'letters to choose from', 1, 10, 3], ['d', 'digits to choose from', 1, 10, 4]],
+  s => [count(s.l, i => count(s.d, j => rect(42 + i * 22, 30 + j * 14, 19, 11, 'block'))), txt(150, 18, s.l * s.d + ' codes')], s => s.l * s.d === 60, { l: 6, d: 10 }, { h: 175 }),
+  'In how many orders can the letters A, B and C be written?', ['6', '9'], 0, '3 choices, then 2, then 1.', () => 3 * 2 * 1 === 6);
+
+const BILL = [['2 bread', '2 × 18 = 36'], ['1 milk', '1 × 22 = 22'], ['3 eggs', '3 × 4 = 16'], ['total', '74']];
+G('litdocs', 'This till slip is wrong. Find which line.', kase('3 × 4 is 12, not 16. The total should be 70.', [{ name: 'Check the bread', clue: '2 × 18 is 36. That is right.' }, { name: 'Check the eggs', clue: '3 × 4 is 12, but the slip says 16.' }, { name: 'Add the lines', clue: '36 + 22 + 16 = 74, so the adding is right.' }], ['bread', 'milk', 'eggs'], 'eggs', 'Which line is wrong?', slip(BILL)),
+  'A budget has income 500 and spending 540. This is a?', ['Shortfall of 40', 'Surplus of 40'], 0, 'More goes out than comes in.', () => 3 * 4 === 12 && 36 + 22 + 12 === 70 && 540 - 500 === 40);
+
+const bank = s => 1000 * Math.pow(1 + s.r / 100, s.t);
+G('litbank', 'Set the rate and years so that 1 000 more than doubles.', turns('The interest earns interest, so it grows faster each year.', [['r', 'interest % a year', 1, 15, 5], ['t', 'years', 1, 20, 5]], s => bank(s) >= 2000, { solve: { r: 10, t: 8 } }),
+  'You borrow 1 000 at 10% simple interest for 2 years. You pay back?', ['1 200', '1 100'], 0, '100 of interest each year.', () => 1000 + 1000 * 0.1 * 2 === 1200 && bank({ r: 10, t: 8 }) >= 2000);
+
+G('littax', 'The price before tax was 200. Find what the shop did.', kase('230 is 200 with 15% added: VAT.', [{ name: 'Take away', clue: '230 − 200 = 30.' }, { name: 'Compare with 200', clue: '30 out of 200 is 15 out of 100.' }], ['added 15%', 'added 30%', 'took off 15%'], 'added 15%', 'What happened to the price?', slip([['before', '200'], ['you pay', '230']])),
+  'With 15% VAT included, you pay 115. The price without VAT is?', ['100', '97,75'], 0, '115 ÷ 1,15 = 100.', () => 200 * 115 / 100 === 230 && near(115 / 1.15, 100));
+
+G('litnumbers', 'Sort these into more than a half, or less.', sortW('Half of 90 is 45; half of 1 is 0,5 or 50%.', { '3 out of 4': 'More', '40%': 'Less', '0,6': 'More', '44 of 90': 'Less' }, ['More', 'Less'], h => note(h ? 'Is ' + h + ' more or less than half?' : 'Tap one, then its box'), ['3 out of 4', '40%', '0,6', '44 of 90']),
+  'A recipe for 4 needs 2 cups. For 10 people you need?', ['5 cups', '8 cups'], 0, 'Half a cup each.', () => 2 / 4 * 10 === 5 && 3 / 4 > 0.5 && 44 / 90 < 0.5);
+
+G('litgraphs', 'A taxi costs 20, plus 10 a km. Drag the line to match.', move('The line starts at the fixed fee and climbs 10 for each km.', { xr: [0, 6], yr: [0, 80], h: 220, label: 'Cost against kilometres', points: [{ name: 'the cost at 0 km', x: 0, y: 0, step: 1, stepY: 10 }, { name: 'the cost at 5 km', x: 5, y: 40, step: 1, stepY: 10 }],
+  draw: (p, X, Y) => [line(X(0), Y(0), X(6), Y(0)), line(X(0), Y(0), X(0), Y(80)), ...[20, 40, 60, 80].map(n => [line(X(0), Y(n), X(6), Y(n), 'ghost'), txt(10, Y(n) + 4, n)]), txt(X(5), Y(0) + 17, '5 km'), line(X(p[0].x), Y(p[0].y), X(p[1].x), Y(p[1].y))], say: p => 'At ' + p[0].x + ' km: ' + p[0].y + '. At ' + p[1].x + ' km: ' + p[1].y + '.' },
+  p => p[0].x === 0 && p[0].y === 20 && p[1].x === 5 && p[1].y === 70, [{ name: 'the cost at 0 km', x: 0, y: 20 }, { name: 'the cost at 5 km', x: 5, y: 70 }]),
+  'A line on a distance graph goes flat. The traveller is?', ['Standing still', 'Going fastest'], 0, 'Time passes but the distance does not change.', () => 20 + 10 * 5 === 70);
+
+const ruler = (X, Y) => [rect(X(0), Y(1.4), X(10) - X(0), Y(0.2) - Y(1.4), 'block off'), ...Array.from({ length: 11 }, (_, i) => [line(X(i), Y(1.4), X(i), Y(1)), txt(X(i), Y(0.45), i)]).flat()];
+G('litmeasure', 'Measure out 45 mm with the marker.', move('45 mm is 4,5 cm.', { xr: [-0.5, 10.5], yr: [0, 3], h: 130, label: 'A ruler marked in centimetres', points: [{ name: 'the marker', x: 1, y: 2, step: 0.5, fixY: true }],
+  draw: (p, X, Y) => [ruler(X, Y), path('M' + X(p[0].x) + ' ' + Y(2) + 'V' + Y(1.4), 'line')], say: p => 'The marker is at ' + p[0].x + ' cm.' },
+  p => p[0].x === 4.5, [{ name: 'the marker', x: 4.5, y: 2 }]),
+  'How many millilitres are in 2,5 litres?', ['2 500', '250'], 0, '1 litre is 1 000 ml.', () => 2.5 * 1000 === 2500 && 45 / 10 === 4.5);
+
+G('litshape', 'Fence 20 m of rope into the biggest floor you can.', turns('A square, 5 m by 5 m, gives the most floor: 25 m².', [['w', 'width in m', 1, 9, 2]], s => s.w === 5, { solve: { w: 5 }, options: { controls: [{ key: 'w', label: 'width in m', min: 1, max: 9, value: 2 }], art: s => W().plate(300, 190, 'A rectangle with a fence of 20 metres', rect(150 - s.w * 9, 95 - (10 - s.w) * 9, s.w * 18, (10 - s.w) * 18, 'area'), txt(150, 186, s.w + ' m × ' + (10 - s.w) + ' m = ' + s.w * (10 - s.w) + ' m²')) } }),
+  'A tin of paint covers 8 m². A 30 m² wall needs how many tins?', ['4', '3'], 0, '3 tins cover only 24 m².', () => Math.ceil(30 / 8) === 4 && [1, 2, 3, 4, 6, 7, 8, 9].every(w => w * (10 - w) < 25));
