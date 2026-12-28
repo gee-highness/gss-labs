@@ -244,10 +244,10 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 
 | Lab | Way to play | Do it | Predict it |
 |---|---|---|---|
-| `atom` | Build it | Build a neutral chlorine atom with 20 neutrons | You add one more electron. What do you get? |
-| `electrons` | Build it | Fill the shells of a calcium atom | How many electrons are in calcium’s outer shell? |
-| `periodic` | Move the point | Along period 3, show electronegativity | Across a period, do atoms get bigger or smaller? |
-| `classify` | Sort it | Find a compound | Is air a compound? |
+| `atom` | Build it | Build a neutral atom of carbon-14 | You add one more electron. What do you get? |
+| `electrons` | Build it | Put all of calcium’s 20 electrons in their shells | How many electrons are in calcium’s outer shell? |
+| `periodic` | Move the point | Move to the element that grips electrons hardest | Across a period, do atoms get bigger or smaller? |
+| `classify` | Sort it | Sort six samples by looking only at their particles | Is air a compound? |
 | `diffusion` | Move the point | Make the tube 200 cm long, then find the white ring | Which gas travels faster? |
 | `materials` | Sort it | Pick a material that conducts for an electric wire | Is glass see-through and waterproof? |
 | `states` | Turn and watch | Heat iron until it is a liquid | Is bromine a solid, liquid or gas at 25 °C? |
@@ -256,15 +256,15 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `purity` | Crack the case | Find a spot with an Rf of 0.5 | How does a pure solid melt? |
 | `solutions` | Turn and watch | Make a solution of exactly 0.4 mol/dm³ salt | Does stirring dissolve more salt, or only faster? |
 | `water` | Build it | Make river water clear and safe from germs | Does clear water mean safe water? |
-| `ionic` | Build it | Join magnesium with chlorine | How many chlorine atoms does one magnesium atom need? |
+| `ionic` | Build it | Give away magnesium’s outer electrons until every atom is full | How many chlorine atoms does one magnesium atom need? |
 | `covalent` | Build it | Share electrons to make water | How many shared pairs join two nitrogen atoms? |
 | `metallic` | Turn and watch | Make copper harder by adding other atoms | Why do layers slide in a pure metal? |
 | `structures` | Sort it | Find a solid form of carbon that conducts | Which one conducts electricity: diamond or graphite? |
 | `shapes` | Build it | Find a molecule shaped by four bonding pairs | Is a water molecule straight or bent? |
 | `imf` | Sort it | Compare water with hydrogen sulfide | Why does water boil so high for its size? |
 | `idealgas` | Turn and watch | Fill 24 dm³ with one mole of gas, near 101 kPa | You cool the gas and keep its volume. What happens to the pressure? |
-| `formulas` | Build it | Make the formula of calcium chloride | How many chloride ions go with one calcium ion? |
-| `balance` | Next move | Balance hydrogen burning in oxygen | To balance an equation, may you change the small numbers? |
+| `formulas` | Build it | Build aluminium oxide with no charge left over | How many chloride ions go with one calcium ion? |
+| `balance` | Next move | Balance methane burning, one move at a time | To balance an equation, may you change the small numbers? |
 | `mole` | Next move | Weigh out exactly one mole of water | Which has more particles: 18 g of water or 18 g of salt? |
 | `reactions` | Sort it | Find a change that makes a new substance | Is melting ice a chemical change? |
 | `limiting` | Next move | Use up both gases with nothing left over | With 10 mol of H₂ and 3 mol of O₂, which runs out first? |
@@ -292,7 +292,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `air` | Run a test | Start with 200 cm³ of air. Take out its oxygen | About how much of the air is oxygen? |
 | `fertiliser` | Turn and watch | Run the Haber process much hotter | At a much higher temperature, is there more or less ammonia? |
 | `metalsort` | Sort it | Test each sample below, then sort it | Graphite conducts electricity. Is that enough to make it a metal? |
-| `reactivity` | Sort it | Find a metal that does nothing in cold water | Will copper push zinc out of its solution? |
+| `reactivity` | Sort it | Drop each metal in acid, then put them in order | Will copper push zinc out of its solution? |
 | `corrosion` | Crack the case | Keep the nail from rusting | Iron rusts when it has water and what else? |
 | `extraction` | Crack the case | Find how aluminium is taken from its ore | Why is carbon not used to get aluminium? |
 | `homesafety` | Crack the case | Learn what to do when someone swallows a cleaner | Is it safe to mix bleach with another cleaner? |

@@ -1,5 +1,13 @@
 // Move the point: drag a point, tap the grid, or use the arrow keys. o: { min, max, points: [{ name, x, y }], stars: [[x, y]] }  state: { points, at }
 WAY.move = (box, o) => {
+  // o.cells: a chart of named squares the point moves over: [{ x, y, label, name }]; o.show(cell) -> node
+  if (o.cells) return WAY.make(box, { at: o.start || 0 }, (s, change) => {
+    const go = i => change({ at: i }), here = o.cells[s.at], W = Math.max(...o.cells.map(c => c.x)) + 1, H = Math.max(...o.cells.map(c => c.y)) + 1;
+    const step = (dx, dy) => { for (let k = 1; k < W + H; k++) { const i = o.cells.findIndex(c => c.x === here.x + dx * k && c.y === here.y + dy * k); if (i >= 0) return go(i); } };
+    const chart = WAY.plate(W * 40, H * 44, o.label, o.cells.map((c, i) => WAY.hit(WAY.svg('g', { class: i === s.at ? 'on' : '' }, WAY.svg('rect', { x: c.x * 40 + 2, y: c.y * 44 + 2, width: 36, height: 40, rx: 4 }), WAY.word(c.x * 40 + 20, c.y * 44 + 27, c.label)), c.name, 'c' + i, () => go(i))));
+    chart.addEventListener('keydown', e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); step(...d); const f = box.querySelector('[data-k="c' + box._at + '"]'); if (f) f.focus(); } });
+    box._at = s.at; return [chart, o.show ? o.show(here) : null];
+  });
   const NS = 'http://www.w3.org/2000/svg', span = o.max - o.min, X = x => (x - o.min) / span * 300 + 10, Y = y => 310 - (y - o.min) / span * 300;
   const s = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
   const clamp = v => Math.max(o.min, Math.min(o.max, Math.round(v)));

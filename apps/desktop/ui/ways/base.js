@@ -10,5 +10,10 @@
     box.classList.add('way'); paint();
     return { state: () => s, set: n => change(n), on: f => { fns.push(f); } };
   }
-  window.WAY = { el, make };
+  // pictures the learner acts on: svg parts that answer a tap, Enter and Space
+  const svg = (t, a, ...kids) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a || {}) if (a[k] != null) e.setAttribute(k, a[k]); e.append(...kids.flat(9).filter(x => x != null && x !== false)); return e; };
+  const hit = (node, label, key, fn) => { node.setAttribute('role', 'button'); node.setAttribute('tabindex', '0'); node.setAttribute('aria-label', label); node.setAttribute('data-k', key); node.classList.add('way-hit'); node.addEventListener('click', fn); node.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); return node; };
+  const plate = (w, h, label, ...kids) => svg('svg', { viewBox: '0 0 ' + w + ' ' + h, class: 'way-plate', role: 'group', 'aria-label': label }, kids);
+  const word = (x, y, t, a) => { const e = svg('text', Object.assign({ x, y, 'text-anchor': 'middle' }, a)); e.textContent = t; return e; };
+  window.WAY = { el, make, svg, hit, plate, word };
 })();

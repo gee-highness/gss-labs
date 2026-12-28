@@ -16,6 +16,17 @@ const BROKEN = /NaN(?![A-Za-z₀-₉])|Infinity|undefined|\[object|TypeError|is 
 const whoText = p => p.innerText('#who').then(t => t.trim());
 const pickBand = async (p, b) => { await p.click('#who'); await p.click('[data-band=' + b + ']'); await p.waitForTimeout(100); };
 const K = 'cl';
+test('hands-on: each of the first eight labs can be played from the keyboard, and the lab follows', async p => {
+  for (const [id, keys] of [['atom', ['ap']], ['electrons', ['s0']], ['ionic', ['g0']], ['formulas', ['aa']], ['balance', ['c0']], ['classify', ['iBox A', 'gElement']], ['reactivity', ['imagnesium']], ['periodic', ['c0']]]) {
+    await p.evaluate(id => openLab(id), id); await p.waitForTimeout(400);
+    const was = await p.evaluate(() => JSON.stringify(document.getElementById('mission').game.state()));
+    for (const k of keys) { await p.focus('#mission [data-k="' + k + '"]'); await p.keyboard.press('Enter'); await p.waitForTimeout(120); }
+    assert.notEqual(await p.evaluate(() => JSON.stringify(document.getElementById('mission').game.state())), was, id);
+    assert.ok(await p.locator('#mission .way-plate, #mission .way-box').count(), id + ' has a picture'); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, id + ' scrolls sideways');
+  }
+  await p.evaluate(() => openLab('periodic')); await p.waitForTimeout(400); await p.focus('#mission [data-k=c8]'); await p.keyboard.press('ArrowUp'); assert.equal(await p.evaluate(() => document.getElementById('mission').game.state().at), 0, 'arrows move along the chart');
+  await p.evaluate(() => openLab('atom')); await p.waitForTimeout(400); await p.click('#mission [data-k=ap]'); await p.click('#mission [data-k=ap]'); await p.waitForTimeout(300); assert.equal(await p.inputValue('#in-atom-p'), '3', 'the lab below follows');
+}, { width: 390, height: 844 });
 test('garden: opening a lab grows nothing, a mission does; quiet rewards hides it', async p => {
   await p.click('.bar [data-tab=me]'); const flowers = () => p.$$eval('.garden circle', c => c.length); assert.equal(await flowers(), 0);
   await p.evaluate(() => { openLab(Object.keys(MISSION.list())[0]); }); await p.waitForTimeout(200); await p.click('.bar [data-tab=me]'); assert.equal(await flowers(), 0);
@@ -23,7 +34,7 @@ test('garden: opening a lab grows nothing, a mission does; quiet rewards hides i
   await p.check('#quiet-rewards'); assert.equal(await p.locator('.garden').count(), 0);
 });
 test('ways: every way to play answers to a tap and to the keyboard', async p => {
-  const names = await p.evaluate(() => Object.keys(window.WAY).filter(k => !['el', 'make'].includes(k)).sort()); assert.deepEqual(names, ['build', 'case', 'move', 'next', 'run', 'sort', 'touch', 'turn']);
+  const names = await p.evaluate(() => Object.keys(window.WAY).filter(k => !['el', 'make', 'svg', 'hit', 'plate', 'word'].includes(k)).sort()); assert.deepEqual(names, ['build', 'case', 'move', 'next', 'run', 'sort', 'touch', 'turn']);
   await p.evaluate(() => { const o = { turn: { controls: [{ key: 'a', label: 'A', min: 0, max: 9, value: 1 }] }, build: { given: ['A'], parts: ['T'], label: i => 'Place ' + i }, sort: { items: ['x'], groups: ['g'] }, touch: { label: 'm', places: [{ name: 'here', x: 40, y: 40 }] }, move: { min: 0, max: 5, points: [{ name: 'A', x: 1, y: 1 }], stars: [[2, 2]] }, run: { start: 's', step: n => 'step ' + n }, case: { answer: 'y', suspects: ['y'], tests: [{ name: 't', clue: 'c' }] }, next: { end: 'e', steps: [{ show: 's', ask: 'a', choices: [{ text: 'go', right: true }] }] } };
     window.T = {}; for (const k in o) { const b = document.createElement('div'); b.id = 'w-' + k; document.querySelector('main').prepend(b); window.T[k] = WAY[k](b, o[k]); } });
   const st = k => p.evaluate(k => window.T[k].state(), k), press = async sel => { await p.focus(sel); await p.keyboard.press('Enter'); };
