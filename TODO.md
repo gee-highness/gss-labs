@@ -33,10 +33,10 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [~] Task 17: missions fill a garden under Me, one bed per topic; opening a lab grows nothing; "days this week" replaces the streak; Quiet rewards switch. Not done: fact cards (only 4 checkpoint facts are marked confirmed in docs/CHECKS.tsv, too few)
 - [x] Review of the branch: Home leads with a mission lab and asks its goal; each card shows a picture; pictures on the age choice; lab introductions fold under missions; Undo message goes when you move on; no lab is longer than three screens
 - [ ] Task 18: today's puzzle is on Home (chosen by date). Not done: challenge codes ("make your own"), two players
-- [~] Task 19: missions, one subject at a time, each with a `solve` so `check_missions` can reach it
-  - [x] Chemistry: all 52 labs. Not checked by a teacher
-  - [x] Math: all 75 labs. Not checked by a teacher
-  - [ ] Physics (53 left), Genome (80), Geography (71)
+- [~] Task 19: missions, one subject at a time. `scripts/check_missions.cjs` now fails until every lesson `docs/MISSIONS.md` names Build, Sort, Move, Touch, Case or Next move is played that way (CI is red on this branch until then)
+  - [~] Chemistry: all 52 have missions, but most are typed or picked from a list. 2 of 38 hands-on lessons use their way; 36 of 52 have no picture. Redo in batches of eight
+  - [~] Math: all 75 have missions, same weakness. 2 of 62 use their way; 37 of 75 have no picture. Redo after Chemistry
+  - [ ] Physics (0 of 22 hands-on; 19 of 55 no picture), Genome (1 of 46; 14 of 82), Geography (1 of 43; 10 of 73)
 - [ ] Task 20: more picture topics for ages 5 to 9 (Geography has one), adults' everyday missions, parent and teacher views, website pictures and words, LMS packages
 - [ ] Look again: tools and settings on Android, Windows, macOS and a real phone
 - [ ] Stage 5: all other labs

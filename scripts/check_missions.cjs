@@ -1,8 +1,14 @@
-// Every mission can be reached, and is not already reached when the lab opens. Build the web apps first.
+// Every mission can be reached, and is not already reached when the lab opens. A lesson docs/MISSIONS.md calls Build it, Sort it,
+// Move the point, Touch the picture, Crack the case or Next move must really be played that way. Build the web apps first.
 // Usage: node scripts/check_missions.cjs [genome|math|physics|chemistry|geography ...]
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert/strict');
 const repo = path.join(__dirname, '..'), ROOT = { genome: 'site/app', math: 'site/math/app', physics: 'site/physics/app', chemistry: 'site/chemistry/app', geography: 'geography-lab/dist' };
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.css': 'text/css' };
+// lab id -> the hands-on way docs/MISSIONS.md names for it, per subject (ids repeat across subjects)
+const WAYS = { 'Build it': 'build', 'Sort it': 'sort', 'Move the point': 'move', 'Touch the picture': 'touch', 'Crack the case': 'case', 'Next move': 'next' };
+const TITLE = { genome: 'Genome', math: 'Math', physics: 'Physics', chemistry: 'Chemistry', geography: 'Geography' };
+const sections = fs.readFileSync(path.join(repo, 'docs/MISSIONS.md'), 'utf8').split(/^(?=## )/m);
+const named = app => Object.fromEntries([...sections.find(x => x.startsWith('## ' + TITLE[app])).matchAll(/^\| `([a-z0-9]+)` \| ([^|]+?) \|/gm)].filter(m => WAYS[m[2]]).map(m => [m[1], WAYS[m[2]]]));
 (async () => {
   const b = await chromium.launch(); let bad = 0;
   await Promise.all((process.argv.length > 2 ? process.argv.slice(2) : Object.keys(ROOT)).map(async app => {
@@ -25,6 +31,16 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
         console.log('ok   ' + app + ' ' + id);
       } catch (e) { bad++; console.log('FAIL ' + app + ' ' + id + ': ' + e.message.split('\n')[0]); }
     }
+    // hands-on ways and pictures, over every lesson of the subject
+    const need = named(app), have = await p.evaluate(() => Object.fromEntries(Object.entries(MISSION.list()).map(([k, m]) => [k, m.way ? m.way.name : null])));
+    const missing = Object.keys(need).filter(k => have[k] !== need[k]), plain = [];
+    const all = await p.$$eval('#lab-pick option', o => o.map(x => x.value));
+    for (const id of all) {
+      await p.evaluate(id => openLab(id), id); await p.waitForTimeout(500);
+      if (!await p.evaluate(() => [...document.querySelectorAll('#lab-view svg, #lab-view canvas, #lab-view img')].some(e => { const r = e.getBoundingClientRect(); return r.width > 100 && r.height > 60; }))) plain.push(id);
+    }
+    console.log('     ' + app + ': ' + (Object.keys(need).length - missing.length) + ' of ' + Object.keys(need).length + ' hands-on lessons use their way; ' + plain.length + ' of ' + all.length + ' lessons have no picture');
+    if (missing.length) { bad++; console.log('FAIL ' + app + ' needs a way to play: ' + missing.join(' ')); }
     await p.close(); srv.close();
   }));
   await b.close(); process.exit(bad ? 1 : 0);

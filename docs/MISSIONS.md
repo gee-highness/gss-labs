@@ -9,7 +9,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 
 **Built (28 December 2026):** `dna` `selection` `lines` `equations` `circuits` `projectile` `metalsort` `iontests` `rivers` `southafrica`. Their rows below show what the app asks. `dna` `lines` `equations` `metalsort` `iontests` `southafrica` have their own hands-on part (build, move, next, sort, case, touch). Changed from the draft: `selection` now removes malaria, because the lab opens with the allele already kept; `circuits`, `projectile` and `rivers` use the lab's own controls with a sharper goal. A test (`scripts/check_missions.cjs`) reaches every built goal. No teacher or learner has tried them.
 
-**Chemistry and Math are complete (28 December 2026):** all 52 and all 75 labs have missions. Where the draft asked for something a lab cannot do, the goal was changed to something its controls can show; each row now shows what the app asks.
+**Not finished (28 December 2026):** all Chemistry and Math labs have missions, but most are not yet played the way named here (see `TODO.md`). Each built row shows what the app asks.
 
 337 labs: Build it 44, Run a test 30, Turn and watch 90, Crack the case 29, Move the point 65, Sort it 35, Touch the picture 25, Tool 6, Next move 13.
 
@@ -57,7 +57,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `diet` | Build it | Build a day that meets every need | Which nutrient is missing from this plate? |
 | `respiration` | Turn and watch | Push the runner until lactic acid builds up | When will breathing return to normal? |
 | `cellbasics` | Touch the picture | Find three parts an animal cell does not have | Which cell has no nucleus? |
-| `classify` | Sort it | Find a compound | Is air a compound? |
+| `classify` | Sort it | Use the key to name the mystery animal | Is a crocodile closer to a frog or a lizard? |
 | `heart` | Turn and watch | Pump 10 litres in one minute | Which side has the thicker wall? |
 | `kidney` | Turn and watch | Make the urine as dark as possible | What happens after a long hot run? |
 | `control` | Turn and watch | Bring blood sugar back to normal after a meal | Which hormone will rise first? |
@@ -137,7 +137,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `cubics` | Move the point | Make x = 4 a root of the cubic | f(1) = 0. Which is a factor of f(x)? |
 | `calculus` | Move the point | Find where the curve x² has a gradient of 10 | What is the derivative of x²? |
 | `matrices` | Build it | Make matrix A have a determinant of zero | A determinant is zero. Does the matrix have an inverse? |
-| `shapes` | Build it | Find a molecule shaped by four bonding pairs | Is a water molecule straight or bent? |
+| `shapes` | Build it | Find a shape with exactly five sides | Does every rhombus have four equal sides? |
 | `solids` | Build it | Find a solid with exactly 5 faces | For a cube, what is faces + vertices − edges? |
 | `angles` | Move the point | Make an obtuse angle | What is the angle sum of a hexagon? |
 | `construct` | Move the point | Set up a triangle with three equal sides | Can sides of 1, 2 and 10 make a triangle? |
@@ -247,7 +247,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `atom` | Build it | Build a neutral chlorine atom with 20 neutrons | You add one more electron. What do you get? |
 | `electrons` | Build it | Fill the shells of a calcium atom | How many electrons are in calcium’s outer shell? |
 | `periodic` | Move the point | Along period 3, show electronegativity | Across a period, do atoms get bigger or smaller? |
-| `classify` | Sort it | Sort by looking only at the particles | Is air a compound? |
+| `classify` | Sort it | Find a compound | Is air a compound? |
 | `diffusion` | Move the point | Make the tube 200 cm long, then find the white ring | Which gas travels faster? |
 | `materials` | Sort it | Pick a material that conducts for an electric wire | Is glass see-through and waterproof? |
 | `states` | Turn and watch | Heat iron until it is a liquid | Is bromine a solid, liquid or gas at 25 °C? |
@@ -260,7 +260,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `covalent` | Build it | Share electrons to make water | How many shared pairs join two nitrogen atoms? |
 | `metallic` | Turn and watch | Make copper harder by adding other atoms | Why do layers slide in a pure metal? |
 | `structures` | Sort it | Find a solid form of carbon that conducts | Which one conducts electricity: diamond or graphite? |
-| `shapes` | Build it | Spread the pairs as far apart as they go | Is water straight or bent? |
+| `shapes` | Build it | Find a molecule shaped by four bonding pairs | Is a water molecule straight or bent? |
 | `imf` | Sort it | Compare water with hydrogen sulfide | Why does water boil so high for its size? |
 | `idealgas` | Turn and watch | Fill 24 dm³ with one mole of gas, near 101 kPa | You cool the gas and keep its volume. What happens to the pressure? |
 | `formulas` | Build it | Make the formula of calcium chloride | How many chloride ions go with one calcium ion? |
