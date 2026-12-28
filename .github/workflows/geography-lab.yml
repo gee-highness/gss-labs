@@ -1,7 +1,7 @@
 name: Geography Lab
 on:
   push:
-    paths: ['geography-lab/**', '.github/workflows/geography-lab.yml']
+    paths: ['geography-lab/**', 'scripts/check_sources.mjs', 'scripts/items_of.mjs', '.github/workflows/geography-lab.yml']
   pull_request:
     paths: ['geography-lab/**']
 jobs:
@@ -20,7 +20,7 @@ jobs:
       - run: node scripts/make_outcomes.mjs --check
       - run: node scripts/check_syllabus.mjs
       - run: node scripts/check_plan.mjs
-      - run: node scripts/check_sources.mjs .
+      - run: node ../scripts/check_sources.mjs .
       - run: node ../scripts/lab_ages.mjs .
       - run: npm i --no-save --prefix /tmp/pw playwright axe-core && npx --prefix /tmp/pw playwright install --with-deps chromium
       - run: NODE_PATH=/tmp/pw/node_modules node scripts/test_ui.cjs
