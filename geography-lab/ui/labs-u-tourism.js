@@ -1,27 +1,27 @@
 (function () {
   const M = window.GEO_MODEL;
-  geoLab('tourism', 'Tourism: gains, costs and limits', { eswatini: 'tourism: growth, impacts and ecotourism', caps: 'economic geography: tourism and development' }, geoUnit('tourism', {
-    intro: 'Visitors spend money. How much stays in the area? Then move a resort through its life.',
+  geoLab('tourism', WORDS['geography.3854'], { eswatini: WORDS['geography.3855'], caps: WORDS['geography.3856'] }, geoUnit('tourism', {
+    intro: WORDS['geography.3857'],
     model: body => {
-      geoCalc(body, [['to-s', 'Visitor spending (E)', 100, 0, 1000000000], ['to-l', 'Share that leaks out (%)', 40, 0, 100], ['to-a', 'Share spent again locally (%)', 25, 0, 90]], (s, l, a) => { const r = M.tourism(s, l, a); return [`Stays at first: E${r.stays.toFixed(0)}.`, `Total effect after re-spending: about E${r.total.toFixed(0)}.`]; });
-      geoPick(body, 'to-b', 'Butler model stage', [['1 Exploration', 'A few adventurous visitors and almost no tourist services.'], ['2 Involvement', 'Local people start guest houses and guiding.'], ['3 Development', 'Big firms build; numbers rise fast.'], ['4 Consolidation', 'Tourism is a main part of the economy; growth slows.'], ['5 Stagnation', 'Peak numbers; the place looks tired and crowded.'], ['6 Rejuvenation or decline', 'New attractions revive it, or visitors go elsewhere.']], ([, t]) => window.GEO.h('p', { text: t }));
+      geoCalc(body, [['to-s', WORDS['geography.3858'], 100, 0, 1000000000], ['to-l', WORDS['geography.3859'], 40, 0, 100], ['to-a', WORDS['geography.3860'], 25, 0, 90]], (s, l, a) => { const r = M.tourism(s, l, a); return [`Stays at first: E${r.stays.toFixed(0)}.`, `Total effect after re-spending: about E${r.total.toFixed(0)}.`]; });
+      geoPick(body, 'to-b', WORDS['geography.3861'], [['1 Exploration', WORDS['geography.3862']], ['2 Involvement', WORDS['geography.3863']], ['3 Development', WORDS['geography.3864']], ['4 Consolidation', WORDS['geography.3865']], ['5 Stagnation', WORDS['geography.3866']], [WORDS['geography.3867'], WORDS['geography.3868']]], ([, t]) => window.GEO.h('p', { text: t }));
     },
     cards: [
-      ["Kinds of tourism", ["Coastal tourism uses beaches and the sea. Inland tourism uses mountains, wildlife, culture and history. Ecotourism protects nature."]],
-      ['Why tourism grew', ['The growth of tourism comes from more income and paid leave, cheaper flights, better roads and the internet.', 'Promotion and marketing sell a place through adverts, websites and travel shows.', 'A package holiday sells travel and rooms together for one price.']],
-      ['Benefits and problems', ['Benefits: jobs, foreign money, roads, support for crafts and parks.', 'Problems: seasonal and low-paid work, money leaking abroad, litter, water use, damage and loss of culture.', 'A honeypot site draws so many visitors that paths, parking and wildlife suffer.', 'A wilderness is wild land with little human change. It is easily harmed.']],
-      ['Sustainable tourism and ecotourism', ['Sustainable tourism meets today’s needs without spoiling the place for later.', 'Ecotourism is travel to nature that protects it and benefits local people.', 'Ways: limit numbers, use marked paths, employ and buy locally, save water.']],
-      ['Eswatini example: Ezulwini Valley', ['The valley between Mbabane and Manzini has many hotels and craft markets.', 'Mlilwane Wildlife Sanctuary, at its edge, draws nature visitors.', 'Gains: jobs and craft sales. Pressures: traffic, building on farm land and water demand.']]
+      [WORDS['geography.3869'], [WORDS['geography.3870']]],
+      [WORDS['geography.3871'], [WORDS['geography.3872'], WORDS['geography.3873'], WORDS['geography.3874']]],
+      [WORDS['geography.3875'], [WORDS['geography.3876'], WORDS['geography.3877'], WORDS['geography.3878'], WORDS['geography.3879']]],
+      [WORDS['geography.3880'], [WORDS['geography.3881'], WORDS['geography.3882'], WORDS['geography.3883']]],
+      [WORDS['geography.3884'], [WORDS['geography.3885'], WORDS['geography.3886'], WORDS['geography.3887']]]
     ],
-    cardsTitle: 'What to know',
-    source: 'Butler, R. W. (1980), tourist area life cycle. The multiplier is a simple model, not a forecast.',
-    check: [['Money that leaves the area is called', ['leakage', 'a multiplier', 'a package', 'a honeypot']], ['Ecotourism should', ['protect nature and help local people', 'bring as many people as possible', 'avoid local workers', 'take place only in towns']]],
-    lesson: { title: 'Tourism', both: 1, notes: ['Tourism brings jobs and money, and pressure.', 'Butler: exploration to rejuvenation or decline.', 'Sustainable tourism limits harm.'], quiz: [['Travel and hotel sold together is a', 'package holiday', ['honeypot', 'wilderness', 'leakage']], ['A very crowded beauty spot is a', 'honeypot site', ['greenbelt', 'wilderness', 'CBD']], ['After stagnation a resort may', 'rejuvenate or decline', ['return to exploration only', 'never change', 'become a mine']]] },
+    cardsTitle: WORDS['geography.1255'],
+    source: WORDS['geography.3888'],
+    check: [[WORDS['geography.3889'], ['leakage', 'a multiplier', 'a package', 'a honeypot']], [WORDS['geography.3890'], [WORDS['geography.3891'], WORDS['geography.3892'], WORDS['geography.3893'], WORDS['geography.3894']]]],
+    lesson: { title: 'Tourism', both: 1, notes: [WORDS['geography.3895'], WORDS['geography.3896'], WORDS['geography.3897']], quiz: [[WORDS['geography.3898'], WORDS['geography.3899'], ['honeypot', 'wilderness', 'leakage']], [WORDS['geography.3900'], WORDS['geography.3901'], ['greenbelt', 'wilderness', 'CBD']], [WORDS['geography.3902'], WORDS['geography.3903'], [WORDS['geography.3904'], WORDS['geography.3905'], WORDS['geography.3906']]]] },
     exams: [
-      ['x-to1', 3, ['IG 9 Changing economies', 'EG Tourism'], 'Growth', 'Give three reasons why tourism has grown.', ['More income and leisure (1)', 'Cheaper, faster transport (1)', 'Marketing and the internet (1)']],
-      ['x-to2', 4, ['EG Tourism'], 'Impacts', 'For a named area give two benefits and two problems of tourism.', ['A named area with one benefit (1)', 'A second benefit (1)', 'One problem (1)', 'A second problem (1)']],
-      ['x-to3', 3, ['EG Tourism'], 'Honeypot', 'Explain how to manage a honeypot site.', ['Marked, surfaced paths (1)', 'Limits, fees or timed entry (1)', 'Parking, bins or education (1)']],
-      ['x-to4', 3, ['IG 9 Changing economies'], 'Butler', 'Describe three stages of the Butler model.', ['One stage described (1)', 'A second stage (1)', 'A third stage (1)']]
+      ['x-to1', 3, [WORDS['geography.2210'], WORDS['geography.3907']], 'Growth', WORDS['geography.3908'], [WORDS['geography.3909'], WORDS['geography.3910'], WORDS['geography.3911']]],
+      ['x-to2', 4, [WORDS['geography.3907']], 'Impacts', WORDS['geography.3912'], [WORDS['geography.3913'], WORDS['geography.3914'], WORDS['geography.3915'], WORDS['geography.3916']]],
+      ['x-to3', 3, [WORDS['geography.3907']], 'Honeypot', WORDS['geography.3917'], [WORDS['geography.3918'], WORDS['geography.3919'], WORDS['geography.3920']]],
+      ['x-to4', 3, [WORDS['geography.2210']], 'Butler', WORDS['geography.3921'], [WORDS['geography.3922'], WORDS['geography.3923'], WORDS['geography.3924']]]
     ]
   }));
 })();

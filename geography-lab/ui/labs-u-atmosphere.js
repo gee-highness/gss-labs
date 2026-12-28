@@ -1,23 +1,23 @@
 (function () {
   const M = window.GEO_MODEL;
-  geoLab('atmosphere', 'The atmosphere: layers, heating and ozone', { eswatini: 'weather and climate: the atmosphere', caps: 'climatology: atmosphere structure, heating and ozone' }, geoUnit('atmosphere', {
-    intro: 'Send a balloon up and read the temperature. Then see how sunlight changes with latitude.',
+  geoLab('atmosphere', WORDS['geography.1047'], { eswatini: WORDS['geography.1048'], caps: WORDS['geography.1049'] }, geoUnit('atmosphere', {
+    intro: WORDS['geography.1050'],
     model: body => {
-      geoCalc(body, [['at-z', 'Height above sea level (km)', 0, 0, 84]], z => [`Standard temperature: ${M.isa(z).toFixed(1)} °C.`, `Layer: ${z < 11 ? 'troposphere' : z < 47 ? (z < 20 ? 'lower stratosphere' : 'stratosphere') : z < 51 ? 'stratopause' : 'mesosphere'}.`]);
+      geoCalc(body, [['at-z', WORDS['geography.1051'], 0, 0, 84]], z => [`Standard temperature: ${M.isa(z).toFixed(1)} °C.`, `Layer: ${z < 11 ? 'troposphere' : z < 47 ? (z < 20 ? WORDS['geography.1052'] : 'stratosphere') : z < 51 ? 'stratopause' : 'mesosphere'}.`]);
       geoCalc(body, [['at-l', 'Latitude (°)', 0, -90, 90]], l => `Average sunlight reaching the top of the air at an equinox: ${Math.abs(M.insolation(l)).toFixed(0)} W/m².`);
     },
     cards: [
-      ['Layers', ['Troposphere: the lowest, with weather; temperature falls with height.', 'Stratosphere: holds the ozone layer; temperature rises with height.', 'Mesosphere: temperature falls again; meteors burn up.', 'Thermosphere: very thin and very hot.', 'The pauses are the boundaries between layers.']],
-      ['Heating', ['Insolation is incoming sunlight.', 'Some is reflected, some absorbed, and some spread by scattering, which makes the sky blue.', 'The ground warms, then warms the air by conduction, convection and radiation.']],
-      ['Ozone', ['Ozone in the stratosphere absorbs harmful ultraviolet light.', 'Ozone depletion was caused mainly by CFCs from fridges and sprays. It is strongest over Antarctica in spring.', 'The Montreal Protocol of 1987 cut these gases, and the layer is slowly recovering.', 'The ozone hole is not the cause of global warming.']]
+      ['Layers', [WORDS['geography.1053'], WORDS['geography.1054'], WORDS['geography.1055'], WORDS['geography.1056'], WORDS['geography.1057']]],
+      ['Heating', [WORDS['geography.1058'], WORDS['geography.1059'], WORDS['geography.1060']]],
+      ['Ozone', [WORDS['geography.1061'], WORDS['geography.1062'], WORDS['geography.1063'], WORDS['geography.1064']]]
     ],
-    source: 'International Standard Atmosphere. Solar constant 1361 W/m². UN Environment Programme on ozone.',
-    check: [['The ozone layer is in the', ['stratosphere', 'troposphere', 'mesosphere', 'core']], ['In the troposphere temperature usually', ['falls with height', 'rises with height', 'stays fixed', 'is zero']]],
-    lesson: { title: 'The atmosphere', both: 1, notes: ['Four main layers.', 'The air is heated mostly from below.', 'Ozone blocks ultraviolet light.'], quiz: [['CFCs harm the', 'ozone layer', ['core', 'sea floor', 'soil']], ['Weather happens in the', 'troposphere', ['thermosphere', 'mesosphere', 'stratosphere']], ['Heat passing by touch is', 'conduction', ['radiation', 'convection', 'scattering']]] },
+    source: WORDS['geography.1065'],
+    check: [[WORDS['geography.1066'], ['stratosphere', 'troposphere', 'mesosphere', 'core']], [WORDS['geography.1067'], [WORDS['geography.1068'], WORDS['geography.1069'], WORDS['geography.1070'], WORDS['geography.1071']]]],
+    lesson: { title: WORDS['geography.1072'], both: 1, notes: [WORDS['geography.1073'], WORDS['geography.1074'], WORDS['geography.1075']], quiz: [[WORDS['geography.1076'], WORDS['geography.1077'], ['core', WORDS['geography.1078'], 'soil']], [WORDS['geography.1079'], 'troposphere', ['thermosphere', 'mesosphere', 'stratosphere']], [WORDS['geography.1080'], 'conduction', ['radiation', 'convection', 'scattering']]] },
     exams: [
-      ['x-at1', 4, ['C10 Atmosphere: structure, heating, ozone'], 'Layers', 'Name the four main layers from the ground up and say what temperature does in the first two.', ['Troposphere then stratosphere (1)', 'Mesosphere then thermosphere (1)', 'Falls with height in the troposphere (1)', 'Rises in the stratosphere (1)']],
-      ['x-at2', 3, ['C10 Atmosphere: structure, heating, ozone'], 'Heating', 'Explain how the air near the ground is heated.', ['Sunlight passes through and warms the ground (1)', 'Ground warms touching air by conduction (1)', 'Warm air rises by convection, and ground radiation is absorbed (1)']],
-      ['x-at3', 3, ['C10 Atmosphere: structure, heating, ozone'], 'Ozone', 'Give the cause and one effect of ozone depletion and one solution.', ['CFCs (1)', 'More ultraviolet, causing skin cancer or eye damage (1)', 'The Montreal Protocol bans them (1)']]
+      ['x-at1', 4, [WORDS['geography.1081']], 'Layers', WORDS['geography.1082'], [WORDS['geography.1083'], WORDS['geography.1084'], WORDS['geography.1085'], WORDS['geography.1086']]],
+      ['x-at2', 3, [WORDS['geography.1081']], 'Heating', WORDS['geography.1087'], [WORDS['geography.1088'], WORDS['geography.1089'], WORDS['geography.1090']]],
+      ['x-at3', 3, [WORDS['geography.1081']], 'Ozone', WORDS['geography.1091'], ['CFCs (1)', WORDS['geography.1092'], WORDS['geography.1093']]]
     ]
   }));
 })();

@@ -13,6 +13,7 @@
     "active": true,
     "targets": "all",
     "category": "Education",
+    "fileAssociations": [{ "ext": ["labupdate"], "name": "Lessons file", "mimeType": "application/octet-stream" }],
     "publisher": "G Solutions Squared",
     "copyright": "Copyright (c) G Solutions Squared",
     "shortDescription": "Open-source genome sandbox",

@@ -6,61 +6,61 @@
   const f = (v, d) => (+v.toFixed(d)).toLocaleString('en');
 
   // name, best pH, made in, works in, food it acts on, product. Values are rounded textbook values.
-  const ENZ = { amy: ['Salivary amylase', 7, 'salivary glands', 'mouth', 'starch', 'maltose'], pep: ['Pepsin (a protease)', 2, 'stomach wall', 'stomach', 'protein', 'shorter chains of amino acids'],
-    pamy: ['Pancreatic amylase', 7, 'pancreas', 'small intestine', 'starch', 'maltose'], mal: ['Maltase', 7, 'lining of the small intestine', 'lining of the small intestine', 'maltose', 'glucose'],
-    try: ['Trypsin (a protease)', 8, 'pancreas', 'small intestine', 'protein', 'shorter chains of amino acids'], lip: ['Lipase', 8, 'pancreas', 'small intestine', 'fat', 'fatty acids and glycerol'] };
+  const ENZ = { amy: [WORDS['genome.4588'], 7, WORDS['genome.4589'], 'mouth', 'starch', 'maltose'], pep: [WORDS['genome.4590'], 2, WORDS['genome.4591'], 'stomach', 'protein', WORDS['genome.4592']],
+    pamy: [WORDS['genome.4593'], 7, 'pancreas', WORDS['genome.312'], 'starch', 'maltose'], mal: ['Maltase', 7, WORDS['genome.4594'], WORDS['genome.4594'], 'maltose', 'glucose'],
+    try: [WORDS['genome.4595'], 8, 'pancreas', WORDS['genome.312'], 'protein', WORDS['genome.4592']], lip: ['Lipase', 8, 'pancreas', WORDS['genome.312'], 'fat', WORDS['genome.873']] };
   // share of top speed at a pH: a bell shape around the best pH, the same width for every enzyme
   const rate = (id, ph, food) => food && food !== ENZ[id][4] ? 0 : Math.exp(-((ph - ENZ[id][1]) ** 2) / 4);
   window.GL_MODELS = Object.assign(window.GL_MODELS || {}, { digestion: { rate, ENZ } });
 
-  lab('digestion', 'The journey of a meal', 'EGCSE 6; IGCSE 7; CAPS Gr 9 and 11', body => {
-    body.append(p('Follow one meal through the body. Then test the enzymes, look inside a tooth and a villus, and see where the food goes.'));
+  lab('digestion', WORDS['genome.2279'], WORDS['genome.4596'], body => {
+    body.append(p(WORDS['genome.4597']));
     G.parts(body, 'dg-part', [
-      ['The journey', box => {
+      [WORDS['genome.4598'], box => {
         const d = GLART('gut');
         box.append(d);
         G.steps(box, [
-          ['Mouth', 'Ingestion is taking food in. Teeth cut and grind it: this is mechanical digestion, also called physical digestion. Salivary glands add saliva, and its amylase starts to turn starch into maltose.', 'mouth sal'],
-          ['Oesophagus', 'Peristalsis pushes the ball of food down. Muscles behind it squeeze and muscles in front relax.', 'oes'],
-          ['Stomach', 'Muscles churn the food. Hydrochloric acid kills many germs and gives pepsin the low pH it needs. Pepsin starts to break down protein.', 'sto'],
-          ['Duodenum', 'The first part of the small intestine. Bile from the liver, stored in the gall bladder, and juice from the pancreas pour in. Bile emulsifies fat: it breaks big drops into tiny ones. It is not an enzyme. It also neutralises the acid.', 'duo liv gall pan'],
-          ['Ileum', 'Amylase, maltase, trypsin and lipase finish chemical digestion: large molecules become small soluble ones. Villi absorb them. Most of the water is taken back in the small intestine too.', 'ile'],
-          ['Colon', 'The colon, part of the large intestine, takes back more water and some salts.', 'col'],
-          ['Rectum and anus', 'Food that was not digested is stored in the rectum as faeces and leaves through the anus. This is egestion. It is not excretion, which removes waste made by cells.', 'rec anus'],
+          ['Mouth', WORDS['genome.4599'], WORDS['genome.4600']],
+          ['Oesophagus', WORDS['genome.4601'], 'oes'],
+          ['Stomach', WORDS['genome.4602'], 'sto'],
+          ['Duodenum', WORDS['genome.4603'], WORDS['genome.4604']],
+          ['Ileum', WORDS['genome.4605'], 'ile'],
+          ['Colon', WORDS['genome.4606'], 'col'],
+          [WORDS['genome.4607'], WORDS['genome.4608'], WORDS['genome.4609']],
         ], (i, s) => d.focus(s[2].split(' ')));
-        box.append(note('The liver, gall bladder, pancreas and salivary glands help digestion, but food does not pass through them.'));
+        box.append(note(WORDS['genome.4610']));
       }],
-      ['Test an enzyme', box => {
+      [WORDS['genome.4611'], box => {
         const opts = Object.entries(ENZ).map(([k, v]) => [k, v[0]]);
-        box.append(h('div', { class: 'row' }, field('dg-e', 'Enzyme', 'select', 'amy', { options: opts }), field('dg-f', 'Food in the tube', 'select', 'starch', { options: ['starch', 'maltose', 'protein', 'fat'].map(x => [x, x]) }), field('dg-ph', 'pH (1 to 14)', 'number', 7, { min: 1, max: 14, step: 0.5 })));
-        const o = out(), cv = canvas('dg-cv', 700, 220, 'Speed of the chosen enzyme at each pH');
+        box.append(h('div', { class: 'row' }, field('dg-e', 'Enzyme', 'select', 'amy', { options: opts }), field('dg-f', WORDS['genome.4612'], 'select', 'starch', { options: ['starch', 'maltose', 'protein', 'fat'].map(x => [x, x]) }), field('dg-ph', WORDS['genome.4613'], 'number', 7, { min: 1, max: 14, step: 0.5 })));
+        const o = out(), cv = canvas('dg-cv', 700, 220, WORDS['genome.4614']);
         const run = () => { const e = GLH.val('dg-e'), food = GLH.val('dg-f'), ph = num('dg-ph'), z = ENZ[e], r = rate(e, ph, food);
-          o.replaceChildren(p(food !== z[4] ? z[0] + ' does not act on ' + food + '. Each enzyme fits only its own substrate; this one acts on ' + z[4] + '.' : r > 0.5 ? 'It works well: ' + z[4] + ' becomes ' + z[5] + '. Speed is ' + f(r * 100, 0) + '% of its best.' : r > 0.05 ? 'It works slowly at pH ' + ph + ': ' + f(r * 100, 0) + '% of its best speed.' : 'Almost nothing happens at pH ' + ph + '. This enzyme works best near pH ' + z[1] + '.'),
-            p('Made in: ' + z[2] + '. Works in: ' + z[3] + '.'));
+          o.replaceChildren(p(food !== z[4] ? z[0] + WORDS['genome.4615'] + food + '. Each enzyme fits only its own substrate; this one acts on ' + z[4] + '.' : r > 0.5 ? WORDS['genome.4616'] + z[4] + ' becomes ' + z[5] + '. Speed is ' + f(r * 100, 0) + WORDS['genome.4617'] : r > 0.05 ? WORDS['genome.4618'] + ph + ': ' + f(r * 100, 0) + WORDS['genome.4619'] : WORDS['genome.4620'] + ph + '. This enzyme works best near pH ' + z[1] + '.'),
+            p(WORDS['genome.4621'] + z[2] + '. Works in: ' + z[3] + '.'));
           const xs = Array.from({ length: 131 }, (_, i) => 1 + i / 10); lineChart(cv, [{ name: 'speed (% of best)', color: C.blue, xs, ys: xs.map(x => 100 * rate(e, x, food)), width: 2 }], { ymin: 0, ymax: 100, xmax: 14, xlabel: 'pH' }); };
-        box.append(GLH.button('Run the test', run), o, cv, note('A teaching model. The best pH values are rounded and real curves differ.'),
-          table(['Enzyme', 'Acts on', 'Makes', 'Best pH, about'], Object.values(ENZ).map(z => [z[0], z[4], z[5], z[1]])));
+        box.append(GLH.button(WORDS['genome.4622'], run), o, cv, note(WORDS['genome.4623']),
+          table(['Enzyme', WORDS['genome.4624'], 'Makes', WORDS['genome.4625']], Object.values(ENZ).map(z => [z[0], z[4], z[5], z[1]])));
         box._show = run; run();
       }],
-      ['A tooth and a villus', box => {
+      [WORDS['genome.4626'], box => {
         box.append(GLART('tooth'),
-          table(['Tooth', 'Shape', 'Job'], [['Incisors', 'flat, sharp edge', 'cut'], ['Canines', 'pointed', 'grip and tear'], ['Premolars and molars', 'broad, with bumps', 'crush and grind']]),
+          table(['Tooth', 'Shape', 'Job'], [['Incisors', WORDS['genome.4627'], 'cut'], ['Canines', 'pointed', WORDS['genome.4628']], [WORDS['genome.4629'], WORDS['genome.4630'], WORDS['genome.4631']]]),
           GLART('villus'),
-          list(['Millions of villi, each covered in microvilli, give a very large surface.', 'The wall is one cell thick, so the distance to the blood is short.', 'Capillaries take away glucose and amino acids, which keeps the concentration gradient steep.', 'The lacteal takes in fats.']));
+          list([WORDS['genome.4632'], WORDS['genome.4633'], WORDS['genome.4634'], WORDS['genome.4635']]));
       }],
-      ['Where the food goes', box => {
+      [WORDS['genome.4550'], box => {
         const d = GLART('portal'); box.append(d);
         G.steps(box, [
-          ['Absorption', 'Glucose and amino acids pass through the villus wall into blood capillaries. Fatty acids and glycerol enter the lacteal as fat droplets and reach the blood later.', 'v'],
-          ['To the liver first', 'The hepatic portal vein carries the blood from the small intestine straight to the liver.', 'l'],
-          ['Storing glucose', 'After a meal the hormone insulin makes the liver take in extra glucose and store it as glycogen. Between meals the hormone glucagon turns glycogen back into glucose.', 'l'],
-          ['Deamination', 'Extra amino acids cannot be stored. In deamination the liver removes the part with nitrogen and makes urea. The rest is used for energy.', 'l u'],
-          ['Assimilation', 'Cells take in and use the food: glucose for respiration, amino acids to build proteins, fats for membranes and stores. This is assimilation.', 'b'],
+          ['Absorption', WORDS['genome.4636'], 'v'],
+          [WORDS['genome.4637'], WORDS['genome.4638'], 'l'],
+          [WORDS['genome.4639'], WORDS['genome.4640'], 'l'],
+          ['Deamination', WORDS['genome.4641'], 'l u'],
+          ['Assimilation', WORDS['genome.4642'], 'b'],
         ], (i, s) => d.focus(s[2].split(' ')));
       }],
-      ['Missing vitamins', box => G.choose(box, 'dg-v', 'What is missing from the diet?', [['c', 'Vitamin C'], ['d', 'Vitamin D'], ['ca', 'Calcium'], ['fe', 'Iron']], k => p({
-        c: 'Scurvy: gums bleed and wounds heal slowly. Fresh fruit and vegetables give vitamin C.', d: 'Rickets: a child’s bones stay soft and can bend. Vitamin D, made in skin in sunlight and found in oily fish and eggs, helps the body take in calcium.',
-        ca: 'Weak bones and teeth. Milk, small fish eaten with bones and green leaves give calcium.', fe: 'Anaemia: too little haemoglobin, so you feel tired. Meat, beans and dark green leaves give iron.' }[k]))],
+      [WORDS['genome.4643'], box => G.choose(box, 'dg-v', WORDS['genome.4644'], [['c', 'Vitamin C'], ['d', 'Vitamin D'], ['ca', 'Calcium'], ['fe', 'Iron']], k => p({
+        c: WORDS['genome.4645'], d: 'Rickets: a child’s bones stay soft and can bend. Vitamin D, made in skin in sunlight and found in oily fish and eggs, helps the body take in calcium.',
+        ca: WORDS['genome.4646'], fe: WORDS['genome.4647'] }[k]))],
     ]);
   });
 
@@ -68,265 +68,265 @@
   const bmi = (kg, m) => kg / (m * m), acidHours = n => n * 20 / 60;
   window.GL_MODELS.diet = { bmi, acidHours };
   G.deepen('diet', body => G.parts(body, 'nh-part', [
-    ['Food shortages and illness', box => G.choose(box, 'nh-m', 'Illness', [['sc', 'Scurvy'], ['ri', 'Rickets'], ['go', 'Goitre'], ['an', 'Anaemia'], ['kw', 'Kwashiorkor'], ['ma', 'Marasmus'], ['co', 'Constipation'], ['ob', 'Obesity']], k => {
-      const d = { sc: ['Too little vitamin C', 'Bleeding gums and slow healing.', 'Fruit and vegetables'], ri: ['Too little vitamin D or calcium', 'Soft bones that bend in children.', 'Sunlight on skin, fish, eggs, milk'], go: ['Too little iodine', 'A swelling in the neck: the thyroid gland grows.', 'Iodised salt and sea fish'],
-        an: ['Too little iron', 'Tiredness, because the blood carries less oxygen.', 'Meat, beans, dark green leaves'], kw: ['Mainly too little protein', 'Swollen belly and legs, changes to hair and skin.', 'Protein foods, under the care of health workers'], ma: ['Too little food of every kind, especially energy and protein', 'Very thin, weak body with wasted muscles.', 'Feeding under the care of health workers'],
-        co: ['Too little fibre or water', 'Hard faeces that are difficult to pass.', 'Whole grains, vegetables, fruit and water'], ob: ['More energy taken in than used, over a long time', 'A large store of body fat, with a higher risk of diabetes and heart disease. Genes, money, sleep and what food is nearby all play a part.', 'A balanced diet and being active'] }[k];
-      return [table(['Cause', 'Signs', 'What helps prevent it'], [d]), note(k === 'kw' || k === 'ma' ? 'Both are forms of malnutrition. Malnutrition means a diet with too little, too much or the wrong balance of nutrients.' : 'Malnutrition means a diet with too little, too much or the wrong balance of nutrients.')];
+    [WORDS['genome.4648'], box => G.choose(box, 'nh-m', 'Illness', [['sc', 'Scurvy'], ['ri', 'Rickets'], ['go', 'Goitre'], ['an', 'Anaemia'], ['kw', 'Kwashiorkor'], ['ma', 'Marasmus'], ['co', 'Constipation'], ['ob', 'Obesity']], k => {
+      const d = { sc: [WORDS['genome.4649'], WORDS['genome.4650'], WORDS['genome.4651']], ri: [WORDS['genome.4652'], WORDS['genome.4653'], WORDS['genome.4654']], go: [WORDS['genome.4655'], WORDS['genome.4656'], WORDS['genome.4657']],
+        an: [WORDS['genome.4658'], WORDS['genome.4659'], WORDS['genome.4660']], kw: [WORDS['genome.4661'], WORDS['genome.4662'], WORDS['genome.4663']], ma: [WORDS['genome.4664'], WORDS['genome.4665'], WORDS['genome.4666']],
+        co: [WORDS['genome.4667'], WORDS['genome.4668'], WORDS['genome.4669']], ob: [WORDS['genome.4670'], WORDS['genome.4671'], WORDS['genome.4672']] }[k];
+      return [table(['Cause', 'Signs', WORDS['genome.4673']], [d]), note(k === 'kw' || k === 'ma' ? WORDS['genome.4674'] : WORDS['genome.4675'])];
     })],
-    ['Energy in and out', box => {
-      box.append(p('Energy balance is energy taken in minus energy used. Body mass index (BMI) is mass in kilograms divided by height in metres squared. Try it for a made-up adult.'),
-        h('div', { class: 'row' }, field('nh-in', 'Energy eaten in a day (kJ)', 'number', 9000, { min: 0, max: 30000, step: 100 }), field('nh-out', 'Energy used in a day (kJ)', 'number', 9000, { min: 0, max: 30000, step: 100 })),
-        h('div', { class: 'row' }, field('nh-kg', 'Mass of the adult (kg)', 'number', 70, { min: 20, max: 250, step: 1 }), field('nh-ht', 'Height (m)', 'number', 1.75, { min: 1, max: 2.3, step: 0.01 })));
+    [WORDS['genome.4676'], box => {
+      box.append(p(WORDS['genome.4677']),
+        h('div', { class: 'row' }, field('nh-in', WORDS['genome.4678'], 'number', 9000, { min: 0, max: 30000, step: 100 }), field('nh-out', WORDS['genome.4679'], 'number', 9000, { min: 0, max: 30000, step: 100 })),
+        h('div', { class: 'row' }, field('nh-kg', WORDS['genome.4680'], 'number', 70, { min: 20, max: 250, step: 1 }), field('nh-ht', 'Height (m)', 'number', 1.75, { min: 1, max: 2.3, step: 0.01 })));
       const o = out(), run = () => { const d = num('nh-in') - num('nh-out'), b = bmi(num('nh-kg'), num('nh-ht'));
-        o.replaceChildren(p(Math.abs(d) < 200 ? 'Energy in and out are about equal, so body mass stays about the same.' : d > 0 ? f(d, 0) + ' kJ more eaten than used. If this goes on for months, fat is stored.' : f(-d, 0) + ' kJ more used than eaten. If this goes on, body stores are used up.'),
-          p('BMI ' + f(b, 1) + ': ' + (b < 18.5 ? 'below the usual adult range.' : b < 25 ? 'in the usual adult range, 18.5 to 24.9.' : b < 30 ? 'above the usual adult range (overweight).' : 'in the range called obesity (30 or more).'))); };
-      box.append(GLH.button('Work it out', run), o, note('BMI is a rough screen for adults. It cannot tell muscle from fat and does not suit growing children. This is not advice.')); run();
+        o.replaceChildren(p(Math.abs(d) < 200 ? WORDS['genome.4681'] : d > 0 ? f(d, 0) + WORDS['genome.4682'] : f(-d, 0) + WORDS['genome.4683']),
+          p('BMI ' + f(b, 1) + ': ' + (b < 18.5 ? WORDS['genome.4684'] : b < 25 ? WORDS['genome.4685'] : b < 30 ? WORDS['genome.4686'] : WORDS['genome.4687']))); };
+      box.append(GLH.button(WORDS['genome.4688'], run), o, note(WORDS['genome.4689'])); run();
     }],
-    ['Teeth and fluoride', box => {
-      box.append(p('Bacteria in plaque turn sugar into acid. The acid dissolves enamel: this is tooth decay, also called dental decay. Fluoride makes enamel harder to dissolve.'),
-        h('div', { class: 'row' }, field('nh-s', 'Sweet snacks or drinks a day', 'number', 4, { min: 0, max: 20, step: 1 }), field('nh-fl', 'Fluoride toothpaste', 'check', true)));
-      const o = out(), run = () => { const n = num('nh-s'); o.replaceChildren(p('Acid attacks the teeth for about ' + f(acidHours(n), 1) + ' hours a day. ' + (n === 0 ? 'With no sugar between meals there is little acid.' : GLH.val('nh-fl') ? 'Fluoride helps enamel repair itself, but it cannot stop all decay.' : 'Without fluoride the enamel is dissolved more easily.'))); };
-      box.append(GLH.button('Check the teeth', run), o, list(['How often you have sugar matters, not only how much.', 'Brushing removes plaque.', 'Too much fluoride while teeth are forming can leave white or brown marks (mottling).']), note('A rough model: about 20 minutes of acid after each sugary snack.')); run();
+    [WORDS['genome.4690'], box => {
+      box.append(p(WORDS['genome.4691']),
+        h('div', { class: 'row' }, field('nh-s', WORDS['genome.4692'], 'number', 4, { min: 0, max: 20, step: 1 }), field('nh-fl', WORDS['genome.4693'], 'check', true)));
+      const o = out(), run = () => { const n = num('nh-s'); o.replaceChildren(p(WORDS['genome.4694'] + f(acidHours(n), 1) + WORDS['genome.4695'] + (n === 0 ? WORDS['genome.4696'] : GLH.val('nh-fl') ? WORDS['genome.4697'] : WORDS['genome.4698']))); };
+      box.append(GLH.button(WORDS['genome.4699'], run), o, list([WORDS['genome.4700'], WORDS['genome.4701'], WORDS['genome.4702']]), note(WORDS['genome.4703'])); run();
     }],
-    ['Diets and choices', box => {
-      box.append(table(['Diet', 'What it means'], [['Vegetarian', 'no meat or fish; often eats eggs and milk'], ['Vegan', 'no food from animals at all, so vitamin B12 must come from fortified food or supplements'], ['Halaal', 'food allowed by Islamic law, with meat slaughtered in a set way and no pork or alcohol'], ['Kosher', 'food allowed by Jewish law, with no pork or shellfish and meat kept apart from milk']]),
-        p('Supplements are vitamins, minerals or protein taken as tablets or powder. A balanced diet usually gives enough, and too much of some vitamins can harm.'),
-        h('h4', { text: 'Food for some conditions' }), table(['Condition', 'Usual food advice from health workers'], [['Diabetes', 'less sugar, regular meals, high-fibre starches'], ['High blood pressure', 'less salt, more fruit and vegetables'], ['Diarrhoea', 'replace lost water and salts with oral rehydration solution, which is clean water with sugar and salts in set amounts'], ['Food allergy', 'keep that food out; read labels']]),
-        note('For learning only. Diarrhoea can be dangerous, above all in small children: go to a clinic.'));
+    [WORDS['genome.4704'], box => {
+      box.append(table(['Diet', WORDS['genome.4705']], [['Vegetarian', WORDS['genome.4706']], ['Vegan', WORDS['genome.4707']], ['Halaal', WORDS['genome.4708']], ['Kosher', WORDS['genome.4709']]]),
+        p(WORDS['genome.4710']),
+        h('h4', { text: WORDS['genome.4711'] }), table(['Condition', WORDS['genome.4712']], [['Diabetes', WORDS['genome.4713']], [WORDS['genome.4714'], WORDS['genome.4715']], ['Diarrhoea', WORDS['genome.4716']], [WORDS['genome.4717'], WORDS['genome.4718']]]),
+        note(WORDS['genome.4719']));
     }],
-    ['Eating disorders', box => box.append(p('An eating disorder is an illness of the mind and body, not a choice.'), list(['Anorexia: a person eats far too little and fears gaining weight.', 'Bulimia: a person eats a lot at once, then tries to get rid of it, for example by being sick.']),
-      p('Both can badly harm the heart, bones and teeth. People do get better with help. If this is you or a friend, tell a trusted adult, a school counsellor or a clinic.'))],
-  ], 'Diet and health'));
+    [WORDS['genome.4720'], box => box.append(p(WORDS['genome.4721']), list([WORDS['genome.4722'], WORDS['genome.4723']]),
+      p(WORDS['genome.4724']))],
+  ], WORDS['genome.2333']));
   G.deepen('healthyfood', body => G.parts(body, 'hf-part', [
-    ['Added things in food', box => box.append(p('Food made in a factory is called processed food. Things may be added to it.'), table(['Additive', 'Why it is added'], [['Preservative', 'stops food going bad'], ['Colouring', 'changes the colour'], ['Flavouring', 'changes the taste'], ['Sweetener', 'makes it sweet']]), p('Read the label to see what is in your food.'))],
-    ['Sugar, teeth and body fat', box => box.append(p('Germs in the mouth turn sugar into acid. The acid makes holes. This is tooth decay. Brush your teeth and have fewer sweet things.'), p('Obesity means having so much body fat that health can suffer. Eating well and playing actively help the body.'))],
-  ], 'Food and health'));
+    [WORDS['genome.4725'], box => box.append(p(WORDS['genome.4726']), table(['Additive', WORDS['genome.4727']], [['Preservative', WORDS['genome.4728']], ['Colouring', WORDS['genome.4729']], ['Flavouring', WORDS['genome.4730']], ['Sweetener', WORDS['genome.4731']]]), p(WORDS['genome.4732']))],
+    [WORDS['genome.4733'], box => box.append(p(WORDS['genome.4734']), p(WORDS['genome.4735']))],
+  ], WORDS['genome.4736']));
 
   // heartdeep
   const cardiac = (rate, mL) => rate * mL / 1000;
   window.GL_MODELS.heart = { cardiac };
   G.deepen('heart', body => G.parts(body, 'hd-part', [
-    ['Inside the heart', box => {
+    [WORDS['genome.4737'], box => {
       // the owner's right side is on the reader's left
       const pic = h('div'); box.append(pic);
-      box.append(note('Right and left mean the sides of the person whose heart it is, so they look swapped. AV is short for atrioventricular.'));
+      box.append(note(WORDS['genome.4738']));
       G.steps(box, [
-        ['The heart fills', 'All chambers are relaxed (diastole). Blood flows from the veins into the atria and on into the ventricles. The atrioventricular valves are open. The semilunar valves are shut.', 'svc ivc pveins ra la av'],
-        ['Atria contract', 'The pacemaker (the SA node, in the wall of the right atrium) sends a signal. Both atria contract (atrial systole) and push the last blood into the ventricles.', 'ra la av'],
-        ['Ventricles contract', 'Both ventricles contract (ventricular systole). Rising pressure pushes the atrioventricular valves shut and the semilunar valves open. Blood leaves in the arteries.', 'rv lv av sl pa aorta'],
+        [WORDS['genome.4739'], WORDS['genome.4740'], WORDS['genome.4741']],
+        [WORDS['genome.4742'], WORDS['genome.4743'], WORDS['genome.4744']],
+        [WORDS['genome.4745'], WORDS['genome.4746'], WORDS['genome.4747']],
       ], (i, s) => { const d = GLART('heart', { v: i === 2 ? 'pump' : 'fill' }); d.focus(s[2].split(' ')); pic.replaceChildren(d); });
-      box.append(table(['Valve', 'Where', 'Job'], [['Tricuspid (right atrioventricular)', 'between right atrium and ventricle', 'stops backflow into the atrium'], ['Bicuspid (left atrioventricular)', 'between left atrium and ventricle', 'stops backflow into the atrium'], ['Semilunar', 'start of the pulmonary artery and aorta', 'stops backflow into the ventricles']]),
-        p('The septum keeps blood rich in oxygen apart from blood low in oxygen. Valves do not pull: blood pressure pushes them open and shut.'));
+      box.append(table(['Valve', 'Where', 'Job'], [[WORDS['genome.4748'], WORDS['genome.4749'], WORDS['genome.4750']], [WORDS['genome.4751'], WORDS['genome.4752'], WORDS['genome.4750']], ['Semilunar', WORDS['genome.4753'], WORDS['genome.4754']]]),
+        p(WORDS['genome.4755']));
     }],
-    ['Pulse and exercise', box => {
-      box.append(p('Each beat makes a wave in the arteries. You feel it as the pulse. An ECG records the electrical signals of the heart. Cardiac output is heart rate times the volume pumped each beat.'),
-        h('div', { class: 'row' }, field('hd-e', 'Effort (0 rest to 10 flat out)', 'number', 0, { min: 0, max: 10, step: 1 })));
-      const o = out(), cv = canvas('hd-cv', 700, 200, 'Model ECG trace');
+    [WORDS['genome.4756'], box => {
+      box.append(p(WORDS['genome.4757']),
+        h('div', { class: 'row' }, field('hd-e', WORDS['genome.4758'], 'number', 0, { min: 0, max: 10, step: 1 })));
+      const o = out(), cv = canvas('hd-cv', 700, 200, WORDS['genome.4759']);
       const run = () => { const e = num('hd-e'), rate = 70 + 11 * e, vol = 70 + 4 * e;
-        o.replaceChildren(p('Pulse about ' + rate + ' beats a minute, ' + vol + ' mL a beat: ' + f(cardiac(rate, vol), 1) + ' litres a minute from each side. ' + (e > 4 ? 'Muscles respire faster, so they need more oxygen and glucose.' : '')));
+        o.replaceChildren(p(WORDS['genome.4760'] + rate + WORDS['genome.4761'] + vol + WORDS['genome.4762'] + f(cardiac(rate, vol), 1) + WORDS['genome.4763'] + (e > 4 ? WORDS['genome.4764'] : '')));
         const bump = (t, at, w, h2) => h2 * Math.exp(-(((t - at) / w) ** 2)), xs = Array.from({ length: 601 }, (_, i) => i / 100), period = 60 / rate;
         lineChart(cv, [{ name: 'ECG (model)', color: C.red, xs, ys: xs.map(x => { const t = (x % period); return bump(t, 0.12, 0.035, 0.15) + bump(t, 0.24, 0.012, 1) - bump(t, 0.27, 0.014, 0.25) + bump(t, 0.45, 0.05, 0.3); }), width: 2 }], { ymin: -0.4, ymax: 1.2, xmax: 6, xlabel: 'seconds' }); };
-      box.append(GLH.button('Run the trace', run), o, cv, note('A model trace for an imagined teenager. It is not for reading a real ECG.')); box._show = run; run();
+      box.append(GLH.button(WORDS['genome.4765'], run), o, cv, note(WORDS['genome.4766'])); box._show = run; run();
     }],
-    ['Two kinds of circulation', box => {
+    [WORDS['genome.4767'], box => {
       box.append(GLART('circuits'),
-        list(['A fish has a single circulation. Its heart pumps each drop once per trip: heart, gills, body, heart.', 'Mammals have a double circulation. The pulmonary circulation goes to the lungs and back. The systemic circulation goes to the body and back.', 'The second pumping keeps blood pressure high, so blood reaches the body fast.']),
-        table(['Vessel', 'Carries blood from… to…'], [['Pulmonary artery', 'heart to lungs (low in oxygen)'], ['Pulmonary vein', 'lungs to heart (rich in oxygen)'], ['Aorta', 'heart to the body'], ['Vena cava', 'body to heart'], ['Renal artery', 'aorta to the kidneys'], ['Renal vein', 'kidneys to the vena cava'], ['Hepatic portal vein', 'small intestine to the liver']]));
+        list([WORDS['genome.4768'], WORDS['genome.4769'], WORDS['genome.4770']]),
+        table(['Vessel', WORDS['genome.4771']], [[WORDS['genome.4772'], WORDS['genome.4773']], [WORDS['genome.4774'], WORDS['genome.4775']], ['Aorta', WORDS['genome.4776']], [WORDS['genome.4777'], WORDS['genome.4778']], [WORDS['genome.4779'], WORDS['genome.4780']], [WORDS['genome.4781'], WORDS['genome.4782']], [WORDS['genome.2308'], WORDS['genome.4783']]]));
     }],
-    ['Clotting and defence', box => {
-      G.steps(box, [['A cut', 'A blood vessel is damaged and blood escapes.'], ['Platelets', 'Platelets stick at the wound and release chemicals that start clotting.'], ['Fibrin', 'The dissolved protein fibrinogen is turned into fibrin, which is not soluble. Fibrin forms a mesh of threads.'], ['Clot and scab', 'Red cells are trapped in the mesh. The clot dries to a scab, which keeps germs out.']]);
-      box.append(table(['White cell', 'What it does'], [['Phagocytes', 'engulf and digest germs (phagocytosis)'], ['Lymphocytes', 'make antibodies']]));
+    [WORDS['genome.4784'], box => {
+      G.steps(box, [['A cut', WORDS['genome.4785']], ['Platelets', WORDS['genome.4786']], ['Fibrin', WORDS['genome.4787']], [WORDS['genome.4788'], WORDS['genome.4789']]]);
+      box.append(table([WORDS['genome.4790'], WORDS['genome.4558']], [['Phagocytes', WORDS['genome.4791']], ['Lymphocytes', WORDS['genome.4792']]]));
     }],
-    ['Tissue fluid and lymph', box => {
-      G.steps(box, [['Out of the capillary', 'At the start of a capillary the blood pressure is high. Water and small dissolved substances are pushed out. This is tissue fluid.'], ['Exchange', 'Cells take oxygen and glucose from tissue fluid and put carbon dioxide and waste into it.'], ['Back into the blood', 'Most of the fluid goes back into the capillary.'], ['Lymph', 'The rest drains into lymph vessels and is now called lymph. Valves and body movement move it along.'], ['Lymph nodes', 'Lymph nodes hold many lymphocytes that trap and attack germs. They can swell during an infection.'], ['Home again', 'The lymphatic system empties lymph back into the blood near the neck.']]);
-      box.append(p('Red blood cells and most large proteins stay inside the capillary.'));
+    [WORDS['genome.4793'], box => {
+      G.steps(box, [[WORDS['genome.4794'], WORDS['genome.4795']], ['Exchange', WORDS['genome.4796']], [WORDS['genome.4797'], WORDS['genome.4798']], ['Lymph', WORDS['genome.4799']], [WORDS['genome.4800'], WORDS['genome.4801']], [WORDS['genome.4802'], WORDS['genome.4803']]]);
+      box.append(p(WORDS['genome.4804']));
     }],
-    ['Blocked arteries', box => G.choose(box, 'hd-t', 'Show', [['risk', 'What raises the risk'], ['bp', 'Blood pressure'], ['ha', 'Heart attack'], ['stent', 'Stent'], ['bypass', 'Bypass surgery'], ['valve', 'Valve replacement']], k => p({
-      risk: 'Some things raise the risk of coronary heart disease. They are smoking, too much saturated fat and salt, and little exercise. Obesity, long stress, high blood pressure and diabetes raise it too. So do older age and family history.',
-      bp: 'Blood pressure is the force of blood on artery walls. It is written as two numbers, such as 120/80: during a beat and between beats. High blood pressure often causes no signs, but it damages arteries and the heart. A health worker can measure it.',
-      ha: 'A fatty layer narrows a coronary artery. A clot can block it. Heart muscle beyond the block gets no oxygen and is damaged: this is a heart attack. It is an emergency.',
-      stent: 'A stent is a small mesh tube. A balloon opens it inside the narrowed artery, and it holds the artery open.',
-      bypass: 'In bypass surgery a piece of blood vessel from elsewhere in the body carries blood round the blocked part.',
-      valve: 'A valve that leaks or is too stiff can be replaced with a mechanical valve or one made from animal tissue.' }[k]))],
-  ], 'Heart, blood and lymph'));
+    [WORDS['genome.4805'], box => G.choose(box, 'hd-t', 'Show', [['risk', WORDS['genome.4806']], ['bp', WORDS['genome.4807']], ['ha', WORDS['genome.4808']], ['stent', 'Stent'], ['bypass', WORDS['genome.4809']], ['valve', WORDS['genome.4810']]], k => p({
+      risk: WORDS['genome.4811'],
+      bp: WORDS['genome.4812'],
+      ha: WORDS['genome.4813'],
+      stent: WORDS['genome.4814'],
+      bypass: WORDS['genome.4815'],
+      valve: WORDS['genome.4816'] }[k]))],
+  ], WORDS['genome.2386']));
 
   // immunitydeep
   const bacteria = (hours, mins) => 2 ** (hours * 60 / mins);
   window.GL_MODELS.immunity = { bacteria };
   G.deepen('immunity', body => G.parts(body, 'im-part', [
-    ['How germs spread and are stopped', box => {
-      box.append(p('A transmissible disease is one that passes from one host to another. A germ that causes disease is a pathogen.'),
-        table(['Route', 'Examples'], [['Direct contact', 'touching, blood or other body fluids'], ['Indirect contact', 'infected surfaces, food, water, air, animals']]),
-        h('h4', { text: 'Send a germ into the body' }));
-      G.choose(box, 'im-way', 'Way in', [['skin', 'Through the skin'], ['nose', 'Breathed in'], ['food', 'Swallowed'], ['cut', 'Through a cut']], k => p({
-        skin: 'Unbroken skin is a tough barrier that most germs cannot cross.', nose: 'Hairs in the nose and sticky mucus trap germs. Cilia sweep the mucus up and away from the lungs.',
-        food: 'Acid in the stomach kills many germs that are swallowed.', cut: 'The blood clots to close the cut. White cells that reach the area engulf germs and make antibodies.' }[k]));
-      box.append(list(['Wash hands with soap after the toilet and before touching food.', 'Keep raw meat apart from cooked food. Cook food well and keep it cold.', 'Use clean water and get rid of waste safely.', 'These habits are food hygiene and personal hygiene.']));
+    [WORDS['genome.4817'], box => {
+      box.append(p(WORDS['genome.4818']),
+        table(['Route', 'Examples'], [[WORDS['genome.4819'], WORDS['genome.4820']], [WORDS['genome.4821'], WORDS['genome.4822']]]),
+        h('h4', { text: WORDS['genome.4823'] }));
+      G.choose(box, 'im-way', WORDS['genome.4824'], [['skin', WORDS['genome.4825']], ['nose', WORDS['genome.4826']], ['food', 'Swallowed'], ['cut', WORDS['genome.4827']]], k => p({
+        skin: WORDS['genome.4828'], nose: WORDS['genome.4829'],
+        food: WORDS['genome.4830'], cut: WORDS['genome.4831'] }[k]));
+      box.append(list([WORDS['genome.4832'], WORDS['genome.4833'], WORDS['genome.4834'], WORDS['genome.4835']]));
     }],
-    ['Antibodies and memory', box => {
-      box.append(p('An antigen is a marker on the surface of a germ. Lymphocytes make antibodies. Each antibody has a shape that fits one antigen.'));
-      const o = out(), cv = canvas('imm-cv', 700, 220, 'Antibody level after a first and a second infection');
-      box.append(field('im-mem', 'Source of protection', 'select', 'active', { options: [['active', 'Active: your own body makes antibodies'], ['passive', 'Passive: ready-made antibodies are given']] }), o, cv);
+    [WORDS['genome.4836'], box => {
+      box.append(p(WORDS['genome.4837']));
+      const o = out(), cv = canvas('imm-cv', 700, 220, WORDS['genome.4838']);
+      box.append(field('im-mem', WORDS['genome.4839'], 'select', 'active', { options: [['active', WORDS['genome.4840']], ['passive', WORDS['genome.4841']]] }), o, cv);
       const run = () => { const active = GLH.val('im-mem') === 'active', xs = Array.from({ length: 101 }, (_, i) => i);
         const up = (d, at, peak, rise, fall) => d < at ? 0 : peak * (1 - Math.exp(-(d - at) / rise)) * Math.exp(-Math.max(0, d - at - 3 * rise) / fall);
         const ys = xs.map(d => active ? up(d, 3, 30, 5, 18) + up(d, 60, 100, 2, 60) : 70 * Math.exp(-d / 20));
         lineChart(cv, [{ name: 'antibody level (model)', color: C.blue, xs, ys, width: 2 }], { ymin: 0, ymax: 110, xmax: 100, xlabel: 'days' });
-        o.replaceChildren(p(active ? 'The germ arrives on day 0 and again on day 60. The second response is faster and bigger, because memory cells were left after the first. Vaccination gives active immunity without the illness.' : 'Ready-made antibodies work at once, but they are used up and broken down. No memory cells are made. A baby gets them across the placenta and in breast milk; anti-venom also works this way.')); };
+        o.replaceChildren(p(active ? WORDS['genome.4842'] : WORDS['genome.4843'])); };
       box.querySelector('#im-mem').onchange = run; box._show = run; run();
     }],
-    ['How fast germs multiply', box => {
-      box.append(p('While there is food and space, bacteria can double in a fixed time.'), h('div', { class: 'row' }, field('im-h', 'Hours', 'number', 8, { min: 0, max: 12, step: 1 }), field('im-d', 'Minutes to double', 'number', 20, { min: 15, max: 240, step: 5 })));
-      const o = out(), run = () => { const n = bacteria(num('im-h'), num('im-d')); o.replaceChildren(p('One bacterium becomes about ' + (n < 1e6 ? f(n, 0) : n < 1e9 ? f(n / 1e6, 1) + ' million' : f(n / 1e9, 1) + ' billion') + '.'), p('In real life the growth slows when food runs out and waste builds up. Cold slows germs, which is why a fridge helps.')); };
-      box.append(GLH.button('Work it out', run), o); run();
+    [WORDS['genome.4844'], box => {
+      box.append(p(WORDS['genome.4845']), h('div', { class: 'row' }, field('im-h', 'Hours', 'number', 8, { min: 0, max: 12, step: 1 }), field('im-d', WORDS['genome.4846'], 'number', 20, { min: 15, max: 240, step: 5 })));
+      const o = out(), run = () => { const n = bacteria(num('im-h'), num('im-d')); o.replaceChildren(p(WORDS['genome.4847'] + (n < 1e6 ? f(n, 0) : n < 1e9 ? f(n / 1e6, 1) + ' million' : f(n / 1e9, 1) + ' billion') + '.'), p(WORDS['genome.4848'])); };
+      box.append(GLH.button(WORDS['genome.4688'], run), o); run();
     }],
-    ['One disease of each kind', box => {
-      box.append(GLART('microbes'), table(['Disease', 'Cause', 'How it spreads'], [['Rabies', 'virus', 'bite of an infected animal, often a dog'], ['Cholera', 'bacterium', 'dirty water and food'], ['Anthrax', 'bacterium', 'spores from infected animals, skins or wool'], ['Athlete’s foot', 'fungus', 'damp floors and shared towels'], ['Rust on wheat', 'fungus', 'spores carried by wind'], ['Potato late blight', 'a water mould, not a true fungus or a bacterium', 'spores in wet weather'], ['Bacterial blight', 'bacterium', 'rain splash, seed and tools'], ['Malaria', 'protist', 'mosquito bite']]),
-        h('h4', { text: 'Helpful microbes' }), list(['E. coli lives in the gut of healthy people. Most kinds are harmless, but some cause diarrhoea.', 'Yeast ferments sugar to make beer and wine.', 'Bacteria, and for some cheeses moulds, help turn milk into cheese.']));
+    [WORDS['genome.4849'], box => {
+      box.append(GLART('microbes'), table(['Disease', 'Cause', WORDS['genome.4850']], [['Rabies', 'virus', WORDS['genome.4851']], ['Cholera', 'bacterium', WORDS['genome.4852']], ['Anthrax', 'bacterium', WORDS['genome.4853']], [WORDS['genome.4854'], 'fungus', WORDS['genome.4855']], [WORDS['genome.4856'], 'fungus', WORDS['genome.4857']], [WORDS['genome.4858'], WORDS['genome.4859'], WORDS['genome.4860']], [WORDS['genome.4861'], 'bacterium', WORDS['genome.4862']], ['Malaria', 'protist', WORDS['genome.4863']]]),
+        h('h4', { text: WORDS['genome.4864'] }), list([WORDS['genome.4865'], WORDS['genome.4866'], WORDS['genome.4867']]));
     }],
-    ['Cholera and dehydration', box => {
-      G.steps(box, [['Swallowed', 'Cholera bacteria arrive in dirty water or food. Those that pass the stomach acid settle in the small intestine.'], ['Toxin', 'The bacteria release a toxin, which is a poison. It makes cells of the gut wall pump chloride ions into the gut.'], ['Water follows', 'The salt in the gut lowers the water potential there, so water leaves the blood and cells by osmosis.'], ['Dehydration', 'The result is heavy watery diarrhoea. The body loses water and salts fast. This is dehydration.'], ['Treatment', 'Oral rehydration solution puts water and salts back. Cholera can kill quickly, so a sick person needs a clinic at once.']]);
-      box.append(note('For learning only. Antibiotics act against bacteria, not viruses, and only a health worker should decide on them.'));
+    [WORDS['genome.4868'], box => {
+      G.steps(box, [['Swallowed', WORDS['genome.4869']], ['Toxin', WORDS['genome.4870']], [WORDS['genome.4871'], WORDS['genome.4872']], ['Dehydration', WORDS['genome.4873']], ['Treatment', WORDS['genome.4874']]]);
+      box.append(note(WORDS['genome.4875']));
     }],
-  ], 'Defence against disease'));
+  ], WORDS['genome.2437']));
 
   // breathing
   const airPerMin = (litres, rate) => litres * rate, saToV = side => 6 / side;
   window.GL_MODELS.breathing = { airPerMin, saToV };
   G.deepen('respiration', body => G.parts(body, 'br-part', [
-    ['The airways', box => {
+    [WORDS['genome.4876'], box => {
       box.append(GLART('lungs'));
-      box.append(list(['The epiglottis is a flap that covers the airway when you swallow.', 'The larynx is the voice box. Rings of cartilage hold the trachea open.', 'Goblet cells make mucus that traps dust and germs. Cilia sweep the mucus up to the throat.', 'Alveoli are many, thin, moist and covered in capillaries, so gases diffuse fast.']), GLART('alveoli'));
+      box.append(list([WORDS['genome.4877'], WORDS['genome.4878'], WORDS['genome.4879'], WORDS['genome.4880']]), GLART('alveoli'));
     }],
-    ['Breathing in and out', box => {
-      box.append(p('Choose a breath. Muscles move first, then volume changes, then pressure, then air.'));
-      G.choose(box, 'br-b', 'Breath', [['in', 'Breathing in'], ['out', 'Breathing out at rest'], ['hard', 'Breathing out hard']], k => table(['What happens', 'Result'], {
-        in: [['Outer intercostal muscles', 'contract: ribs move up and out'], ['Diaphragm', 'contracts and flattens'], ['Chest volume', 'gets bigger'], ['Pressure in lungs', 'falls below the air outside'], ['Air', 'flows in']],
-        out: [['Intercostal muscles', 'outer ones relax: ribs move down and in'], ['Diaphragm', 'relaxes and domes up'], ['Chest volume', 'gets smaller'], ['Pressure in lungs', 'rises above the air outside'], ['Air', 'flows out']],
-        hard: [['Inner intercostal muscles', 'contract and pull the ribs down'], ['Belly muscles', 'contract and push the diaphragm up'], ['Chest volume', 'gets much smaller'], ['Pressure in lungs', 'rises more'], ['Air', 'is forced out']] }[k]));
-      box.append(h('div', { class: 'row' }, field('br-d', 'Air in one breath (litres)', 'number', 0.5, { min: 0, max: 5, step: 0.1 }), field('br-r', 'Breaths a minute', 'number', 12, { min: 0, max: 60, step: 1 })));
-      const o = out(), run = () => o.replaceChildren(p('Air breathed each minute: ' + f(airPerMin(num('br-d'), num('br-r')), 1) + ' litres (depth × rate).' + (num('br-r') === 0 || num('br-d') === 0 ? ' With no breathing, a person needs rescue breaths at once.' : '')));
-      box.append(GLH.button('Work it out', run), o); run();
-      box.append(h('h4', { text: 'Air in and out' }), table(['Gas', 'Breathed in', 'Breathed out'], [['Oxygen', 'about 21%', 'about 16%'], ['Carbon dioxide', 'about 0.04%', 'about 4%'], ['Nitrogen', 'about 78%', 'about 78%'], ['Water vapour', 'varies', 'more']]));
+    [WORDS['genome.4881'], box => {
+      box.append(p(WORDS['genome.4882']));
+      G.choose(box, 'br-b', 'Breath', [['in', WORDS['genome.4883']], ['out', WORDS['genome.4884']], ['hard', WORDS['genome.4885']]], k => table([WORDS['genome.4886'], 'Result'], {
+        in: [[WORDS['genome.4887'], WORDS['genome.4888']], ['Diaphragm', WORDS['genome.888']], [WORDS['genome.4889'], WORDS['genome.4890']], [WORDS['genome.4891'], WORDS['genome.4892']], ['Air', WORDS['genome.4893']]],
+        out: [[WORDS['genome.4894'], WORDS['genome.4895']], ['Diaphragm', WORDS['genome.887']], [WORDS['genome.4889'], WORDS['genome.4896']], [WORDS['genome.4891'], WORDS['genome.4897']], ['Air', WORDS['genome.4898']]],
+        hard: [[WORDS['genome.4899'], WORDS['genome.4900']], [WORDS['genome.4901'], WORDS['genome.4902']], [WORDS['genome.4889'], WORDS['genome.4903']], [WORDS['genome.4891'], WORDS['genome.4904']], ['Air', WORDS['genome.4905']]] }[k]));
+      box.append(h('div', { class: 'row' }, field('br-d', WORDS['genome.4906'], 'number', 0.5, { min: 0, max: 5, step: 0.1 }), field('br-r', WORDS['genome.4907'], 'number', 12, { min: 0, max: 60, step: 1 })));
+      const o = out(), run = () => o.replaceChildren(p(WORDS['genome.4908'] + f(airPerMin(num('br-d'), num('br-r')), 1) + WORDS['genome.4909'] + (num('br-r') === 0 || num('br-d') === 0 ? WORDS['genome.4910'] : '')));
+      box.append(GLH.button(WORDS['genome.4688'], run), o); run();
+      box.append(h('h4', { text: WORDS['genome.4911'] }), table(['Gas', WORDS['genome.4826'], WORDS['genome.4912']], [['Oxygen', 'about 21%', 'about 16%'], [WORDS['genome.884'], 'about 0.04%', 'about 4%'], ['Nitrogen', 'about 78%', 'about 78%'], [WORDS['genome.4913'], 'varies', 'more']]));
     }],
-    ['Test the breath', box => G.choose(box, 'br-t', 'Air bubbled through the tube', [['out', 'Breathed-out air'], ['in', 'Room air'], ['plant', 'Air near a plant in bright light']], k => table(['Indicator', 'What you see'], [
-      ['Limewater', k === 'out' ? 'turns cloudy (milky) quickly' : k === 'in' ? 'stays clear for a long time' : 'stays clear'], ['Hydrogencarbonate indicator', k === 'out' ? 'turns yellow: more carbon dioxide' : k === 'in' ? 'stays red' : 'turns purple: less carbon dioxide']]))],
-    ['Size and surface', box => {
-      box.append(p('A living thing takes in oxygen through its surface, but uses it all through its volume. For a cube, surface area divided by volume is 6 divided by the side.'), field('br-s', 'Side of the cube (cm)', 'number', 1, { min: 0.5, max: 100, step: 0.5 }));
-      const o = out(), run = () => { const s = num('br-s'); o.replaceChildren(table(['Surface area', 'Volume', 'Surface to volume'], [[f(6 * s * s, 1) + ' cm²', f(s ** 3, 1) + ' cm³', f(saToV(s), 2) + ' : 1']]), p(saToV(s) >= 3 ? 'Small bodies have a lot of surface for their size, so diffusion through the skin can be enough.' : 'Big bodies have little surface for their size. They need gills or lungs and a transport system.')); };
+    [WORDS['genome.4914'], box => G.choose(box, 'br-t', WORDS['genome.4915'], [['out', WORDS['genome.4916']], ['in', WORDS['genome.4917']], ['plant', WORDS['genome.4918']]], k => table(['Indicator', WORDS['genome.4919']], [
+      ['Limewater', k === 'out' ? WORDS['genome.4920'] : k === 'in' ? WORDS['genome.4921'] : WORDS['genome.4922']], [WORDS['genome.4923'], k === 'out' ? WORDS['genome.4924'] : k === 'in' ? WORDS['genome.4925'] : WORDS['genome.4926']]]))],
+    [WORDS['genome.4927'], box => {
+      box.append(p(WORDS['genome.4928']), field('br-s', WORDS['genome.4929'], 'number', 1, { min: 0.5, max: 100, step: 0.5 }));
+      const o = out(), run = () => { const s = num('br-s'); o.replaceChildren(table([WORDS['genome.4930'], 'Volume', WORDS['genome.4931']], [[f(6 * s * s, 1) + ' cm²', f(s ** 3, 1) + ' cm³', f(saToV(s), 2) + ' : 1']]), p(saToV(s) >= 3 ? WORDS['genome.4932'] : WORDS['genome.4933'])); };
       box.append(GLH.button('Compare', run), o); run();
     }],
-    ['Stages of respiration', box => {
-      G.steps(box, [['Glycolysis', 'In the cytoplasm one glucose is split into two pyruvate molecules. A net 2 ATP are made. No oxygen is needed.'], ['Krebs cycle', 'With oxygen, pyruvate enters the mitochondria. The Krebs cycle in the matrix releases carbon dioxide and collects hydrogen.'], ['Oxidative phosphorylation', 'On the folded inner membrane the hydrogen is used to make most of the ATP. Oxygen takes the hydrogen at the end and forms water.'], ['Without oxygen', 'Muscles turn pyruvate into lactic acid. Yeast turns it into alcohol and carbon dioxide. Only 2 ATP are made from each glucose.']]);
-      box.append(p('ATP is the molecule that carries energy to where the cell uses it.'), list(['Bread: yeast makes carbon dioxide, which makes the dough rise. The alcohol boils off in the oven.', 'Beer and brewing: yeast ferments sugar from grain into alcohol.']));
+    [WORDS['genome.4934'], box => {
+      G.steps(box, [['Glycolysis', WORDS['genome.4935']], [WORDS['genome.4936'], WORDS['genome.4937']], [WORDS['genome.4938'], WORDS['genome.4939']], [WORDS['genome.4940'], WORDS['genome.4941']]]);
+      box.append(p(WORDS['genome.4942']), list([WORDS['genome.4943'], WORDS['genome.4944']]));
     }],
-    ['Lungs in trouble', box => G.choose(box, 'br-x', 'Show', [['tar', 'Tar'], ['nic', 'Nicotine'], ['co', 'Carbon monoxide'], ['emp', 'Emphysema'], ['br', 'Bronchitis'], ['ca', 'Lung cancer'], ['as', 'Asthma'], ['hay', 'Hay fever'], ['law', 'Smoking laws'], ['alt', 'High altitude'], ['aid', 'Artificial respiration']], k => p({
-      tar: 'Tar in smoke coats the lungs, stops cilia and contains chemicals that cause cancer.', nic: 'Nicotine is addictive. It raises heart rate and blood pressure.', co: 'Carbon monoxide joins haemoglobin more strongly than oxygen does, so the blood carries less oxygen.',
-      emp: 'In emphysema the walls of the alveoli break down. The surface gets much smaller, so a person is short of breath.', br: 'Bronchitis is swelling of the bronchi with a lot of mucus and a cough. Chronic bronchitis lasts a long time and is often caused by smoking.',
-      ca: 'Cells in the lung divide out of control and form a tumour. Smoking is the biggest cause; some people who never smoked also get it.', as: 'In asthma the bronchioles narrow and fill with mucus, often set off by dust, pollen, smoke or cold air. It is treated with medicine from a health worker.',
-      hay: 'Hay fever is an allergy to pollen or dust. The nose runs and itches and the eyes water.', law: 'South African law limits smoking in enclosed public places. It bans selling tobacco to people under 18. Laws like this protect people from other people’s smoke.',
-      alt: 'High up, the air pressure is lower, so each breath holds less oxygen. You breathe faster. After some weeks the body makes more red blood cells.', aid: 'Rescue breathing blows air into the lungs of a person who is not breathing. Learn it on a first aid course, and call for emergency help.' }[k]))],
-  ], 'Breathing and gas exchange'));
+    [WORDS['genome.4945'], box => G.choose(box, 'br-x', 'Show', [['tar', 'Tar'], ['nic', 'Nicotine'], ['co', WORDS['genome.4946']], ['emp', 'Emphysema'], ['br', 'Bronchitis'], ['ca', WORDS['genome.4947']], ['as', 'Asthma'], ['hay', WORDS['genome.4948']], ['law', WORDS['genome.4949']], ['alt', WORDS['genome.4950']], ['aid', WORDS['genome.4951']]], k => p({
+      tar: WORDS['genome.4952'], nic: WORDS['genome.4953'], co: WORDS['genome.4954'],
+      emp: WORDS['genome.4955'], br: WORDS['genome.4956'],
+      ca: WORDS['genome.4957'], as: WORDS['genome.4958'],
+      hay: WORDS['genome.4959'], law: WORDS['genome.4960'],
+      alt: WORDS['genome.4961'], aid: WORDS['genome.4962'] }[k]))],
+  ], WORDS['genome.2494']));
 
   // kidneydeep
   const filtrate = (mLmin, hours) => mLmin * 60 * hours / 1000, takenBack = (filtered, urine) => 100 * (1 - urine / filtered);
   window.GL_MODELS.kidney = { filtrate, takenBack };
   G.deepen('kidney', body => G.parts(body, 'kd-part', [
-    ['Kidney and nephron', box => {
+    [WORDS['genome.4963'], box => {
       box.append(GLART('kidney'));
-      box.append(p('A nephron is one tiny filter. Each kidney has about a million.'));
+      box.append(p(WORDS['genome.4964']));
       const d = GLART('nephron');
       box.append(d);
-      G.steps(box, [['Filtration', 'High pressure in a knot of capillaries, the glomerulus, pushes water, glucose, urea and salts into Bowman’s capsule. Blood cells and large proteins stay in the blood.', 'cap glo'], ['Proximal tubule', 'All the glucose, and much of the water and salt, is taken back into the blood. Glucose is moved by active transport.', 'pct'], ['Loop of Henle', 'The loop makes the medulla salty, which helps the kidney save water.', 'loop'], ['Distal tubule', 'Salts and pH are fine-tuned. The hormone aldosterone makes it take back more salt. Some substances are added to the fluid from the blood: this is tubular excretion.', 'dct'], ['Collecting duct', 'The hormone ADH makes the duct let more water back into the blood. What is left is urine, which goes to the pelvis, ureter and bladder.', 'duct']],
+      G.steps(box, [['Filtration', WORDS['genome.4965'], WORDS['genome.4966']], [WORDS['genome.4967'], WORDS['genome.4968'], 'pct'], [WORDS['genome.4969'], WORDS['genome.4970'], 'loop'], [WORDS['genome.4971'], WORDS['genome.4972'], 'dct'], [WORDS['genome.4973'], WORDS['genome.4974'], 'duct']],
         (i, s) => d.focus(s[2].split(' ')));
     }],
-    ['How much is filtered', box => {
-      box.append(h('div', { class: 'row' }, field('kd-g', 'Filtration rate (mL a minute)', 'number', 125, { min: 0, max: 200, step: 5 }), field('kd-u', 'Urine in a day (litres)', 'number', 1.5, { min: 0.1, max: 20, step: 0.1 })));
-      const o = out(), run = () => { const a = filtrate(num('kd-g'), 24), u = num('kd-u'); o.replaceChildren(a <= u ? p('Urine cannot be more than the fluid filtered. ' + (a === 0 ? 'With no filtering the kidneys have failed.' : 'Raise the filtration rate or lower the urine.')) : p('Filtered in a day: ' + f(a, 0) + ' litres. Taken back into the blood: ' + f(a - u, 1) + ' litres, which is ' + f(takenBack(a, u), 1) + '% of what was filtered.')); };
-      box.append(GLH.button('Work it out', run), o); run();
-      G.choose(box, 'kd-s', 'What happened today?', [['dry', 'Little to drink'], ['wet', 'A lot to drink'], ['salt', 'Very salty food']], k => p({
-        dry: 'The pituitary gland releases more ADH. More water is taken back, so there is little, dark urine.', wet: 'Less ADH is released. Less water is taken back, so there is a lot of pale urine.', salt: 'Less aldosterone is released, so more salt leaves in the urine. You feel thirsty, and ADH saves water.' }[k]));
+    [WORDS['genome.4975'], box => {
+      box.append(h('div', { class: 'row' }, field('kd-g', WORDS['genome.4976'], 'number', 125, { min: 0, max: 200, step: 5 }), field('kd-u', WORDS['genome.4977'], 'number', 1.5, { min: 0.1, max: 20, step: 0.1 })));
+      const o = out(), run = () => { const a = filtrate(num('kd-g'), 24), u = num('kd-u'); o.replaceChildren(a <= u ? p(WORDS['genome.4978'] + (a === 0 ? WORDS['genome.4979'] : WORDS['genome.4980'])) : p(WORDS['genome.4981'] + f(a, 0) + WORDS['genome.4982'] + f(a - u, 1) + WORDS['genome.4983'] + f(takenBack(a, u), 1) + WORDS['genome.4984'])); };
+      box.append(GLH.button(WORDS['genome.4688'], run), o); run();
+      G.choose(box, 'kd-s', WORDS['genome.4985'], [['dry', WORDS['genome.4986']], ['wet', WORDS['genome.4987']], ['salt', WORDS['genome.4988']]], k => p({
+        dry: WORDS['genome.4989'], wet: WORDS['genome.4990'], salt: WORDS['genome.4991'] }[k]));
     }],
-    ['Kidney failure', box => {
-      box.append(table(['', 'Dialysis', 'Transplant'], [['What it is', 'a machine or fluid in the belly cleans the blood through a partly permeable membrane', 'a kidney from a donor is put into the body'], ['Good points', 'does not need a donor', 'more freedom, works all the time'], ['Problems', 'many hours every week, diet limits', 'donors are few; the body may reject it, so drugs are needed']]),
-        h('h4', { text: 'What can harm kidneys' }), list(['High blood pressure and diabetes over many years.', 'Kidney stones: hard lumps of salts that form in the kidney and can block the flow of urine.', 'Overusing some painkillers can lead to kidney failure.', 'Bilharzia (schistosomiasis): a worm caught in fresh water with snails. One kind damages the bladder and can harm the kidneys. Blood in the urine is a sign.']),
-        note('For learning only. See a health worker about any of these.'));
+    [WORDS['genome.4992'], box => {
+      box.append(table(['', 'Dialysis', 'Transplant'], [[WORDS['genome.4993'], WORDS['genome.4994'], WORDS['genome.4995']], [WORDS['genome.4996'], WORDS['genome.4997'], WORDS['genome.4998']], ['Problems', WORDS['genome.4999'], WORDS['genome.5000']]]),
+        h('h4', { text: WORDS['genome.5001'] }), list([WORDS['genome.5002'], WORDS['genome.5003'], WORDS['genome.5004'], WORDS['genome.5005']]),
+        note(WORDS['genome.5006']));
     }],
-    ['Where urea comes from', box => box.append(p('Proteins are digested to amino acids. The body cannot store extra amino acids. In the liver, deamination removes the nitrogen part, which becomes urea. The blood carries urea to the kidneys.'))],
-  ], 'Kidney and nephron'));
+    [WORDS['genome.5007'], box => box.append(p(WORDS['genome.5008']))],
+  ], WORDS['genome.4963']));
 
   // nerves
   const dropTime = cm => Math.sqrt(2 * (cm / 100) / 9.81);
   window.GL_MODELS.nerves = { dropTime };
-  lab('nerves', 'Nerves, synapses and the brain', 'EGCSE 11; IGCSE 14; CAPS Gr 12', body => {
-    body.append(p('Send a signal along a reflex arc, cross a synapse, look inside the brain and time your reaction.'));
+  lab('nerves', WORDS['genome.5009'], WORDS['genome.5010'], body => {
+    body.append(p(WORDS['genome.5011']));
     G.parts(body, 'nv-part', [
-      ['A reflex arc', box => {
+      [WORDS['genome.5012'], box => {
         const d = GLART('reflex');
         box.append(d);
-        G.steps(box, [['Stimulus', 'Your finger touches something hot. A receptor in the skin detects it.', 'r'], ['Sensory neurone', 'An electrical impulse travels to the spinal cord.', 's'], ['Relay neurone', 'In the spinal cord the impulse crosses a synapse to a relay neurone, then another to a motor neurone. The brain is told too, but the reflex does not wait for it.', 'c'], ['Motor neurone', 'The impulse travels out to the muscle.', 'm'], ['Response', 'The effector, a muscle in the arm, contracts and pulls the hand away. A gland can also be an effector.', 'e']], (i, s) => d.focus([s[2]]));
-        box.append(table(['Voluntary action', 'Involuntary action'], [['you choose to do it; starts in the brain', 'happens without choosing, such as a reflex or heartbeat']]));
+        G.steps(box, [['Stimulus', WORDS['genome.5013'], 'r'], [WORDS['genome.5014'], WORDS['genome.5015'], 's'], [WORDS['genome.5016'], WORDS['genome.5017'], 'c'], [WORDS['genome.5018'], WORDS['genome.5019'], 'm'], ['Response', WORDS['genome.5020'], 'e']], (i, s) => d.focus([s[2]]));
+        box.append(table([WORDS['genome.5021'], WORDS['genome.5022']], [[WORDS['genome.5023'], WORDS['genome.5024']]]));
       }],
-      ['Across a synapse', box => {
+      [WORDS['genome.5025'], box => {
         const pic = h('div');
         box.append(pic);
-        G.steps(box, [['Impulse arrives', 'An electrical impulse reaches the end of the first neurone.'], ['Release', 'Vesicles move to the membrane and release a neurotransmitter, a chemical, into the gap.'], ['Across the gap', 'The neurotransmitter diffuses across the synapse and joins receptors with a matching shape.'], ['New impulse', 'A new impulse starts in the second neurone. The chemical is then broken down or taken back.']],
+        G.steps(box, [[WORDS['genome.5026'], WORDS['genome.5027']], ['Release', WORDS['genome.5028']], [WORDS['genome.5029'], WORDS['genome.5030']], [WORDS['genome.5031'], WORDS['genome.5032']]],
           i => pic.replaceChildren(GLART('synapse', { step: i })));
-        box.append(p('Signals pass one way only, because only the first neurone releases the chemical and only the next one has the receptors. Many drugs act at synapses.'));
+        box.append(p(WORDS['genome.5033']));
       }],
-      ['Parts of the system', box => G.choose(box, 'nv-s', 'Show', [['cns', 'Central and peripheral'], ['cell', 'A neurone and a nerve'], ['brain', 'The brain'], ['cover', 'Protecting the brain'], ['auto', 'Autonomic nervous system']], k => ({
-        cns: () => table(['Part', 'What it is'], [['Central nervous system', 'brain and spinal cord'], ['Peripheral nervous system', 'all the nerves outside them']]),
-        cell: () => [GLART('neurone'), table(['Part', 'Job'], [['Neurone', 'one nerve cell'], ['Dendrite', 'carries impulses towards the cell body'], ['Axon', 'carries impulses away from the cell body'], ['Myelin sheath', 'fatty layer that speeds up the impulse'], ['Nerve', 'a bundle of many neurones’ fibres']])],
-        brain: () => [GLART('brain'), table(['Part', 'Job'], [['Cerebrum', 'thinking, memory, senses, choosing to move'], ['Corpus callosum', 'joins the left and right halves of the cerebrum'], ['Cerebellum', 'balance and smooth movement'], ['Medulla oblongata', 'breathing and heart rate'], ['Hypothalamus', 'temperature, thirst, controls the pituitary']])],
-        cover: () => p('The skull, three membranes called meninges, and a cushion of cerebrospinal fluid protect the brain and spinal cord. Infection of the meninges is meningitis.'),
-        auto: () => table(['Organ', 'Sympathetic (“fight or flight”)', 'Parasympathetic (“rest and digest”)'], [['Heart', 'beats faster', 'beats slower'], ['Pupil', 'widens', 'narrows'], ['Gut', 'digestion slows', 'digestion speeds up'], ['Airways', 'widen', 'narrow']]) })[k]())],
-      ['Reaction time', box => {
-        box.append(p('Ask a friend to drop a ruler between your fingers. Catch it, and read how far it fell. Time = the square root of (2 × distance ÷ 9.81), with distance in metres.'), field('nv-cm', 'Distance the ruler fell (cm)', 'number', 20, { min: 0, max: 100, step: 1 }));
-        const o = out(), run = () => { const d = num('nv-cm'); o.replaceChildren(p('Reaction time: ' + f(dropTime(d), 2) + ' seconds.' + (d === 0 ? ' A fall of 0 cm means you were already holding it.' : ''))); };
-        box.append(GLH.button('Work it out', run), o, p('For a fair test, keep the same hand, start height and person dropping, repeat at least five times and take the mean.')); run();
+      [WORDS['genome.5034'], box => G.choose(box, 'nv-s', 'Show', [['cns', WORDS['genome.5035']], ['cell', WORDS['genome.5036']], ['brain', WORDS['genome.5037']], ['cover', WORDS['genome.5038']], ['auto', WORDS['genome.5039']]], k => ({
+        cns: () => table(['Part', WORDS['genome.4993']], [[WORDS['genome.5040'], WORDS['genome.470']], [WORDS['genome.5041'], WORDS['genome.5042']]]),
+        cell: () => [GLART('neurone'), table(['Part', 'Job'], [['Neurone', WORDS['genome.5043']], ['Dendrite', WORDS['genome.5044']], ['Axon', WORDS['genome.5045']], [WORDS['genome.5046'], WORDS['genome.5047']], ['Nerve', WORDS['genome.5048']]])],
+        brain: () => [GLART('brain'), table(['Part', 'Job'], [['Cerebrum', WORDS['genome.5049']], [WORDS['genome.5050'], WORDS['genome.5051']], ['Cerebellum', WORDS['genome.5052']], [WORDS['genome.5053'], WORDS['genome.5054']], ['Hypothalamus', WORDS['genome.5055']]])],
+        cover: () => p(WORDS['genome.5056']),
+        auto: () => table(['Organ', WORDS['genome.5057'], WORDS['genome.5058']], [['Heart', WORDS['genome.5059'], WORDS['genome.5060']], ['Pupil', 'widens', 'narrows'], ['Gut', WORDS['genome.5061'], WORDS['genome.5062']], ['Airways', 'widen', 'narrow']]) })[k]())],
+      [WORDS['genome.5063'], box => {
+        box.append(p(WORDS['genome.5064']), field('nv-cm', WORDS['genome.5065'], 'number', 20, { min: 0, max: 100, step: 1 }));
+        const o = out(), run = () => { const d = num('nv-cm'); o.replaceChildren(p(WORDS['genome.5066'] + f(dropTime(d), 2) + ' seconds.' + (d === 0 ? WORDS['genome.5067'] : ''))); };
+        box.append(GLH.button(WORDS['genome.4688'], run), o, p(WORDS['genome.5068'])); run();
       }],
-      ['Damage and drugs', box => G.choose(box, 'nv-d', 'Show', [['alz', 'Alzheimer’s disease'], ['ms', 'Multiple sclerosis'], ['inj', 'Brain and spinal injury'], ['drug', 'Drugs that act on the brain']], k => p({
-        alz: 'Alzheimer’s disease slowly damages neurones in the brain. Memory and thinking get worse. There is no cure yet.', ms: 'In multiple sclerosis the body’s own defences attack the myelin sheath, so impulses slow down or stop. Signs differ from person to person.',
-        inj: 'Damaged neurones in the brain and spinal cord repair very poorly. A broken spinal cord can cause loss of feeling and movement below the injury. Stem cell treatments are being researched and are not yet a cure.',
-        drug: 'Dagga, heroin, ecstasy and tik (methamphetamine) change how signals cross synapses. They can cause addiction, harm memory and mood, and some can kill. They are illegal to deal in. For help, speak to a trusted adult, a counsellor or a clinic.' }[k]))],
+      [WORDS['genome.5069'], box => G.choose(box, 'nv-d', 'Show', [['alz', WORDS['genome.5070']], ['ms', WORDS['genome.5071']], ['inj', WORDS['genome.5072']], ['drug', WORDS['genome.5073']]], k => p({
+        alz: WORDS['genome.5074'], ms: WORDS['genome.5075'],
+        inj: WORDS['genome.5076'],
+        drug: WORDS['genome.5077'] }[k]))],
     ]);
   });
 
   // eyeear: a simple eye 17 mm deep; power in dioptres = 1/object distance + 1/image distance, in metres
   const eyePower = objM => 1 / 0.017 + (objM === Infinity ? 0 : 1 / objM);
   window.GL_MODELS.eye = { eyePower };
-  lab('eyeear', 'The eye and the ear', 'EGCSE 11; IGCSE 14; CAPS Gr 12', body => {
-    body.append(p('Focus on near and far things, change the light, correct poor sight, and follow sound into the ear.'));
+  lab('eyeear', WORDS['genome.2646'], WORDS['genome.5010'], body => {
+    body.append(p(WORDS['genome.5078']));
     G.parts(body, 'ey-part', [
-      ['Parts of the eye', box => {
+      [WORDS['genome.5079'], box => {
         box.append(GLART('eye'));
-        box.append(table(['Part', 'Job'], [['Cornea', 'does most of the bending of light'], ['Iris', 'coloured muscle ring that sets the size of the pupil'], ['Lens', 'fine focus'], ['Retina', 'has light-sensitive cells'], ['Rods', 'see dim light, not colour'], ['Cones', 'see colour in bright light'], ['Fovea', 'spot packed with cones: sharpest sight'], ['Blind spot', 'where the optic nerve leaves; no rods or cones'], ['Optic nerve', 'carries impulses to the brain']]),
-          p('Two eyes see slightly different views. The brain joins them to judge distance: binocular vision.'));
+        box.append(table(['Part', 'Job'], [['Cornea', WORDS['genome.5080']], ['Iris', WORDS['genome.5081']], ['Lens', WORDS['genome.5082']], ['Retina', WORDS['genome.5083']], ['Rods', WORDS['genome.5084']], ['Cones', WORDS['genome.5085']], ['Fovea', WORDS['genome.5086']], [WORDS['genome.2671'], WORDS['genome.5087']], [WORDS['genome.5088'], WORDS['genome.5089']]]),
+          p(WORDS['genome.5090']));
       }],
-      ['Near and far', box => {
-        box.append(field('ey-m', 'Distance to the object (metres)', 'number', 0.25, { min: 0.1, max: 100, step: 0.05 }));
+      [WORDS['genome.5091'], box => {
+        box.append(field('ey-m', WORDS['genome.5092'], 'number', 0.25, { min: 0.1, max: 100, step: 0.05 }));
         const pic = h('div'), look = () => pic.replaceChildren(GLART('eye', { v: num('ey-m') < 6 ? 'near' : 'far', pupil: GLH.val('ey-l') === 'dim' ? 'wide' : 'small' }));
         const o = out(), run = () => { const d = num('ey-m'), extra = 1 / d, near = d < 6; if (box.querySelector('#ey-l')) look();
-          o.replaceChildren(table(['', 'Now'], [['Ciliary muscles', near ? 'contracted' : 'relaxed'], ['Suspensory ligaments', near ? 'slack' : 'tight'], ['Lens', near ? 'fatter, more rounded' : 'thinner, flatter'], ['Power needed', f(eyePower(d), 1) + ' dioptres']]), p('The eye adds ' + f(extra, 1) + ' dioptres to the ' + f(eyePower(Infinity), 1) + ' used for far things. This change is accommodation.')); };
-        box.append(GLH.button('Focus the eye', run), o, note('A simple model of an eye 17 mm from lens to retina.')); run();
-        G.choose(box, 'ey-l', 'Light', [['bright', 'Bright light'], ['dim', 'Dim light']], k => { if (box.querySelector('#ey-l') && pic.isConnected) look(); return p(k === 'bright' ? 'Pupil reflex: circular muscles of the iris contract, radial muscles relax, the pupil gets small. Less light protects the retina.' : 'Pupil reflex: radial muscles contract, circular muscles relax, the pupil gets wide. More light reaches the rods.'); }); box.append(pic); look();
+          o.replaceChildren(table(['', 'Now'], [[WORDS['genome.5093'], near ? 'contracted' : 'relaxed'], [WORDS['genome.5094'], near ? 'slack' : 'tight'], ['Lens', near ? WORDS['genome.5095'] : WORDS['genome.5096']], [WORDS['genome.5097'], f(eyePower(d), 1) + ' dioptres']]), p(WORDS['genome.5098'] + f(extra, 1) + WORDS['genome.5099'] + f(eyePower(Infinity), 1) + WORDS['genome.5100'])); };
+        box.append(GLH.button(WORDS['genome.5101'], run), o, note(WORDS['genome.5102'])); run();
+        G.choose(box, 'ey-l', 'Light', [['bright', WORDS['genome.2682']], ['dim', WORDS['genome.5103']]], k => { if (box.querySelector('#ey-l') && pic.isConnected) look(); return p(k === 'bright' ? WORDS['genome.5104'] : WORDS['genome.5105']); }); box.append(pic); look();
       }],
-      ['Poor sight', box => {
+      [WORDS['genome.5106'], box => {
         const pic = h('div');
         box.append(pic);
-        G.choose(box, 'ey-s', 'Eye', [['ok', 'Normal'], ['short', 'Short-sighted'], ['shortfix', 'Short-sighted with a concave lens'], ['long', 'Long-sighted'], ['longfix', 'Long-sighted with a convex lens'], ['ast', 'Astigmatism'], ['cat', 'Cataract']], k => {
+        G.choose(box, 'ey-s', 'Eye', [['ok', 'Normal'], ['short', 'Short-sighted'], ['shortfix', WORDS['genome.5107']], ['long', 'Long-sighted'], ['longfix', WORDS['genome.5108']], ['ast', 'Astigmatism'], ['cat', 'Cataract']], k => {
           pic.replaceChildren(GLART('sight', { v: k === 'ast' || k === 'cat' ? 'ok' : k }));
-          return p({ ok: 'Light from a far object meets exactly on the retina.', short: 'Short sight: far things are blurred. The eyeball is too long or bends light too much, so rays meet in front of the retina.', shortfix: 'A concave (diverging) lens spreads the rays a little first, so they meet on the retina.', long: 'Long sight: near things are blurred. The eyeball is too short or bends light too little, so rays would meet behind the retina.', longfix: 'A convex (converging) lens bends the rays inward, so they meet on the retina.', ast: 'Astigmatism: the cornea is not evenly curved, so parts of the picture are blurred. Special glasses or contact lenses correct it.', cat: 'A cataract is a cloudy lens. Sight becomes misty. An operation can replace the lens with a clear artificial one.' }[k]); });
+          return p({ ok: WORDS['genome.5109'], short: WORDS['genome.5110'], shortfix: WORDS['genome.5111'], long: WORDS['genome.5112'], longfix: WORDS['genome.5113'], ast: WORDS['genome.5114'], cat: WORDS['genome.5115'] }[k]); });
       }],
-      ['The ear', box => {
+      [WORDS['genome.5116'], box => {
         const d = GLART('ear'); box.append(d);
-        G.steps(box, [['Outer ear', 'The pinna collects sound, which travels down the ear canal.', 'out canal'], ['Eardrum', 'Sound waves make the eardrum vibrate.', 'drum'], ['Middle ear', 'Three small bones, the ossicles (hammer, anvil and stirrup), make the vibrations stronger and pass them to the oval window.', 'oss oval'], ['Inner ear', 'Fluid in the cochlea moves and bends hair cells.', 'coc'], ['To the brain', 'The hair cells start impulses in the auditory nerve. The brain hears them as sound.', 'nerve'], ['Balance', 'The semicircular canals sense turning of the head. The maculae, patches of hair cells beside them, sense its position.', 'semi'], ['Pressure', 'The Eustachian tube joins the middle ear to the throat and keeps the pressure equal on both sides of the eardrum.', 'tube']],
+        G.steps(box, [[WORDS['genome.5117'], WORDS['genome.5118'], WORDS['genome.5119']], ['Eardrum', WORDS['genome.5120'], 'drum'], [WORDS['genome.5121'], WORDS['genome.5122'], WORDS['genome.5123']], [WORDS['genome.5124'], WORDS['genome.5125'], 'coc'], [WORDS['genome.5126'], WORDS['genome.5127'], 'nerve'], ['Balance', WORDS['genome.5128'], 'semi'], ['Pressure', WORDS['genome.5129'], 'tube']],
           (i, s) => d.focus(s[2].split(' ')));
       }],
-      ['Hearing trouble', box => G.choose(box, 'ey-h', 'Show', [['inf', 'Middle ear infection'], ['grom', 'Grommets'], ['deaf', 'Deafness']], k => p({
-        inf: 'Germs from the throat reach the middle ear through the Eustachian tube. Fluid collects, it hurts and hearing is dull. It is common in young children. A health worker should check it.',
-        grom: 'Grommets are tiny tubes put in the eardrum. They let air in and fluid drain out. They usually fall out on their own after some months.',
-        deaf: 'Deafness can come from wax, a damaged eardrum, stiff ossicles, or damaged hair cells or nerve. Loud noise damages hair cells for good, so protect your ears. Hearing aids, implants and sign language all help people communicate.' }[k]))],
+      [WORDS['genome.5130'], box => G.choose(box, 'ey-h', 'Show', [['inf', WORDS['genome.5131']], ['grom', 'Grommets'], ['deaf', 'Deafness']], k => p({
+        inf: WORDS['genome.5132'],
+        grom: WORDS['genome.5133'],
+        deaf: WORDS['genome.5134'] }[k]))],
     ]);
   });
 
@@ -334,108 +334,108 @@
   const correction = (value, set) => -(value - set);
   window.GL_MODELS.control = { correction };
   G.deepen('control', body => G.parts(body, 'hm-part', [
-    ['Glands and hormones', box => G.choose(box, 'hm-g', 'Gland', [['pit', 'Pituitary'], ['thy', 'Thyroid'], ['adr', 'Adrenal'], ['pan', 'Pancreas'], ['tes', 'Testes'], ['ova', 'Ovaries']], k => {
-      const d = { pit: ['growth hormone, TSH, FSH, LH, ADH (stored there), prolactin', 'bones, thyroid, sex organs, kidneys, breasts', 'Too much growth hormone in childhood causes gigantism; too little causes dwarfism. Prolactin makes the breasts produce milk.'], thy: ['thyroxin', 'most cells', 'Sets the speed of metabolism. Too little (hypothyroidism) causes tiredness and weight gain. Too much (hyperthyroidism) causes weight loss and a fast heart.'], adr: ['adrenaline', 'heart, liver, muscles', 'Prepares the body for action: faster heart and breathing, more glucose in the blood.'], pan: ['insulin and glucagon', 'liver and muscles', 'They keep blood glucose steady.'], tes: ['testosterone', 'many tissues', 'Causes male changes at puberty.'], ova: ['oestrogen and progesterone', 'uterus, breasts', 'Cause female changes at puberty and control the menstrual cycle.'] }[k];
-      return [table(['Hormones', 'Target organs'], [[d[0], d[1]]]), p(d[2]), note('A hormone is a chemical made by a gland, carried in the blood, that changes what a target organ does.')];
+    [WORDS['genome.5135'], box => G.choose(box, 'hm-g', 'Gland', [['pit', 'Pituitary'], ['thy', 'Thyroid'], ['adr', 'Adrenal'], ['pan', 'Pancreas'], ['tes', 'Testes'], ['ova', 'Ovaries']], k => {
+      const d = { pit: [WORDS['genome.5136'], WORDS['genome.5137'], WORDS['genome.5138']], thy: ['thyroxin', WORDS['genome.5139'], WORDS['genome.5140']], adr: ['adrenaline', WORDS['genome.5141'], WORDS['genome.5142']], pan: [WORDS['genome.5143'], WORDS['genome.5144'], WORDS['genome.5145']], tes: ['testosterone', WORDS['genome.5146'], WORDS['genome.5147']], ova: [WORDS['genome.5148'], WORDS['genome.5149'], WORDS['genome.5150']] }[k];
+      return [table(['Hormones', WORDS['genome.5151']], [[d[0], d[1]]]), p(d[2]), note(WORDS['genome.5152'])];
     })],
     ['Feedback', box => {
-      box.append(p('The internal environment is the fluid round the cells. Homeostasis keeps it near a set point. Negative feedback pushes a value back towards the set point.'));
-      G.choose(box, 'hm-f', 'What has changed?', [['th+', 'Thyroxin above normal'], ['th-', 'Thyroxin below normal'], ['g+', 'Blood glucose above normal'], ['g-', 'Blood glucose below normal']], k => p({
-        'th+': 'The pituitary releases less TSH. The thyroid is told to make less thyroxin, so the level falls back.', 'th-': 'The pituitary releases more TSH. The thyroid makes more thyroxin, so the level rises back.',
-        'g+': 'The pancreas releases insulin. The liver and muscles take glucose in and store it as glycogen.', 'g-': 'The pancreas releases glucagon. The liver breaks glycogen down to glucose.' }[k]));
+      box.append(p(WORDS['genome.5153']));
+      G.choose(box, 'hm-f', WORDS['genome.5154'], [['th+', WORDS['genome.5155']], ['th-', WORDS['genome.5156']], ['g+', WORDS['genome.5157']], ['g-', WORDS['genome.5158']]], k => p({
+        'th+': WORDS['genome.5159'], 'th-': WORDS['genome.5160'],
+        'g+': WORDS['genome.5161'], 'g-': WORDS['genome.5162'] }[k]));
     }],
-    ['Warm and cold', box => {
-      box.append(field('hm-t', 'Core body temperature (°C)', 'number', 37, { min: 33, max: 42, step: 0.1 }));
+    [WORDS['genome.5163'], box => {
+      box.append(field('hm-t', WORDS['genome.5164'], 'number', 37, { min: 33, max: 42, step: 0.1 }));
       const o = out(), pic = h('div'), run = () => { const t = num('hm-t'), c = correction(t, 37), hot = c < -0.3, cold = c > 0.3;
-        pic.replaceChildren(GLART('skin', { v: hot ? 'hot' : cold ? 'cold' : 'ok' })); o.replaceChildren(table(['Part of the skin', 'What it does'], [['Arterioles', hot ? 'widen (vasodilation): more blood near the surface' : cold ? 'narrow (vasoconstriction): less blood near the surface' : 'stay about the same'], ['Sweat glands', hot ? 'make more sweat, which cools as it evaporates' : cold ? 'make very little sweat' : 'make a little sweat'], ['Hair erector muscles', cold ? 'contract: hairs stand up' : 'relaxed: hairs lie flat'], ['Muscles', cold ? 'shiver to release heat' : 'no shivering']]),
-          p(t >= 40 || t <= 35 ? 'This is an emergency: the body cannot cope. Get medical help.' : hot ? 'Too hot: the body loses more heat.' : cold ? 'Too cold: the body saves and makes heat.' : 'Close to the set point of about 37 °C.')); };
-      box.append(GLH.button('Check the skin', run), pic, o, p('This is thermoregulation. The hypothalamus in the brain is the control centre. Arterioles change width; capillaries do not move up or down.')); run();
+        pic.replaceChildren(GLART('skin', { v: hot ? 'hot' : cold ? 'cold' : 'ok' })); o.replaceChildren(table([WORDS['genome.5165'], WORDS['genome.4558']], [['Arterioles', hot ? WORDS['genome.5166'] : cold ? WORDS['genome.5167'] : WORDS['genome.5168']], [WORDS['genome.5169'], hot ? WORDS['genome.5170'] : cold ? WORDS['genome.5171'] : WORDS['genome.5172']], [WORDS['genome.5173'], cold ? WORDS['genome.5174'] : WORDS['genome.5175']], ['Muscles', cold ? WORDS['genome.5176'] : WORDS['genome.5177']]]),
+          p(t >= 40 || t <= 35 ? WORDS['genome.5178'] : hot ? WORDS['genome.5179'] : cold ? WORDS['genome.5180'] : WORDS['genome.5181'])); };
+      box.append(GLH.button(WORDS['genome.5182'], run), pic, o, p(WORDS['genome.5183'])); run();
     }],
-    ['Diabetes', box => box.append(table(['', 'Type 1', 'Type 2'], [['Cause', 'the body’s defences destroy the cells that make insulin', 'cells stop responding well to insulin'], ['Usually starts', 'in childhood or youth', 'in adults, and more in young people now'], ['Linked to', 'genes and the immune system, not sugar eating', 'genes, excess body fat, little exercise, age'], ['Treatment', 'insulin injections, food planning, exercise', 'food, exercise, tablets, sometimes insulin']]), note('For learning only.'))],
+    ['Diabetes', box => box.append(table(['', 'Type 1', 'Type 2'], [['Cause', WORDS['genome.5184'], WORDS['genome.5185']], [WORDS['genome.5186'], WORDS['genome.5187'], WORDS['genome.5188']], [WORDS['genome.5189'], WORDS['genome.5190'], WORDS['genome.5191']], ['Treatment', WORDS['genome.5192'], WORDS['genome.5193']]]), note(WORDS['genome.5194']))],
     ['Drugs', box => {
-      box.append(p('A drug is any substance taken into the body that changes or affects the chemical reactions in the body.'));
-      G.choose(box, 'hm-d', 'Drug', [['ab', 'Antibiotics'], ['para', 'Paracetamol'], ['alc', 'Alcohol'], ['tob', 'Tobacco'], ['can', 'Cannabis (dagga)'], ['solv', 'Solvents and glue'], ['her', 'Heroin'], ['perf', 'Performance-enhancing drugs']], k => p({
-        ab: 'Antibiotics kill bacteria or stop them growing. They do not work on viruses. Using them when not needed lets resistant bacteria such as MRSA spread.', para: 'Paracetamol eases pain and lowers fever. Too much damages the liver and can kill. Follow the pack and ask a health worker.',
-        alc: 'Alcohol slows the brain: slow reactions, poor judgement. Heavy use damages the liver and can harm an unborn baby.', tob: 'Nicotine is addictive. Smoke causes lung disease, cancer and heart disease.', can: 'Cannabis changes mood, memory and reaction time. It can harm mental health, more so in young people.',
-        solv: 'Breathing in fumes from glue or solvents can damage the brain, liver and lungs, and can kill suddenly.', her: 'Heroin is very addictive. An overdose stops breathing. Shared needles spread HIV and hepatitis.', perf: 'Some athletes use drugs such as anabolic steroids to build muscle. They are banned in sport and can harm the heart, liver and hormones.' }[k]));
-      box.append(p('If you or someone you know needs help with drugs, tell a trusted adult, a counsellor or a clinic.'));
+      box.append(p(WORDS['genome.5195']));
+      G.choose(box, 'hm-d', 'Drug', [['ab', 'Antibiotics'], ['para', 'Paracetamol'], ['alc', 'Alcohol'], ['tob', 'Tobacco'], ['can', WORDS['genome.5196']], ['solv', WORDS['genome.5197']], ['her', 'Heroin'], ['perf', WORDS['genome.5198']]], k => p({
+        ab: WORDS['genome.5199'], para: WORDS['genome.5200'],
+        alc: WORDS['genome.5201'], tob: WORDS['genome.5202'], can: WORDS['genome.5203'],
+        solv: WORDS['genome.5204'], her: WORDS['genome.5205'], perf: WORDS['genome.5206'] }[k]));
+      box.append(p(WORDS['genome.5207']));
     }],
-  ], 'Hormones, balance and drugs'));
+  ], WORDS['genome.2691']));
 
   // humanrepro: cycle curves are shapes to compare, not measured values
   const bump = (d, at, w, h2) => h2 * Math.exp(-(((d - at) / w) ** 2));
   const cycle = (d, pregnant) => ({ fsh: 20 + bump(d, 3, 4, 25) + bump(d, 13.5, 1.2, 40), lh: 12 + bump(d, 13.5, 1, 85), oes: 10 + bump(d, 12.5, 2.5, 65) + bump(d, 21, 4, 30), pro: 8 + (pregnant && d > 21 ? 75 : bump(d, 21, 4, 75)) });
   window.GL_MODELS.reproduction = { cycle };
   G.deepen('reproduction', body => G.parts(body, 'rp-part', [
-    ['Two systems', box => G.choose(box, 'rp-s', 'System', [['m', 'Male'], ['f', 'Female']], k => [GLART(k === 'm' ? 'male' : 'female'), table(['Part', 'Job'], k === 'm' ? [['Testes', 'make sperm and testosterone'], ['Scrotum', 'bag that holds the testes a little cooler than the body'], ['Epididymis', 'stores sperm while they mature'], ['Sperm duct', 'carries sperm from the testes'], ['Prostate gland and seminal vesicles', 'add fluid with food for sperm: this makes semen'], ['Urethra and penis', 'carry semen out; the urethra also carries urine']] : [['Ovaries', 'make eggs (ova), oestrogen and progesterone'], ['Oviduct', 'where fertilisation usually happens'], ['Uterus', 'where the embryo grows'], ['Cervix', 'the ring of muscle at the opening of the uterus'], ['Vagina', 'receives sperm; the birth canal']]),
-      p(k === 'm' ? 'A sperm has a tail to swim and many mitochondria for energy. Its acrosome holds enzymes to get into the egg.' : 'An egg is large, holds a food store in its cytoplasm and has a jelly coat that changes after one sperm enters, so no other can.')])],
-    ['Puberty', box => box.append(p('Puberty is the time when the body becomes able to reproduce. It starts at different ages for different people. The changes are called secondary sexual characteristics.'), table(['Boys (testosterone)', 'Girls (oestrogen)'], [['voice deepens', 'breasts grow'], ['hair on face and body', 'hair under arms and between legs'], ['muscles and shoulders grow', 'hips widen'], ['testes make sperm', 'periods begin']]))],
-    ['Making gametes', box => {
-      box.append(GLART('spermegg'), table(['', 'Spermatogenesis (in the testes)', 'Oogenesis (in the ovaries)'], [['Starts', 'at puberty, then all the time', 'begins before birth, finishes one egg at a time after puberty'], ['Result of meiosis', 'four sperm', 'one large egg and small polar bodies'], ['Number of chromosomes', '23', '23']]),
-        p('Making gametes is called gametogenesis. In the ovary an egg matures inside a Graafian follicle. At ovulation the follicle bursts. What is left becomes the corpus luteum, which makes progesterone.'),
-        p('Humans use internal fertilisation: sperm meet the egg inside the body, which protects them from drying out.'));
+    [WORDS['genome.5208'], box => G.choose(box, 'rp-s', 'System', [['m', 'Male'], ['f', 'Female']], k => [GLART(k === 'm' ? 'male' : 'female'), table(['Part', 'Job'], k === 'm' ? [['Testes', WORDS['genome.5209']], ['Scrotum', WORDS['genome.5210']], ['Epididymis', WORDS['genome.5211']], [WORDS['genome.5212'], WORDS['genome.5213']], [WORDS['genome.5214'], WORDS['genome.5215']], [WORDS['genome.5216'], WORDS['genome.5217']]] : [['Ovaries', WORDS['genome.5218']], ['Oviduct', WORDS['genome.5219']], ['Uterus', WORDS['genome.5220']], ['Cervix', WORDS['genome.5221']], ['Vagina', WORDS['genome.5222']]]),
+      p(k === 'm' ? WORDS['genome.5223'] : WORDS['genome.5224'])])],
+    ['Puberty', box => box.append(p(WORDS['genome.5225']), table([WORDS['genome.5226'], WORDS['genome.5227']], [[WORDS['genome.5228'], WORDS['genome.5229']], [WORDS['genome.5230'], WORDS['genome.5231']], [WORDS['genome.5232'], WORDS['genome.5233']], [WORDS['genome.5234'], WORDS['genome.5235']]]))],
+    [WORDS['genome.5236'], box => {
+      box.append(GLART('spermegg'), table(['', WORDS['genome.5237'], WORDS['genome.5238']], [['Starts', WORDS['genome.5239'], WORDS['genome.5240']], [WORDS['genome.5241'], WORDS['genome.5242'], WORDS['genome.5243']], [WORDS['genome.5244'], '23', '23']]),
+        p(WORDS['genome.5245']),
+        p(WORDS['genome.5246']));
     }],
-    ['The 28-day cycle', box => {
-      box.append(p('Hormones run the menstrual cycle. 28 days is an average; many healthy cycles are longer or shorter.'), h('div', { class: 'row' }, field('rpd-d', 'Day of the cycle (1 to 28)', 'number', 14, { min: 1, max: 28, step: 1 }), field('rpd-p', 'An embryo implants', 'check', false)));
-      const o = out(), cv = canvas('rpd-cv', 700, 240, 'Model hormone levels over one cycle');
+    [WORDS['genome.5247'], box => {
+      box.append(p(WORDS['genome.5248']), h('div', { class: 'row' }, field('rpd-d', WORDS['genome.5249'], 'number', 14, { min: 1, max: 28, step: 1 }), field('rpd-p', WORDS['genome.5250'], 'check', false)));
+      const o = out(), cv = canvas('rpd-cv', 700, 240, WORDS['genome.5251']);
       const run = () => { const d = num('rpd-d'), preg = GLH.val('rpd-p'), xs = Array.from({ length: 281 }, (_, i) => i / 10), s = (name, k, color) => ({ name, color, xs, ys: xs.map(x => cycle(x, preg)[k]), width: 2 });
         lineChart(cv, [s('FSH', 'fsh', C.blue), s('LH', 'lh', C.red), s('oestrogen', 'oes', C.green), s('progesterone', 'pro', C.orange)], { ymin: 0, ymax: 110, xmax: 28, xlabel: 'day' });
-        o.replaceChildren(p(d <= 5 ? 'Menstruation: the lining of the uterus is shed. FSH starts a follicle growing.' : d < 13 ? 'The follicle makes oestrogen, which rebuilds the lining.' : d <= 14 ? 'A surge of LH releases the egg: ovulation.' : preg ? 'The corpus luteum keeps making progesterone, so the lining stays. No period.' : d < 25 ? 'The corpus luteum makes progesterone, which keeps the lining thick.' : 'With no embryo, progesterone falls and the lining will be shed.')); };
-      box.append(GLH.button('Show the day', run), o, cv, note('Shapes only, to compare the timing. These are not measured amounts.')); box._show = run; run();
+        o.replaceChildren(p(d <= 5 ? WORDS['genome.5252'] : d < 13 ? WORDS['genome.5253'] : d <= 14 ? WORDS['genome.5254'] : preg ? WORDS['genome.5255'] : d < 25 ? WORDS['genome.5256'] : WORDS['genome.5257'])); };
+      box.append(GLH.button(WORDS['genome.5258'], run), o, cv, note(WORDS['genome.5259'])); box._show = run; run();
     }],
-    ['From egg to birth', box => {
-      G.steps(box, [['Fertilisation', 'A sperm joins the egg in the oviduct. The zygote has 46 chromosomes.'], ['First days', 'The zygote divides by mitosis into a ball of cells, then a hollow ball called a blastocyst.'], ['Implantation', 'The blastocyst sinks into the lining of the uterus.'], ['Placenta', 'The placenta and umbilical cord pass oxygen and food to the baby and take away carbon dioxide and urea. The two bloods do not mix.'], ['Membranes', 'The amnion holds amniotic fluid that cushions the baby. The chorion is the outer membrane and helps form the placenta.'], ['Gestation', 'Pregnancy, or gestation, lasts about 40 weeks from the last period. About 8 weeks after fertilisation the embryo is called a fetus.'], ['Birth', 'Birth has stages, called labour. The cervix widens while the uterus contracts. The waters break, the baby is pushed out, and then the placenta comes out.']]);
-      box.append(h('h4', { text: 'Ante-natal care (before birth)' }), list(['Check-ups at a clinic for mother and baby.', 'Balanced food with iron, folic acid and calcium.', 'No alcohol, tobacco or other drugs.', 'Testing and treatment for HIV and other infections.']));
+    [WORDS['genome.5260'], box => {
+      G.steps(box, [['Fertilisation', WORDS['genome.5261']], [WORDS['genome.5262'], WORDS['genome.5263']], ['Implantation', WORDS['genome.5264']], ['Placenta', WORDS['genome.5265']], ['Membranes', WORDS['genome.5266']], ['Gestation', WORDS['genome.5267']], ['Birth', WORDS['genome.5268']]]);
+      box.append(h('h4', { text: WORDS['genome.5269'] }), list([WORDS['genome.5270'], WORDS['genome.5271'], WORDS['genome.5272'], WORDS['genome.5273']]));
     }],
-    ['Birth control', box => G.choose(box, 'rp-c', 'Method', [['con', 'Condom'], ['cap', 'Diaphragm and spermicide'], ['rhy', 'Rhythm'], ['wit', 'Withdrawal'], ['pill', 'Pill'], ['inj', 'Injection'], ['imp', 'Implant'], ['iud', 'Loop (IUD)'], ['vas', 'Vasectomy'], ['lig', 'Tying the oviducts'], ['abs', 'Not having sex']], k => {
-      const d = { con: ['barrier: stops sperm reaching the egg', 'Also lowers the risk of HIV and other infections.'], cap: ['a cap covers the cervix; spermicide is a cream that kills sperm', 'No protection against HIV.'], rhy: ['no sex on the days an egg is likely', 'Fails often, because cycles vary.'], wit: ['the penis is taken out before semen is released', 'Fails often. Sperm can leak earlier.'], pill: ['hormones stop ovulation', 'Must be taken as told. No protection against HIV.'], inj: ['hormones stop ovulation for some months', 'No protection against HIV.'], imp: ['a small rod under the skin releases hormones for years', 'No protection against HIV.'], iud: ['a small device in the uterus stops fertilisation or implanting', 'Fitted by a health worker. No protection against HIV.'], vas: ['surgery: the sperm ducts are cut and tied', 'Meant to be permanent. No protection against HIV.'], lig: ['surgery: the oviducts are cut or blocked', 'Meant to be permanent. No protection against HIV.'], abs: ['sperm never meet an egg', 'No risk of pregnancy from sex.'] }[k];
-      return [table(['How it works', 'Remember'], [d]), note('Contraception means preventing pregnancy. A clinic can explain each method.')];
+    [WORDS['genome.5274'], box => G.choose(box, 'rp-c', 'Method', [['con', 'Condom'], ['cap', WORDS['genome.5275']], ['rhy', 'Rhythm'], ['wit', 'Withdrawal'], ['pill', 'Pill'], ['inj', 'Injection'], ['imp', 'Implant'], ['iud', WORDS['genome.5276']], ['vas', 'Vasectomy'], ['lig', WORDS['genome.5277']], ['abs', WORDS['genome.5278']]], k => {
+      const d = { con: [WORDS['genome.5279'], WORDS['genome.5280']], cap: [WORDS['genome.5281'], WORDS['genome.5282']], rhy: [WORDS['genome.5283'], WORDS['genome.5284']], wit: [WORDS['genome.5285'], WORDS['genome.5286']], pill: [WORDS['genome.5287'], WORDS['genome.5288']], inj: [WORDS['genome.5289'], WORDS['genome.5282']], imp: [WORDS['genome.5290'], WORDS['genome.5282']], iud: [WORDS['genome.5291'], WORDS['genome.5292']], vas: [WORDS['genome.5293'], WORDS['genome.5294']], lig: [WORDS['genome.5295'], WORDS['genome.5294']], abs: [WORDS['genome.5296'], WORDS['genome.5297']] }[k];
+      return [table([WORDS['genome.5298'], 'Remember'], [d]), note(WORDS['genome.5299'])];
     })],
-    ['Help to have a baby', box => box.append(table(['Method', 'What it is'], [['Fertility drugs', 'hormones such as FSH that make eggs mature'], ['Artificial insemination', 'sperm are placed in the uterus with a tube'], ['IVF', 'egg and sperm are joined in a laboratory, then the embryo is put into the uterus'], ['Surrogacy', 'a woman carries a baby for another person or couple']]), p('Infertility means not being able to have a child. It can affect either partner.'))],
-    ['Infections', box => box.append(table(['Infection', 'Cause', 'Signs and treatment'], [['HIV', 'virus', 'attacks white blood cells; antiretroviral medicine controls it'], ['Gonorrhoea', 'bacterium', 'pain on passing urine, discharge, or no signs; antibiotics'], ['Syphilis', 'bacterium', 'a painless sore, later a rash; antibiotics']]),
-      list(['HIV can pass from mother to child in pregnancy, birth or breast milk. Antiretroviral medicine lowers this risk a great deal.', 'Male circumcision lowers a man’s risk of getting HIV from a woman by about 60% (World Health Organization). It does not replace condoms.'])) ],
-  ], 'Human reproduction in full'));
+    [WORDS['genome.5300'], box => box.append(table(['Method', WORDS['genome.4993']], [[WORDS['genome.5301'], WORDS['genome.5302']], [WORDS['genome.5303'], WORDS['genome.5304']], ['IVF', WORDS['genome.5305']], ['Surrogacy', WORDS['genome.5306']]]), p(WORDS['genome.5307']))],
+    ['Infections', box => box.append(table(['Infection', 'Cause', WORDS['genome.5308']], [['HIV', 'virus', WORDS['genome.5309']], ['Gonorrhoea', 'bacterium', WORDS['genome.5310']], ['Syphilis', 'bacterium', WORDS['genome.5311']]]),
+      list([WORDS['genome.5312'], WORDS['genome.5313']])) ],
+  ], WORDS['genome.5314']));
 
   // skeletondeep: a lever balances when effort x its distance = load x its distance
   const effort = (load, loadCm, effortCm) => load * loadCm / effortCm;
   window.GL_MODELS.skeleton = { effort };
   G.deepen('skeleton', body => G.parts(body, 'sk-part', [
-    ['Three kinds of skeleton', box => box.append(table(['Skeleton', 'How it works', 'Examples', 'Note'], [['Hydrostatic', 'fluid under pressure inside the body', 'earthworm, jellyfish', 'soft and flexible'], ['Exoskeleton', 'hard case outside', 'insects, crabs', 'must be shed to grow'], ['Endoskeleton', 'bones or cartilage inside', 'fish, frogs, people', 'grows with the body']]),
-      h('h4', { text: 'Jobs of the human skeleton' }), list(['Support.', 'Protection: the skull, ribs and backbone.', 'Movement, with muscles.', 'Making blood cells in red bone marrow.', 'It stores minerals such as calcium and phosphate.'])) ],
+    [WORDS['genome.5315'], box => box.append(table(['Skeleton', WORDS['genome.5298'], 'Examples', 'Note'], [['Hydrostatic', WORDS['genome.5316'], WORDS['genome.5317'], WORDS['genome.5318']], ['Exoskeleton', WORDS['genome.5319'], WORDS['genome.5320'], WORDS['genome.5321']], ['Endoskeleton', WORDS['genome.5322'], WORDS['genome.5323'], WORDS['genome.5324']]]),
+      h('h4', { text: WORDS['genome.5325'] }), list(['Support.', WORDS['genome.5326'], WORDS['genome.5327'], WORDS['genome.5328'], WORDS['genome.5329']])) ],
     ['Joints', box => {
       const pic = h('div'); let bent = false;
       box.append(pic);
-      G.choose(box, 'sk-j', 'Joint', [['ball', 'Ball and socket'], ['hinge', 'Hinge'], ['pivot', 'Pivot'], ['glide', 'Gliding']], k => {
-        const d = { ball: ['moves in all directions', 'shoulder, hip'], hinge: ['bends one way, like a door', 'elbow, knee'], pivot: ['turns round', 'top of the neck'], glide: ['flat surfaces slide a little', 'wrist, ankle'] }[k]; bent = false;
+      G.choose(box, 'sk-j', 'Joint', [['ball', WORDS['genome.5330']], ['hinge', 'Hinge'], ['pivot', 'Pivot'], ['glide', 'Gliding']], k => {
+        const d = { ball: [WORDS['genome.5331'], WORDS['genome.5332']], hinge: [WORDS['genome.5333'], WORDS['genome.5334']], pivot: [WORDS['genome.5335'], WORDS['genome.5336']], glide: [WORDS['genome.5337'], WORDS['genome.5338']] }[k]; bent = false;
         const look = () => pic.replaceChildren(GLART('joint', { v: k, on: bent })); look();
-        return [table(['Movement', 'Where'], [[d[0], d[1]]]), GLH.button('Move the joint', () => { bent = !bent; look(); })];
+        return [table(['Movement', 'Where'], [[d[0], d[1]]]), GLH.button(WORDS['genome.5339'], () => { bent = !bent; look(); })];
       });
-      box.append(list(['Cartilage covers the ends of bones and cuts friction.', 'Synovial fluid oils the joint.', 'Ligaments join bone to bone. Tendons join muscle to bone.', 'The shoulder blades and collar bones hold the arms. The hip bones (pelvis) hold the legs and carry the body’s weight.']));
+      box.append(list([WORDS['genome.5340'], WORDS['genome.5341'], WORDS['genome.5342'], WORDS['genome.5343']]));
     }],
     ['Muscle', box => {
       const d = GLART('musclefibre'); box.append(d);
-      G.steps(box, [['Muscle', 'A muscle is made of bundles of muscle fibres.', 'mus ten'], ['Fibre', 'Each fibre is one long cell with many nuclei and many mitochondria.', 'fib'], ['Myofibril', 'Inside a fibre are many thin rods called myofibrils.', 'myo'], ['Filaments', 'Each myofibril has thin filaments of actin and thick ones of myosin. To contract, they slide past each other, using energy from ATP.', 'thin thick']], (i, s) => d.focus(s[2].split(' ')));
-      box.append(p('Muscles can only pull, never push. So they work in pairs. To bend the elbow the biceps contracts and the triceps relaxes. To straighten it, they swap.'));
+      G.steps(box, [['Muscle', WORDS['genome.5344'], WORDS['genome.5345']], ['Fibre', WORDS['genome.5346'], 'fib'], ['Myofibril', WORDS['genome.5347'], 'myo'], ['Filaments', WORDS['genome.5348'], WORDS['genome.5349']]], (i, s) => d.focus(s[2].split(' ')));
+      box.append(p(WORDS['genome.5350']));
     }],
-    ['Lift with the arm', box => {
-      const arm = h('div'); box.append(arm); G.choose(box, 'skd-a', 'Arm', [['bent', 'Bent up'], ['straight', 'Lowered']], k => { arm.replaceChildren(GLART('elbow', { v: k })); return p(k === 'bent' ? 'The biceps is short and fat: it has contracted. The triceps is relaxed.' : 'The biceps is long and thin. The weight of the forearm, or the triceps, pulls the arm down.'); });
-      box.append(h('div', { class: 'row' }, field('skd-l', 'Weight held in the hand (N)', 'number', 20, { min: 0, max: 200, step: 5 }), field('skd-ld', 'Hand to elbow (cm)', 'number', 32, { min: 20, max: 50, step: 1 }), field('sk-ed', 'Biceps to elbow (cm)', 'number', 4, { min: 2, max: 8, step: 0.5 })));
-      const o = out(), run = () => { const e = effort(num('skd-l'), num('skd-ld'), num('sk-ed')); o.replaceChildren(p('The biceps must pull with about ' + f(e, 0) + ' N. Effort × its distance = load × its distance.')); };
-      box.append(GLH.button('Work it out', run), o, note('The weight of the arm itself is left out.')); run();
+    [WORDS['genome.5351'], box => {
+      const arm = h('div'); box.append(arm); G.choose(box, 'skd-a', 'Arm', [['bent', WORDS['genome.5352']], ['straight', 'Lowered']], k => { arm.replaceChildren(GLART('elbow', { v: k })); return p(k === 'bent' ? WORDS['genome.5353'] : WORDS['genome.5354']); });
+      box.append(h('div', { class: 'row' }, field('skd-l', WORDS['genome.5355'], 'number', 20, { min: 0, max: 200, step: 5 }), field('skd-ld', WORDS['genome.5356'], 'number', 32, { min: 20, max: 50, step: 1 }), field('sk-ed', WORDS['genome.5357'], 'number', 4, { min: 2, max: 8, step: 0.5 })));
+      const o = out(), run = () => { const e = effort(num('skd-l'), num('skd-ld'), num('sk-ed')); o.replaceChildren(p(WORDS['genome.5358'] + f(e, 0) + WORDS['genome.5359'])); };
+      box.append(GLH.button(WORDS['genome.4688'], run), o, note(WORDS['genome.5360'])); run();
     }],
-    ['Bone and joint illness', box => box.append(table(['Illness', 'What happens', 'What helps'], [['Rickets', 'soft, bending bones in children', 'vitamin D and calcium'], ['Osteoporosis', 'thin, weak bones that break easily, mostly in older people', 'calcium, vitamin D and weight-bearing exercise'], ['Arthritis', 'painful, swollen or worn joints', 'care from a health worker; gentle movement']]))],
-  ], 'Skeletons, joints and muscles'));
-  G.deepen('bones', body => G.parts(body, 'bn-part', [['Shoulders and hips', box => box.append(p('Two flat shoulder blades sit on your back. They hold your arms. Your hip bones make a strong ring. They hold your legs and carry your weight.'), p('Feel your own shoulder blade move when you lift your arm.'))]], 'Find more bones'));
+    [WORDS['genome.5361'], box => box.append(table(['Illness', WORDS['genome.4886'], WORDS['genome.5362']], [['Rickets', WORDS['genome.5363'], WORDS['genome.5364']], ['Osteoporosis', WORDS['genome.5365'], WORDS['genome.5366']], ['Arthritis', WORDS['genome.5367'], WORDS['genome.5368']]]))],
+  ], WORDS['genome.2787']));
+  G.deepen('bones', body => G.parts(body, 'bn-part', [[WORDS['genome.5369'], box => box.append(p(WORDS['genome.5370']), p(WORDS['genome.5371']))]], WORDS['genome.5372']));
 
-  lab('bodysystems', 'Body systems at a glance', 'CAPS Gr 9', body => {
-    const SYS = { dig: ['Digestive system', 'breaks food down and absorbs it', 'mouth, stomach, liver, pancreas, intestines', 'Ulcers: sores in the lining of the stomach or gut, often caused by a germ or some painkillers. Anorexia: an eating disorder.'],
-      circ: ['Circulatory system', 'carries oxygen, food and waste', 'heart, blood vessels, blood', 'High blood pressure: it strains the heart and arteries.'], resp: ['Respiratory system', 'takes in oxygen and gives out carbon dioxide', 'nose, trachea, lungs', 'Asthma, bronchitis and lung cancer. Smoking raises the risk of the last two.'],
-      musc: ['Skeleton and muscles', 'support, protect and move', 'bones, joints, muscles', 'Rickets, arthritis and osteoporosis.'], exc: ['Excretory system', 'removes waste made by the body', 'kidneys, bladder, skin, lungs', 'Kidney stones: hard lumps that can block urine.'],
-      ctrl: ['Nervous and hormone systems', 'control and coordinate', 'brain, nerves, glands such as the pancreas and thyroid', 'Deafness and short sight affect the senses. Diabetes affects hormones.'], rep: ['Reproductive system', 'makes new people', 'ovaries, uterus, testes', 'Infertility: not being able to have a child. Foetal alcohol syndrome: harm to a baby caused by alcohol during pregnancy.'] };
-    body.append(p('Choose a system to see its organs, its job and health problems. The pancreas belongs to two systems: it makes digestive juice and it makes hormones.'));
+  lab('bodysystems', WORDS['genome.5373'], WORDS['genome.5374'], body => {
+    const SYS = { dig: [WORDS['genome.5375'], WORDS['genome.5376'], WORDS['genome.5377'], WORDS['genome.5378']],
+      circ: [WORDS['genome.5379'], WORDS['genome.5380'], WORDS['genome.5381'], WORDS['genome.5382']], resp: [WORDS['genome.5383'], WORDS['genome.5384'], WORDS['genome.5385'], WORDS['genome.5386']],
+      musc: [WORDS['genome.626'], WORDS['genome.5387'], WORDS['genome.5388'], WORDS['genome.5389']], exc: [WORDS['genome.5390'], WORDS['genome.5391'], WORDS['genome.5392'], WORDS['genome.5393']],
+      ctrl: [WORDS['genome.5394'], WORDS['genome.5395'], WORDS['genome.5396'], WORDS['genome.5397']], rep: [WORDS['genome.5398'], WORDS['genome.5399'], WORDS['genome.5400'], WORDS['genome.5401']] };
+    body.append(p(WORDS['genome.5402']));
     G.parts(body, 'bs-part', [['Explore', box => {
       const d = GLART('systems'); box.append(d);
-      G.choose(box, 'bs-s', 'System', Object.entries(SYS).map(([k, v]) => [k, v[0]]), k => { d.focus([k]); const s = SYS[k]; return [table(['Job', 'Main organs'], [[s[1], s[2]]]), p(s[3])]; });
+      G.choose(box, 'bs-s', 'System', Object.entries(SYS).map(([k, v]) => [k, v[0]]), k => { d.focus([k]); const s = SYS[k]; return [table(['Job', WORDS['genome.5403']], [[s[1], s[2]]]), p(s[3])]; });
     }]]);
   });
 })();

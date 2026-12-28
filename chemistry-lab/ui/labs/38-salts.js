@@ -1,17 +1,17 @@
-CL.lab({ id: 'salts', area: 'acid', title: 'Making salts',
-  about: 'Choose a salt. See whether it dissolves, which method makes it, and how much you get.',
-  safety: 'Heat solutions gently. Lead and barium compounds are poisonous; school work avoids them or uses very dilute ones.', haz: ['sulfuric acid', 'hydrochloric acid', 'barium chloride', 'copper sulfate'],
-  leaves: 'crystal water in the mass; losses when filtering',
+CL.lab({ id: 'salts', area: 'acid', title: WORDS['chemistry.1092'],
+  about: WORDS['chemistry.1093'],
+  safety: WORDS['chemistry.1094'], haz: [WORDS['chemistry.805'], WORDS['chemistry.804'], WORDS['chemistry.1095'], WORDS['chemistry.1020']],
+  leaves: WORDS['chemistry.1096'],
   in: [['s', 'Salt', ['copper(II) sulfate', 'sodium chloride', 'potassium nitrate', 'zinc chloride', 'lead(II) sulfate', 'barium sulfate', 'silver chloride', 'calcium carbonate']]],
-  run: v => { const S = { 'copper(II) sulfate': ['CuSO4', 'x', 'add copper(II) oxide to warm sulfuric acid until no more reacts, filter off the extra, then crystallise'], 'sodium chloride': ['NaCl', 't', 'titrate sodium hydroxide with hydrochloric acid, repeat without indicator, then crystallise'], 'potassium nitrate': ['KNO3', 't', 'titrate potassium hydroxide with nitric acid, repeat without indicator, then crystallise'], 'zinc chloride': ['ZnCl2', 'x', 'add extra zinc to hydrochloric acid, filter, then crystallise'], 'lead(II) sulfate': ['PbSO4', 'p', 'mix lead(II) nitrate solution with sodium sulfate solution, filter, wash and dry'], 'barium sulfate': ['BaSO4', 'p', 'mix barium chloride solution with sodium sulfate solution, filter, wash and dry'], 'silver chloride': ['AgCl', 'p', 'mix silver nitrate solution with sodium chloride solution, filter, wash and dry'], 'calcium carbonate': ['CaCO3', 'p', 'mix calcium chloride solution with sodium carbonate solution, filter, wash and dry'] }[v.s];
+  run: v => { const S = { 'copper(II) sulfate': ['CuSO4', 'x', WORDS['chemistry.1097']], 'sodium chloride': ['NaCl', 't', WORDS['chemistry.1098']], 'potassium nitrate': ['KNO3', 't', WORDS['chemistry.1099']], 'zinc chloride': ['ZnCl2', 'x', WORDS['chemistry.1100']], 'lead(II) sulfate': ['PbSO4', 'p', WORDS['chemistry.1101']], 'barium sulfate': ['BaSO4', 'p', WORDS['chemistry.1102']], 'silver chloride': ['AgCl', 'p', WORDS['chemistry.1103']], 'calcium carbonate': ['CaCO3', 'p', WORDS['chemistry.1104']] }[v.s];
     const [f1, how, steps] = S, M = CL.chem.mass(f1);
-    return { say: [CL.chem.sub(f1) + ' is ' + (how === 'p' ? 'insoluble' : 'soluble') + ' in water.', 'Method (' + (how === 'x' ? 'excess solid' : how === 't' ? 'titration' : 'precipitation') + '): ' + steps + '.', 'Relative formula mass = ' + CL.u.f(M) + '. So one mole of it has a mass of ' + CL.u.f(M) + ' g.'] };
+    return { say: [CL.chem.sub(f1) + ' is ' + (how === 'p' ? 'insoluble' : 'soluble') + WORDS['chemistry.1105'], 'Method (' + (how === 'x' ? WORDS['chemistry.1106'] : how === 't' ? 'titration' : 'precipitation') + '): ' + steps + '.', WORDS['chemistry.617'] + CL.u.f(M) + '. So one mole of it has a mass of ' + CL.u.f(M) + ' g.'] };
   },
-  steps: ['A salt forms when the hydrogen of an acid is replaced by a metal or ammonium ion.', 'Soluble: all sodium, potassium and ammonium salts; all nitrates; most chlorides (not silver or lead); most sulfates (not barium, lead or calcium). Most carbonates and hydroxides are insoluble, except those of sodium, potassium and ammonium.', 'Soluble salt from an insoluble solid: add extra solid to acid, filter, crystallise.', 'Sodium, potassium and ammonium salts: use titration.', 'Insoluble salt: mix two solutions and filter the precipitate.', 'For crystals, evaporate some water and let it cool. Do not boil it dry.'],
-  cp: [['An insoluble salt is made by', ['precipitation', 'titration', 'burning', 'distillation']], ['Which is insoluble in water?', ['silver chloride', 'sodium chloride', 'potassium nitrate', 'ammonium sulfate']]],
-  qs: ['salts.make|E I|How would you make sodium chloride crystals from sodium hydroxide and an acid?|titration|Both are solutions, so an indicator finds the end',
-    'salts.make|E I|Why is extra copper oxide added to the acid?|to use up all the acid|The extra is filtered off',
-    'salts.make|E I|Find the relative formula mass of PbSO₄. Pb = 207, S = 32, O = 16.|303|207 + 32 + 4 × 16',
-    'salts.soluble|E I|Is barium sulfate soluble or insoluble?|insoluble|It is one of the sulfates that does not dissolve',
-    'salts.soluble|E I|Are all nitrates soluble?|yes|It is a school solubility rule',
-    'salts.soluble|E I|Name the solid formed when silver nitrate meets sodium chloride solution.|silver chloride|A white precipitate'] });
+  steps: [WORDS['chemistry.1107'], WORDS['chemistry.1108'], WORDS['chemistry.1109'], WORDS['chemistry.1110'], WORDS['chemistry.1111'], WORDS['chemistry.1112']],
+  cp: [[WORDS['chemistry.1113'], ['precipitation', 'titration', 'burning', 'distillation']], [WORDS['chemistry.1114'], ['silver chloride', 'sodium chloride', 'potassium nitrate', WORDS['chemistry.1115']]]],
+  qs: [WORDS['chemistry.1116'],
+    WORDS['chemistry.1117'],
+    WORDS['chemistry.1118'],
+    WORDS['chemistry.1119'],
+    WORDS['chemistry.1120'],
+    WORDS['chemistry.1121']] });

@@ -1,19 +1,19 @@
-PL.lab({ id: 'moments', area: 'mech', title: 'Turning forces and balance',
-  about: 'Hang weights on a beam. Balance it. Then tip a loaded bus.',
-  leaves: 'the weight of the beam, and the bus’s springs',
-  in: [['what', 'Try', ['beam on a pivot', 'tipping bus']], ['F1', 'Weight on the left in N', 300, 0, 10000, 1], ['d1', 'Its distance from the pivot in m', 1.5, 0, 10, 0.05], ['d2', 'Distance of your right-hand weight in m', 1, 0.05, 10, 0.05], ['F2', 'Right-hand weight in N', 450, 0, 100000, 1], ['wb', 'Width between the wheels in m', 2, 0.5, 4, 0.1], ['cg', 'Height of the centre of gravity in m', 1.5, 0.2, 5, 0.1], ['tilt', 'Road tilted sideways by degrees', 20, 0, 60, 1]],
-  only: { F1: ['beam on a pivot'], d1: ['beam on a pivot'], d2: ['beam on a pivot'], F2: ['beam on a pivot'], wb: ['tipping bus'], cg: ['tipping bus'], tilt: ['tipping bus'] },
+PL.lab({ id: 'moments', area: 'mech', title: WORDS['physics.1178'],
+  about: WORDS['physics.1179'],
+  leaves: WORDS['physics.1180'],
+  in: [['what', 'Try', [WORDS['physics.1181'], 'tipping bus']], ['F1', WORDS['physics.1182'], 300, 0, 10000, 1], ['d1', WORDS['physics.1183'], 1.5, 0, 10, 0.05], ['d2', WORDS['physics.1184'], 1, 0.05, 10, 0.05], ['F2', WORDS['physics.1185'], 450, 0, 100000, 1], ['wb', WORDS['physics.1186'], 2, 0.5, 4, 0.1], ['cg', WORDS['physics.1187'], 1.5, 0.2, 5, 0.1], ['tilt', WORDS['physics.1188'], 20, 0, 60, 1]],
+  only: { F1: [WORDS['physics.1181']], d1: [WORDS['physics.1181']], d2: [WORDS['physics.1181']], F2: [WORDS['physics.1181']], wb: ['tipping bus'], cg: ['tipping bus'], tilt: ['tipping bus'] },
   run: v => { const { f } = PL.u;
-    if (v.what === 'tipping bus') { const lim = Math.atan(v.wb / 2 / v.cg) * 180 / Math.PI; return { say: ['The bus tips when a line straight down from its centre of gravity falls outside the wheels.', 'It tips beyond ' + f(lim, 1) + '°. At ' + f(v.tilt, 0) + '° it ' + (v.tilt > lim ? 'tips over.' : 'stays on its wheels.'), 'A wide base and a low centre of gravity make it more stable. Luggage on the roof raises the centre of gravity.'] }; }
+    if (v.what === 'tipping bus') { const lim = Math.atan(v.wb / 2 / v.cg) * 180 / Math.PI; return { say: [WORDS['physics.1189'], WORDS['physics.1190'] + f(lim, 1) + '°. At ' + f(v.tilt, 0) + '° it ' + (v.tilt > lim ? WORDS['physics.1191'] : WORDS['physics.1192']), WORDS['physics.1193']] }; }
     const left = v.F1 * v.d1, right = v.F2 * v.d2, need = left / v.d2;
-    return { say: ['Anticlockwise moment = ' + f(v.F1, 0) + ' × ' + f(v.d1, 2) + ' = ' + f(left, 1) + ' N·m.', 'Clockwise moment = ' + f(v.F2, 0) + ' × ' + f(v.d2, 2) + ' = ' + f(right, 1) + ' N·m.', Math.abs(left - right) < 1e-6 ? 'The beam balances.' : left > right ? 'The left side goes down.' : 'The right side goes down.', 'To balance, the right weight at that distance must be ' + f(need, 1) + ' N. The pivot then pushes up with ' + f(v.F1 + need, 1) + ' N.'],
-      svg: { box: [-11, -4, 11, 4], alt: 'A beam on a pivot with a weight on each side', items: [['line', -10, 0, 10, 0, 'a'], ['poly', [[0, 0], [-1, -2], [1, -2]]], ['line', -v.d1, 0, -v.d1, -1.5 - Math.min(2, v.F1 / 500), 'l'], ['text', -v.d1 - 1, 1, f(v.F1, 0) + ' N'], ['line', v.d2, 0, v.d2, -1.5 - Math.min(2, v.F2 / 500), 'l'], ['text', v.d2 + 1, 1, f(v.F2, 0) + ' N']] } };
+    return { say: [WORDS['physics.1194'] + f(v.F1, 0) + ' × ' + f(v.d1, 2) + ' = ' + f(left, 1) + ' N·m.', WORDS['physics.1195'] + f(v.F2, 0) + ' × ' + f(v.d2, 2) + ' = ' + f(right, 1) + ' N·m.', Math.abs(left - right) < 1e-6 ? WORDS['physics.1196'] : left > right ? WORDS['physics.1197'] : WORDS['physics.1198'], WORDS['physics.1199'] + f(need, 1) + WORDS['physics.1200'] + f(v.F1 + need, 1) + ' N.'],
+      svg: { box: [-11, -4, 11, 4], alt: WORDS['physics.1201'], items: [['line', -10, 0, 10, 0, 'a'], ['poly', [[0, 0], [-1, -2], [1, -2]]], ['line', -v.d1, 0, -v.d1, -1.5 - Math.min(2, v.F1 / 500), 'l'], ['text', -v.d1 - 1, 1, f(v.F1, 0) + ' N'], ['line', v.d2, 0, v.d2, -1.5 - Math.min(2, v.F2 / 500), 'l'], ['text', v.d2 + 1, 1, f(v.F2, 0) + ' N']] } };
   },
-  steps: ['A moment is the turning effect of a force: moment = force × perpendicular distance from the pivot, in N·m.', 'Principle of moments: a balanced body has total clockwise moment equal to total anticlockwise moment.', 'For equilibrium, the total force is also zero.', 'The centre of gravity is the point where the whole weight seems to act. A hanging card settles with it below the pin.', 'A thing is stable if its base is wide and its centre of gravity is low.'],
-  cp: [['A spanner with a longer handle gives', ['a bigger moment for the same force', 'a smaller moment', 'the same moment', 'no moment']], ['A bus is more stable with', ['a low centre of gravity', 'a high centre of gravity', 'a narrow base', 'a load on the roof']]],
-  qs: ['moments.calc|10 E I|A 300 N child sits 1.5 m from the pivot. How heavy is a child 1 m on the other side who balances it?|450 N|300 × 1.5 = 450 × 1',
-    'moments.calc|10 E I|A 20 N force acts 0.3 m from a hinge at right angles. Find the moment.|6 N·m|20 × 0.3',
-    'moments.calc|10 E I|A 6 N weight 40 cm left of a pivot balances an 8 N weight on the right. How far is it from the pivot, in cm?|30 cm|6 × 40 = 8 × d;d = 240 ÷ 8',
-    'moments.stability|E I|Define centre of gravity.|the point where the whole weight of a body seems to act|One point;All the weight acts there',
-    'moments.stability|E I|State two things that make an object stable.|a wide base and a low centre of gravity|The base;The height of the centre of gravity',
-    'moments.stability|E I|A card hangs freely from a pin. Where is its centre of gravity?|directly below the pin|It lies on the vertical line through the pin'] });
+  steps: [WORDS['physics.1202'], WORDS['physics.1203'], WORDS['physics.1204'], WORDS['physics.1205'], WORDS['physics.1206']],
+  cp: [[WORDS['physics.1207'], [WORDS['physics.1208'], WORDS['physics.1209'], WORDS['physics.1210'], WORDS['physics.1211']]], [WORDS['physics.1212'], [WORDS['physics.1213'], WORDS['physics.1214'], WORDS['physics.1215'], WORDS['physics.1216']]]],
+  qs: [WORDS['physics.1217'],
+    WORDS['physics.1218'],
+    WORDS['physics.1219'],
+    WORDS['physics.1220'],
+    WORDS['physics.1221'],
+    WORDS['physics.1222']] });

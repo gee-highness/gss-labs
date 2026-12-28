@@ -406,7 +406,9 @@ async fn clinvar(gene: String, from: String, pos: u32, to: String) -> Result<Cli
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    // lessons and screens can be updated from inside the app (docs/UPDATES.md)
+    let (builder, context) = lab_shell::attach(tauri::Builder::default(), tauri::generate_context!(), &[("genome", "")]);
+    builder
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
             // Debug builds only: GL_AUTOTEST=<script.js> runs a UI script a few seconds after start.
@@ -435,7 +437,7 @@ pub fn run() {
             }
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![
+        .invoke_handler(lab_shell::handler![
             mutate_one,
             structure,
             fold,
@@ -465,6 +467,6 @@ pub fn run() {
             run_factor,
             evolve
         ])
-        .run(tauri::generate_context!())
+        .run(context)
         .expect("error while running Genome Lab");
 }

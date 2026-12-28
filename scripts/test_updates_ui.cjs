@@ -6,8 +6,9 @@ let axe = null; try { axe = fs.readFileSync(require.resolve('axe-core/axe.min.js
 const theme = fs.readFileSync(path.join(root, 'math-lab/ui/index.html'), 'utf8').match(/:root\{--bg[\s\S]*?\n@media \(prefers-color-scheme:dark\)[^\n]*/)[0];
 const PAGE = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Physics Lab</title>
 <link rel="stylesheet" href="math-lab/ui/kit.css"><style>${theme}</style><body><main><section data-pane="labs"><h1>Physics Lab</h1><div id="lab-home">
-<p data-k="physics.1">Mass is measured in newtons.</p><p data-k="physics.2">A force is a push or a pull.</p></div></section></main>
-<script src="shared/ui/updates.js"></script><script src="shared/ui/fix.js"></script></body></html>`;
+<p>Mass is measured in newtons.</p><p>A force is a push or a pull.</p><ul><li>Count on in 50s from 2 350.</li></ul><p>You pushed with 20 N.</p></div></section></main>
+<select id="lab-pick" hidden><option value="forces">Forces</option><option value="waves">Waves</option></select><h2 id="lab-title"></h2>
+<script>window.GSS_CHECKED = { waves: { date: "2026-01-05" } };</script><script src="shared/ui/checked.js"></script><script>window.WORDS = { 'physics.1': 'Mass is measured in newtons.', 'physics.2': 'A force is a push or a pull.', 'physics.3': 'count|4|Count on in 50s from 2 350.|2 400|Add 50' };</script><script src="shared/ui/updates.js"></script><script src="shared/ui/fix.js"></script></body></html>`;
 const srv = http.createServer((q, r) => {
   const url = decodeURIComponent(q.url.split('?')[0]);
   if (url === '/') return r.writeHead(200, { 'content-type': 'text/html' }).end(PAGE);
@@ -18,6 +19,7 @@ const srv = http.createServer((q, r) => {
 // The pretend app. `opts` change its answers; every call is recorded in window.calls.
 function fake(opts) {
   window.calls = [];
+  if (opts.broken) window.GSS_ERRORS = 1;
   const state = JSON.parse(sessionStorage.fake || 'null') || { number: 1 };
   const one = { subject: 'physics', number: 202601030000, date: '2026-01-03', shareable: true, size: 2200000, changes: 'Fixes in forces.', fixes: [] };
   const status = opts.status || [one];
@@ -58,7 +60,14 @@ const load = async p => { await files(p); await p.setInputFiles('#upd input[type
 const narrow = async p => assert.ok(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, 'scrolls sideways');
 const two = [{ subject: 'math', number: 2, date: '2026-01-02', shareable: true, size: 100000, changes: '', fixes: [] }, { subject: 'physics', number: 1, date: null, shareable: false, size: 0, changes: '', fixes: [] }];
 
+const show = (p, id) => p.evaluate(id => { document.getElementById('lab-pick').value = id; document.getElementById('lab-title').textContent = id; }, id);
+test('unsigned lab says Not yet checked by a teacher, on the web too', async p => { await show(p, 'forces'); await p.waitForSelector('text=Not yet checked by a teacher'); assert.equal(await p.locator('.checked-mark').count(), 1); }, { web: true });
+test('signed lab shows the date', async p => { await show(p, 'forces'); await show(p, 'waves'); await p.waitForSelector('text=Checked by a teacher, 5 January 2026'); assert.equal(await p.locator('.checked-mark').count(), 1); });
 test('hidden on the web', async p => { assert.equal(await p.locator('button:has-text("Updates and sharing")').count(), 0); assert.equal(await p.locator('dialog').count(), 0); }, { web: true });
+test('hidden where the web shim pretends to be the app', async p => { assert.equal(await p.locator('button:has-text("Updates and sharing")').count(), 0); }, { web: true, shim: true });
+test('a page with a script error is not confirmed, so it rolls back', async p => { await p.waitForTimeout(400); assert.equal((await called(p, 'update_confirm')).length, 0); }, { opts: { broken: true } });
+test('a newer app is offered even when the lessons check fails', async p => { await open(p); await p.click('#upd button:has-text("Check for updates")'); await p.waitForSelector('#upd button:text-is("Get it")'); assert.match(await text(p), /Check the internet/); },
+  { opts: { offline: true, app: { version: '2', size: 18000000, url: 'https://x' } } });
 test('the first screen is confirmed', async p => { await p.waitForFunction(() => window.calls.some(c => c[0] === 'update_confirm')); });
 test('online update is shown first and file tools are closed', async p => {
   await open(p); const t = await text(p); assert.match(t, /Best: update here yourself, over the internet\./); assert.ok(t.indexOf('Check for updates') < t.indexOf('No internet?'));
@@ -111,16 +120,20 @@ test('get from a teacher nearby: a wrong code says what to check, the right one 
 test('test copies are a teacher setting', async p => { await open(p); await teachers(p); await p.check('#upd input[name=testing]'); await check(p); assert.deepEqual(await called(p, 'update_check'), [{ channel: 'test' }]); });
 test('tap shows the old text and makes a labfix file with the key', async p => {
   await open(p); await teachers(p); await p.click('#upd button:has-text("Suggest a fix")'); assert.equal(await p.locator('dialog[open]').count(), 0); assert.match(await p.innerText('body'), /Tap the sentence that is wrong/);
-  await p.click('[data-k="physics.1"]'); await p.waitForSelector('dialog#fix[open]'); assert.equal(await p.inputValue('#fix textarea'), 'Mass is measured in newtons.');
+  await p.click('text=Mass is measured in newtons.'); await p.waitForSelector('dialog#fix[open]'); assert.equal(await p.inputValue('#fix textarea'), 'Mass is measured in newtons.');
   await p.click('#fix button:has-text("Send fix")'); assert.match(await text(p), /Change the words first/);
   await p.fill('#fix textarea', 'Mass is measured in kilograms.'); await p.fill('#fix input[name=why]', 'Mixed up'); await p.click('#fix button:has-text("Send fix")'); await p.waitForFunction(() => window.calls.some(c => c[0] === 'file_send'));
   const [sent] = await called(p, 'file_send'), fix = JSON.parse(sent.text); assert.match(sent.name, /^fix-[a-z0-9]+\.labfix$/);
   assert.deepEqual({ ...fix, id: 0 }, { id: 0, subject: 'physics', key: 'physics.1', old: 'Mass is measured in newtons.', new: 'Mass is measured in kilograms.', reason: 'Mixed up', number: 202601030000 });
   assert.match(await text(p), /Your fix is in/);
 });
+const fixOf = async (p, on, to) => { await open(p); await teachers(p); await p.click('#upd button:has-text("Suggest a fix")'); await p.click(on); await p.waitForSelector('dialog#fix[open]'); await p.fill('#fix textarea', to); await p.click('#fix button:has-text("Send fix")'); await p.waitForFunction(() => window.calls.some(c => c[0] === 'file_send')); return JSON.parse((await called(p, 'file_send'))[0].text); };
+test('a sentence inside a question keeps the question key', async p => { const f = await fixOf(p, 'li', 'Count on in fifties from 2 350.'); assert.deepEqual([f.key, f.old], ['physics.3', 'Count on in 50s from 2 350.']); });
+test('words the lab worked out go without a key, for a second look', async p => { const f = await fixOf(p, 'text=You pushed with 20 N.', 'You pushed with 20 newtons.'); assert.deepEqual([f.key, f.old, f.subject], ['', 'You pushed with 20 N.', 'physics']); });
+test('buttons and links still work while fixing', async p => { await open(p); await teachers(p); await p.click('#upd button:has-text("Suggest a fix")'); await p.click('button:has-text("Updates and sharing")'); await p.waitForSelector('#upd[open]'); });
 test('keyboard can suggest a fix and stop', async p => {
-  await open(p); await teachers(p); await p.click('#upd button:has-text("Suggest a fix")'); await p.focus('[data-k="physics.2"]'); await p.keyboard.press('Enter'); await p.waitForSelector('dialog#fix[open]'); await p.keyboard.press('Escape');
-  await p.click('button:has-text("Stop fixing")'); assert.equal(await p.locator('[data-k][tabindex]').count(), 0); await p.click('[data-k="physics.2"]'); assert.equal(await p.locator('dialog[open]').count(), 0);
+  await open(p); await teachers(p); await p.click('#upd button:has-text("Suggest a fix")'); await p.focus('p:text-is("A force is a push or a pull.")'); await p.keyboard.press('Enter'); await p.waitForSelector('dialog#fix[open]'); await p.keyboard.press('Escape');
+  await p.click('button:has-text("Stop fixing")'); assert.equal(await p.locator('#lab-home [tabindex]').count(), 0); await p.click('text=A force is a push or a pull.'); assert.equal(await p.locator('dialog[open]').count(), 0);
 });
 test('sent fix shows Your fix is in after the update', async p => {
   await p.evaluate(() => localStorage.setItem('fix-sent', JSON.stringify([{ id: 'abc', words: 'Mass is measured in newtons.' }, { id: 'zzz', words: 'other' }]))); await open(p);
@@ -157,6 +170,7 @@ test('works by keyboard at 320px with no sideways scroll', async p => {
     const ctx = await browser.newContext({ viewport: { width: opt.width || 900, height: opt.height || 800 }, acceptDownloads: true }), page = await ctx.newPage(), errors = [];
     page.base = base; page.on('pageerror', e => errors.push(e.message)); page.setDefaultTimeout(5000);
     if (!opt.web) await page.addInitScript(fake, opt.opts || {});
+    if (opt.shim) await page.addInitScript(() => { window.__TAURI__ = { web: true, core: { invoke: async () => { throw 'unknown command'; } } }; });
     try {
       await page.goto(base); await fn(page); assert.deepEqual(errors, []);
       if (axe) { await page.addScriptTag({ content: axe }); const bad = await page.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] }).then(r => r.violations.map(v => v.id + ' ' + v.nodes.map(n => n.target).join()))); assert.deepEqual(bad, []); }

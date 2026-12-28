@@ -33,7 +33,7 @@ jobs:
           # Genome Lab releases are tagged v*, Geography Lab releases geo-v*. Both are published in this public repository.
           mkdir -p site/downloads
           fetch() { # prefix, folder
-            TAG=$(gh release list -R "$GITHUB_REPOSITORY" --limit 50 --json tagName,isDraft -q "[.[]|select(.isDraft|not)|select(.tagName|startswith(\"$1\"))][0].tagName" || true)
+            TAG=$(gh release list -R "$GITHUB_REPOSITORY" --limit 1000 --json tagName,isDraft -q "[.[]|select(.isDraft|not)|select(.tagName|startswith(\"$1\"))][0].tagName" || true)
             [ -z "$TAG" ] && return 0
             # a release made before its installers are ready has no files: publish the site without them
             [ "$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets -q '.assets|length')" = 0 ] && { echo "::warning::$TAG has no files yet"; return 0; }

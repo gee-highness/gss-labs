@@ -7,6 +7,8 @@ on:
     branches: ["ccr-*"]
     paths: [".github/workflows/geography-release.yml", "geography-lab/src-tauri/**"]
   workflow_dispatch:
+env:
+  LAB_UPDATE_URL: ${{ vars.LAB_UPDATE_URL }}
 jobs:
   desktop:
     permissions: { contents: write }
@@ -134,5 +136,5 @@ jobs:
     permissions: { actions: write }
     runs-on: ubuntu-22.04
     steps:
-      - run: gh workflow run updates-site.yml -R "$GITHUB_REPOSITORY" --ref main -f tag="$GITHUB_REF_NAME" -f lab=geography-lab/desktop
+      - run: gh workflow run updates-site.yml -R "$GITHUB_REPOSITORY" --ref main -f tag="$GITHUB_REF_NAME" -f lab=geography-lab
         env: { GH_TOKEN: "${{ github.token }}" }

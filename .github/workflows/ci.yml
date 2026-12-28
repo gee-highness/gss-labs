@@ -3,11 +3,14 @@ on:
   push: { branches: [main, "build/**"] }
   workflow_dispatch:
   workflow_call:
+    inputs:
+      skip_mac: { description: "Leave out the Mac job (lesson publishing: lessons hold no Mac code)", type: boolean, default: false }
   pull_request:
 jobs:
   core:
     strategy:
-      matrix: { os: [ubuntu-latest, windows-latest, macos-latest] }
+      matrix:
+        os: ${{ fromJSON(inputs.skip_mac && '["ubuntu-latest","windows-latest"]' || '["ubuntu-latest","windows-latest","macos-latest"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -29,6 +32,15 @@ jobs:
       - run: node scripts/test_pack.mjs
       - run: node scripts/test_updates_site.mjs
       - run: node scripts/test_fixes.mjs
+      - run: node scripts/test_sign_off.mjs
+      - name: Words move to content/*.json, and the apps' copies are current
+        run: |
+          npm i --no-save acorn acorn-walk
+          node scripts/test_words.mjs
+          node scripts/words.mjs all
+          git diff --exit-code -- '*/words.js'
+      - name: Genome Lab's list of checked labs is current
+        run: node scripts/sign_off.mjs genome --write apps/desktop/ui && git diff --exit-code apps/desktop/ui/checked-data.js
       - run: cargo test && cargo clippy --all-targets -- -D warnings
         working-directory: shared/lab-shell
       - run: node scripts/test_shell.mjs

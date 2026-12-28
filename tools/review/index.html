@@ -29,7 +29,7 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--o
 // Everything from a file is shown with textContent only: a fix is never treated as part of the page.
 const $ = id => document.getElementById(id), fixes = new Map();
 const el = (t, a, ...k) => { const e = document.createElement(t); for (const n in a) n === 'text' ? e.textContent = a[n] : n.startsWith('on') ? e[n] = a[n] : e.setAttribute(n, a[n]); e.append(...k); return e; };
-const good = f => f && ['id', 'subject', 'key', 'old', 'new'].every(k => typeof f[k] === 'string' && f[k]);
+const good = f => f && ['id', 'subject', 'old', 'new'].every(k => typeof f[k] === 'string' && f[k]) && typeof f.key === 'string';
 function draw() {
   const list = [...fixes.values()], accepted = list.filter(x => x.choice === 'Accepted'), waiting = list.filter(x => !x.choice);
   $('count').textContent = list.length ? `${waiting.length} waiting, ${accepted.length} accepted.` : '';
@@ -41,7 +41,7 @@ function card(x) {
   const box = x.editing && el('textarea', { rows: '3', 'aria-label': 'Your words' });
   if (box) { box.value = x.editing.value; x.editing = box; }
   return el('article', { class: 'fix-card' },
-    el('p', { class: 'muted', text: `${f.subject} · ${f.key} · sent from update ${Number(f.number) || 0}` }),
+    el('p', { class: 'muted', text: `${f.subject} · ${f.key || 'worked out by the lab: it needs a change in the code'} · sent from update ${Number(f.number) || 0}` }),
     el('p', {}, el('b', { text: 'Now: ' }), f.old),
     box ? box : el('p', { class: 'new' }, el('b', { text: 'Suggested: ' }), x.words),
     el('p', { class: 'muted', text: 'Why: ' + (f.reason || 'not said') }),

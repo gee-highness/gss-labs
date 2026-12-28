@@ -15,12 +15,12 @@
   const pieces = f => f[6] || [f[5] > 0 ? [f[3], f[4]] : [f[4], f[3]]]; // in reading order; from > to on the reverse strand
   const gc = s => { let k = 0; for (let i = 0; i < s.length; i++) { const c = s[i]; if (c === 'G' || c === 'C') k++; } return k / s.length; };
 
-  lab('smallgenomes', 'Small complete genomes: read a whole genome', 'EGCSE 2.2; IGCSE 6; IB D1.1; AP 6; CAPS Gr 12; university genomics', body => {
-    body.append(h('p', {}, 'These genomes are complete, from the NCBI RefSeq database, and are stored in the app so they work with no internet. Pick one, look at where its genes are, and read the real DNA of any gene and the protein it makes. A genome is just a very long text with the genes written along it.'));
-    const o = out(); const cv = canvas('sg-map', 700, 300, 'Map of the genes along the chosen genome'); const sel = h('select', { id: 'sg-pick', 'aria-label': 'Genome' });
-    const search = h('input', { id: 'sg-search', type: 'search', placeholder: 'Search genes (lacZ, spike, ND1)', size: 24, 'aria-label': 'Search genes' });
+  lab('smallgenomes', WORDS['genome.6384'], WORDS['genome.6258'], body => {
+    body.append(h('p', {}, WORDS['genome.6385']));
+    const o = out(); const cv = canvas('sg-map', 700, 300, WORDS['genome.6386']); const sel = h('select', { id: 'sg-pick', 'aria-label': 'Genome' });
+    const search = h('input', { id: 'sg-search', type: 'search', placeholder: WORDS['genome.6387'], size: 24, 'aria-label': WORDS['genome.6388'] });
     const list = h('div', { id: 'sg-list' }), detail = h('div', { id: 'sg-detail', 'aria-live': 'polite' });
-    body.append(h('label', {}, 'Genome ', sel), cv, o, h('label', {}, 'Find a gene ', search), list, detail);
+    body.append(h('label', {}, 'Genome ', sel), cv, o, h('label', {}, WORDS['genome.6389'], search), list, detail);
     load().then(D => {
       D.genomes.forEach((g, i) => sel.append(new Option(g.name, i)));
       const colour = f => f[0] === 'CDS' ? '#0053d6' : f[0] === 'rRNA' ? '#d4493f' : '#1a9850';
@@ -30,40 +30,40 @@
           const left = 20, right = W - 20, y0 = Hh / 2, sc = (right - left) / g.length; x.fillStyle = '#ccd'; x.fillRect(left, y0 - 1, right - left, 2);
           g.features.forEach(f => pieces(f).forEach(([a, b]) => { const px = left + Math.min(a, b) * sc, w = Math.max(1, Math.abs(b - a) * sc); x.fillStyle = colour(f); x.fillRect(px, b >= a ? y0 - 22 : y0 + 4, w, 18); }));
           x.fillStyle = '#444'; x.textAlign = 'left'; x.fillText('1', left, Hh - 8); x.textAlign = 'right'; x.fillText(g.length.toLocaleString() + ' letters', right, Hh - 8);
-          x.textAlign = 'left'; x.fillText('forward strand genes above, reverse strand below · blue = protein genes, red = rRNA, green = tRNA', left, 14);
+          x.textAlign = 'left'; x.fillText(WORDS['genome.6390'], left, 14);
         }
       }
       function showGenome() {
         const g = D.genomes[+sel.value], s = seqOf(g); draw(g); o.replaceChildren(); detail.replaceChildren();
         const cds = g.features.filter(f => f[0] === 'CDS'), cl = (() => { let t = 0, e = 0; cds.flatMap(pieces).map(([a, b]) => [Math.min(a, b), Math.max(a, b)]).sort((a, b) => a[0] - b[0]).forEach(([a, b]) => { const st = Math.max(a, e + 1); if (b >= st) { t += b - st + 1; e = b; } }); return t; })();
-        say(o, g.name + ' — ' + g.description + '. Length: ' + g.length.toLocaleString() + ' letters. GC content: ' + (gc(s) * 100).toFixed(1) + '%. Protein genes: ' + new Set(cds.map((f, i) => f[1] || i)).size + (g.features.length > cds.length ? ' (plus ' + (g.features.length - cds.length) + ' RNA genes)' : '') + '. About ' + Math.round(cl / g.length * 100) + '% of this genome codes for proteins.');
-        o.append(note('Credit: ' + g.reference + '. Sequence: ' + g.sources[0].title + ' (public domain).'), h('a', { href: g.sources[0].url, target: '_blank', rel: 'noopener' }, 'Open the record at NCBI'));
+        say(o, g.name + ' — ' + g.description + '. Length: ' + g.length.toLocaleString() + WORDS['genome.6391'] + (gc(s) * 100).toFixed(1) + WORDS['genome.6392'] + new Set(cds.map((f, i) => f[1] || i)).size + (g.features.length > cds.length ? ' (plus ' + (g.features.length - cds.length) + WORDS['genome.6393'] : '') + '. About ' + Math.round(cl / g.length * 100) + WORDS['genome.6394']);
+        o.append(note('Credit: ' + g.reference + '. Sequence: ' + g.sources[0].title + WORDS['genome.6395']), h('a', { href: g.sources[0].url, target: '_blank', rel: 'noopener' }, WORDS['genome.6396']));
         renderList();
       }
       function renderList() {
         const g = D.genomes[+sel.value], q = search.value.trim().toLowerCase();
         const rows = g.features.map((f, i) => [f, i]).filter(([f]) => !q || ((f[1] || '') + ' ' + (f[2] || '')).toLowerCase().includes(q)).slice(0, 40);
-        list.replaceChildren(table(['Gene', 'Product', 'Type', 'Start', 'End', 'Strand', ''], rows.map(([f, i]) => [f[1] || '(unnamed)', f[2] || '', f[0], f[3], f[4], f[5] > 0 ? '+' : '−', button('Read', () => open(g, f))])), note(rows.length === 40 ? 'Showing the first 40 matches; type to narrow the list.' : rows.length + ' shown.'));
+        list.replaceChildren(table(['Gene', 'Product', 'Type', 'Start', 'End', 'Strand', ''], rows.map(([f, i]) => [f[1] || '(unnamed)', f[2] || '', f[0], f[3], f[4], f[5] > 0 ? '+' : '−', button('Read', () => open(g, f))])), note(rows.length === 40 ? WORDS['genome.6397'] : rows.length + ' shown.'));
       }
       function open(g, f) {
         const s = seqOf(g); const dna = pieces(f).map(([a, b]) => a <= b ? s.slice(a - 1, b) : rc(s.slice(b - 1, a))).join('');
         const mito = g.accession === 'NC_012920.1'; detail.replaceChildren(h('h3', { text: (f[1] || 'gene') + ' — ' + (f[2] || f[0]) }));
-        detail.append(h('p', {}, 'Position ' + f[3].toLocaleString() + '–' + f[4].toLocaleString() + ' on the ' + (f[5] > 0 ? 'forward' : 'reverse') + ' strand, ' + dna.length + ' letters' + (f[6] ? ' in ' + f[6].length + ' pieces joined together (' + f[6].map(p => p.join('–')).join(', ') + ')' : '') + '. GC content ' + (gc(dna) * 100).toFixed(1) + '%.'), h('pre', { class: 'seq', tabindex: 0, 'aria-label': 'DNA sequence' }, dna.length > 900 ? dna.slice(0, 900) + '…' : dna));
+        detail.append(h('p', {}, 'Position ' + f[3].toLocaleString() + '–' + f[4].toLocaleString() + WORDS['genome.6398'] + (f[5] > 0 ? 'forward' : 'reverse') + ' strand, ' + dna.length + ' letters' + (f[6] ? ' in ' + f[6].length + WORDS['genome.6399'] + f[6].map(p => p.join('–')).join(', ') + ')' : '') + '. GC content ' + (gc(dna) * 100).toFixed(1) + '%.'), h('pre', { class: 'seq', tabindex: 0, 'aria-label': WORDS['genome.6400'] }, dna.length > 900 ? dna.slice(0, 900) + '…' : dna));
         if (f[0] === 'CDS') {
-          if (dna.length % 3) detail.append(note('The number of letters here is not a multiple of three (a broken or unfinished gene), so it is not translated.'));
-          else { const p = translate(dna, mito); detail.append(h('p', { text: 'Protein made from it (' + p.length + ' amino acids' + (mito ? ', using the mitochondrial code' : '') + '):' }), h('pre', { class: 'seq', tabindex: 0, 'aria-label': 'Protein sequence' }, p.length > 600 ? p.slice(0, 600) + '…' : p), h('p', { text: 'The first three letters ' + dna.slice(0, 3) + ' are the start codon.' })); }
+          if (dna.length % 3) detail.append(note(WORDS['genome.6401']));
+          else { const p = translate(dna, mito); detail.append(h('p', { text: WORDS['genome.6402'] + p.length + WORDS['genome.6403'] + (mito ? WORDS['genome.6404'] : '') + '):' }), h('pre', { class: 'seq', tabindex: 0, 'aria-label': WORDS['genome.6405'] }, p.length > 600 ? p.slice(0, 600) + '…' : p), h('p', { text: WORDS['genome.6406'] + dna.slice(0, 3) + WORDS['genome.6407'] })); }
         }
-        detail.append(button('Copy as FASTA', () => { const t = '>' + (f[1] || f[0]) + ' ' + g.accession + ':' + f[3] + '-' + f[4] + (f[5] < 0 ? ' (reverse)' : '') + '\n' + dna.match(/.{1,70}/g).join('\n') + '\n'; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => say(detail, 'Copied.')).catch(() => detail.append(h('pre', { class: 'mono', text: t }))); }));
+        detail.append(button(WORDS['genome.6408'], () => { const t = '>' + (f[1] || f[0]) + ' ' + g.accession + ':' + f[3] + '-' + f[4] + (f[5] < 0 ? ' (reverse)' : '') + '\n' + dna.match(/.{1,70}/g).join('\n') + '\n'; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => say(detail, 'Copied.')).catch(() => detail.append(h('pre', { class: 'mono', text: t }))); }));
       }
       sel.onchange = () => { search.value = ''; showGenome(); }; search.oninput = renderList; showGenome();
-    }).catch(e => { o.textContent = 'The genome file could not be loaded: ' + e; });
+    }).catch(e => { o.textContent = WORDS['genome.6409'] + e; });
   });
 
   // ---------- Comparative genomics: the same gene across species ----------
-  lab('conservation', 'Same gene, many species: what evolution keeps', 'EGCSE 2.5; IGCSE 16/17; IB D4.1; AP 7; CAPS Gr 12 evolution; university evolution and genomics', body => {
-    body.append(h('p', {}, 'Genes that do an important job change slowly. Here the human protein is lined up with the same protein from other animals (orthologues from Ensembl). Positions that are the same in almost every species are "conserved": a change there is much more likely to hurt. Positions that vary are tolerant.'));
-    const o = out(), sel = h('select', { id: 'cv-gene', 'aria-label': 'Gene' }), cv = canvas('cv-strip', 700, 90, 'Conservation along the human protein: tall bars are positions shared by most species'), posIn = h('input', { id: 'cv-pos', type: 'number', min: 1, value: 1, 'aria-label': 'Position in the human protein' }), det = h('div', { 'aria-live': 'polite' });
-    body.append(h('label', {}, 'Gene ', sel), o, cv, h('label', {}, 'Look at position ', posIn), note('Click the picture or type a number. Positions count the start methionine as 1, so the sickle-cell change in HBB (called E6V in older papers) is position 7 here.'), det);
+  lab('conservation', WORDS['genome.6410'], WORDS['genome.6411'], body => {
+    body.append(h('p', {}, WORDS['genome.6412']));
+    const o = out(), sel = h('select', { id: 'cv-gene', 'aria-label': 'Gene' }), cv = canvas('cv-strip', 700, 90, WORDS['genome.6413']), posIn = h('input', { id: 'cv-pos', type: 'number', min: 1, value: 1, 'aria-label': WORDS['genome.6414'] }), det = h('div', { 'aria-live': 'polite' });
+    body.append(h('label', {}, 'Gene ', sel), o, cv, h('label', {}, WORDS['genome.6415'], posIn), note(WORDS['genome.6416']), det);
     let P = null;
     fetch('orthologs.json').then(r => r.json()).then(D => {
       P = D; Object.keys(D.genes).sort().forEach(k => sel.append(new Option(k, k)));
@@ -71,48 +71,48 @@
       function show() {
         const g = D.genes[sel.value], c = cons(g), n = g.human.length; g._c = c; o.replaceChildren();
         const meanId = g.orth.reduce((a, r) => a + r.pid, 0) / Math.max(1, g.orth.length), hi = c.filter(v => v >= 0.9).length;
-        say(o, sel.value + ': human protein of ' + n + ' amino acids compared with ' + g.orth.length + ' species. Average identity with human: ' + meanId.toFixed(0) + '%. ' + Math.round(hi / n * 100) + '% of positions are the same in at least 90% of the species.');
+        say(o, sel.value + WORDS['genome.6417'] + n + WORDS['genome.6418'] + g.orth.length + WORDS['genome.6419'] + meanId.toFixed(0) + '%. ' + Math.round(hi / n * 100) + WORDS['genome.6420']);
         const rows = [...g.orth].sort((a, b) => b.pid - a.pid).map(r => [D.species[r.sp] ? D.species[r.sp].common : r.sp, D.species[r.sp] ? D.species[r.sp].group : '', r.pid.toFixed(0) + '%' + (r.u ? ' (unconfirmed)' : '')]);
-        if (g.orth.some(r => r.u)) o.append(note('Unconfirmed: far below related species, so that sequence may be a faulty prediction.'));
-        o.append(table(['Species', 'Group', 'Same as human'], rows), note('Distant animals share fewer positions than close relatives: the percentages roughly follow the tree of life. The figure is the share of all positions in the human protein that match. Species whose record is incomplete are left out. Source: Ensembl Compara orthologues; haemoglobin beta (HBB) from reviewed UniProt records.'));
+        if (g.orth.some(r => r.u)) o.append(note(WORDS['genome.6421']));
+        o.append(table(['Species', 'Group', WORDS['genome.6422']], rows), note(WORDS['genome.6423']));
         const x = GLH.prep(cv), W = cv.width, Hh = cv.height, bw = W / n; x.fillStyle = '#e8eefc'; x.fillRect(0, 0, W, Hh);
         for (let i = 0; i < n; i++) { const v = c[i]; x.fillStyle = v >= 0.9 ? '#0053d6' : v >= 0.6 ? '#7aa0e8' : '#d4493f'; x.fillRect(i * bw, Hh - v * (Hh - 6), Math.max(1, bw), v * (Hh - 6)); }
         posIn.max = n; posIn.value = Math.min(+posIn.value || 1, n); look();
       }
       function look() {
         const g = D.genes[sel.value], i = Math.max(1, Math.min(g.human.length, +posIn.value || 1)) - 1, c = g._c ? g._c[i] : 0; det.replaceChildren();
-        det.append(h('p', {}, 'Position ' + (i + 1) + ' is ' + g.human[i] + ' in humans. ' + Math.round(c * 100) + '% of the other species have the same amino acid here' + (c >= 0.9 ? ': strongly conserved, so a change is likely to matter.' : c < 0.5 ? ': it varies a lot, so changes here are more likely to be tolerated.' : '.')));
+        det.append(h('p', {}, 'Position ' + (i + 1) + ' is ' + g.human[i] + WORDS['genome.6424'] + Math.round(c * 100) + WORDS['genome.6425'] + (c >= 0.9 ? WORDS['genome.6426'] : c < 0.5 ? WORDS['genome.6427'] : '.')));
         const rows = g.orth.map(r => [D.species[r.sp] ? D.species[r.sp].common : r.sp, r.al[i] || '-']).slice(0, 60);
-        det.append(table(['Species', 'Amino acid here'], rows), note('A dash means the species has a gap (no matching amino acid) at this place.'));
+        det.append(table(['Species', WORDS['genome.6428']], rows), note(WORDS['genome.6429']));
       }
       sel.onchange = show; posIn.oninput = look; cv.onclick = ev => { const r = cv.getBoundingClientRect(), g = D.genes[sel.value]; posIn.value = Math.max(1, Math.min(g.human.length, Math.ceil((ev.clientX - r.left) / r.width * g.human.length))); look(); };
       sel.value = D.genes.HBB ? 'HBB' : sel.options[0].value; show();
-    }).catch(e => { o.textContent = 'The comparison data could not be loaded: ' + e; });
+    }).catch(e => { o.textContent = WORDS['genome.6430'] + e; });
   });
 
   // ---------- Your own DNA: FASTA and VCF import (public or synthetic data only) ----------
-  lab('yourdna', 'Your own sequences: open a FASTA or VCF file', 'University genomics and bioinformatics; A level 9700 (bioinformatics); IB D1; skills for research projects', body => {
+  lab('yourdna', WORDS['genome.6431'], WORDS['genome.6432'], body => {
     const getGenes = () => window.__TAURI__ ? window.__TAURI__.core.invoke('list_genes') : fetch('genes.json').then(r => r.json()).then(j => j.genes);
-    body.append(h('p', {}, 'Open a FASTA file (DNA) or a VCF file (variants), or paste text. Everything is read on this device and nothing is uploaded. Use public or made-up data only: do not load a real person’s genome or medical data. This is for learning, not for health decisions.'));
-    const o = out(), ta = h('textarea', { id: 'yd-text', rows: 8, cols: 70, spellcheck: 'false', 'aria-label': 'FASTA or VCF text' }), file = h('input', { type: 'file', id: 'yd-file', accept: '.fa,.fasta,.fna,.txt,.vcf', 'aria-label': 'Choose a file' });
-    const ex = button('Load a made-up example', () => { ta.value = '>example made-up sequence\nGGATCCATGGTGCATCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAACGTGGATGAAGTTGGTGGTGAGGCCCTGGGCAGGCTGCTGGTGGTCTACCCTTGGACCCAGAGGTTCTTTGAGTCCTTTGGGGATCTGTCCACTCCTGATGCTGTTATGGGCAACCCTAAGGTGAAGGCTCATGGCAAGAAAGTGCTCGGTGCCTTTAGTGATGGCCTGGCTCACCTGGACAACCTCAAGGGCACCTTTGCCACACTGAGTGAGCTGCACTGTGACAAGCTGCACGTGGATCCTGAGAACTTCAGGCTCCTGGGCAACGTGCTGGTCTGTGTGCTGGCCCATCACTTTGGCAAAGAATTCACCCCACCAGTGCAGGCTGCCTATCAGAAAGTGGTGGCTGGTGTGGCTAATGCCCTGGCCCACAAGTATCACTAAGCTCGCTTTCTTGCTGTCC\n'; run(); });
+    body.append(h('p', {}, WORDS['genome.6433']));
+    const o = out(), ta = h('textarea', { id: 'yd-text', rows: 8, cols: 70, spellcheck: 'false', 'aria-label': WORDS['genome.6434'] }), file = h('input', { type: 'file', id: 'yd-file', accept: '.fa,.fasta,.fna,.txt,.vcf', 'aria-label': WORDS['genome.6435'] });
+    const ex = button(WORDS['genome.6436'], () => { ta.value = WORDS['genome.6437']; run(); });
     const go = button('Analyse', run);
     body.append(h('label', {}, 'File ', file), ta, h('div', {}, go, ex), o);
     file.onchange = async () => { const f = file.files[0]; if (f) { ta.value = (await f.text()).slice(0, 5e6); run(); } };
     const rc2 = s => s.split('').reverse().map(c => COMP[c] || 'N').join('');
     function orfs(seq, min) { const out = []; for (const strand of [1, -1]) { const s = strand > 0 ? seq : rc2(seq); for (let f = 0; f < 3; f++) { let st = -1; for (let i = f; i + 2 < s.length; i += 3) { const c = s.slice(i, i + 3); if (st < 0 && c === 'ATG') st = i; if (st >= 0 && (c === 'TAA' || c === 'TAG' || c === 'TGA')) { if ((i - st) / 3 >= min) out.push({ strand, frame: f + 1, start: st, end: i + 3, dna: s.slice(st, i + 3) }); st = -1; } } } } return out.sort((a, b) => b.dna.length - a.dna.length); }
     async function run() {
-      o.replaceChildren(); const text = ta.value.trim(); if (!text) return say(o, 'Paste text or choose a file first.');
+      o.replaceChildren(); const text = ta.value.trim(); if (!text) return say(o, WORDS['genome.6438']);
       if (/^##fileformat=VCF|^#CHROM/m.test(text)) return vcf(text);
       const recs = []; let cur = null; text.split(/\r?\n/).forEach(l => { if (l.startsWith('>')) { cur = { id: l.slice(1).trim() || 'sequence', seq: '' }; recs.push(cur); } else if (cur) cur.seq += l.replace(/[^A-Za-z]/g, '').toUpperCase(); else { cur = { id: 'pasted sequence', seq: l.replace(/[^A-Za-z]/g, '').toUpperCase() }; recs.push(cur); } });
       const genes = await getGenes().catch(() => []);
       recs.slice(0, 20).forEach(r => {
         const s = r.seq.replace(/U/g, 'T'), bad = s.replace(/[ACGTN]/g, '').length; if (!s) return;
-        o.append(h('h3', { text: r.id }), h('p', {}, s.length.toLocaleString() + ' letters. GC content ' + (gc(s) * 100).toFixed(1) + '%.' + (bad ? ' ' + bad + ' letters are not A, C, G, T or N (this may be a protein).' : '')));
+        o.append(h('h3', { text: r.id }), h('p', {}, s.length.toLocaleString() + WORDS['genome.6439'] + (gc(s) * 100).toFixed(1) + '%.' + (bad ? ' ' + bad + WORDS['genome.6440'] : '')));
         if (bad > s.length * 0.2) return;
         const O = orfs(s, 30).slice(0, 5);
-        if (O.length) o.append(table(['Strand', 'Frame', 'Start', 'End', 'Length (aa)', 'Protein (start)', 'Matches library gene'], O.map(f => { const p = translate(f.dna); const m = genes.find(g => g.protein && g.protein.length >= 30 && p.includes(g.protein.slice(0, 30))) || genes.find(g => g.protein && p.length >= 30 && g.protein.includes(p.slice(0, 30))); return [f.strand > 0 ? '+' : '−', f.frame, f.start + 1, f.end, p.length, p.slice(0, 30) + (p.length > 30 ? '…' : ''), m ? m.symbol + ' (' + m.name + ')' : 'no match']; })), note('An open reading frame (ORF) runs from a start codon ATG to a stop codon. Long ORFs are likely to be genes. Matching compares to the ' + genes.length + ' genes bundled in Genome Lab.'));
-        else o.append(note('No open reading frame of 30 or more amino acids was found.'));
+        if (O.length) o.append(table(['Strand', 'Frame', 'Start', 'End', WORDS['genome.6441'], WORDS['genome.6442'], WORDS['genome.6443']], O.map(f => { const p = translate(f.dna); const m = genes.find(g => g.protein && g.protein.length >= 30 && p.includes(g.protein.slice(0, 30))) || genes.find(g => g.protein && p.length >= 30 && g.protein.includes(p.slice(0, 30))); return [f.strand > 0 ? '+' : '−', f.frame, f.start + 1, f.end, p.length, p.slice(0, 30) + (p.length > 30 ? '…' : ''), m ? m.symbol + ' (' + m.name + ')' : WORDS['genome.6444']]; })), note(WORDS['genome.6445'] + genes.length + WORDS['genome.6446']));
+        else o.append(note(WORDS['genome.6447']));
       });
     }
     function vcf(text) {
@@ -120,9 +120,9 @@
       getGenes().then(genes => {
         rows.forEach(r => { const [c, pos, , ref, alt] = r; if (!ref || !alt) return; const ch = c.replace(/^chr/i, ''); chr[ch] = (chr[ch] || 0) + 1; ref.length === 1 && alt.split(',')[0].length === 1 ? (snv++, tv[ref] === alt[0] ? ts++ : trv++) : ind++;
           genes.filter(g => g.start && g.chromosome === ch && +pos >= g.start && +pos <= g.end).forEach(g => hit.push([g.symbol, c, pos, ref + ' → ' + alt])); });
-        say(o, rows.length + ' variants: ' + snv + ' single-letter changes and ' + ind + ' insertions or deletions. Transitions to transversions: ' + (trv ? (ts / trv).toFixed(2) : 'n/a') + ' (about 2 is typical for real human data).');
+        say(o, rows.length + ' variants: ' + snv + WORDS['genome.6448'] + ind + WORDS['genome.6449'] + (trv ? (ts / trv).toFixed(2) : 'n/a') + WORDS['genome.6450']);
         o.append(table(['Chromosome', 'Variants'], Object.entries(chr).sort((a, b) => b[1] - a[1]).slice(0, 25)));
-        o.append(hit.length ? table(['Gene', 'Chromosome', 'Position', 'Change'], hit.slice(0, 50)) : note('No variant falls inside a gene bundled in Genome Lab (GRCh38 positions; if your file uses GRCh37 positions they will not match).'), note('Only the gene’s span is checked. Whether a change harms a protein needs the coding position and ClinVar evidence (see the Medicine tab). Information only.'));
+        o.append(hit.length ? table(['Gene', 'Chromosome', 'Position', 'Change'], hit.slice(0, 50)) : note(WORDS['genome.6451']), note(WORDS['genome.6452']));
       });
     }
   });

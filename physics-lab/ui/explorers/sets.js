@@ -1,24 +1,24 @@
-XLAB('move', 'Push, pull and float', '⚽', [
-['push', 'Push and pull', '🚪', [
-  ['own.push', 'Kick a ball. Is that a push or a pull?', 'Roll a ball to each other. Ask what made it move.', '🦵 ⚽', ['👉 Push*', '🤏 Pull'], 'A kick is a push.'],
-  ['own.push', 'You drag a wagon to you. Push or pull?', 'Pull a box on a string across the floor together.', '🧒 🧺', ['👉 Push', '🤏 Pull*'], 'You pull things towards you.'],
-  ['own.push', 'Which one is harder to push?', 'Push an empty box, then a box with books in it.', '✋', ['🚗 Real car*', '🧸 Teddy'], 'Heavy things need a bigger push.'],
+XLAB('move', WORDS['physics.2081'], '⚽', [
+['push', WORDS['physics.2082'], '🚪', [
+  ['own.push', WORDS['physics.2083'], WORDS['physics.2084'], '🦵 ⚽', ['👉 Push*', '🤏 Pull'], WORDS['physics.2085']],
+  ['own.push', WORDS['physics.2086'], WORDS['physics.2087'], '🧒 🧺', ['👉 Push', '🤏 Pull*'], WORDS['physics.2088']],
+  ['own.push', WORDS['physics.2089'], WORDS['physics.2090'], '✋', [WORDS['physics.2091'], '🧸 Teddy'], WORDS['physics.2092']],
 ]],
-['float', 'Float and sink', '🛁', [
-  ['R.water.1', 'Does a stone float or sink?', 'Try it in a bowl. Guess first, then drop it in. Stay with the child near water.', '🪨 💧', ['⬆️ Floats', '⬇️ Sinks*'], 'The stone sinks.'],
-  ['R.water.1', 'Does a leaf float or sink?', 'Try a leaf, a spoon and a cork. Sort them into two piles.', '🍃 💧', ['⬆️ Floats*', '⬇️ Sinks'], 'The leaf floats.'],
-  ['R.water.1', 'Which one floats?', 'A big boat floats too. Shape matters as well as weight.', '💧', ['🪵 Wood*', '🔑 Key', '🪨 Stone'], 'Wood floats. A key and a stone sink.'],
+['float', WORDS['physics.2093'], '🛁', [
+  ['R.water.1', WORDS['physics.2094'], WORDS['physics.2095'], '🪨 💧', ['⬆️ Floats', '⬇️ Sinks*'], WORDS['physics.2096']],
+  ['R.water.1', WORDS['physics.2097'], WORDS['physics.2098'], '🍃 💧', ['⬆️ Floats*', '⬇️ Sinks'], WORDS['physics.2099']],
+  ['R.water.1', WORDS['physics.2100'], WORDS['physics.2101'], '💧', ['🪵 Wood*', '🔑 Key', '🪨 Stone'], WORDS['physics.2102']],
 ]],
 ]);
-XLAB('lightsound', 'Light and sound', '💡', [
-['light', 'Light and shadow', '🔦', [
-  ['R.sight.2', 'What gives us light in the day?', 'Say: never look at the Sun.', '🏠', ['☀️ Sun*', '🌙 Moon', '🪑 Chair'], 'The Sun lights the day.'],
-  ['R.sight.2', 'What makes a shadow?', 'Make shadow animals on a wall with your hands and a torch.', '🔦 ✋', ['✋ A hand in the light*', '🎵 A song'], 'A shadow is where light is blocked.'],
-  ['R.sight.2', 'Can you see in a room with no light at all?', 'Cover your eyes for a moment and talk about dark.', '🌑', ['👍 Yes', '👎 No*'], 'We need light to see.'],
+XLAB('lightsound', WORDS['physics.2103'], '💡', [
+['light', WORDS['physics.2104'], '🔦', [
+  ['R.sight.2', WORDS['physics.2105'], WORDS['physics.2106'], '🏠', ['☀️ Sun*', '🌙 Moon', '🪑 Chair'], WORDS['physics.2107']],
+  ['R.sight.2', WORDS['physics.2108'], WORDS['physics.2109'], '🔦 ✋', [WORDS['physics.2110'], '🎵 A song'], WORDS['physics.2111']],
+  ['R.sight.2', WORDS['physics.2112'], WORDS['physics.2113'], '🌑', ['👍 Yes', '👎 No*'], WORDS['physics.2114']],
 ]],
 ['sounds', 'Sounds', '🥁', [
-  ['R.sound.1', 'What says meow?', 'Close your eyes and name three sounds you can hear.', '🔊', ['🐱 Cat*', '🐶 Dog', '🐮 Cow'], 'A cat says meow.'],
-  ['R.sound.2', 'What makes a drum sound?', 'Tap a pot gently. Put a few grains of rice on a lid and tap: watch them jump.', '🥁', ['✋ Hitting the skin*', '👀 Looking at it'], 'The skin shakes, and we hear it.'],
-  ['R.sound.2', 'Which is louder?', 'Whisper, then talk. Never shout into an ear.', '👂', ['🚒 Siren*', '🍃 Leaf'], 'A siren is very loud.'],
+  ['R.sound.1', WORDS['physics.2115'], WORDS['physics.2116'], '🔊', ['🐱 Cat*', '🐶 Dog', '🐮 Cow'], WORDS['physics.2117']],
+  ['R.sound.2', WORDS['physics.2118'], WORDS['physics.2119'], '🥁', [WORDS['physics.2120'], WORDS['physics.2121']], WORDS['physics.2122']],
+  ['R.sound.2', WORDS['physics.2123'], WORDS['physics.2124'], '👂', ['🚒 Siren*', '🍃 Leaf'], WORDS['physics.2125']],
 ]],
 ]);

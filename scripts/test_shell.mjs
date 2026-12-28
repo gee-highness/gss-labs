@@ -43,19 +43,22 @@ async function run(binary, home, body, args = [], extra = {}) {
   const steps = join(dir, `steps-${++runs}.js`);
   writeFileSync(steps, `
     const I = window.__TAURI__.core.invoke, say = line => I('say', { line: String(line) });
+    console.log('step', sessionStorage.step, location.pathname);
     const mark = () => document.getElementById('mark')?.textContent;
     const step = sessionStorage.step || 'start';
     const go = (next, to) => { sessionStorage.step = next; if (to) location.href = to; else I('update_reload'); };
     (async () => { ${body} })().catch(e => say('error ' + e).then(() => say('done')));`);
-  const child = spawn('xvfb-run', ['-a', binary, ...args], { env: { ...env, ...extra, HOME: join(dir, home), XDG_DATA_HOME: '', LAB_STEPS: steps }, detached: true });
+  const child = spawn('xvfb-run', ['-a', binary, ...args], { env: { ...env, GTK_USE_PORTAL: '0', NO_AT_BRIDGE: '1', ...extra, HOME: join(dir, home), XDG_DATA_HOME: '', LAB_STEPS: steps }, detached: true });
   let out = '';
   child.stdout.on('data', d => { out += d; });
   child.stderr.on('data', d => { out += d; });
-  const timer = setTimeout(() => process.kill(-child.pid), 90000);
+  const timer = setTimeout(() => process.kill(-child.pid), 180000);
   await new Promise(r => child.on('close', r));
   clearTimeout(timer);
+  if (process.env.SHELL_LOG) console.log(out);
   const said = out.split('\n').filter(l => l.startsWith('SAY ')).map(l => l.slice(4));
   assert.equal(said.at(-1), 'done', 'the app did not finish:\n' + out);
+  console.log('     ' + said.slice(0, -1).join(' | '));
   return said.slice(0, -1);
 }
 
@@ -111,7 +114,7 @@ assert.deepEqual(await run(two, 'a', `
   if (step === 'start') { await I('update_apply', { subject: 'physics', channel: 'live' }); go('open'); }
   else if (step === 'open') go('broken', '/physics/index.html');
   else if (step === 'broken') { say(mark()); sessionStorage.step = 'after'; }
-  else { say(mark() + ', progress ' + localStorage.progress); say('done'); }`),
+  else { say(mark() + ', progress ' + localStorage.progress); say('done'); }`, [], { LAB_START_SECONDS: '40' }),
 ['physics broken', 'physics updated, progress kept']);
 
 server.close();

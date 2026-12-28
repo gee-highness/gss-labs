@@ -1,4 +1,5 @@
 // Family mode checks: time maths, status rules, marks, and that every lab has a checkpoint.
+import { expand, words } from './words.mjs';
 import { createRequire } from 'node:module';
 import { readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
@@ -26,7 +27,8 @@ act = {}; F.track(act, 'lab:dna', 120, day(2026, 12, 12)); F.track(act, 'lab:dna
 act = {}; for (let i = 0; i < 150; i++) F.track(act, 'learn', 60, new Date(2026, 0, 1 + i).getTime()); assert.equal(Object.keys(act.days).length, 120);
 // every lab in the source has a checkpoint with 2 questions of 4 options
 const ui = new URL('../apps/desktop/ui/', import.meta.url), ids = new Set();
-for (const f of readdirSync(ui).filter(f => /^labs\d*\.js$/.test(f))) for (const m of readFileSync(new URL(f, ui), 'utf8').matchAll(/\blab\('([a-z0-9]+)'/g)) ids.add(m[1]);
+for (const f of readdirSync(ui).filter(f => /^labs\d*\.js$/.test(f))) for (const m of expand(readFileSync(new URL(f, ui), 'utf8')).matchAll(/\blab\('([a-z0-9]+)'/g)) ids.add(m[1]);
+globalThis.WORDS = words('genome');
 const CP = req('../apps/desktop/ui/checkpoints.js');
 for (const id of ids) { const q = CP[id]; assert.ok(q && q.length === 2, 'lab ' + id + ' needs 2 checkpoint questions'); for (const [t, o] of q) { assert.ok(t.length > 10 && o.length === 4 && new Set(o).size === 4, id + ': bad question'); } }
 for (const id of Object.keys(CP)) assert.ok(ids.has(id), 'checkpoint for unknown lab ' + id);

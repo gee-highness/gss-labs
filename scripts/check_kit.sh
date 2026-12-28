@@ -3,4 +3,6 @@
 # (Genome Lab: apps/desktop/ui, Geography Lab: geography-lab/ui)
 set -euo pipefail
 cd "$(dirname "$0")/.."; HERE=ui; [ -d apps/desktop/ui ] && HERE=apps/desktop/ui
-OTHER=${1:?give the path of the other ui folder}; for f in report.js course.js kit.css kit.js fonts/atkinson.woff2 fonts/bricolage.woff2 fonts/OFL.txt; do cmp "$HERE/$f" "$OTHER/$f"; done; echo "kit copies match"
+OTHER=${1:?give the path of the other ui folder}; for f in report.js course.js kit.css kit.js fonts/atkinson.woff2 fonts/bricolage.woff2 fonts/OFL.txt; do cmp "$HERE/$f" "$OTHER/$f"; done; # the update and sign-off screens have one source, shared/ui
+for f in updates.js fix.js checked.js; do cmp "shared/ui/$f" "$HERE/$f"; cmp "shared/ui/$f" "$OTHER/$f"; done
+echo "kit copies match"

@@ -1,15 +1,15 @@
 PL.lab({ id: 'diffraction', area: 'waves', title: 'Diffraction',
-  about: 'Narrow a gap and watch the wave spread out.',
-  safety: 'Never look into a laser beam, directly or in a mirror.',
-  leaves: 'two-dimensional openings; this is a single long slit',
-  in: [['wl', 'Wavelength in nm', 650, 100, 100000, 1], ['w', 'Gap width in nm', 2000, 100, 1000000, 1]],
+  about: WORDS['physics.1561'],
+  safety: WORDS['physics.1562'],
+  leaves: WORDS['physics.1563'],
+  in: [['wl', WORDS['physics.1564'], 650, 100, 100000, 1], ['w', WORDS['physics.1565'], 2000, 100, 1000000, 1]],
   run: v => { const { f, range } = PL.u, s = v.wl / v.w, th = s >= 1 ? null : Math.asin(s) * 180 / Math.PI, xs = range(-60, 60, 120), I = d => { const b = Math.PI * v.w * Math.sin(d * Math.PI / 180) / v.wl; return b === 0 ? 1 : (Math.sin(b) / b) ** 2; };
-    return { say: [th === null ? 'The gap is not wider than the wavelength. The wave spreads into the whole half-space, with no dark band.' : 'First dark band at sin θ = λ ÷ w, so θ = ' + f(th, 1) + '°.', 'A narrower gap or a longer wavelength spreads more. Wavelength and speed do not change.', 'Each point of a wavefront acts as a source of new wavelets (Huygens). They add up or cancel.'],
-      line: { series: [{ name: 'Brightness', xs, ys: xs.map(I) }], o: { xlabel: 'Angle in degrees', label: 'Brightness behind a single slit', ymin: 0 } } };
+    return { say: [th === null ? WORDS['physics.1566'] : WORDS['physics.1567'] + f(th, 1) + '°.', WORDS['physics.1568'], WORDS['physics.1569']],
+      line: { series: [{ name: 'Brightness', xs, ys: xs.map(I) }], o: { xlabel: WORDS['physics.1570'], label: WORDS['physics.1571'], ymin: 0 } } };
   },
-  steps: ['Diffraction is the spreading of a wave after it passes a gap or an edge.', 'A wavefront joins points that are in step.', 'Huygens: each point on a wavefront is a source of small waves.', 'Spread grows with wavelength ÷ gap width. It is large when the gap is about the wavelength.', 'Diffraction of light shows that light behaves as a wave.'],
-  cp: [['A narrower gap makes the wave', ['spread more', 'spread less', 'go faster', 'change wavelength']], ['Diffraction of light is evidence that light', ['behaves as a wave', 'is a solid', 'has no speed', 'is sound']]],
-  qs: ['diffraction.gap|11 I|Light of 650 nm passes a slit 2 000 nm wide. Find the angle of the first dark band, to the nearest degree.|19°|sin θ = 650 ÷ 2 000;sin⁻¹(0.325)',
-    'diffraction.gap|11 I|What happens to the spread when the gap is made narrower?|it spreads more|λ ÷ w grows',
-    'diffraction.gap|11 I|Why can you hear round a corner but not see round it?|sound has a much longer wavelength than light|Spread depends on wavelength against the gap;Door gaps are like sound waves',
-    'diffraction.gap|11 I|Define diffraction.|the spreading of waves through a gap or round an edge|Spreading;At a gap or edge'] });
+  steps: [WORDS['physics.1572'], WORDS['physics.1573'], WORDS['physics.1574'], WORDS['physics.1575'], WORDS['physics.1576']],
+  cp: [[WORDS['physics.1577'], [WORDS['physics.1578'], WORDS['physics.1579'], WORDS['physics.1580'], WORDS['physics.1581']]], [WORDS['physics.1582'], [WORDS['physics.1583'], WORDS['physics.1584'], WORDS['physics.1585'], WORDS['physics.1586']]]],
+  qs: [WORDS['physics.1587'],
+    WORDS['physics.1588'],
+    WORDS['physics.1589'],
+    WORDS['physics.1590']] });

@@ -1,21 +1,21 @@
-XLAB('watersoil', 'Water and soil', '💧', [
-['R.water', 'Water play', '🛁', [
-  ['1', 'Touch the thing that floats', 'Try it in a basin. Stay with the child the whole time near water.', '🪣', ['🍃 Leaf*', '🪨 Stone', '🔑 Key'], 'A leaf floats. A stone sinks.'],
-  ['2', 'Who lives in water?', 'Name water animals you have seen.', '🌊', ['🐟 Fish*', '🐈 Cat', '🐔 Hen'], 'Fish, frogs and crabs live in or near water.'],
-  ['3', 'What happens to water with soil in it?', 'Stir soil into water, then let it stand. Do not drink it.', '🥛 🟫', ['🟫 It turns brown*', '🧊 It turns to ice'], 'Some things mix in and change how water looks.'],
-  ['4', 'Which one holds more water?', 'Pour with cups and count how many fill a bottle.', '💧', ['🪣 Bucket*', '🥄 Spoon'], 'We pour and measure to find out.'],
-  ['5', 'The tap drips. What do you do?', 'Count drips for one minute together.', '🚰', ['🔧 Close it and tell a grown-up*', '🤷 Leave it'], `If 60 drops fall each minute, that is ${XM.drops(60, 1)} drops wasted in one minute.`],
+XLAB('watersoil', WORDS['genome.8515'], '💧', [
+['R.water', WORDS['genome.8516'], '🛁', [
+  ['1', WORDS['genome.8517'], WORDS['genome.8518'], '🪣', ['🍃 Leaf*', '🪨 Stone', '🔑 Key'], WORDS['genome.8519']],
+  ['2', WORDS['genome.8520'], WORDS['genome.8521'], '🌊', ['🐟 Fish*', '🐈 Cat', '🐔 Hen'], WORDS['genome.8522']],
+  ['3', WORDS['genome.8523'], WORDS['genome.8524'], '🥛 🟫', [WORDS['genome.8525'], WORDS['genome.8526']], WORDS['genome.8527']],
+  ['4', WORDS['genome.8528'], WORDS['genome.8529'], '💧', ['🪣 Bucket*', '🥄 Spoon'], WORDS['genome.8530']],
+  ['5', WORDS['genome.8531'], WORDS['genome.8532'], '🚰', [WORDS['genome.8533'], WORDS['genome.8534']], `If 60 drops fall each minute, that is ${XM.drops(60, 1)} drops wasted in one minute.`],
 ]],
-['1.water', 'Saving water', '🚰', [
-  ['1', 'What do we use water for?', 'Count the ways you used water today. Many children carry water: thank them.', '💧', ['🚿 Washing*', '🍲 Cooking*', '🥤 Drinking*', '📺 Watching'], 'Water is precious.'],
-  ['2', 'Which one wastes water?', 'Look for leaks at home.', '🔍', ['🚰 Tap left running*', '🪣 Washing in a basin'], 'Running taps and leaks waste water.'],
-  ['3', 'Brushing teeth. What saves water?', 'Practise it tonight.', '🪥', ['✋ Close the tap*', '🌊 Let it run'], 'Close the tap while you brush.'],
-  ['4', 'Which water may we drink?', 'Say: clear water can still carry germs. A grown-up decides.', '🥤', ['🚰 Clean, safe water*', '🏞️ River water', '🟫 Muddy water'], 'Drink only water a grown-up says is safe.'],
-  ['5', 'How do we store clean water?', 'Use a clean cup with a handle to take water out, never hands.', '🪣', ['🫙 In a clean closed container*', '🥣 In an open bowl outside'], 'Cover it and keep hands out.'],
+['1.water', WORDS['genome.8535'], '🚰', [
+  ['1', WORDS['genome.8536'], WORDS['genome.8537'], '💧', ['🚿 Washing*', '🍲 Cooking*', '🥤 Drinking*', '📺 Watching'], WORDS['genome.8538']],
+  ['2', WORDS['genome.8539'], WORDS['genome.8540'], '🔍', [WORDS['genome.8541'], WORDS['genome.8542']], WORDS['genome.8543']],
+  ['3', WORDS['genome.8544'], WORDS['genome.8545'], '🪥', [WORDS['genome.8546'], WORDS['genome.8547']], WORDS['genome.8548']],
+  ['4', WORDS['genome.8549'], WORDS['genome.8550'], '🥤', [WORDS['genome.8551'], WORDS['genome.8552'], WORDS['genome.8553']], WORDS['genome.8554']],
+  ['5', WORDS['genome.8555'], WORDS['genome.8556'], '🪣', [WORDS['genome.8557'], WORDS['genome.8558']], WORDS['genome.8559']],
 ]],
 ['2.soil', 'Soil', '🟫', [
-  ['1', 'Which soil feels gritty?', 'Rub wet sand, clay and loam in your fingers. Sand is gritty, clay is sticky, loam is crumbly. Wash hands.', '✋', ['\uE007 Sand*', '\uE008 Clay', '\uE009 Loam'], 'Soils have different colours and textures.'],
-  ['2', 'Who lives in the soil?', 'Dig a little and look, then put creatures back.', '🟫', ['🪱 Earthworm*', '🦒 Giraffe', '🦅 Eagle'], 'Earthworms and moles live in soil.'],
-  ['3', 'Which soil is good for most vegetables?', 'Plant spinach in a tin or a bed.', '🥬', ['\uE009 Dark loam*', '🪨 Hard rock'], 'Plants grow in good soil, and vegetables feed us.'],
+  ['1', WORDS['genome.8560'], WORDS['genome.8561'], '✋', ['\uE007 Sand*', '\uE008 Clay', '\uE009 Loam'], WORDS['genome.8562']],
+  ['2', WORDS['genome.8563'], WORDS['genome.8564'], '🟫', ['🪱 Earthworm*', '🦒 Giraffe', '🦅 Eagle'], WORDS['genome.8565']],
+  ['3', WORDS['genome.8566'], WORDS['genome.8567'], '🥬', [WORDS['genome.8568'], WORDS['genome.8569']], WORDS['genome.8570']],
 ]],
 ]);

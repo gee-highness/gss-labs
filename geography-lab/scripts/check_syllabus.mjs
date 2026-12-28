@@ -1,6 +1,7 @@
 // Compares what each syllabus topic must teach (docs/SYLLABUS_POINTS.txt) with the words the app really shows.
 // Finding a point proves only that it is mentioned, not that it is taught well. Not finding it proves it is missing.
 // Run: node scripts/check_syllabus.mjs [--missing] [--write]   --write sets the ratings in topics.js from the result.
+import { expand } from '../../scripts/words.mjs';
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +12,7 @@ const GOOD = 0.9, show = process.argv.includes('--missing');
 const strip = s => s.replace(/^\s*\/\/.*$/gm, '').replace(/\\u([0-9a-f]{4})/gi, (_, c) => String.fromCharCode(parseInt(c, 16)));
 // Questions do not teach: drop quiz, check and exam lists from a file before looking for words.
 const noQuestions = s => { const re = /\b(?:qs|quiz|check|exams)\s*:\s*\[/g; let out = '', at = 0, m; while ((m = re.exec(s))) { let i = re.lastIndex, depth = 1, q = ''; for (; i < s.length && depth; i++) { const c = s[i]; if (q) { if (c === '\\') i++; else if (c === q) q = ''; } else if (c === "'" || c === '"' || c === '`') q = c; else if (c === '[') depth++; else if (c === ']') depth--; } out += s.slice(at, m.index); at = re.lastIndex = i; } return out + s.slice(at); };
-const text = readdirSync(ui).filter(f => /^(labs.*|learn|lessons-.*|points|activity-.*|inherit|teacher)\.js$/.test(f)).map(f => noQuestions(strip(readFileSync(join(ui, f), 'utf8')))).join('\n').toLowerCase().replace(/\s+/g, ' ');
+const text = readdirSync(ui).filter(f => /^(labs.*|learn|lessons-.*|points|activity-.*|inherit|teacher)\.js$/.test(f)).map(f => noQuestions(strip(expand(readFileSync(join(ui, f), 'utf8'))))).join('\n').toLowerCase().replace(/\s+/g, ' ');
 const window = {}; new Function('window', readFileSync(join(ui, 'topics.js'), 'utf8'))(window);
 const T = window.GSS_TOPICS; let bad = 0, changed = 0; const fail = m => { bad++; console.log('FAIL', m); };
 const need = new Map();

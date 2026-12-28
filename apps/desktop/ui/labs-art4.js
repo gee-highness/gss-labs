@@ -18,15 +18,15 @@
       ['adult/butterfly', H => wing(H, 1) + wing(H, -1) + H.L('M-1 -14C-6 -26 -12 -32 -16 -34M1 -14C6 -26 12 -32 16 -34', '#3f2712', 1.6) + H.E(-16, -34, 1.8, 1.8, '#3f2712') + H.E(16, -34, 1.8, 1.8, '#3f2712') + H.P('M0 -16C5 -14 4 -6 3 0C5 8 3 22 0 28C-3 22 -5 8 -3 0C-4 -6 -5 -14 0 -16Z', '#5a3518')]],
     Frog: [['eggs', H => H.P('M-44 12C-30 4 30 4 44 12V38H-44Z', 'water', 'stroke="none"') + H.rep(14, i => H.E(-26 + i % 5 * 13 + (Math.floor(i / 5) % 2) * 6, 4 + Math.floor(i / 5) * 11, 7.5, 7.5, '#ffffff', 'fill-opacity=".75"') + H.E(-26 + i % 5 * 13 + (Math.floor(i / 5) % 2) * 6, 5 + Math.floor(i / 5) * 11, 2.8, 2.8, '#22303c'))],
       ['tadpole', H => H.P('M-46 -20H46V32H-46Z', 'water', 'stroke="none"') + H.P('M4 4C-10 -6 -26 -10 -42 2C-30 6 -18 14 4 12Z', '#7a8a52') + H.L('M4 8C-10 6 -24 0 -40 2', '#4a5730', 2) + H.E(16, 7, 18, 14, '#6b7a44') + H.E(24, 2, 3, 3.2, '#22303c') + H.L('M30 12C32 12 33 11 34 9', '#22303c', 1.2) + H.L('M-34 24C-20 20 -10 28 4 24', '#7fbcdc', 1.6)],
-      ['froglet/with legs', H => frog(H, true)], ['adult frog', H => H.E(-2, 30, 44, 8, 'leafo') + frog(H)]],
+      [WORDS['genome.4078'], H => frog(H, true)], [WORDS['genome.4079'], H => H.E(-2, 30, 44, 8, 'leafo') + frog(H)]],
     Chicken: [['egg', H => egg(H, 'bone')], ['chick', H => H.L('M-4 26V36M8 26V36M-4 36l-5 3M-4 36l5 3M8 36l-5 3M8 36l5 3', '#e08a1c', 2.4) + H.E(0, 10, 22, 19, 'yelo') + H.E(12, -14, 14, 13, 'yelo') + H.P('M-14 8C-6 2 4 6 4 12C-2 20 -12 18 -14 8Z', '#f1c453') + H.P('M25 -16L34 -12L25 -9Z', '#e08a1c') + H.E(17, -17, 2, 2.2, '#22303c') + H.L('M8 -27l-2 -6M12 -27v-6M16 -26l3 -5M-20 4l-6 -4M-21 10l-7 0', '#d9a52b', 1.4)],
-      ['young hen/or rooster', H => bird(H, 1)], ['adult hen', H => bird(H, 2)]],
-    'Bean plant': [['seed', H => H.P('M-26 -4C-24 -24 10 -28 24 -12C38 6 28 26 8 24C-4 22 -2 12 -12 12C-22 12 -28 6 -26 -4Z', '#a5452f') + H.E(-6, 13, 6, 3, '#f3e2bd', 'transform="rotate(20 -6 13)"') + H.L('M-14 -10C-4 -18 10 -16 18 -8', '#fff', 4, 'opacity=".5"')],
+      [WORDS['genome.4080'], H => bird(H, 1)], [WORDS['genome.4081'], H => bird(H, 2)]],
+    'Bean plant': [['seed', H => H.P('M-26 -4C-24 -24 10 -28 24 -12C38 6 28 26 8 24C-4 22 -2 12 -12 12C-22 12 -28 6 -26 -4Z', '#a5452f') + H.E(-6, 13, 6, 3, '#f3e2bd', WORDS['genome.4082']) + H.L('M-14 -10C-4 -18 10 -16 18 -8', '#fff', 4, 'opacity=".5"')],
       ['seedling', H => soil(H) + root(H, 0, 28) + stem(H, 'M0 30C-4 14 4 4 0 -10') + H.P('M0 -4C-14 -2 -20 6 -16 12C-6 12 0 6 0 -4Z', '#e8d39a') + H.P('M0 -4C14 -2 20 6 16 12C6 12 0 6 0 -4Z', '#e8d39a') + leafAt(H, 0, -10, -30, .45) + leafAt(H, 0, -10, 230, .45)],
-      ['adult plant/with flowers', H => bean(H, false)], ['pods with/new seeds', H => bean(H, true)]] };
+      [WORDS['genome.4083'], H => bean(H, false)], [WORDS['genome.4084'], H => bean(H, true)]] };
   // v: which living thing; at: the stage to light up (0 to 3)
   GLART.add('lifecycle', (H, o) => { const c = S[o.v] || S.Butterfly, at = [[200, 62], [336, 176], [200, 290], [64, 176]], lx = [[276, 40], [336, 246], [276, 320], [64, 246]];
-    return { h: 356, w: 400, label: 'The life cycle of a ' + (S[o.v] ? o.v : 'Butterfly').toLowerCase() + ' as a ring: ' + c.map(x => x[0].replace('/', ' ')).join(', then ') + ', and back to the start',
+    return { h: 356, w: 400, label: WORDS['genome.4085'] + (S[o.v] ? o.v : 'Butterfly').toLowerCase() + WORDS['genome.4086'] + c.map(x => x[0].replace('/', ' ')).join(', then ') + WORDS['genome.4087'],
       body: ['M262 74C300 84 318 96 324 116', 'M312 266C304 284 296 296 262 302', 'M138 302C104 296 102 284 98 272', 'M70 126C78 102 100 84 138 74'].map(d => H.arrow(d, '#c23b33', 3)).join('') + c.map(([, f], i) => H.G('s' + i, H.E(at[i][0], at[i][1], 56, 54, '#f3f8ec', 'stroke="#a9bf90"'), `<g transform="translate(${at[i][0]} ${at[i][1]})">${f(H)}</g>`)).join(''),
       tags: c.map(([t], i) => `s${i}|${t}|${lx[i][0]}|${lx[i][1]}|n|0`) }; });
 })();

@@ -10,6 +10,7 @@ on:
 jobs:
   checks:
     uses: ./.github/workflows/ci.yml
+    with: { skip_mac: true }
   publish:
     needs: checks
     permissions: { contents: write, actions: write }
@@ -24,6 +25,7 @@ jobs:
       - name: Build the web app
         env: { SUBJECT: "${{ inputs.subject }}" }
         run: |
+          node scripts/words.mjs all
           case "$SUBJECT" in
             genome) ;; # the desktop app is made straight from apps/desktop/ui
             *) bash "$SUBJECT-lab/scripts/build_web.sh" ;;

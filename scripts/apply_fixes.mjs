@@ -15,13 +15,18 @@ export function applyFixes(root) {
   for (const fix of files.flatMap(f => read(join(inbox, f)).fixes)) {
     const file = Object.hasOwn(SHELLS, fix.subject) && join(root, 'content', fix.subject + '.json');
     const text = file && (texts[fix.subject] ||= read(file, {}));
+    const now = text && Object.hasOwn(text, fix.key) ? text[fix.key] : null;
+    // the old words are the whole text, or one part of a question record
+    const times = now && fix.old ? now.split(fix.old).length - 1 : 0;
     const why = !file ? 'no such subject'
-      : !Object.hasOwn(text, fix.key) ? 'no such sentence'
-        : text[fix.key] !== fix.old ? 'the words have changed since'
-          : typeof fix.new !== 'string' || !fix.new.trim() ? 'no new words'
-            : markup(fix.new) && !markup(fix.old) ? 'has markup' : '';
+      : now === null ? 'no such sentence'
+        : now !== fix.old && !times ? 'the words have changed since'
+          : now !== fix.old && times > 1 ? 'the words are there more than once'
+            : typeof fix.new !== 'string' || !fix.new.trim() ? 'no new words'
+              : now !== fix.old && fix.new.includes('|') ? 'has a | that would break the question'
+                : markup(fix.new) && !markup(fix.old) ? 'has markup' : '';
     if (why) again.push({ ...fix, why });
-    else { text[fix.key] = fix.new; applied.push(fix); }
+    else { text[fix.key] = now === fix.old ? fix.new : now.split(fix.old).join(fix.new); applied.push(fix); }
   }
   const subjects = [...new Set(applied.map(f => f.subject))];
   mkdirSync(join(root, 'fixes/applied'), { recursive: true });

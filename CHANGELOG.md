@@ -1,5 +1,11 @@
 # Changelog
 
+## All five labs (unreleased)
+- Updates from inside the installed app: lessons and screens, only what changed, with sizes shown, undo, and a share file for people without internet.
+- Share with a class on the same Wi-Fi. Suggest a fix by tapping a sentence.
+- "Not yet checked by a teacher" on each lab until a teacher signs it off.
+- Needs a new installer once. Not live until the update address and signing keys are set up (docs/UPDATES.md). Not tried on Windows, macOS or a phone.
+
 ## Website (28 December 2026)
 - New GSS Labs home and download page: all five labs with counts checked against the code, every age group, installers that are really on a release, what is coming next (no dates), a clear "not checked by teachers" notice and how to report a mistake.
 - Geography Lab is now built into this site, not linked to the copy elsewhere.

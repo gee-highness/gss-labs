@@ -1,37 +1,37 @@
 (function () {
   const M = window.GEO_MODEL;
-  geoLab('popdeep', 'Population growth and movement', { eswatini: 'population: growth, policies and migration', caps: 'population geography: growth, management and movement' }, geoUnit('popdeep', {
-    intro: 'Births and people arriving add to a population. Deaths and people leaving take away.',
-    model: body => geoCalc(body, [['po-p', 'People', 1000000, 1, 2000000000, 1], ['po-b', 'Births in a year', 30000, 0, 100000000, 1], ['po-d', 'Deaths in a year', 10000, 0, 100000000, 1], ['po-m', 'Net migration (arrivals minus departures)', 0, -100000000, 100000000, 1]], (p, b, d, m) => { if (d > p) return 'Deaths cannot be more than the number of people.'; const r = M.growthRate(b, d, m, p) * 100; return [`Growth: ${r.toFixed(2)}% a year.`, r > 0 ? `At that rate it doubles in about ${Math.round(M.doubling(r))} years.` : 'It is not growing, so it has no doubling time.']; }),
+  geoLab('popdeep', WORDS['geography.2742'], { eswatini: WORDS['geography.2743'], caps: WORDS['geography.2744'] }, geoUnit('popdeep', {
+    intro: WORDS['geography.2745'],
+    model: body => geoCalc(body, [['po-p', 'People', 1000000, 1, 2000000000, 1], ['po-b', WORDS['geography.2746'], 30000, 0, 100000000, 1], ['po-d', WORDS['geography.2747'], 10000, 0, 100000000, 1], ['po-m', WORDS['geography.2748'], 0, -100000000, 100000000, 1]], (p, b, d, m) => { if (d > p) return WORDS['geography.2749']; const r = M.growthRate(b, d, m, p) * 100; return [`Growth: ${r.toFixed(2)}% a year.`, r > 0 ? `At that rate it doubles in about ${Math.round(M.doubling(r))} years.` : WORDS['geography.2750']]; }),
     cards: [
-      ["Counting people", ["A census counts everyone at one time.", "Population pressure is strain on land and services.", "The demographic transition model follows birth and death rates from high to low."]],
-      ['Rates', ['Birth rate and death rate are for each 1,000 people a year.', 'Fertility rate is the average number of children for each woman.', 'Infant mortality is deaths under one year for each 1,000 live births.']],
-      ['Growth of the world', ['About 200 to 300 million people lived in AD 1. There were 1 billion about 1804 and 8 billion in 2022 (UN).', 'The population explosion followed better food production, medicine and sanitation.', 'Vaccines wiped out smallpox, declared gone in 1980.']],
-      ['Too many or too few', ['Overpopulation: more people than resources can support well. Underpopulation: too few to use resources fully.', 'Optimum population: the number that gives the best living standard.', 'Carrying capacity is the most people an area can support.']],
-      ['Managing growth', ['A pro-natalist policy encourages births, with money or leave.', 'An anti-natalist policy lowers births. China’s one-child policy ran from about 1980 until 2015.', 'Education of girls, family planning and health care lower birth rates without force.', 'Decentralisation spreads people and jobs away from crowded centres.']],
-      ['Pyramids', ['Progressive: wide base, growing. Stationary: even sides. Regressive: narrow base, ageing or shrinking.']],
-      ['Migration', ['Immigration is coming into a country. Emigration is leaving it.', 'An economic migrant moves for work. A refugee has fled danger and is protected by law. An asylum seeker waits for that decision.', 'Migrant labour: workers move for jobs, as many did to South African mines.', 'Remittances are money sent home.', 'Attitudes to migrants vary. Fear and false claims can lead to xenophobic violence. Migrants have rights.']],
-      ['Apartheid population controls', ['Pass laws, influx control and forced removals limited where Black South Africans could live.', 'These controls ended in the 1980s and early 1990s.']]
+      [WORDS['geography.2751'], [WORDS['geography.2752'], WORDS['geography.2753'], WORDS['geography.2754']]],
+      ['Rates', [WORDS['geography.2755'], WORDS['geography.2756'], WORDS['geography.2757']]],
+      [WORDS['geography.2758'], [WORDS['geography.2759'], WORDS['geography.2760'], WORDS['geography.2761']]],
+      [WORDS['geography.2762'], [WORDS['geography.2763'], WORDS['geography.2764'], WORDS['geography.2765']]],
+      [WORDS['geography.2766'], [WORDS['geography.2767'], WORDS['geography.2768'], WORDS['geography.2769'], WORDS['geography.2770']]],
+      ['Pyramids', [WORDS['geography.2771']]],
+      ['Migration', [WORDS['geography.2772'], WORDS['geography.2773'], WORDS['geography.2774'], WORDS['geography.2775'], WORDS['geography.2776']]],
+      [WORDS['geography.2777'], [WORDS['geography.2778'], WORDS['geography.2779']]]
     ],
-    cardsTitle: 'What to know',
-    source: 'United Nations World Population Prospects for world totals. World Health Organization for smallpox.',
-    check: [['A refugee is', ['someone who fled danger and has protection', 'any tourist', 'a commuter', 'a person born abroad']], ['Infant mortality counts deaths before age', ['one', 'five', 'fifteen', 'sixty']]],
-    lesson: { title: 'Population change', both: 1, notes: ['Growth = births − deaths + net migration.', 'Policies may raise or lower births.', 'Refugee and migrant differ.'], quiz: [['A 2% growth rate doubles a population in about', '35 years', ['2 years', '100 years', '200 years']], ['Money sent home is', 'remittances', ['tax', 'aid', 'rent']], ['A narrow base on a pyramid shows', 'few births', ['many births', 'high infant numbers', 'no old people']]] },
+    cardsTitle: WORDS['geography.1255'],
+    source: WORDS['geography.2780'],
+    check: [[WORDS['geography.2781'], [WORDS['geography.2782'], WORDS['geography.2783'], 'a commuter', WORDS['geography.2784']]], [WORDS['geography.2785'], ['one', 'five', 'fifteen', 'sixty']]],
+    lesson: { title: WORDS['geography.2786'], both: 1, notes: [WORDS['geography.2787'], WORDS['geography.2788'], WORDS['geography.2789']], quiz: [[WORDS['geography.2790'], '35 years', ['2 years', '100 years', '200 years']], [WORDS['geography.2791'], 'remittances', ['tax', 'aid', 'rent']], [WORDS['geography.2792'], WORDS['geography.2793'], [WORDS['geography.2794'], WORDS['geography.2795'], WORDS['geography.2796']]]] },
     exams: [
-      ['x-po1', 3, ['IG 6 Changing populations', 'C10 Population growth'], 'Natural increase', 'A town of 50 000 has 1 500 births and 500 deaths in a year. Calculate its natural increase as a percentage.', ['1500 − 500 = 1000 (1)', '1000 ÷ 50 000 (1)', '= 2% (1)']],
-      ['x-po2', 4, ['IG 6 Changing populations'], 'Policies', 'Contrast a pro-natalist and an anti-natalist policy with one method of each.', ['Pro-natalist aims for more births (1)', 'Method such as child grants or leave (1)', 'Anti-natalist aims for fewer (1)', 'Method such as family planning or limits (1)']],
-      ['x-po3', 3, ['IG 6 Changing populations'], 'Migrants', 'Define economic migrant, asylum seeker and refugee.', ['Moves for work (1)', 'Has applied for protection and is waiting (1)', 'Fled danger and is recognised (1)']],
-      ['x-po4', 3, ['EG Population'], 'Explosion', 'Give three reasons for rapid population growth.', ['More food (1)', 'Better medicine (1)', 'Cleaner water and sanitation (1)']],
-      ['x-po5', 3, ['EG Population'], 'Optimum', 'Explain over-, under- and optimum population.', ['Too many for resources (1)', 'Too few to use them well (1)', 'The best balance (1)']],
-      ['x-po6', 3, ['EG Population'], 'Pyramids', 'Describe progressive, stationary and regressive pyramids.', ['Progressive: broad base (1)', 'Stationary: even shape (1)', 'Regressive: narrow base (1)']],
-      ['x-po7', 3, ['C7 Population growth'], 'World growth', 'Describe world population growth since AD 1 and one reason for the change.', ['Slow for many centuries (1)', 'Very fast after about 1800 (1)', 'Food, medicine or sanitation improved (1)']],
-      ['x-po8', 3, ['C7 Population growth'], 'Disease', 'Name a disease that cut population in the past and two that still do.', ['Black Death or smallpox (1)', 'HIV or TB (1)', 'Malaria or another (1)']],
-      ['x-po9', 3, ['C7 Population growth'], 'Policy', 'What did China’s one-child policy try to do, and give one result.', ['Slow population growth (1)', 'Births fell (1)', 'Ageing or more boys than girls (1)']],
-      ['x-po10', 3, ['C10 Population growth'], 'Carrying capacity', 'Define carrying capacity and give two ways to manage growth.', ['Most people an area can support (1)', 'Family planning (1)', 'Education or health care (1)']],
-      ['x-po11', 2, ['C10 Population growth'], 'Infant deaths', 'Why does falling infant mortality often lead to lower birth rates later?', ['Parents expect children to survive (1)', 'So they choose to have fewer (1)']],
-      ['x-po12', 3, ['C10 Population movement'], 'Push and pull', 'Give one push factor, one pull factor and one effect of migration on the country left.', ['A push factor (1)', 'A pull factor (1)', 'Lost workers, or remittances (1)']],
-      ['x-po13', 3, ['C10 Population movement'], 'Migrant labour', 'Describe one effect of migrant labour on home, on the host area and on families.', ['Home gains money but loses workers (1)', 'Host gains labour (1)', 'Families are separated (1)']],
-      ['x-po14', 3, ['C10 Population movement'], 'Attitudes', 'Why might people be hostile to migrants, and how can this be reduced?', ['Fear over jobs or services (1)', 'False information (1)', 'Education, fair law and dialogue (1)']]
+      ['x-po1', 3, [WORDS['geography.2797'], WORDS['geography.2798']], WORDS['geography.2799'], WORDS['geography.2800'], ['1500 − 500 = 1000 (1)', '1000 ÷ 50 000 (1)', '= 2% (1)']],
+      ['x-po2', 4, [WORDS['geography.2797']], 'Policies', WORDS['geography.2801'], [WORDS['geography.2802'], WORDS['geography.2803'], WORDS['geography.2804'], WORDS['geography.2805']]],
+      ['x-po3', 3, [WORDS['geography.2797']], 'Migrants', WORDS['geography.2806'], [WORDS['geography.2807'], WORDS['geography.2808'], WORDS['geography.2809']]],
+      ['x-po4', 3, [WORDS['geography.2810']], 'Explosion', WORDS['geography.2811'], [WORDS['geography.2812'], WORDS['geography.2813'], WORDS['geography.2814']]],
+      ['x-po5', 3, [WORDS['geography.2810']], 'Optimum', WORDS['geography.2815'], [WORDS['geography.2816'], WORDS['geography.2817'], WORDS['geography.2818']]],
+      ['x-po6', 3, [WORDS['geography.2810']], 'Pyramids', WORDS['geography.2819'], [WORDS['geography.2820'], WORDS['geography.2821'], WORDS['geography.2822']]],
+      ['x-po7', 3, [WORDS['geography.2823']], WORDS['geography.2824'], WORDS['geography.2825'], [WORDS['geography.2826'], WORDS['geography.2827'], WORDS['geography.2828']]],
+      ['x-po8', 3, [WORDS['geography.2823']], 'Disease', WORDS['geography.2829'], [WORDS['geography.2830'], WORDS['geography.2831'], WORDS['geography.2832']]],
+      ['x-po9', 3, [WORDS['geography.2823']], 'Policy', WORDS['geography.2833'], [WORDS['geography.2834'], WORDS['geography.2835'], WORDS['geography.2836']]],
+      ['x-po10', 3, [WORDS['geography.2798']], WORDS['geography.2837'], WORDS['geography.2838'], [WORDS['geography.2839'], WORDS['geography.2840'], WORDS['geography.2841']]],
+      ['x-po11', 2, [WORDS['geography.2798']], WORDS['geography.2842'], WORDS['geography.2843'], [WORDS['geography.2844'], WORDS['geography.2845']]],
+      ['x-po12', 3, [WORDS['geography.2846']], WORDS['geography.2847'], WORDS['geography.2848'], [WORDS['geography.2849'], WORDS['geography.2850'], WORDS['geography.2851']]],
+      ['x-po13', 3, [WORDS['geography.2846']], WORDS['geography.2852'], WORDS['geography.2853'], [WORDS['geography.2854'], WORDS['geography.2855'], WORDS['geography.2856']]],
+      ['x-po14', 3, [WORDS['geography.2846']], 'Attitudes', WORDS['geography.2857'], [WORDS['geography.2858'], WORDS['geography.2859'], WORDS['geography.2860']]]
     ]
   }));
 })();

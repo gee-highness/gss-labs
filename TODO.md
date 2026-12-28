@@ -7,15 +7,17 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Task 1 spike: desktop gate passes (results in the spec). Android and file association untested.
 - [x] Tasks 2, 3, 4, 11: update crate `crates/lab-update` (31 tests)
 - [x] Task 5a: shell crate `shared/lab-shell` and the two-subject test app (`node scripts/test_shell.mjs`, Linux). Share uses a Save window; the phone share menu and opening a file on macOS or Android are not done.
-- [ ] Task 5b: wire into Genome Lab (waits for the content session)
-- [~] Task 6: screens written in `shared/ui/` and the review page in `tools/review/` (mock-up approved 28 December; `node scripts/test_updates_ui.cjs`, pretend app underneath). To do: copy into the five labs, report has the update number, sentence keys (Task 12).
-- [~] Android share menu (`shared/lab-share`): written, not run on a phone.
+- [x] Task 5b: Genome Lab wired; a real update was applied and kept in the Linux app
+- [x] Task 6 and 7: screens in all five labs (copied from `shared/ui/`), report has the update number. Not tried on Windows, macOS or a phone.
+- [~] Android share menu (`shared/lab-share`): the test app builds for Android (arm64) with it; not run on a phone.
 - [x] Task 14 (shell side): class server and `class_fetch`, tested over this computer only, never between two devices
-- [ ] Tasks 7, 9, 12, 13: other labs, sign-off, text apart from code, fixes
+- [x] Task 9: `scripts/sign_off.mjs` and the label in every lab; no lab is signed off yet
+- [x] Task 12: 21 201 texts in `content/<lab>.json` (`scripts/move_words.mjs`); every screen and item reads the same as before
+- [x] Task 13: tap a sentence, send the fix, review it, apply it, "Your fix is in"
 - [x] Task 8: build, sign, publish (workflows written; never run: they need the owner keys and Vercel)
-- [~] Task 10: `docs/UPDATES.md` written; privacy, changelogs and final review to do
-- [~] Task 13: `scripts/apply_fixes.mjs` and its workflow done; `fix.js`, the review page and "Your fix is in" wait for the mock-up approval and the text split
-- [owner] Update domain, two signing keys, `CONTENT_SIGNING_KEY` and `VERCEL_TOKEN` secrets, Vercel project; try the APK on Android
+- [~] Task 10: docs, privacy, changelogs and a fresh review done; CI passes on Linux and Windows. macOS jobs never got a GitHub machine on 28 December: rerun them.
+- [x] Signing keys added (public halves); Vercel project `gss-lab-updates` made
+- [owner] GitHub secrets `CONTENT_SIGNING_KEY`, `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` and variable `LAB_UPDATE_URL`; try the APK on Android
 
 ## Lab patches (27 December 2026 assessment)
 - [x] Task 8: completeness gate (scripts/check_labs.cjs) in CI; 16 new lessons; source notes; Beyond the syllabus labels. Lessons and notes are not teacher-checked.
@@ -38,7 +40,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
   - [x] `mysenses`  [x] `growfood`  [x] `weather`  [x] `animalsort`  [x] `animalhomes`  [x] `daysmaps`
   - [x] `helpers`  [x] `fromfarm`  [x] `nightday`  [x] `dinos`  [x] `waste`  [x] `watersoil`  [x] `longago`
   - [x] All 306 CAPS points have a screen (tested in `scripts/test_ui.cjs`); "covered" means a screen touches the point, not that a teacher judged it well taught
-  - [~] Facts: 58 of 330 screen records confirmed (`docs/CHECKS.tsv`): two opened pages, one primary, that state the screen's facts. A syllabus listing a topic does not count (rechecked 28 December 2026; this cut 110 to 58). The other 272 are unconfirmed
+  - [~] Facts: of 330 screens, 58 confirmed (two opened pages, one primary, stating the facts), 54 marked `activity` (only something to do; read one by one), 218 still unconfirmed (`docs/CHECKS.tsv`)
   - [ ] "Little Explorers" is under More; decide whether it needs a front-page button for parents
   - [owner] Try paper or phone pictures with five children aged 5 to 7 (the plan asked for this before code; not done)
   - [owner] A Grade R teacher reads the screens; Eswatini primary syllabuses not obtained
@@ -47,7 +49,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Physics Lab: 55 labs, papers, website and CI built (not released, no teacher check); open items in `physics-lab/TODO.md`
 
 ## Website
-- [ ] Publish: merge to `main` and check the live page (the push was blocked in the build session; needs the owner's approval)
+- [x] Published 28 December 2026 (`main` at c527662); live pages checked in a browser at 320px and 1280px, not on real devices
 - [owner] Give dates for the Now / Next / Later roadmap, and confirm its order
 - [ ] Geography Lab's own about page does not yet list the installers of the other labs
 

@@ -1843,12 +1843,14 @@ dependencies = [
 name = "lab-shell"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "fs4",
  "getrandom 0.3.4",
  "lab-share",
  "lab-update",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "tauri",
  "tauri-plugin-dialog",
  "tauri-plugin-fs",
@@ -1860,9 +1862,13 @@ dependencies = [
 name = "lab-shell-example"
 version = "0.1.0"
 dependencies = [
+ "lab-share",
  "lab-shell",
  "tauri",
  "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-fs",
+ "tauri-plugin-opener",
 ]
 
 [[package]]

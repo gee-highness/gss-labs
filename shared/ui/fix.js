@@ -1,23 +1,44 @@
 // "Suggest a fix" (shared by every lab app; keep the copies identical). A teacher taps the sentence that is wrong,
 // types it right and sends the small file it makes. Nothing is sent by the app itself, and no name is added.
-// Sentences carry data-k="<subject>.<number>", their key in content/<subject>.json.
+// The words come from content/<subject>.json (window.WORDS), so the fix names the sentence's key.
 (function () {
-  if (!window.__TAURI__) return;
+  if (!window.__TAURI__ || window.__TAURI__.web) return;
   const el = (t, a, ...k) => { const e = document.createElement(t); for (const n in a) n === 'text' ? e.textContent = a[n] : n.startsWith('on') ? e[n] = a[n] : e.setAttribute(n, a[n]); e.append(...k); return e; };
   const button = (text, onclick, cls) => el('button', { type: 'button', text, onclick, ...(cls ? { class: cls } : {}) });
   let status = [], bar, watch;
 
-  const mark = () => document.querySelectorAll('[data-k]:not([tabindex])').forEach(n => { n.setAttribute('tabindex', '0'); n.classList.add('fix-tap'); });
+  // what a teacher can point at; buttons, links and boxes keep working
+  const TEXT = 'p,li,h1,h2,h3,h4,td,th,dt,dd,label,legend,figcaption';
+  const flat = t => t.replace(/\s+/g, ' ').trim();
+  const usable = n => n && !n.closest('dialog,.fix-bar,nav') && !n.querySelector(TEXT) && flat(n.textContent).length > 2;
+
+  /** The key of the words on screen, from content/<subject>.json. No key: the lab worked the sentence out. */
+  function find(shown) {
+    const all = Object.entries(window.WORDS || {});
+    const whole = all.find(([, v]) => flat(v) === shown);
+    if (whole) return { key: whole[0], old: whole[1] };
+    const inside = all.filter(([, v]) => v.length > 12 && shown.includes(flat(v))).sort((a, b) => b[1].length - a[1].length)[0];
+    if (inside) return { key: inside[0], old: inside[1] };
+    const part = all.filter(([, v]) => v.includes(shown));
+    return part.length === 1 ? { key: part[0][0], old: shown } : { key: '', old: shown };
+  }
+
+  const mark = () => document.querySelectorAll(TEXT).forEach(n => { if (usable(n) && !n.hasAttribute('tabindex')) { n.setAttribute('tabindex', '0'); n.classList.add('fix-tap'); } });
   function stop() {
     watch?.disconnect(); bar?.remove(); bar = null;
     document.querySelectorAll('.fix-tap').forEach(n => { n.removeAttribute('tabindex'); n.classList.remove('fix-tap'); });
     removeEventListener('click', tap, true); removeEventListener('keydown', key, true);
   }
-  const tap = e => { const n = e.target.closest?.('[data-k]'); if (!n || e.target.closest('dialog')) return; e.preventDefault(); e.stopPropagation(); ask(n); };
+  const tap = e => {
+    if (e.target.closest?.('button,a,input,select,textarea,summary,dialog')) return;
+    const n = e.target.closest?.(TEXT);
+    if (!usable(n)) return;
+    e.preventDefault(); e.stopPropagation(); ask(n);
+  };
   const key = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.fix-tap')) tap(e); };
 
   function ask(node) {
-    const k = node.dataset.k, old = node.textContent.trim(), subject = k.split('.')[0];
+    const { key: k, old } = find(flat(node.textContent)), subject = k.split('.')[0] || status[0]?.subject || '';
     const words = el('textarea', { rows: '4', maxlength: '2000' }), why = el('input', { name: 'why', maxlength: '300' }), msg = el('p', { role: 'status' });
     words.value = old;
     const send = async () => {

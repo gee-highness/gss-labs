@@ -1,15 +1,15 @@
-XLAB('longago', 'Long ago and now', '🕰️', [
-['3.about-me', 'My own story', '🧒', [
-  ['1', 'What is a timeline?', 'Draw a line on paper: first on the left, newest on the right.', '📏', ['📅 Things in the order they happened*', '🧵 A washing line'], 'A timeline shows what came first and next.'],
-  ['2', 'My timeline', 'Say the birth date, then school start, then one thing to remember. Nothing is typed or saved.', '🧒', ['>👶 I was born', '>🧒 I learned to walk', '>🏫 I started school', '>🌟 Something I remember'], 'Every child has a story.'],
-  ['3', 'Which thing is from when you were small?', 'Find an old shoe, toy or photo and tell its story.', '🧰', ['🍼 Baby bottle*', '🚗 A grown-up car'], 'An old object can tell about your past.'],
+XLAB('longago', WORDS['genome.8196'], '🕰️', [
+['3.about-me', WORDS['genome.8197'], '🧒', [
+  ['1', WORDS['genome.8198'], WORDS['genome.8199'], '📏', [WORDS['genome.8200'], WORDS['genome.8201']], WORDS['genome.8202']],
+  ['2', WORDS['genome.8203'], WORDS['genome.8204'], '🧒', [WORDS['genome.8205'], WORDS['genome.8206'], WORDS['genome.8207'], WORDS['genome.8208']], WORDS['genome.8209']],
+  ['3', WORDS['genome.8210'], WORDS['genome.8211'], '🧰', [WORDS['genome.8212'], WORDS['genome.8213']], WORDS['genome.8214']],
 ]],
-['3.how-people-lived-long-ago', 'Then and now', '🕰️', [
-  ['1', 'Ask an older person', 'Ask about food, clothes and travel when they were young. Listen.', '👵', ['🍲 What did you eat?', '👗 What did you wear?', '🐎 How did you travel?'], 'Good question to ask.'],
-  ['2', 'Which one did people use long ago?', 'Show an old tool or pot if you have one.', '🔥', ['🕯️ Candle*', '💻 Computer', '📱 Smartphone'], 'Candles, fire and hand tools. Some homes still use them.'],
-  ['2', 'Which toy could be made at home?', 'Make a wire car or a rag doll together, with care.', '🧶', ['🪀 A toy made by hand*', '🎮 Video game'], 'Children made toys from wire, clay, cloth and stones.'],
-  ['3', 'Look at an old photo. What do you see?', 'Look through family photos or a book. Ask who and when.', '🖼️', ['👗 Different clothes', '🏠 Different houses', '🚗 Different cars'], 'Photos are clues about the past.'],
-  ['4', 'Which phone is older?', 'If you have no old phone, draw one.', '❓', ['☎️ Phone with a cord*', '📱 Smartphone'], 'Long ago is not worse, only different.'],
-  ['4', 'How many years from 1976 to 2026?', 'Count in tens: 1986, 1996, 2006, 2016, 2026.', '📅', [`🖐️ ${XM.years(2026, 1976)} years*`, '☝️ 5 years'], 'Some things change. Some stay, like caring for family.'],
+['3.how-people-lived-long-ago', WORDS['genome.8215'], '🕰️', [
+  ['1', WORDS['genome.8216'], WORDS['genome.8217'], '👵', [WORDS['genome.8218'], WORDS['genome.8219'], WORDS['genome.8220']], WORDS['genome.8221']],
+  ['2', WORDS['genome.8222'], WORDS['genome.8223'], '🔥', ['🕯️ Candle*', '💻 Computer', '📱 Smartphone'], WORDS['genome.8224']],
+  ['2', WORDS['genome.8225'], WORDS['genome.8226'], '🧶', [WORDS['genome.8227'], WORDS['genome.8228']], WORDS['genome.8229']],
+  ['3', WORDS['genome.8230'], WORDS['genome.8231'], '🖼️', [WORDS['genome.8232'], WORDS['genome.8233'], WORDS['genome.8234']], WORDS['genome.8235']],
+  ['4', WORDS['genome.8236'], WORDS['genome.8237'], '❓', [WORDS['genome.8238'], '📱 Smartphone'], WORDS['genome.8239']],
+  ['4', WORDS['genome.8240'], WORDS['genome.8241'], '📅', [`🖐️ ${XM.years(2026, 1976)} years*`, '☝️ 5 years'], WORDS['genome.8242']],
 ]],
 ]);

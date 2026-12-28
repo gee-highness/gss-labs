@@ -3,20 +3,32 @@
 //!
 //! In the app: `let (builder, context) = lab_shell::attach(builder, context, &[("math", "")]);`
 //! and `.invoke_handler(lab_shell::handler![own_command, ...])`.
+//! The app's `Cargo.toml` must also list `lab-share`, `tauri-plugin-dialog`, `tauri-plugin-fs` and
+//! `tauri-plugin-opener` itself, or the Android build leaves their native parts out.
 pub mod client;
 pub mod cmd;
+mod csp;
 pub mod serve;
 
 use lab_update::Store;
 use std::borrow::Cow;
+use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Mutex, OnceLock};
 use tauri::utils::assets::{AssetKey, AssetsIter, CspHash};
 use tauri::{AppHandle, Assets, Builder, Context, Manager, Runtime};
 
-/// How long new screens have to report that they started.
-const START_SECONDS: u64 = 20;
+/// How long new screens have to report that they started. Generous: a slow phone must not lose a good update.
+const START_SECONDS: u64 = 60;
+
+/// Test builds may shorten it.
+fn start_seconds() -> u64 {
+    let test = std::env::var("LAB_START_SECONDS")
+        .ok()
+        .filter(|_| cfg!(debug_assertions));
+    test.and_then(|s| s.parse().ok()).unwrap_or(START_SECONDS)
+}
 
 pub(crate) struct Mounted {
     pub store: Store,
@@ -68,6 +80,8 @@ pub(crate) fn built() -> u64 {
 struct Over<R: Runtime> {
     builtin: Arc<Box<dyn Assets<R>>>,
     lab: Lab,
+    /// Script hashes seen so far. Tauri wants them borrowed; there are a handful per installed version.
+    hashes: Mutex<HashMap<String, &'static str>>,
 }
 
 impl<R: Runtime> Assets<R> for Over<R> {
@@ -81,12 +95,20 @@ impl<R: Runtime> Assets<R> for Over<R> {
         self.builtin.iter()
     }
     fn csp_hashes(&self, key: &AssetKey) -> Box<dyn Iterator<Item = CspHash<'_>> + '_> {
-        // the installer's script hashes would block the scripts of a replaced page
-        if self.lab.file(key.as_ref()).is_some() {
-            Box::new(std::iter::empty())
-        } else {
-            self.builtin.csp_hashes(key)
-        }
+        // the installer's script hashes are for its own pages: a replaced page gets its own
+        let Some(page) = self.lab.file(key.as_ref()) else {
+            return self.builtin.csp_hashes(key);
+        };
+        let mut seen = self.hashes.lock().unwrap_or_else(|e| e.into_inner());
+        let list: Vec<&'static str> = csp::inline_script_hashes(&String::from_utf8_lossy(&page))
+            .into_iter()
+            .map(|h| {
+                *seen
+                    .entry(h)
+                    .or_insert_with_key(|h| Box::leak(h.clone().into_boxed_str()))
+            })
+            .collect();
+        Box::new(list.into_iter().map(CspHash::Script))
     }
 }
 
@@ -103,13 +125,18 @@ impl<R: Runtime> Assets<R> for Nothing {
     }
 }
 
-/// Opens each new version once; if the screens do not report in, goes back and reloads.
-pub(crate) fn watch<R: Runtime>(app: &AppHandle<R>, lab: &Lab) {
+/// Opens each new version; if the screens do not report in, goes back and reloads. `launch` also rolls back a
+/// version that was opened in an earlier run and never reported in.
+pub(crate) fn watch<R: Runtime>(app: &AppHandle<R>, lab: &Lab, launch: bool) {
     let waiting: Vec<(usize, u64)> = lab
         .stores()
         .enumerate()
         .filter(|(_, s)| {
-            s.start();
+            if launch {
+                s.start();
+            } else {
+                s.opening();
+            }
             s.unconfirmed()
         })
         .map(|(i, s)| (i, s.number()))
@@ -119,7 +146,7 @@ pub(crate) fn watch<R: Runtime>(app: &AppHandle<R>, lab: &Lab) {
     }
     let (app, lab) = (app.clone(), lab.clone());
     std::thread::spawn(move || {
-        std::thread::sleep(std::time::Duration::from_secs(START_SECONDS));
+        std::thread::sleep(std::time::Duration::from_secs(start_seconds()));
         let mut went_back = false;
         for (i, number) in waiting {
             if let Some(store) = lab.stores().nth(i) {
@@ -134,10 +161,15 @@ pub(crate) fn watch<R: Runtime>(app: &AppHandle<R>, lab: &Lab) {
     });
 }
 
+/// A moment later, so the page gets its answer first: a command cut off by the reload is sent again.
 pub(crate) fn reload<R: Runtime>(app: &AppHandle<R>) {
-    for window in app.webview_windows().values() {
-        let _ = window.eval("location.reload()");
-    }
+    let app = app.clone();
+    std::thread::spawn(move || {
+        std::thread::sleep(std::time::Duration::from_millis(300));
+        for window in app.webview_windows().values() {
+            let _ = window.eval("location.reload()");
+        }
+    });
 }
 
 fn data_dir<R: Runtime>(app: &AppHandle<R>) -> Option<PathBuf> {
@@ -160,6 +192,7 @@ pub fn attach<R: Runtime>(
     context.set_assets(Box::new(Over {
         builtin: builtin.clone(),
         lab: lab.clone(),
+        hashes: Default::default(),
     }));
     let plugin = tauri::plugin::Builder::<R>::new("lab-shell")
         .setup(move |app, _| {
@@ -178,7 +211,7 @@ pub fn attach<R: Runtime>(
                 .collect();
             let _ = lab.stores.set(stores);
             app.manage(lab.clone());
-            watch(app, &lab);
+            watch(app, &lab, true);
             Ok(())
         })
         .build();
@@ -186,6 +219,7 @@ pub fn attach<R: Runtime>(
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(lab_share::init())
         .plugin(plugin);
     (builder, context)
 }

@@ -123,6 +123,15 @@ impl Store {
         self.active().map_or(self.builtin, |(n, _)| n)
     }
 
+    /// The number an update on `channel` must be higher than. A test copy gives way to the live lessons:
+    /// the same number once promoted, or anything newer than the installer if it was never promoted.
+    pub fn have_for(&self, channel: &str) -> u64 {
+        match self.installed() {
+            Some((m, ..)) if m.channel == "test" && channel == "live" => self.builtin,
+            _ => self.number(),
+        }
+    }
+
     pub fn read(&self, path: &str) -> Option<Vec<u8>> {
         if !safe_path(path) {
             return None;
@@ -163,7 +172,10 @@ impl Store {
         sig: &str,
         fetched: &HashMap<String, Vec<u8>>,
     ) -> Result<(), StoreError> {
-        if m.subject != self.subject || m.number <= self.number() || !safe_files(&m.files) {
+        if m.subject != self.subject
+            || m.number <= self.have_for(&m.channel)
+            || !safe_files(&m.files)
+        {
             return Err(StoreError::Damaged);
         }
         if m.files
@@ -172,6 +184,21 @@ impl Store {
             .is_none_or(|sum| sum > MAX_UNPACKED)
         {
             return Err(StoreError::TooBig);
+        }
+        // a promoted copy of what is here: the files stay, only the signed label changes
+        if self.active().is_some_and(|(n, _)| n == m.number) {
+            if !self.missing(m).is_empty() {
+                return Err(StoreError::Damaged);
+            }
+            let dir = self.dir.join(m.number.to_string());
+            for (name, data) in [
+                ("manifest.json", json),
+                ("manifest.json.sig", sig.as_bytes()),
+            ] {
+                write_synced(&dir.join(format!("{name}.tmp")), data)?;
+                fs::rename(dir.join(format!("{name}.tmp")), dir.join(name))?;
+            }
+            return Ok(());
         }
         let tmp = self.dir.join(format!("{}.tmp", m.number));
         let done = self.dir.join(m.number.to_string());
@@ -218,17 +245,23 @@ impl Store {
         }
     }
 
-    /// Call each time the screens are about to be loaded. A new version that was opened once and never
-    /// reported started is rolled back.
+    /// Call at launch. A new version that was opened before and never reported started is rolled back.
     pub fn start(&self) {
+        if self.state().pending == Some(true) {
+            self.undo();
+        } else {
+            self.opening();
+        }
+    }
+
+    /// Call when the screens are about to be loaded again in the same run. Never rolls back.
+    pub fn opening(&self) {
         let s = self.state();
-        match s.pending {
-            Some(false) => drop(self.save(State {
+        if s.pending == Some(false) {
+            drop(self.save(State {
                 pending: Some(true),
                 ..s
-            })),
-            Some(true) => drop(self.undo()),
-            None => {}
+            }));
         }
     }
 

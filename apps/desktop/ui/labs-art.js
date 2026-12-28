@@ -11,7 +11,7 @@
   const P = (d, f, o) => `<path d="${d}" fill="${f ? (f[0] === '#' ? f : `url(#~${f})`) : 'none'}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" ${o || ''}/>`;
   const E = (x, y, rx, ry, f, o) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f[0] === '#' ? f : `url(#~${f})`}" stroke="${INK}" stroke-width="1.2" ${o || ''}/>`;
   const L = (d, c, w, o) => /marker-end/.test(o) && d.lastIndexOf('M') > 0 ? d.split(/(?=M)/).map(q => L(q, c, w, o)).join('') : `<path d="${d}" fill="none" stroke="${c || INK}" stroke-width="${w || 1.2}" stroke-linecap="round" stroke-linejoin="round" ${o || ''}/>`;
-  const tube = (d, w, a, b) => L(d, INK, w + 2.4, 'stroke-linecap="butt"') + L(d, b, w, 'stroke-linecap="butt"') + L(d, a, w * .5, 'stroke-linecap="butt" opacity=".75"') + L(d, '#fff', w * .14, 'stroke-linecap="butt" opacity=".55"');
+  const tube = (d, w, a, b) => L(d, INK, w + 2.4, 'stroke-linecap="butt"') + L(d, b, w, 'stroke-linecap="butt"') + L(d, a, w * .5, WORDS['genome.3813']) + L(d, '#fff', w * .14, WORDS['genome.3814']);
   const RED = ['#ee7d70', '#c23b33'], BLUE = ['#7ea6e0', '#3565b0'], vr = (d, w) => tube(d, w, ...RED), vb = (d, w) => tube(d, w, ...BLUE);
   const G = (k, ...s) => `<g data-p="${k}">${s.join('')}</g>`, arrow = (d, c, w) => L(d, c || INK, w || 2, `marker-end="url(#~${c === '#fff' ? 'aw' : 'ar'})"`);
   const T = (x, y, t, o) => `<text x="${x}" y="${y}" font-size="12.5" fill="${INK}" ${o || ''}>${t}</text>`;
@@ -28,7 +28,7 @@
     const tags = (a.tags || []).map(t => { const [k, text, x, y, tx, ty] = t.split('|').map((v, i) => i > 1 ? +v : v), mid = Math.abs(x - tx) < 14, end = !mid && x < tx, mark = opt.letters ? opt.letters[k] : text; if (!mark) return '';
       const lines = String(mark).split('/'), w = opt.letters ? 6 : 0, ly = mid ? (y < ty ? y + 4 + lh * (lines.length - 1) : y - 12) : y - 4;
       return `<g data-t="${k}">${isNaN(tx) ? '' : line(mid ? x : end ? x + 3 + w : x - 3 - w, ly, tx, ty)}<text font-size="${opt.letters && mark.length < 2 ? Math.max(17, fs * 1.3) : fs}" ${opt.letters && mark.length < 2 ? 'font-weight="700"' : ''} fill="${INK}" text-anchor="${mid ? 'middle' : end ? 'end' : 'start'}" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${lines.map((l, i) => `<tspan x="${x}" y="${y + i * lh}">${l}</tspan>`).join('')}</text></g>`; });
-    s.setAttribute('viewBox', `${a.x || 0} 0 ${a.w || 360} ${a.h}`); s.setAttribute('role', 'img'); s.setAttribute('aria-label', (opt.letters ? 'Diagram: ' + (a.plain || a.label) + ', with parts ' + Object.values(opt.letters).filter(t => t.length < 2).join(', ') : a.label));
+    s.setAttribute('viewBox', `${a.x || 0} 0 ${a.w || 360} ${a.h}`); s.setAttribute('role', 'img'); s.setAttribute('aria-label', (opt.letters ? 'Diagram: ' + (a.plain || a.label) + WORDS['genome.3815'] + Object.values(opt.letters).filter(t => t.length < 2).join(', ') : a.label));
     s.setAttribute('style', `width:100%;max-width:${Math.round((a.w || 360) * 1.45)}px;display:block;margin:10px 0`);
     s.innerHTML = (defs(u) + a.body + (opt.letters && a.words ? '' : a.words || '') + tags.join('')).replace(/#~/g, '#' + u).replace(/id="~/g, 'id="' + u);
     s.focus = keys => { for (const g of s.querySelectorAll('[data-p]')) g.setAttribute('opacity', !keys || !keys.length || keys.includes(g.dataset.p) ? 1 : .3); for (const g of s.querySelectorAll('[data-t]')) g.setAttribute('font-weight', keys && keys.includes(g.dataset.t) ? 700 : 400); s.fit(); };
