@@ -2,7 +2,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: ["site/**", "crates/**", "apps/desktop/ui/**", "scripts/build_web.sh", "math-lab/**", "physics-lab/**", "chemistry-lab/**", "geography-lab/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "shared/ui/**", "scripts/add_install.py", "crates/**", "apps/desktop/ui/**", "scripts/build_web.sh", "math-lab/**", "physics-lab/**", "chemistry-lab/**", "geography-lab/**", ".github/workflows/pages.yml"]
   release:
     types: [published]
   workflow_dispatch:

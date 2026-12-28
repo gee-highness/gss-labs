@@ -234,3 +234,38 @@ fn a_newer_app_is_offered_only_when_signed_newer_and_https() {
     let other = Site::new().key();
     assert!(app_check(BASE, "org.x", "0.1.0", "linux", &[&other], &site.fetch()).is_err());
 }
+
+/// A site that answers with these, one per connection, then stops.
+fn site(answers: &'static [&'static str]) -> String {
+    use std::io::{Read, Write};
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let url = format!("http://{}/x", listener.local_addr().unwrap());
+    std::thread::spawn(move || {
+        for (answer, stream) in answers.iter().zip(listener.incoming()) {
+            let mut stream = stream.unwrap();
+            let _ = stream.read(&mut [0; 2048]);
+            let _ = write!(
+                stream,
+                "HTTP/1.1 {answer}\r\nContent-Length: 2\r\nConnection: close\r\n\r\nhi"
+            );
+        }
+    });
+    url
+}
+
+#[test]
+fn a_bot_check_or_busy_site_is_asked_again() {
+    let url = site(&[
+        "403 Forbidden\r\nx-vercel-mitigated: challenge",
+        "429 Too Many Requests",
+        "200 OK",
+    ]);
+    assert_eq!(http_fetch(&url, 10), Ok(b"hi".to_vec()));
+}
+
+#[test]
+fn a_plain_refusal_is_not_asked_again() {
+    // a wrong class code must count once, not five times
+    let url = site(&["403 Forbidden", "200 OK"]);
+    assert_eq!(http_fetch(&url, 10), Err(NO_NET.to_string()));
+}

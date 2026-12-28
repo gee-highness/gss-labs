@@ -143,6 +143,9 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [ ] Check IEB assessment guidelines beyond CAPS: needs the owner or a teacher to download the SAGs (IEB sign-in) [owner]
 
 ### Waiting on the owner
+
+- [ ] Merge the install button, screenshots and "Android coming soon" to `main`, then tag releases for all five labs (Windows, Mac, Linux)
+- [ ] Android key, then set the repository variable `BUILD_ANDROID` to `true`
 - [x] Report address confirmed: `g.solutions.squared@gmail.com`
 - [x] Say yes to merging the working branch into main (26 December 2026)
 - [ ] Sync the `gsolutionssquared/gss-lms` fork so the live site updates

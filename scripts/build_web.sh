@@ -36,6 +36,7 @@ P
 cat > "$OUT/manifest.webmanifest" <<'M'
 {"name":"Genome Lab","short_name":"Genome Lab","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#f4f6fa","theme_color":"#12304f","description":"Open-source offline-first genome sandbox for learners and scientists.","icons":[{"src":"icon-128.png","sizes":"128x128","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
 M
+python3 scripts/add_install.py "$OUT"
 # service worker: precache every file (cache-first), versioned by content hash
 (cd "$OUT" && find . -type f ! -name sw.js ! -name pack-index.json | sed 's|^\./||' | sort) > /tmp/gl-files.txt
 VER=$(cd "$OUT" && find . -type f ! -name sw.js ! -name pack-index.json -exec sha1sum {} + | sort | sha1sum | cut -c1-12)
