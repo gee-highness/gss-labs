@@ -10,6 +10,8 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-28-lab-content-updates-design.md`
 
+**Order:** Tasks 1-4 and 11 first; the Task 6 screens only after the owner approves the mock-up; nothing inside a lab folder (Tasks 5-7, 9, 12-14) until content session `session_014TduLXb4zNDJemmRDp7TtE` has finished.
+
 ## Global Constraints
 - Public repository: no private LMS details, no keys, no tokens.
 - Works offline. No accounts, no tracking. A check or download happens only after a tap.
@@ -102,6 +104,21 @@ Publish: run all checks for the lab, build, `minisign -S` with secret `CONTENT_S
 ### Task 10: Finish
 - [ ] Update each `PRIVACY.md`, `CHANGELOG.md`, `TODO.md`; add `docs/UPDATES.md`: how the owner makes both keys (`minisign -G -W`), keeps the spare offline, adds the secrets, publishes, promotes and undoes a bad update (publish the old content with a new number).
 - [ ] All tests and CI green. Tag no release without the owner's word. Commit and push.
+
+### Task 11: Changed files only (do with Tasks 2-4)
+`Manifest` replaces `url,size,sha256` with `files: Vec<FileRef{path, sha256, size}>`; `missing(m, store) -> Vec<FileRef>`; `install` takes the fetched files; `build_pack.mjs` writes `files/<sha256>`; sizes shown = sum of missing.
+- [ ] Failing tests: `only_changed_files_are_fetched`, `unchanged_file_is_reused`, `bad_file_hash_refuses_all`, `path_traversal_in_list_refused`. Implement, pass, commit.
+
+### Task 12: Text apart from code (one commit per lab)
+- [ ] For each lab: a failing test that snapshots every visible string, then move strings to `content/<lab>.json` keyed `<lab>.<n>`; the snapshot stays identical. Elements carry `data-k`. Order: chemistry, physics, math, geography, genome. `check_sources` and sign-off read the JSON.
+
+### Task 13: Suggest a fix, review page, "Your fix is in"
+**Files:** `fix.js` (shared, byte-identical), `tools/review/index.html`, `scripts/apply_fixes.mjs`, `.github/workflows/apply-fixes.yml`.
+- [ ] Failing tests: `tap shows the old text`, `makes a labfix file with the key`, `review accepts, edits, rejects`, `apply refuses a changed old text`, `fix text is shown as text, never as HTML`, `sent fix shows Your fix is in after the update`. Implement, pass, commit.
+
+### Task 14: Classroom sharing
+**Files:** `shared/lab-shell/src/serve.rs`; commands `class_start() -> {address, code}`, `class_stop()`, `class_fetch(address, code)`.
+- [ ] Failing tests: `serves only listed package files`, `wrong code refused`, `stops when asked`, `tampered server file refused by the learner`. Implement, pass, commit.
 
 ## Owner steps (before Task 8 goes live)
 Domain for the update address; two key pairs; secrets `CONTENT_SIGNING_KEY` and `VERCEL_TOKEN`; a Vercel project for the static files.

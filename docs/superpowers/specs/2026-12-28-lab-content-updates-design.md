@@ -105,3 +105,13 @@ If 1 or 2 fails, come back to the owner before building further.
 - A domain name for the update address.
 - Creating the signing key and adding it, and a Vercel token, as repository secrets.
 - Anyone who installed v0.0.1 installs once more to get the updater.
+
+## The full loop (approved 28 December 2026)
+Where this section differs from the text above, this section wins.
+
+1. **Tiny updates.** The signed manifest lists every file (path, SHA-256, size). Files are hosted by hash (`/files/<sha256>`). The app downloads only what it lacks and shows that size. A `.labupdate` share file still holds all of a subject's files.
+2. **Text apart from code.** Each lab's words and questions move to `content/<lab>.json`, one stable key per sentence. Code keeps drawings and sums. One lab at a time, with the screen text unchanged, and only after the content session has finished.
+3. **Tap the mistake.** Teacher tools, "Suggest a fix": tap a sentence or question, type the correction and why. It makes a small `.labfix` file (subject, key, old, new, reason, update number, random id), sent by the teacher's own share menu or email. No server, no account, no name unless typed.
+4. **Review page.** `tools/review/index.html`, opened by the owner in a browser, works offline: load fix files, see old and new side by side, accept, edit or reject, save `accepted.json`. The owner uploads it to `fixes/`; a workflow applies it, runs all checks and publishes to `test`. A fix whose old text no longer matches is listed for a second look, never applied blind.
+5. **Your fix is in.** An update lists the ids of the fixes it contains. A device that sent one shows "Your fix is in". Matching happens on the device.
+6. **Classroom sharing.** A teacher's computer app taps "Share with my class": it serves its signed packages on the local network and shows an address and a short code. Learners tap "Get from a teacher nearby" and type it. Stops when the page closes. Same signature checks, so the network need not be trusted. Phones receive; only computers serve in this version.
