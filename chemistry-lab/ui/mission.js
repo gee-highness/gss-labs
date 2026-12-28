@@ -24,7 +24,7 @@
     const id = now, q = all[id], m = marks(id), at = m.indexOf(false);
     const label = at < 0 ? 'All three missions done' : 'Mission ' + (at + 1) + ' of 3: ';
     const kids = [];
-    if (at === 0) kids.push(head(m, label, q.goal), q.way ? play(id, q.way) : null);
+    if (at === 0) kids.push(head(m, label, q.goal), q.way ? play(id, q.way) : null, q.pic ? el('div', { class: 'mission-pic' }) : null);
     else if (at === 1) kids.push(head(m, label, 'Guess first. ' + q.ask), el('div', { class: 'row' }, window.WAY.order(q.ask, q.options).map(i => el('button', { type: 'button', 'data-guess': String(i), text: q.options[i], onclick: () => { save(id, 1); draw(i); } }))));
     else if (at === 2) kids.push(head(m, label, 'Explain it: answer the two questions under the lab.'), el('button', { type: 'button', text: 'Show the questions', onclick: () => { const d = $('cp-box'); if (d) { const x = d.tagName === 'DETAILS' ? d : d.querySelector('details'); if (x) x.open = true; d.scrollIntoView(); } } }));
     else kids.push(head(m, label, ''));
@@ -32,11 +32,17 @@
     card.classList.remove('won');
     kids.push(el('p', { class: 'hint', role: 'status' }));
     card.replaceChildren(...kids.filter(Boolean));
+    picture();
     document.getElementById('lab-view').classList.toggle('spoil', at === 0 && !!(q.way && q.way.hide));
+  }
+  // lessons played with the lab's own controls: a picture that follows them (q.pic(state) -> svg)
+  function picture() {
+    const box = card && card.querySelector('.mission-pic'); if (!box || !now) return;
+    const svg = all[now].pic(state(now)); if (box.dataset.was !== svg.outerHTML) { box.dataset.was = svg.outerHTML; box.replaceChildren(svg); }
   }
   // the goal is reached: the finished picture stays, marked as done, until the learner moves on
   function win(id) {
-    const q = all[id], m = marks(id), old = card.querySelector('.way');
+    const q = all[id], m = marks(id), old = card.querySelector('.way, .mission-pic');
     document.getElementById('lab-view').classList.remove('spoil');
     const next = el('button', { type: 'button', class: 'primary mission-next', text: 'Next', onclick: () => { draw(); const f = card.querySelector('button'); if (f) f.focus(); } });
     card.classList.add('won');
@@ -54,7 +60,7 @@
     card.game = game; return box;
   }
   function check() {
-    due = 0; if (!now || !card.isConnected) return; const s = state(now), m = marks(now), q = all[now];
+    due = 0; if (!now || !card.isConnected) return; picture(); const s = state(now), m = marks(now), q = all[now];
     if (!m[0] && q.reached && q.reached(s)) { save(now, 0); win(now); }
     else if (!card.classList.contains('won') && !m[2] !== !card.dataset.cp) { card.dataset.cp = m[2] ? '1' : ''; draw(); }
   }
