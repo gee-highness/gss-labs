@@ -445,10 +445,11 @@ G('tmcalculus', 'Slide to where the slope of x² is 6.', move('The slope of x² 
   p => p[0].x === 3, [{ name: 'the touching point', x: 3, y: 9 }]),
   'What is the derivative of x³?', ['3x²', 'x²'], 0, 'Bring the power down and take one off.', () => Math.abs((8.000120001 - 8) / 0.00001 - 12) < 0.01);
 
-const signed8 = (X, Y) => [line(X(-8), Y(0), X(8), Y(0)), ...[-8, -6, -4, -2, 0, 2, 4, 6, 8].map(n => txt(X(n), Y(0) + 17, n))];
-G('admodulus', 'Solve |x − 1| = 4: put each dot on one answer.', move('x = −3 or x = 5: both are 4 steps from 1.', { xr: [-8, 8], yr: [0, 3], h: 130, label: 'A number line', points: [{ name: 'first answer', x: -1, y: 1, fixY: true }, { name: 'second answer', x: 2, y: 1, fixY: true }],
-  draw: (p, X, Y) => [signed8(X, Y), dot(X(1), Y(2)), txt(X(1), Y(2) - 8, '1')], say: p => 'Distances from 1: ' + Math.abs(p[0].x - 1) + ' and ' + Math.abs(p[1].x - 1) },
-  p => [p[0].x, p[1].x].sort((a, b) => a - b).join() === '-3,5', [{ name: 'first answer', x: -3, y: 1 }, { name: 'second answer', x: 5, y: 1 }]),
+const line8 = done => W().plate(300, 80, 'A number line with 1 marked, and steps of 4 to each side', line(20, 40, 280, 40), ...[-8, -6, -4, -2, 0, 2, 4, 6, 8].map(n => txt(150 + n * 16, 60, n)), dot(166, 40), done > 0 ? dot(230, 40) : null, done > 1 ? dot(102, 40) : null);
+G('admodulus', 'Solve |x − 1| = 4, one step at a time.', next('x = 5 or x = −3: both are 4 steps from 1.', line8, 'x = 5 or x = −3', [
+  step('|x − 1| = 4', 'What does it say?', 'x is 4 steps from 1', ['x is 1 step from 4', 'The number inside is taken from x.'], ['x is 4', 'The bars mean a distance.']),
+  step('4 steps up from 1', 'Which number?', '5', ['4', 'Start at 1, not at 0.'], ['3', 'That is 4 minus 1.']),
+  step('4 steps down from 1', 'Which number?', '−3', ['−5', 'Start at 1: 1 − 4.'], ['−4', 'Start at 1, not at 0.'])]),
   'How many solutions has |x| = −2?', ['None', 'Two'], 0, 'A distance is never negative.', () => Math.abs(-3 - 1) === 4 && Math.abs(5 - 1) === 4);
 
 const triangle = done => W().plate(300, 130, "Pascal's triangle", ['1', '1  1', '1  2  1', done > 1 ? '1  3  3  1' : '?'].map((r, i) => txt(150, 22 + i * 30, r)));
