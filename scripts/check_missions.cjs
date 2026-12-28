@@ -36,7 +36,7 @@ const named = app => Object.fromEntries([...sections.find(x => x.startsWith('## 
     const missing = Object.keys(need).filter(k => have[k] !== need[k]), plain = [];
     const all = await p.$$eval('#lab-pick option', o => o.map(x => x.value));
     for (const id of all) {
-      await p.evaluate(id => openLab(id), id); await p.waitForTimeout(500);
+      await p.evaluate(id => { localStorage.clear(); openLab(id); }, id); await p.waitForTimeout(500); // as a newcomer sees it
       if (!await p.evaluate(() => [...document.querySelectorAll('#lab-view svg, #lab-view canvas, #lab-view img')].some(e => { const r = e.getBoundingClientRect(); return r.width > 100 && r.height > 60; }))) plain.push(id);
     }
     // the right choice must not sit in the first place more than chance allows
