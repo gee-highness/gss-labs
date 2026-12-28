@@ -37,7 +37,7 @@ XLAB('mysenses', 'Me and my senses', '👀', [
 ]],
 ['2.everyone-is-special', 'Everyone is special', '🧑‍🤝‍🧑', [
   ['1', 'Are all people the same?', 'Talk about one way you are alike and one way you differ.', '🧒 👧 👦', ['🌈 Alike and different*', '🪞 All the same'], 'We are alike in some ways and different in others.'],
-  ['2', 'What can help someone see?', 'Ask if they know someone who uses a helper. Be kind and do not stare.', '🤓', ['👓 Glasses*', '🧢 Cap', '🧤 Glove'], 'Glasses, hearing aids, wheelchairs, walking frames and guide dogs help people.'],
+  ['2', 'What can help someone see?', 'Ask if they know someone who uses a helper. Be kind and do not stare.', '🤓', ['👓 Glasses*', '🧢 Cap', '🧤 Glove'], 'Glasses, hearing aids and wheelchairs help people.'],
   ['2', 'What helps a blind person walk?', 'Say: a guide dog is working, so ask before you touch it.', '🧑‍🦯', ['🦮 Guide dog*', '🐟 Fish', '🐸 Frog'], 'A guide dog or a white stick helps.'],
   ['3', 'A friend uses a wheelchair. What do you do?', 'Explain: ask first. The chair is part of their space.', '🧑‍🦽', ['🗣️ Ask if they want help*', '🤚 Push without asking', '🙈 Leave them out'], 'Ask first, and play together.'],
   ['4', 'Who can be a hero?', 'Tell of a small brave or kind thing your child did.', '🦸', ['🤝 Someone who helps*', '🚫 Only grown-ups'], 'You can be a hero by helping and by calling a grown-up.'],

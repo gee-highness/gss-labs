@@ -19,7 +19,7 @@ XLAB('growfood', 'Grow and eat', '🌱', [
 ]],
 ['1.food', 'Food', '🍲', [
   ['1 2', 'Which food comes from a cow?', 'At your next meal, ask where each food came from.', '🍽️', ['🥛 Milk*', '🍎 Apple', '🥕 Carrot'], 'Fruit and vegetables grow. Milk and meat come from animals.'],
-  ['3', 'Which one helps you grow strong?', 'Talk kindly: no food is bad, but some are for sometimes.', '🧒', ['🍎 Fruit*', '🍬 Sweets', '🥤 Fizzy drink'], 'Eat fruit and vegetables every day. Sweets are for sometimes.'],
+  ['3', 'Which one helps you grow strong?', 'Talk kindly: no food is bad, but some are for sometimes.', '🧒', ['🍎 Fruit*', '🍬 Sweets', '🥤 Fizzy drink'], 'Eat fruit and vegetables every day.'],
   ['3', 'How much should we eat?', 'Let them say when they feel full.', '🍽️', ['😊 Until I am full*', '🤢 Until it hurts'], 'Listen to your tummy.'],
   ['4', 'Which food is frozen?', 'Find a fresh, a tinned, a dried and a frozen food.', '🏠', ['🧊 Frozen food*', '🥫 Tinned beans', '🍇 Fresh grapes', '🫘 Dried beans'], 'We keep food fresh, tinned, dried or frozen.'],
 ]],
@@ -28,7 +28,7 @@ XLAB('growfood', 'Grow and eat', '🌱', [
   ['3', 'What cleans teeth?', 'Brush together, morning and night. Check nails and hair too.', '🦷', ['🪥 Toothbrush*', '🥄 Spoon', '🔑 Key'], 'Brush your teeth in the morning and at night.'],
   ['4', 'Before eating fruit, what do we do?', 'Wash fruit together in clean water.', '🍎', ['🚿 Wash it*', '🗑️ Drop it in the bin'], 'Wash fruit before you eat it.'],
   ['5', 'After the toilet, what next?', 'Practise: wipe, flush or cover, wash hands.', '🚽', ['🧼 Wash hands*', '🍞 Eat bread', '🛝 Go and play'], 'Always wash hands after the toilet.'],
-  ['6 7', 'What does a tired body need?', 'Talk about bedtime and running games.', '🧒', ['😴 Sleep*', '📺 More television'], 'Sleep helps you grow. Play and exercise keep you strong.'],
+  ['6 7', 'What does a tired body need?', 'Talk about bedtime and running games.', '🧒', ['😴 Sleep*', '📺 More television'], 'Sleep helps you grow.'],
 ]],
 ['1.healthy-habits', 'Good habits', '🌞', [
   ['1', 'It is night. What now?', 'Agree a bedtime together.', '🌙', ['🛏️ Go to sleep*', '🛝 Go to the park'], 'Children need a long sleep.'],
@@ -52,7 +52,7 @@ XLAB('growfood', 'Grow and eat', '🌱', [
 ['3.healthy-eating', 'Food groups', '🥗', [
   ['1', 'Which one is fruit or vegetable?', 'Sort some food at home into four groups.', '🧺', ['🥭 Mango*', '🍞 Bread', '🥚 Egg', '🧀 Cheese'], 'Fruit and vegetables give vitamins.'],
   ['1', 'Which one builds your body?', 'Beans, eggs, meat and nuts are proteins. Take care with nut allergy.', '💪', ['🫘 Beans*', '🍬 Sweet', '🥤 Fizzy drink'], 'Beans, eggs, meat and nuts are proteins.'],
-  ['1', 'Which one is made from milk?', 'Name dairy foods: milk, cheese, yoghurt.', '🐄', ['🧀 Cheese*', '🍞 Bread', '🍌 Banana'], 'Milk, cheese and yoghurt are dairy. Maize and bread are carbohydrates.'],
+  ['1', 'Which one is made from milk?', 'Name dairy foods: milk, cheese, yoghurt.', '🐄', ['🧀 Cheese*', '🍞 Bread', '🍌 Banana'], 'Milk, cheese and yoghurt are dairy.'],
   ['2', 'Which plate is balanced?', 'Draw a plate of your supper and name the groups.', '🍽️', ['🥗 A bit of each*', '🍬 Only sweets'], 'A balanced meal has food from different groups.'],
 ]],
 ['3.health-protection', 'First help', '🩹', [

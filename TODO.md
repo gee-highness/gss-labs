@@ -38,7 +38,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
   - [x] `mysenses`  [x] `growfood`  [x] `weather`  [x] `animalsort`  [x] `animalhomes`  [x] `daysmaps`
   - [x] `helpers`  [x] `fromfarm`  [x] `nightday`  [x] `dinos`  [x] `waste`  [x] `watersoil`  [x] `longago`
   - [x] All 306 CAPS points have a screen (tested in `scripts/test_ui.cjs`); "covered" means a screen touches the point, not that a teacher judged it well taught
-  - [~] Facts: 110 of 330 screen records confirmed against two opened pages (`docs/CHECKS.tsv`). The rest are unconfirmed: many have no outside fact (manners, choices, class routines), others need an official source not yet found (plants, farming processes, some animals, flag and anthem, months of the seasons)
+  - [~] Facts: 58 of 330 screen records confirmed (`docs/CHECKS.tsv`): two opened pages, one primary, that state the screen's facts. A syllabus listing a topic does not count (rechecked 28 December 2026; this cut 110 to 58). The other 272 are unconfirmed
   - [ ] "Little Explorers" is under More; decide whether it needs a front-page button for parents
   - [owner] Try paper or phone pictures with five children aged 5 to 7 (the plan asked for this before code; not done)
   - [owner] A Grade R teacher reads the screens; Eswatini primary syllabuses not obtained

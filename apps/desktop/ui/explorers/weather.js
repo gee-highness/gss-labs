@@ -43,7 +43,7 @@ XLAB('weather', 'Weather and seasons', '⛅', [
 ]],
 ['3.disasters-and-what-we-should-do', 'Big storms and danger', '⛈️', [
   ['1', 'Water is rising. What do you do?', 'Agree a high meeting place. Never walk or drive into flood water.', '🌊', ['⛰️ Go up high with a grown-up*', '🏊 Play in it'], 'Stay out of flood water.'],
-  ['1', 'You see smoke. What do you do?', 'Practise the way out. Show how to crawl low. Save your emergency number on a card.', '🔥', ['🏃 Get out and call a grown-up*', '🛏️ Hide under the bed'], 'Get out, stay out, call for help. Never hide.'],
+  ['1', 'You see smoke. What do you do?', 'Practise the way out. Save your emergency number on a card.', '🔥', ['🏃 Get out and call a grown-up*', '🛏️ Hide under the bed'], 'Get out, stay out, call for help.'],
   ['2', 'You hear thunder. Where do you go?', 'Say: when thunder roars, go indoors.', '⛈️', ['🏠 Indoors*', '🌳 Under a tree', '🏊 Swimming'], 'Go indoors. Trees and water are not safe in lightning.'],
   ['2', 'The ground shakes. What do you do?', 'Practise together: drop, cover, hold on.', '🫨', ['🪑 Drop, cover and hold on*', '🏃 Run down stairs'], 'Get under something strong and hold on.'],
   ['2', 'A strong wind is blowing. What now?', 'Talk about what could blow away outside.', '🌪️', ['🏠 Stay inside, away from windows*', '🪁 Fly a kite'], 'Stay inside until a grown-up says it is safe.'],

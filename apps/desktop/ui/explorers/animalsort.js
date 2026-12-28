@@ -1,14 +1,14 @@
 XLAB('animalsort', 'Sorting animals', '🐾', [
 ['R.birds', 'Birds', '🐦', [
   ['1', 'Which one is a bird?', 'Look for birds outside and describe their colours and sizes.', '🔍', ['🦆 Duck*', '🐟 Fish', '🐸 Frog'], 'Ducks, owls, eagles and weavers are all birds.'],
-  ['2', 'What does every bird have?', 'Count two legs. Find a picture of a beak.', '🐦', ['🪶 Feathers*', '🦷 Teeth', '🖐️ Hands'], 'A bird has feathers, a beak and two legs, and lays eggs.'],
+  ['2', 'What does every bird have?', 'Find a picture of a beak.', '🐦', ['🪶 Feathers*', '🦷 Teeth', '🖐️ Hands'], 'A bird has feathers and a beak, and lays eggs.'],
   ['3', 'Which bird cannot fly?', 'Walk like an ostrich and waddle like a penguin.', '🔍', ['🐧 Penguin*', '🦅 Eagle', '🦉 Owl'], 'Penguins and ostriches cannot fly. Penguins swim.'],
   ['4', 'Where does a bird lay eggs?', 'If you find a nest, look from far away and leave it.', '🥚', ['🪺 In a nest*', '🛏️ In a bed', '🚗 In a car'], 'Many birds build nests for their eggs.'],
 ]],
 ['R.reptiles', 'Reptiles', '🦎', [
   ['1', 'Which one is a reptile?', 'Say: never touch a snake. Move away and tell a grown-up.', '🔍', ['🐊 Crocodile*', '🐦 Bird', '🐄 Cow'], 'Crocodiles, snakes and lizards are reptiles.'],
   ['2', 'What covers a lizard?', 'Feel something with bumps and talk about scales.', '🦎', ['\uE003 Scales*', '🪶 Feathers', '🧶 Wool'], 'Reptiles have scales. Most lay eggs. They warm up in the sun.'],
-  ['3', 'What does a tortoise have?', 'Watch a tortoise if you see one. Leave it where it is.', '🐢', ['🏠 It has a shell*', '🪽 It has wings'], 'Its shell is part of its body.'],
+  ['3', 'What does a tortoise have?', 'Watch a tortoise if you see one. Leave it where it is.', '🐢', ['🏠 It has a shell*', '🪽 It has wings'], 'It can pull its head into its shell.'],
 ]],
 ['R.wild-animals', 'Wild animals', '🦁', [
   ['1', 'Which animal is wild?', 'Explain: wild animals find their own food and home.', '🔍', ['🦁 Lion*', '🐕 Pet dog', '🐄 Cow'], 'Wild animals look after themselves.'],
