@@ -35,7 +35,8 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [ ] Task 18: today's puzzle is on Home (chosen by date). Not done: challenge codes ("make your own"), two players
 - [~] Task 19: missions, one subject at a time, each with a `solve` so `check_missions` can reach it
   - [x] Chemistry: all 52 labs. Not checked by a teacher
-  - [ ] Math (73 left), Physics (53), Genome (80), Geography (71)
+  - [x] Math: all 75 labs. Not checked by a teacher
+  - [ ] Physics (53 left), Genome (80), Geography (71)
 - [ ] Task 20: more picture topics for ages 5 to 9 (Geography has one), adults' everyday missions, parent and teacher views, website pictures and words, LMS packages
 - [ ] Look again: tools and settings on Android, Windows, macOS and a real phone
 - [ ] Stage 5: all other labs

@@ -1,7 +1,7 @@
 # Changelog
 
 ## All five labs (unreleased)
-- Every Chemistry lab has three missions. Not checked by a teacher.
+- Every Chemistry and Math lab has three missions. Not checked by a teacher.
 - Home offers a lab with a mission, with its goal as a question and a picture. Long labs are now three screens or less: later parts open when tapped.
 - Finished missions grow a garden under Me. "Days in a row" is now "days this week". Rewards can be made quiet.
 - Hands-on parts in six of them: build a DNA strand, drag a line onto two stars, solve an equation move by move, sort metals, name a mystery powder, find the driest place on a map.

@@ -9,7 +9,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 
 **Built (28 December 2026):** `dna` `selection` `lines` `equations` `circuits` `projectile` `metalsort` `iontests` `rivers` `southafrica`. Their rows below show what the app asks. `dna` `lines` `equations` `metalsort` `iontests` `southafrica` have their own hands-on part (build, move, next, sort, case, touch). Changed from the draft: `selection` now removes malaria, because the lab opens with the allele already kept; `circuits`, `projectile` and `rivers` use the lab's own controls with a sharper goal. A test (`scripts/check_missions.cjs`) reaches every built goal. No teacher or learner has tried them.
 
-**Chemistry is complete (28 December 2026):** all 52 labs have missions. Where the draft asked for something a lab cannot do, the goal was changed to something its controls can show; each row now shows what the app asks.
+**Chemistry and Math are complete (28 December 2026):** all 52 and all 75 labs have missions. Where the draft asked for something a lab cannot do, the goal was changed to something its controls can show; each row now shows what the app asks.
 
 337 labs: Build it 44, Run a test 30, Turn and watch 90, Crack the case 29, Move the point 65, Sort it 35, Touch the picture 25, Tool 6, Next move 13.
 
@@ -104,81 +104,81 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 
 | Lab | Way to play | Do it | Predict it |
 |---|---|---|---|
-| `places` | Move the point | Build the largest number from five digits | What does 4567 round to, to the nearest 100? |
-| `operations` | Build it | Hit the target number with two numbers and a sign | Will the answer be nearer 1 000 or 10 000? |
-| `factors` | Build it | Find a number with exactly three factors | Is the highest common factor ever bigger than the smaller number? |
-| `realnums` | Sort it | Put each number in the smallest set it fits | Is the square root of 16 rational? |
-| `integers` | Move the point | Jump from −3 to 5 in one move | Does taking away a negative move left or right? |
-| `fractions` | Build it | Make two fractions that fill one whole | Which is bigger: two thirds or three quarters? |
-| `fracops` | Build it | Make an answer of exactly one half | Does dividing by a half make it bigger or smaller? |
-| `decimals` | Move the point | Land between 0.4 and 0.5 | Which is bigger: 0.45 or 0.5? |
-| `percent` | Turn and watch | Turn 150 into 120 with one change | Up 20%, then down 20%: back to the start? |
-| `ratio` | Build it | Share 40 so one person gets 15 | What happens to each share if the total doubles? |
-| `money` | Turn and watch | Make a profit of exactly 25% | Is VAT added before or after the profit? |
-| `growth` | Turn and watch | Double the money in the fewest years you can | Which wins after 30 years: simple or compound? |
-| `annuity` | Turn and watch | Pay the loan off in under a year | Does paying a little more save a little or a lot? |
-| `powers` | Build it | Make 64 in three different ways | What is any base to the power 0? |
-| `surds` | Next move | Simplify the root of 50 in two moves | Which hidden square is inside 72? |
-| `bounds` | Turn and watch | Find the largest area the rectangle could have | Which rounding gives the wider gap? |
-| `sets` | Sort it | Drop each number in the right part of the circles | How many are in neither circle? |
-| `patterns` | Build it | Build a rule that reaches 31 | What is the tenth number? |
-| `sequences` | Move the point | Match the rule to the dots | Will the second difference stay the same? |
-| `series` | Turn and watch | Make a series that never passes 16 | What if the ratio is bigger than 1? |
-| `expressions` | Next move | Multiply out two brackets, one tile at a time | What sign will the last term have? |
-| `factorising` | Next move | Find the two numbers that add to 5 and multiply to 6 | Which pair will work? |
+| `places` | Move the point | Find a number that rounds to 5 000 | What is 4 567 rounded to the nearest 100? |
+| `operations` | Build it | Make an answer of exactly 1 000 by multiplying | What is 476 × 3? |
+| `factors` | Build it | Find two different numbers with a highest common factor of 15 | What is the lowest common multiple of 4 and 6? |
+| `realnums` | Sort it | Find a square root that is a whole number | Is the square root of 20 rational? |
+| `integers` | Move the point | Make −10 by subtracting | What is (−3) × (−5)? |
+| `fractions` | Build it | Make two different fractions that are equal | Which is bigger: 2/3 or 3/4? |
+| `fracops` | Build it | Add two fractions to make exactly 1 | What is 1/2 + 1/3? |
+| `decimals` | Move the point | Make the two decimals equal | Which is bigger: 0.45 or 0.5? |
+| `percent` | Turn and watch | Find a sale price of 120 | Take 20% off 150. What is left? |
+| `ratio` | Build it | Share 60 so that the parts are 20 and 40 | In direct proportion y = 12x, x doubles. What does y do? |
+| `money` | Turn and watch | Sell at a profit of 100% | Cost 200, sold at 250. What is the profit? |
+| `growth` | Turn and watch | Make 1 000 at least triple with compound growth | Which grows faster over many years? |
+| `annuity` | Turn and watch | Save enough to reach at least 5 000 | You repay a loan over more months. What happens to the total paid? |
+| `powers` | Build it | Write three million in standard form | What is 2³ × 2⁴? |
+| `surds` | Next move | Find a square root that simplifies to 4√3 | What is √50 in simplest form? |
+| `bounds` | Turn and watch | Find a rectangle whose smallest perimeter is 40 | A length is 7 to the nearest 1. What is its lowest possible value? |
+| `sets` | Sort it | Leave nobody outside both sets | With A = 18, B = 12 and 5 in both, how many are in A or B? |
+| `patterns` | Build it | Make a pattern whose sixth term is 33 | In 3, 7, 11, 15, what comes next? |
+| `sequences` | Move the point | Make the second difference 4 | A second difference stays the same. What kind of pattern is it? |
+| `series` | Turn and watch | Find a series whose sum to infinity is 20 | When does a geometric series have a sum to infinity? |
+| `expressions` | Next move | Make x² + 5x + 6 from two brackets | What is (x + 3)(x − 5)? |
+| `factorising` | Next move | Make an expression with factor (x − 4) | x² + 5x + 6 = (x + 2)(x + ?) |
 | `equations` | Next move | Get x alone in four moves | You add 1 to one side only. Does x stay the same? |
-| `quadratics` | Move the point | Drag the curve until it touches the axis once | How many roots when it floats above the axis? |
-| `simultaneous` | Next move | Make one letter disappear | What if the two lines are parallel? |
-| `inequalities` | Move the point | Find the best point in the shaded region | What happens to the sign when you divide by a negative? |
+| `quadratics` | Move the point | Make a quadratic with only one root | The discriminant is negative. How many real roots? |
+| `simultaneous` | Next move | Change the lines so that they never meet | x + y = 7 and x − y = 1. What is x? |
+| `inequalities` | Move the point | Make the solution x < 3 | You divide by a negative number. What happens to the sign? |
 | `lines` | Move the point | Pass the line through both stars | What is the gradient of a flat line? |
-| `travel` | Move the point | Shape the graph so the car goes 700 m | Does the steepest part mean fastest or speeding up most? |
-| `functions` | Move the point | Find the input that gives 11 | Where do a function and its inverse meet? |
-| `curves` | Move the point | Fit the curve over the dotted one | Which way does it move when p grows? |
-| `cubics` | Move the point | Make the curve cross the axis three times | Which number makes the cubic zero? |
-| `calculus` | Move the point | Slide the tangent until it is flat | What is the gradient at the turning point? |
-| `matrices` | Build it | Find a matrix that leaves the other unchanged | Does A × B equal B × A? |
+| `travel` | Move the point | Make a journey that covers exactly 1 150 m | On a speed-time graph, what does the area under it show? |
+| `functions` | Move the point | Make f(4) equal 20 | What undoes f(x) = 2x + 3? |
+| `curves` | Move the point | Move the turning point of the parabola to (−1 ; 3) | In y = (x − 2)² − 1, where is the turning point? |
+| `cubics` | Move the point | Make x = 4 a root of the cubic | f(1) = 0. Which is a factor of f(x)? |
+| `calculus` | Move the point | Find where the curve x² has a gradient of 10 | What is the derivative of x²? |
+| `matrices` | Build it | Make matrix A have a determinant of zero | A determinant is zero. Does the matrix have an inverse? |
 | `shapes` | Build it | Find a molecule shaped by four bonding pairs | Is a water molecule straight or bent? |
-| `solids` | Build it | Fold the net into a solid | How many edges does a cube have? |
-| `angles` | Move the point | Open the angle until it is reflex | What do the outside angles of any polygon add to? |
-| `construct` | Move the point | Build a triangle with compass and ruler | Can sides 2, 3 and 6 make a triangle? |
-| `similarity` | Move the point | Make the area four times as big | If sides double, what happens to the area? |
-| `circles` | Move the point | Drag P round the circle and watch its angle | What is the angle in a semicircle? |
-| `circlegeom` | Move the point | Move the circle through the marked point | Which way does the tangent lean? |
-| `transforms` | Move the point | Land the triangle on its shadow in two moves | Does a reflection change its size? |
-| `position` | Move the point | Walk to the treasure in three moves | Which block will you end in? |
-| `vectors` | Move the point | Join two arrows to reach the flag | Does the order of the arrows matter? |
-| `units` | Sort it | Match each thing to a sensible unit | How many cm² are in 1 m²? |
-| `time` | Turn and watch | Catch the bus with 10 minutes to spare | What time is it there when it is noon here? |
-| `area` | Move the point | Make two different shapes with the same area | Same perimeter: is the area the same? |
-| `volume` | Build it | Fill the box using unit cubes | How many cones fill the cylinder? |
-| `pythagoras` | Move the point | Pull the corner until the angle is square | Do 5, 6 and 7 make a right angle? |
-| `trigright` | Move the point | Lean the ladder to reach the window | What happens to sine as the angle grows? |
-| `trigfunctions` | Move the point | Match the wave to the one shown | What does a bigger b do to the wave? |
-| `trigrules` | Move the point | Swing the side until the area is largest | Which angle gives the largest area? |
-| `trigidentities` | Next move | Turn the left side into the right side | What is sin² plus cos² at 45°? |
-| `datacharts` | Build it | Drag the bars to match the tally | Which chart shows shares best? |
-| `averages` | Move the point | Move one dot so the mean is 6 | Which moves more: the mean or the median? |
-| `scatter` | Move the point | Lay the line that fits best | What does one far-off point do to the line? |
-| `probability` | Run a test | Get close to the expected share | Is 10 throws or 1000 closer? |
-| `combined` | Run a test | Draw two reds | Is it easier if you put the first ball back? |
-| `counting` | Build it | Make a code with more than 10 000 choices | How many ways to arrange three letters? |
-| `litdocs` | Crack the case | Find the mistake on the bill | How many must be sold to break even? |
-| `litbank` | Turn and watch | Beat inflation with your savings | After three years, can the money buy more or less? |
-| `littax` | Crack the case | Check the payslip | What is the price with VAT? |
-| `litnumbers` | Sort it | Match each job to the right sum | Does 10% off, then 10% off, make 20% off? |
-| `litgraphs` | Move the point | Find where the two plans cost the same | Which plan wins if you use a lot? |
-| `litmeasure` | Move the point | Read the scale to the nearest mark | How many 250 ml cups fill 1.5 litres? |
-| `litshape` | Turn and watch | Buy just enough paint | If the room doubles in length, does the paint double? |
-| `litmaps` | Move the point | Measure the road on the plan | How far is 4 cm really? |
-| `litdata` | Crack the case | Find the number that spoils the average | Which average is fairest here? |
-| `litchance` | Run a test | Test if the die is fair | Are you sure to get a six in six throws? |
-| `tmnumbers` | Build it | Switch the bits to make 13 | What is i times i? |
-| `tmcircles` | Turn and watch | Match the belt to the pulley's speed | Does a bigger wheel move the belt faster? |
-| `tmcalculus` | Move the point | Slide the ends until the area is 9 | Can an area under the axis count as negative? |
-| `admodulus` | Next move | Split the modulus and find both answers | How many answers if the right side is negative? |
-| `adbinomial` | Next move | Fill the row of coefficients | How many terms will there be? |
-| `adcalculus` | Move the point | Stop the particle | Which way does it move after it stops? |
-| `adtrig` | Next move | Turn sec into cos and solve | Which of the six has no value at 0°? |
+| `solids` | Build it | Find a solid with exactly 5 faces | For a cube, what is faces + vertices − edges? |
+| `angles` | Move the point | Make an obtuse angle | What is the angle sum of a hexagon? |
+| `construct` | Move the point | Set up a triangle with three equal sides | Can sides of 1, 2 and 10 make a triangle? |
+| `similarity` | Move the point | Make an image with 9 times the area | Lengths double. What happens to volumes? |
+| `circles` | Move the point | Make the angle at the circle 60° | The angle at the centre is 100°. What is the angle at the circle? |
+| `circlegeom` | Move the point | Move the circle’s centre to the origin | What angle does a tangent make with the radius? |
+| `transforms` | Move the point | Turn the shape half way round | Which keeps the size of a shape? |
+| `position` | Move the point | Walk to block D1 | You face north and turn right. Which way do you face? |
+| `vectors` | Move the point | Make vector b parallel to vector a | What is the length of the vector (3 ; 4)? |
+| `units` | Sort it | Change a mass instead of a length | How many millimetres are in 2.5 cm? |
+| `time` | Turn and watch | Make a time span of exactly 2 hours | What is 13:45 on a 12-hour clock? |
+| `area` | Move the point | Make a rectangle with an area of 48 | What is the area of a 7 by 5 rectangle? |
+| `volume` | Build it | Make a box with a volume of 60 | Every length doubles. What happens to the volume? |
+| `pythagoras` | Move the point | Make a right-angled triangle with longest side 13 | Is 3, 4, 5 a right-angled triangle? |
+| `trigright` | Move the point | Make the opposite side half of 20 | What is sin 30°? |
+| `trigfunctions` | Move the point | Make a sine graph that repeats every 180° | What is the period of y = cos x? |
+| `trigrules` | Move the point | Set the angle so that side a is longer than 5 | When the angle A is 90°, the cosine rule becomes which rule? |
+| `trigidentities` | Next move | Try an angle beyond 180° | What is sin²A + cos²A? |
+| `datacharts` | Build it | Make mango the most popular fruit | In a pie chart, what angle is a quarter? |
+| `averages` | Move the point | Make the mean equal 6 | In 2, 4, 4, 5, 10, what is the mode? |
+| `scatter` | Move the point | Make a negative correlation | Should you trust a value far outside the data? |
+| `probability` | Run a test | Run the experiment 1 000 times | With more trials, where does the relative frequency usually go? |
+| `combined` | Run a test | Draw without putting the first ball back | The first ball goes back. Are the two draws independent? |
+| `counting` | Build it | Make exactly 1 000 codes with repeats | In how many ways can the letters of MATHS be arranged? |
+| `litdocs` | Crack the case | Make the business break even at 50 items | At break-even, what is the profit? |
+| `litbank` | Turn and watch | Make 1 000 earn compound interest for 10 years | Which gives more over 3 years at 10%? |
+| `littax` | Crack the case | Find the price with VAT when it comes to 345 | Is VAT added to the price, or taken off? |
+| `litnumbers` | Sort it | Share 600 so that one part is 500 | You drive 120 km in 1.5 hours. What is the average speed? |
+| `litgraphs` | Move the point | Make each step rise by 20 | More people share the same bill. Does each pay more or less? |
+| `litmeasure` | Move the point | Set the clock to arrive at 10:00 | How many grams are in 1.2 kg? |
+| `litshape` | Turn and watch | Make a room with a floor of 30 m² | Which needs more paint: a higher room or a lower one? |
+| `litmaps` | Move the point | Make the plan distance stand for 5 km | On a 1 : 50 000 plan, what does 1 cm stand for? |
+| `litdata` | Crack the case | Make the range of the list 20 | What is the range of 11 to 20? |
+| `litchance` | Run a test | Make the chance exactly one half | You expect 10 sixes in 60 rolls. Are you sure to get 10? |
+| `tmnumbers` | Build it | Find the number whose binary form is 10000 | What is 13 in binary? |
+| `tmcircles` | Turn and watch | Make the angle half a turn | How many radians are in 180°? |
+| `tmcalculus` | Move the point | Find an integral of exactly 0 | How does area below the x-axis count in an integral? |
+| `admodulus` | Next move | Make one solution x = 10 | How many solutions can /ax + b/ = c have when c is positive? |
+| `adbinomial` | Next move | Expand a bracket with exactly 6 terms | How many terms does (1 + 2x)⁴ have? |
+| `adcalculus` | Move the point | Find a time when the particle is at rest | What do you get by differentiating displacement? |
+| `adtrig` | Next move | Make the graph swing 5 above and below its middle | What is the period of y = 3 sin(2x) + 1? |
 
 ## Physics (55)
 
