@@ -19,31 +19,44 @@
   }
   let now = null, card = null, due = 0;
   const dots = m => el('span', { class: 'marks', role: 'img', 'aria-label': m.filter(Boolean).length + ' of 3 missions done' }, m.map(on => el('i', { class: 'mission-mark' + (on ? ' on' : '') })));
+  const head = (m, label, words) => el('p', { class: 'mission-goal' }, dots(m), el('b', { text: label }), words ? el('span', { text: words }) : null);
   function draw(guess) {
     const id = now, q = all[id], m = marks(id), at = m.indexOf(false);
-    const head = (words, cls) => el('p', { class: cls }, dots(m), el('b', { text: at < 0 ? 'All three missions done' : 'Mission ' + (at + 1) + ' of 3: ' }), words ? el('span', { text: words }) : null);
+    const label = at < 0 ? 'All three missions done' : 'Mission ' + (at + 1) + ' of 3: ';
     const kids = [];
-    if (at === 0) kids.push(head(q.goal, 'mission-goal'), q.way ? play(id, q.way) : null);
-    else if (at === 1) kids.push(head('Guess first. ' + q.ask, 'mission-goal'), el('div', { class: 'row' }, q.options.map((o, i) => el('button', { type: 'button', 'data-guess': String(i), text: o, onclick: () => { save(id, 1); draw(i); } }))));
-    else if (at === 2) kids.push(head('Explain it: answer the two questions under the lab.', 'mission-goal'), el('button', { type: 'button', text: 'Show the questions', onclick: () => { const d = $('cp-box'); if (d) { const x = d.tagName === 'DETAILS' ? d : d.querySelector('details'); if (x) x.open = true; d.scrollIntoView(); } } }));
-    else kids.push(head('', 'mission-goal'));
+    if (at === 0) kids.push(head(m, label, q.goal), q.way ? play(id, q.way) : null);
+    else if (at === 1) kids.push(head(m, label, 'Guess first. ' + q.ask), el('div', { class: 'row' }, window.WAY.order(q.ask, q.options).map(i => el('button', { type: 'button', 'data-guess': String(i), text: q.options[i], onclick: () => { save(id, 1); draw(i); } }))));
+    else if (at === 2) kids.push(head(m, label, 'Explain it: answer the two questions under the lab.'), el('button', { type: 'button', text: 'Show the questions', onclick: () => { const d = $('cp-box'); if (d) { const x = d.tagName === 'DETAILS' ? d : d.querySelector('details'); if (x) x.open = true; d.scrollIntoView(); } } }));
+    else kids.push(head(m, label, ''));
     if (guess != null) kids.push(el('p', { class: 'mission-why', text: (guess === q.answer ? 'You were right. ' : 'Good try. ') + q.why }));
-    kids.push(el('p', { class: 'hint', role: 'status', text: at === 1 && m[0] && guess == null ? 'You did it.' : '' }));
+    card.classList.remove('won');
+    kids.push(el('p', { class: 'hint', role: 'status' }));
     card.replaceChildren(...kids.filter(Boolean));
+    document.getElementById('lab-view').classList.toggle('spoil', at === 0 && !!(q.way && q.way.hide));
+  }
+  // the goal is reached: the finished picture stays, marked as done, until the learner moves on
+  function win(id) {
+    const q = all[id], m = marks(id), old = card.querySelector('.way');
+    document.getElementById('lab-view').classList.remove('spoil');
+    const next = el('button', { type: 'button', class: 'primary mission-next', text: 'Next', onclick: () => { draw(); const f = card.querySelector('button'); if (f) f.focus(); } });
+    card.classList.add('won');
+    card.replaceChildren(...[head(m, 'Done: ', q.goal), old, el('p', { class: 'mission-why', role: 'status', text: q.won || 'You did it. The lab below shows the result.' }), next].filter(Boolean));
   }
   // the hands-on part (shared/ui/ways); what it does is copied into the lab's own boxes so the lab answers too
   function play(id, w) {
     const box = el('div'), game = window.WAY[w.name](box, w.options);
     game.on(st => {
       if (w.sync) for (const [k, x] of Object.entries(w.sync(st))) { const c = $('in-' + id + '-' + k) || $(k); if (c && String(c.value) !== String(x)) { c.value = x; for (const t of ['input', 'change']) c.dispatchEvent(new Event(t, { bubbles: true })); } }
-      if (!marks(id)[0] && w.reached(st)) { save(id, 0); setTimeout(draw, 0); }
+      if (!marks(id)[0] && w.reached(st)) { save(id, 0); setTimeout(() => { if (now === id) win(id); }, 0); }
     });
+    // some labs start by showing the same case as the game
+    if (w.start) for (const [k, x] of Object.entries(w.start)) setTimeout(() => { const c = $('in-' + id + '-' + k) || $(k); if (c) { c.value = x; c.dispatchEvent(new Event('change', { bubbles: true })); } }, 0);
     card.game = game; return box;
   }
   function check() {
     due = 0; if (!now || !card.isConnected) return; const s = state(now), m = marks(now), q = all[now];
-    if (!m[0] && q.reached && q.reached(s)) { save(now, 0); draw(); }
-    else if (!m[2] !== !card.dataset.cp) { card.dataset.cp = m[2] ? '1' : ''; draw(); }
+    if (!m[0] && q.reached && q.reached(s)) { save(now, 0); win(now); }
+    else if (!card.classList.contains('won') && !m[2] !== !card.dataset.cp) { card.dataset.cp = m[2] ? '1' : ''; draw(); }
   }
   const soon = () => { if (!due) due = setTimeout(check, 350); };
   function fold(body) {
@@ -53,7 +66,7 @@
   }
   function open() {
     const pick = $('lab-pick'), body = $('lab-body'); if (!pick || !body) return;
-    const id = pick.value; if (card) card.remove(); now = null; if (!all[id]) return;
+    const id = pick.value; if (card) card.remove(); now = null; $('lab-view').classList.remove('spoil'); if (!all[id]) return;
     now = id; delete seen[id]; card = el('section', { id: 'mission', class: 'mission', 'aria-label': 'Mission' }); card.dataset.cp = marks(id)[2] ? '1' : ''; body.before(card); draw(); fold(body); soon();
   }
   function start() {

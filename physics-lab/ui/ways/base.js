@@ -15,5 +15,8 @@
   const hit = (node, label, key, fn) => { node.setAttribute('role', 'button'); node.setAttribute('tabindex', '0'); node.setAttribute('aria-label', label); node.setAttribute('data-k', key); node.classList.add('way-hit'); node.addEventListener('click', fn); node.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); return node; };
   const plate = (w, h, label, ...kids) => svg('svg', { viewBox: '0 0 ' + w + ' ' + h, class: 'way-plate', role: 'group', 'aria-label': label }, kids);
   const word = (x, y, t, a) => { const e = svg('text', Object.assign({ x, y, 'text-anchor': 'middle' }, a)); e.textContent = t; return e; };
-  window.WAY = { el, make, svg, hit, plate, word };
+  // choices are shown in a mixed order that stays the same for the same question, so the right one is not always first
+  const hash = s => [...s].reduce((n, c) => Math.imul(n ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+  const order = (seed, texts) => texts.map((t, i) => i).sort((a, b) => hash(seed + '|' + texts[a]) - hash(seed + '|' + texts[b]));
+  window.WAY = { el, make, svg, hit, plate, word, order };
 })();

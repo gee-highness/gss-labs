@@ -27,7 +27,7 @@ const named = app => Object.fromEntries([...sections.find(x => x.startsWith('## 
           for (const x of [v].flat()) await p.evaluate(([id, k, x]) => { const c = document.getElementById('in-' + id + '-' + k) || document.getElementById(k); c.value = x; for (const t of ['input', 'change']) c.dispatchEvent(new Event(t, { bubbles: true })); return new Promise(r => setTimeout(r, 450)); }, [id, k, x]);
         }
         await p.waitForTimeout(900); assert.equal(await done(), true, 'the recorded solution does not reach the goal');
-        await p.click('#mission [data-guess="0"]'); assert.equal(await p.evaluate(id => MISSION.marks(id)[1], id), true, 'a guess counts');
+        const next = p.locator('#mission .mission-next'); if (await next.count()) await next.click(); await p.click('#mission [data-guess="0"]'); assert.equal(await p.evaluate(id => MISSION.marks(id)[1], id), true, 'a guess counts');
         console.log('ok   ' + app + ' ' + id);
       } catch (e) { bad++; console.log('FAIL ' + app + ' ' + id + ': ' + e.message.split('\n')[0]); }
     }
@@ -39,6 +39,10 @@ const named = app => Object.fromEntries([...sections.find(x => x.startsWith('## 
       await p.evaluate(id => openLab(id), id); await p.waitForTimeout(500);
       if (!await p.evaluate(() => [...document.querySelectorAll('#lab-view svg, #lab-view canvas, #lab-view img')].some(e => { const r = e.getBoundingClientRect(); return r.width > 100 && r.height > 60; }))) plain.push(id);
     }
+    // the right choice must not sit in the first place more than chance allows
+    const first = await p.evaluate(() => { let n = 0, f = 0; for (const m of Object.values(MISSION.list())) { n++; if (WAY.order(m.ask, m.options)[0] === m.answer) f++; if (m.way && m.way.name === 'next') for (const st of m.way.options.steps) if (st.choices.length > 1) { n++; if (st.choices[WAY.order(st.ask, st.choices.map(c => c.text))[0]].right) f++; } } return [f, n]; });
+    console.log('     ' + app + ': the right choice is shown first ' + first[0] + ' of ' + first[1] + ' times');
+    if (first[1] >= 8 && first[0] / first[1] > 0.65) { bad++; console.log('FAIL ' + app + ' the right choice is usually first'); }
     console.log('     ' + app + ': ' + (Object.keys(need).length - missing.length) + ' of ' + Object.keys(need).length + ' hands-on lessons use their way; ' + plain.length + ' of ' + all.length + ' lessons have no picture');
     if (missing.length) { bad++; console.log('FAIL ' + app + ' needs a way to play: ' + missing.join(' ')); }
     await p.close(); srv.close();

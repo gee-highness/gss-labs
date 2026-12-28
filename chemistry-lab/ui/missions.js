@@ -1,13 +1,12 @@
 // Missions of the showpiece labs (docs/MISSIONS.md). `solve` is what scripts/check_missions.cjs does to reach the goal.
-MISSION.add('metalsort', { goal: 'Test each sample below, then sort it.', way: { name: 'sort', options: { items: ['copper', 'iron', 'aluminium', 'sulfur', 'graphite', 'mercury'], groups: ['Metal', 'Not a metal'] }, sync: s => (s.held ? { s: s.held } : {}),
+MISSION.add('metalsort', { won: 'Metals are shiny, bend and conduct. Graphite conducts but is not a metal.', goal: 'Test each sample below, then sort it.', way: { name: 'sort', options: { items: ['copper', 'iron', 'aluminium', 'sulfur', 'graphite', 'mercury'], groups: ['Metal', 'Not a metal'] }, sync: s => (s.held ? { s: s.held } : {}),
   reached: s => ['copper', 'iron', 'aluminium', 'mercury'].every(x => s.in[x] === 'Metal') && ['sulfur', 'graphite'].every(x => s.in[x] === 'Not a metal'), solve: { in: { copper: 'Metal', iron: 'Metal', aluminium: 'Metal', mercury: 'Metal', sulfur: 'Not a metal', graphite: 'Not a metal' } } },
-  ask: 'Graphite conducts electricity. Is that enough to make it a metal?', options: ['Yes', 'No'], answer: 1, why: 'Graphite is dull and breaks. It is a non-metal that conducts.' });
-MISSION.add('iontests', { goal: 'Name unknown E with as few tests as you can.', way: { name: 'case', options: { answer: 'Aluminium chloride', suspects: ['Zinc chloride', 'Aluminium chloride', 'Aluminium sulfate', 'Calcium chloride'], tests: [
+  ask: 'A new element is shiny, bends and conducts. Metal or not?', options: ['Metal', 'Not a metal'], answer: 0, why: 'Those three together are the signs of a metal.' });
+MISSION.add('iontests', { won: 'A white solid that dissolves in extra alkali but not in extra ammonia: aluminium.', goal: 'Name unknown E with as few tests as you can.', way: { name: 'case', options: { answer: 'Aluminium chloride', suspects: ['Zinc chloride', 'Aluminium chloride', 'Aluminium sulfate', 'Calcium chloride'], tests: [
   { name: 'Sodium hydroxide', clue: 'white solid, dissolves in extra' }, { name: 'Ammonia', clue: 'white solid, stays in extra' }, { name: 'Silver nitrate', clue: 'white solid' }, { name: 'Barium nitrate', clue: 'no solid' }, { name: 'Flame', clue: 'no useful colour' }] },
   reached: s => s.guess === 'Aluminium chloride' && s.used.length > 0, solve: { used: [1, 2], guess: 'Aluminium chloride' } },
-  ask: 'Aluminium ions give a white solid with sodium hydroxide. Add more. What happens?', options: ['It dissolves', 'It stays'], answer: 0, why: 'The white solid is soluble in excess sodium hydroxide.' });
+  ask: 'Sodium hydroxide gives a blue solid. Which ion is it?', options: ['Copper', 'Calcium'], answer: 0, why: 'Copper(II) ions give a pale blue solid.' });
 
-// the other labs: the goal is reached by setting the lab's own controls
 const M = (id, goal, reached, solve, ask, options, answer, why) => MISSION.add(id, { goal, reached: s => !!reached(s.v, s.text, s.seen), solve, ask, options, answer, why });
 const has = (s, k, n) => (s[k] || new Set()).size >= n;
 M('diffusion', 'Make the tube 200 cm long, then find the white ring.', v => v.L === 200, { L: 200 },
@@ -96,36 +95,37 @@ M('homesafety', 'Learn what to do when someone swallows a cleaner.', v => v.what
   'Is it safe to mix bleach with another cleaner?', ['Yes', 'No'], 1, 'Mixed with acid or ammonia it gives off a harmful gas.');
 
 // ---------- hands-on: the learner acts on a picture and the lab below follows ----------
-const W = () => window.WAY, G = (id, goal, way, ask, options, answer, why, art) => MISSION.add(id, { goal, way, ask, options, answer, why, art });
+const W = () => window.WAY, G = (id, goal, way, ask, options, answer, why, art) => MISSION.add(id, { goal, way, won: way.won, ask, options, answer, why, art });
 const dot = (x, y, r, cls) => W().svg('circle', { cx: x, cy: y, r, class: cls });
 const ring = (i, n, r, cx, cy) => [cx + r * Math.cos(2 * Math.PI * i / n - Math.PI / 2), cy + r * Math.sin(2 * Math.PI * i / n - Math.PI / 2)];
+const count = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 const more = (text, key, fn) => W().el('button', { type: 'button', 'data-k': key, text, onclick: fn });
 
-G('atom', 'Build a neutral atom of carbon-14.', { name: 'build', options: { start: { p: 1, n: 0, e: 1 }, scene: (s, change) => {
+G('atom', 'Build a neutral atom of carbon-14.', { won: '6 protons make it carbon, 8 neutrons make it carbon-14, and 6 electrons leave no charge.', name: 'build', options: { start: { p: 1, n: 0, e: 1 }, scene: (s, change) => {
   const shells = [2, 8, 8, 18], parts = [], N = s.p + s.n;
   let left = s.e;
   for (let k = 0; k < 4 && left > 0; k++) { const m = Math.min(left, shells[k]), r = 62 + 28 * k; parts.push(W().svg('circle', { cx: 150, cy: 150, r, class: 'orbit' })); for (let i = 0; i < m; i++) { const [x, y] = ring(i, m, r, 150, 150); parts.push(W().hit(dot(x, y, 9, 'el'), 'Take out an electron', 'e' + k + i, () => change({ e: s.e - 1 }))); } left -= m; }
   let np = s.p, nn = s.n;
   for (let i = 0; i < N; i++) { const t = i * 2.4, r = 8.5 * Math.sqrt(i), isP = np > 0 && (nn === 0 || i % 2 === 0); isP ? np-- : nn--; parts.push(W().hit(dot(150 + r * Math.cos(t), 150 + r * Math.sin(t), 9, isP ? 'pr' : 'ne'), 'Take out a ' + (isP ? 'proton' : 'neutron'), 'n' + i, () => change(isP ? { p: Math.max(1, s.p - 1) } : { n: s.n - 1 }))); }
-  return [W().plate(300, 300, s.p + ' protons, ' + s.n + ' neutrons, ' + s.e + ' electrons', parts),
+  return [W().plate(300, 300, count(s.p, 'proton') + ', ' + count(s.n, 'neutron') + ', ' + count(s.e, 'electron'), parts),
     W().el('div', { class: 'way-parts' }, more('+ proton (red)', 'ap', () => change({ p: Math.min(36, s.p + 1) })), more('+ neutron (grey)', 'an', () => change({ n: Math.min(50, s.n + 1) })), more('+ electron (blue)', 'ae', () => change({ e: Math.min(36, s.e + 1) }))),
-    W().el('p', { class: 'hint', role: 'status', text: s.p + ' protons, ' + s.n + ' neutrons, ' + s.e + ' electrons. Tap a particle to take it out.' })];
+    W().el('p', { class: 'hint', role: 'status', text: count(s.p, 'proton') + ', ' + count(s.n, 'neutron') + ', ' + count(s.e, 'electron') + '. Tap a particle to take it out.' })];
 } }, sync: s => ({ p: s.p, n: s.n, e: s.e }), reached: s => s.p === 6 && s.n === 8 && s.e === 6, solve: { p: 6, n: 8, e: 6 } },
   'You add one more electron. What do you get?', ['A negative ion', 'A new element'], 0, 'The protons name the element, so it is still carbon, now with one negative charge.',
   '<circle cx="160" cy="60" r="50" fill="none"/><circle cx="160" cy="60" r="14"/><circle cx="160" cy="10" r="8"/><circle cx="160" cy="110" r="8"/>');
 
 const CAPS = [2, 8, 8, 2];
-G('electrons', 'Put all of calcium’s 20 electrons in their shells.', { name: 'build', options: { start: { sh: [0, 0, 0, 0], say: 'Tap a ring to add an electron.' }, scene: (s, change) => {
+G('electrons', 'Put all of calcium’s 20 electrons in their shells.', { won: 'Calcium’s 20 electrons sit in shells of 2, 8, 8 and 2.', name: 'build', options: { start: { sh: [0, 0, 0, 0], say: 'Tap a ring to add an electron.' }, scene: (s, change) => {
   const add = k => { if (s.sh[k] >= CAPS[k]) return change({ say: 'Shell ' + (k + 1) + ' is full. It holds ' + CAPS[k] + '.' }); if (k && s.sh[k - 1] < CAPS[k - 1]) return change({ say: 'Fill the inner shell first.' }); const sh = s.sh.slice(); sh[k]++; change({ sh, say: 'Shell ' + (k + 1) + ' has ' + sh[k] + '.' }); };
   const take = k => { const sh = s.sh.slice(); sh[k]--; change({ sh, say: 'Taken out.' }); };
   const parts = [dot(150, 150, 24, 'pr'), W().word(150, 156, 'Ca', { class: 'on-dark' })];
   s.sh.forEach((n, k) => { const r = 48 + 30 * k; parts.push(W().hit(W().svg('circle', { cx: 150, cy: 150, r, class: 'orbit wide' }), 'Add an electron to shell ' + (k + 1), 'r' + k, () => add(k))); for (let i = 0; i < n; i++) { const [x, y] = ring(i, CAPS[k], r, 150, 150); parts.push(W().hit(dot(x, y, 9, 'el'), 'Take out an electron from shell ' + (k + 1), 'e' + k + i, () => take(k))); } });
   return [W().plate(300, 300, 'Shells holding ' + s.sh.join(', ') + ' electrons', parts), W().el('div', { class: 'way-parts' }, CAPS.map((c, k) => more('+ shell ' + (k + 1), 's' + k, () => add(k)))), W().el('p', { role: 'status', text: s.say + ' Total: ' + s.sh.reduce((a, b) => a + b, 0) + '.' })];
 } }, sync: s => ({ z: s.sh.reduce((a, b) => a + b, 0) || 1 }), reached: s => s.sh.join() === '2,8,8,2', solve: { sh: [2, 8, 8, 2] } },
-  'How many electrons are in calcium’s outer shell?', ['2', '8'], 0, 'The shells hold 2, 8, 8 and then 2.',
+  'How many electrons are in potassium’s outer shell?', ['1', '9'], 0, 'Potassium has 19: 2, 8, 8 and then 1.',
   '<circle cx="160" cy="60" r="20" fill="none"/><circle cx="160" cy="60" r="40" fill="none"/><circle cx="160" cy="60" r="56" fill="none"/><circle cx="160" cy="40" r="7"/><circle cx="160" cy="100" r="7"/><circle cx="216" cy="60" r="7"/>');
 
-G('ionic', 'Give away magnesium’s outer electrons until every atom is full.', { name: 'build', options: { start: { cl: 1, got: [0, 0], say: 'Tap an electron on magnesium to give it away.' }, scene: (s, change) => {
+G('ionic', 'Give away magnesium’s outer electrons until every atom is full.', { won: 'Magnesium lost 2 electrons and two chlorines took one each: MgCl₂.', name: 'build', options: { start: { cl: 1, got: [0, 0], say: 'Tap an electron on magnesium to give it away.' }, scene: (s, change) => {
   const given = s.got[0] + s.got[1];
   const give = () => { const to = s.got.findIndex((g, i) => i < s.cl && !g); if (to < 0) return change({ say: 'That chlorine is full. Add another chlorine atom.' }); const got = s.got.slice(); got[to] = 1; change({ got, say: 'Magnesium gives one. Chlorine now has 8.' }); };
   const parts = [dot(70, 110, 34, 'metal'), W().word(70, 117, given ? 'Mg' + (given === 1 ? '⁺' : '²⁺') : 'Mg')];
@@ -133,11 +133,12 @@ G('ionic', 'Give away magnesium’s outer electrons until every atom is full.', 
   for (let c = 0; c < s.cl; c++) { const cy = s.cl === 1 ? 110 : 55 + 110 * c; parts.push(dot(225, cy, 30, 'gas'), W().word(225, cy + 7, s.got[c] ? 'Cl⁻' : 'Cl')); for (let i = 0; i < 7 + s.got[c]; i++) { const [x, y] = ring(i, 8, 44, 225, cy); parts.push(dot(x, y, 7, i === 7 ? 'el' : 'own')); } }
   return [W().plate(300, 220, 'Magnesium and ' + s.cl + ' chlorine', parts), W().el('div', { class: 'way-parts' }, s.cl < 2 ? more('Add a chlorine atom', 'add', () => change({ cl: 2, say: 'Now there are two chlorine atoms.' })) : null), W().el('p', { role: 'status', text: s.say })];
 } }, sync: s => (s.got[0] && s.got[1] ? { m: 'Mg', x: 'Cl' } : {}), reached: s => s.got[0] === 1 && s.got[1] === 1, solve: { cl: 2, got: [1, 1] } },
-  'How many chlorine atoms does one magnesium atom need?', ['1', '2'], 1, 'Magnesium gives two electrons and each chlorine takes one.',
+  'How many sodium atoms does one oxygen atom need?', ['1', '2'], 1, 'Each sodium gives one electron and oxygen takes two.',
   '<circle cx="90" cy="60" r="30" fill="none"/><circle cx="230" cy="60" r="30" fill="none"/><circle cx="140" cy="60" r="9"/><path d="M155 60h25m-8-8 8 8-8 8" fill="none"/>');
 
-G('formulas', 'Build aluminium oxide with no charge left over.', { name: 'build', options: { start: { al: 0, ox: 0 }, scene: (s, change) => {
+G('formulas', 'Build aluminium oxide with no charge left over.', { won: 'Two Al³⁺ and three O²⁻ cancel: Al₂O₃.', name: 'build', options: { start: { al: 0, ox: 0 }, scene: (s, change) => {
   const plus = 3 * s.al, minus = 2 * s.ox, parts = [W().word(150, 20, 'Positive charge: ' + plus), W().word(150, 112, 'Negative charge: ' + minus)];
+  for (let i = 0; i < 4; i++) parts.push(W().svg('rect', { x: 6 + i * 72, y: 30, width: 69, height: 46, rx: 6, class: 'slot' })); for (let i = 0; i < 6; i++) parts.push(W().svg('rect', { x: 6 + i * 48, y: 122, width: 45, height: 46, rx: 6, class: 'slot' }));
   for (let i = 0; i < s.al; i++) parts.push(W().hit(W().svg('g', {}, W().svg('rect', { x: 6 + i * 72, y: 30, width: 69, height: 46, rx: 6, class: 'metal' }), W().word(40 + i * 72, 60, 'Al³⁺')), 'Take out an aluminium ion', 'a' + i, () => change({ al: s.al - 1 })));
   for (let i = 0; i < s.ox; i++) parts.push(W().hit(W().svg('g', {}, W().svg('rect', { x: 6 + i * 48, y: 122, width: 45, height: 46, rx: 6, class: 'gas' }), W().word(28 + i * 48, 152, 'O²⁻')), 'Take out an oxide ion', 'o' + i, () => change({ ox: s.ox - 1 })));
   return [W().plate(300, 175, s.al + ' aluminium ions and ' + s.ox + ' oxide ions', parts),
@@ -154,12 +155,12 @@ const burn = done => { const k = [[1, 1, 1, 1], [1, 1, 1, 2], [1, 2, 1, 2]][Math
   const left = [k[0], 4 * k[0], 2 * k[1]], right = [k[2], 2 * k[3], 2 * k[2] + k[3]];
   ['C', 'H', 'O'].forEach((a, i) => parts.push(W().word(150, 148 + 22 * i, a + ':  ' + left[i] + ' before, ' + right[i] + ' after ' + (left[i] === right[i] ? '✓' : ''))));
   return W().plate(300, 200, 'Methane and oxygen make carbon dioxide and water', parts); };
-G('balance', 'Balance methane burning, one move at a time.', { name: 'next', options: { draw: burn, end: 'CH₄ + 2O₂ → CO₂ + 2H₂O. Every atom is counted.', steps: [
+G('balance', 'Balance methane burning, one move at a time.', { won: 'CH₄ + 2O₂ → CO₂ + 2H₂O has the same atoms on each side.', name: 'next', hide: true, start: { pick: 'CH4 + O2 -> CO2 + H2O' }, options: { draw: burn, end: 'CH₄ + 2O₂ → CO₂ + 2H₂O. Every atom is counted.', steps: [
   { show: 'CH₄ + O₂ → CO₂ + H₂O', ask: 'There are 4 H before and 2 after. Your move?', choices: [{ text: '2 in front of H₂O', right: true }, { text: 'Change H₂O to H₄O', why: 'A small number changes the substance. Water is H₂O.' }, { text: '2 in front of CH₄', why: 'Then there are even more H before.' }] },
   { show: 'CH₄ + O₂ → CO₂ + 2H₂O', ask: 'There are 2 O before and 4 after. Your move?', choices: [{ text: '2 in front of O₂', right: true }, { text: 'Take away a water', why: 'Then H no longer balances.' }] },
   { show: 'CH₄ + 2O₂ → CO₂ + 2H₂O', ask: 'Last move: count. Is it balanced?', choices: [{ text: 'Yes: 1 C, 4 H, 4 O on each side', right: true }, { text: 'No: O₂ and water differ', why: 'Count atoms, not molecules.' }] }] },
-  sync: s => (s.done === 3 ? { pick: 'CH4 + O2 -> CO2 + H2O' } : {}), reached: s => s.done === 3, solve: { done: 3 } },
-  'To balance an equation, may you change the small numbers?', ['Yes', 'No'], 1, 'Changing a small number makes a different substance. Change the big numbers only.',
+  reached: s => s.done === 3, solve: { done: 3 } },
+  'When methane burns, is any mass lost?', ['Yes', 'No'], 1, 'Every atom is still there, so the mass is the same.',
   '<path d="M60 100h200M160 100V40M80 40h160" fill="none"/><circle cx="80" cy="60" r="18"/><circle cx="240" cy="60" r="18"/>');
 
 // particle boxes: what each of six samples looks like close up
@@ -171,23 +172,23 @@ const BOX = { A: ['iron', 'Element', [['a', 14, 14], ['a', 30, 14], ['a', 46, 14
   F: ['salt water', 'Mixture', [['a', 14, 14], ['n', 44, 16], ['o', 30, 30], ['h', 22, 38], ['h', 38, 38], ['o', 12, 46], ['h', 4, 53], ['h', 20, 53], ['a', 48, 46]]] };
 const boxArt = k => W().svg('svg', { viewBox: '0 0 60 60', class: 'way-box', 'aria-hidden': 'true' }, BOX[k.slice(-1)][2].map(([c, x, y]) => dot(x, y, c === 'h' ? 4 : 6, 'atom-' + c)));
 const BOXES = Object.keys(BOX).map(k => 'Box ' + k);
-G('classify', 'Sort six samples by looking only at their particles.', { name: 'sort', options: { items: BOXES, groups: ['Element', 'Compound', 'Mixture'], art: boxArt },
+G('classify', 'Sort six samples by looking only at their particles.', { won: 'One kind of atom: element. Joined kinds: compound. Not joined: mixture.', name: 'sort', options: { items: BOXES, groups: ['Element', 'Compound', 'Mixture'], art: boxArt },
   sync: s => { const last = Object.keys(s.in).pop(); return last ? { s: BOX[last.slice(-1)][0] } : {}; }, reached: s => BOXES.every(b => s.in[b] === BOX[b.slice(-1)][1]), solve: { in: Object.fromEntries(BOXES.map(b => [b, BOX[b.slice(-1)][1]])) } },
-  'Is air a compound?', ['Yes', 'No'], 1, 'The gases in air are mixed, not joined. Air is a mixture.',
+  'Is brass, a mix of copper and zinc, a compound?', ['Yes', 'No'], 1, 'The atoms are mixed, not joined in a fixed ratio. Brass is a mixture.',
   '<rect x="40" y="15" width="90" height="90" rx="8" fill="none"/><rect x="190" y="15" width="90" height="90" rx="8" fill="none"/><circle cx="70" cy="45" r="11"/><circle cx="100" cy="75" r="11"/><circle cx="215" cy="50" r="11"/><circle cx="232" cy="50" r="11"/><circle cx="250" cy="82" r="7"/>');
 
 const FIZZ = { magnesium: 14, zinc: 7, iron: 3, copper: 0 }, ORDER = { magnesium: 'Fastest', zinc: 'Second', iron: 'Third', copper: 'No fizz' };
 const tube = m => { const n = m ? FIZZ[m] : 0, parts = [W().svg('path', { d: 'M125 8v90a25 25 0 0 0 50 0V8', class: 'glass' }), W().svg('path', { d: 'M127 40v58a23 23 0 0 0 46 0V40z', class: 'water' })];
   if (m) parts.push(W().svg('rect', { x: 138, y: 104, width: 24, height: 10, class: 'atom-a' })); for (let i = 0; i < n; i++) parts.push(dot(134 + (i * 13) % 34, 96 - (i * 17) % 54, 3 + i % 3, 'bubble'));
   return W().plate(300, 128, m ? m + ' in dilute acid: ' + (n ? n + ' bubbles' : 'no bubbles') : 'A tube of dilute acid', parts); };
-G('reactivity', 'Drop each metal in acid, then put them in order.', { name: 'sort', options: { items: ['iron', 'copper', 'magnesium', 'zinc'], groups: ['Fastest', 'Second', 'Third', 'No fizz'], peek: tube },
+G('reactivity', 'Drop each metal in acid, then put them in order.', { won: 'The more bubbles, the more reactive: magnesium, zinc, iron, then copper.', name: 'sort', options: { items: ['iron', 'copper', 'magnesium', 'zinc'], groups: ['Fastest', 'Second', 'Third', 'No fizz'], peek: tube },
   sync: s => (s.held ? { m: s.held, into: 'dilute acid' } : {}), reached: s => Object.keys(ORDER).every(m => s.in[m] === ORDER[m]), solve: { in: ORDER } },
   'Will copper push zinc out of its solution?', ['Yes', 'No'], 1, 'Copper is below zinc in the reactivity series.',
   '<path d="M80 15v70a18 18 0 0 0 36 0V15M200 15v70a18 18 0 0 0 36 0V15" fill="none"/><circle cx="92" cy="50" r="6"/><circle cx="104" cy="70" r="5"/><circle cx="96" cy="85" r="4"/><circle cx="218" cy="80" r="4"/>');
 
 // periods 2 and 3 of the Periodic Table, from the lab's own data
 const cells = () => CL_DATA.el.filter(e => e[0] >= 3 && e[0] <= 18).map(e => { const second = e[0] <= 10, i = e[0] - (second ? 3 : 11); return { x: i, y: second ? 0 : 1, label: e[1], name: e[2], en: e[4] }; });
-G('periodic', 'Move to the element that grips electrons hardest.', { name: 'move', get options() { return { cells: cells(), start: 8, label: 'Periods 2 and 3 of the Periodic Table', show: c => W().el('div', { class: 'way-meter' }, W().el('span', { text: c.name + ': ' + (c.en == null ? 'no value' : 'electronegativity ' + c.en) }), W().el('meter', { min: 0, max: 4, value: c.en || 0 })) }; },
+G('periodic', 'Move to the element that grips electrons hardest.', { won: 'Fluorine holds electrons hardest. Grip rises across a period.', name: 'move', get options() { return { cells: cells(), start: 8, label: 'Periods 2 and 3 of the Periodic Table', show: c => W().el('div', { class: 'way-meter' }, W().el('span', { text: c.name + ': ' + (c.en == null ? 'no value' : 'electronegativity ' + c.en) }), W().el('meter', { min: 0, max: 4, value: c.en || 0 })) }; },
   sync: s => ({ along: s.at < 8 ? 'period 2' : 'period 3', prop: 'electronegativity' }), reached: s => s.at === 6, solve: { at: 6 } },
   'Across a period, do atoms get bigger or smaller?', ['Bigger', 'Smaller'], 1, 'The radius falls from sodium to chlorine.',
   '<path d="M40 20h240v80H40zM70 20v80M100 20v80M130 20v80M160 20v80M190 20v80M220 20v80M250 20v80M40 60h240" fill="none"/><circle cx="235" cy="40" r="12"/>');

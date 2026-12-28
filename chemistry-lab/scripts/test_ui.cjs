@@ -16,6 +16,13 @@ const BROKEN = /NaN(?![A-Za-z₀-₉])|Infinity|undefined|\[object|TypeError|is 
 const whoText = p => p.innerText('#who').then(t => t.trim());
 const pickBand = async (p, b) => { await p.click('#who'); await p.click('[data-band=' + b + ']'); await p.waitForTimeout(100); };
 const K = 'cl';
+test('win: the finished picture stays, says what was shown, and Next moves on; choices are mixed', async p => {
+  const id = await p.evaluate(() => Object.keys(MISSION.list()).find(k => MISSION.list()[k].way)); await p.evaluate(id => openLab(id), id); await p.waitForTimeout(400);
+  await p.evaluate(id => document.getElementById('mission').game.set(JSON.parse(JSON.stringify(MISSION.list()[id].way.solve))), id); await p.waitForTimeout(300);
+  assert.equal(await p.locator('#mission.won .way').count(), 1, 'the picture stays'); assert.match(await p.innerText('#mission'), /Done:/); assert.equal(await p.locator('#mission [data-guess]').count(), 0);
+  await p.click('#mission .mission-next'); assert.ok(await p.locator('#mission [data-guess]').count() >= 2);
+  const shown = await p.$$eval('#mission [data-guess]', b => b.map(x => +x.dataset.guess)); assert.deepEqual(shown, await p.evaluate(id => WAY.order(MISSION.list()[id].ask, MISSION.list()[id].options), id));
+});
 test('hands-on: each of the first eight labs can be played from the keyboard, and the lab follows', async p => {
   for (const [id, keys] of [['atom', ['ap']], ['electrons', ['s0']], ['ionic', ['g0']], ['formulas', ['aa']], ['balance', ['c0']], ['classify', ['iBox A', 'gElement']], ['reactivity', ['imagnesium']], ['periodic', ['c0']]]) {
     await p.evaluate(id => openLab(id), id); await p.waitForTimeout(400);
@@ -34,7 +41,7 @@ test('garden: opening a lab grows nothing, a mission does; quiet rewards hides i
   await p.check('#quiet-rewards'); assert.equal(await p.locator('.garden').count(), 0);
 });
 test('ways: every way to play answers to a tap and to the keyboard', async p => {
-  const names = await p.evaluate(() => Object.keys(window.WAY).filter(k => !['el', 'make', 'svg', 'hit', 'plate', 'word'].includes(k)).sort()); assert.deepEqual(names, ['build', 'case', 'move', 'next', 'run', 'sort', 'touch', 'turn']);
+  const names = await p.evaluate(() => Object.keys(window.WAY).filter(k => !['el', 'make', 'svg', 'hit', 'plate', 'word', 'order'].includes(k)).sort()); assert.deepEqual(names, ['build', 'case', 'move', 'next', 'run', 'sort', 'touch', 'turn']);
   await p.evaluate(() => { const o = { turn: { controls: [{ key: 'a', label: 'A', min: 0, max: 9, value: 1 }] }, build: { given: ['A'], parts: ['T'], label: i => 'Place ' + i }, sort: { items: ['x'], groups: ['g'] }, touch: { label: 'm', places: [{ name: 'here', x: 40, y: 40 }] }, move: { min: 0, max: 5, points: [{ name: 'A', x: 1, y: 1 }], stars: [[2, 2]] }, run: { start: 's', step: n => 'step ' + n }, case: { answer: 'y', suspects: ['y'], tests: [{ name: 't', clue: 'c' }] }, next: { end: 'e', steps: [{ show: 's', ask: 'a', choices: [{ text: 'go', right: true }] }] } };
     window.T = {}; for (const k in o) { const b = document.createElement('div'); b.id = 'w-' + k; document.querySelector('main').prepend(b); window.T[k] = WAY[k](b, o[k]); } });
   const st = k => p.evaluate(k => window.T[k].state(), k), press = async sel => { await p.focus(sel); await p.keyboard.press('Enter'); };

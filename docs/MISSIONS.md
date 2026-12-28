@@ -245,9 +245,9 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | Lab | Way to play | Do it | Predict it |
 |---|---|---|---|
 | `atom` | Build it | Build a neutral atom of carbon-14 | You add one more electron. What do you get? |
-| `electrons` | Build it | Put all of calcium’s 20 electrons in their shells | How many electrons are in calcium’s outer shell? |
+| `electrons` | Build it | Put all of calcium’s 20 electrons in their shells | How many electrons are in potassium’s outer shell? |
 | `periodic` | Move the point | Move to the element that grips electrons hardest | Across a period, do atoms get bigger or smaller? |
-| `classify` | Sort it | Sort six samples by looking only at their particles | Is air a compound? |
+| `classify` | Sort it | Sort six samples by looking only at their particles | Is brass, a mix of copper and zinc, a compound? |
 | `diffusion` | Move the point | Make the tube 200 cm long, then find the white ring | Which gas travels faster? |
 | `materials` | Sort it | Pick a material that conducts for an electric wire | Is glass see-through and waterproof? |
 | `states` | Turn and watch | Heat iron until it is a liquid | Is bromine a solid, liquid or gas at 25 °C? |
@@ -256,7 +256,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `purity` | Crack the case | Find a spot with an Rf of 0.5 | How does a pure solid melt? |
 | `solutions` | Turn and watch | Make a solution of exactly 0.4 mol/dm³ salt | Does stirring dissolve more salt, or only faster? |
 | `water` | Build it | Make river water clear and safe from germs | Does clear water mean safe water? |
-| `ionic` | Build it | Give away magnesium’s outer electrons until every atom is full | How many chlorine atoms does one magnesium atom need? |
+| `ionic` | Build it | Give away magnesium’s outer electrons until every atom is full | How many sodium atoms does one oxygen atom need? |
 | `covalent` | Build it | Share electrons to make water | How many shared pairs join two nitrogen atoms? |
 | `metallic` | Turn and watch | Make copper harder by adding other atoms | Why do layers slide in a pure metal? |
 | `structures` | Sort it | Find a solid form of carbon that conducts | Which one conducts electricity: diamond or graphite? |
@@ -264,7 +264,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `imf` | Sort it | Compare water with hydrogen sulfide | Why does water boil so high for its size? |
 | `idealgas` | Turn and watch | Fill 24 dm³ with one mole of gas, near 101 kPa | You cool the gas and keep its volume. What happens to the pressure? |
 | `formulas` | Build it | Build aluminium oxide with no charge left over | How many chloride ions go with one calcium ion? |
-| `balance` | Next move | Balance methane burning, one move at a time | To balance an equation, may you change the small numbers? |
+| `balance` | Next move | Balance methane burning, one move at a time | When methane burns, is any mass lost? |
 | `mole` | Next move | Weigh out exactly one mole of water | Which has more particles: 18 g of water or 18 g of salt? |
 | `reactions` | Sort it | Find a change that makes a new substance | Is melting ice a chemical change? |
 | `limiting` | Next move | Use up both gases with nothing left over | With 10 mol of H₂ and 3 mol of O₂, which runs out first? |
@@ -278,7 +278,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `redox` | Next move | Find the reaction where copper gives electrons to silver | In that reaction, which metal is oxidised? |
 | `oxides` | Sort it | Make an oxide from a non-metal | Burnt sulfur dissolves in water. What colour does litmus turn? |
 | `salts` | Crack the case | Find a salt that does not dissolve | Will copper(II) sulfate dissolve in water? |
-| `iontests` | Crack the case | Name unknown E with as few tests as you can | Aluminium ions give a white solid with sodium hydroxide. Add more. What happens? |
+| `iontests` | Crack the case | Name unknown E with as few tests as you can | Sodium hydroxide gives a blue solid. Which ion is it? |
 | `carbonates` | Crack the case | Bubble carbon dioxide through limewater | Which gas turns limewater milky? |
 | `electrolysis` | Turn and watch | Make chlorine from strong salt water | With molten lead bromide, which electrode gets the lead? |
 | `galvanic` | Build it | Build a cell with more than 3 volts | In a zinc and copper cell, which metal dissolves? |
@@ -291,7 +291,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `fuels` | Sort it | Burn a fuel with too little air | Which has shorter chains: petrol or diesel? |
 | `air` | Run a test | Start with 200 cm³ of air. Take out its oxygen | About how much of the air is oxygen? |
 | `fertiliser` | Turn and watch | Run the Haber process much hotter | At a much higher temperature, is there more or less ammonia? |
-| `metalsort` | Sort it | Test each sample below, then sort it | Graphite conducts electricity. Is that enough to make it a metal? |
+| `metalsort` | Sort it | Test each sample below, then sort it | A new element is shiny, bends and conducts. Metal or not? |
 | `reactivity` | Sort it | Drop each metal in acid, then put them in order | Will copper push zinc out of its solution? |
 | `corrosion` | Crack the case | Keep the nail from rusting | Iron rusts when it has water and what else? |
 | `extraction` | Crack the case | Find how aluminium is taken from its ore | Why is carbon not used to get aluminium? |
