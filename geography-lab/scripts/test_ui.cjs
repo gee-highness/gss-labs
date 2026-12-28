@@ -325,7 +325,7 @@ if (GEO) test('ages 5 to 9: every screen on a small phone: big buttons, every pi
     for (const l of XEXPLORE.labs) for (const [i, set] of l.sets.entries()) for (const [n, sc] of set[3].entries()) {
       XEXPLORE.open(l.id, i, n); const where = l.id + ' ' + set[0] + ' ' + (n + 1); check(where);
       const [, words, adult, pic, choices = []] = sc; if (!words || !adult) out.push(where + ' no words');
-      for (const s of [pic || '', ...choices.map(c => c.replace(/^[>+]/, '').split(' ')[0])]) for (const g of seg.segment(s.replace(/ /g, ''))) if (!XPICS[g.segment.replace(/\uFE0F/g, '')]) out.push(where + ' no drawing for ' + g.segment);
+      for (const s of [pic || '', ...choices.filter(c => !/^@\d/.test(c)).map(c => c.replace(/^[>+#]/, '').split(' ')[0])]) for (const g of seg.segment(s.replace(/ /g, ''))) if (!XPICS[g.segment.replace(/\uFE0F/g, '')]) out.push(where + ' no drawing for ' + g.segment);
       for (const b of root.querySelectorAll('.xrow button, .xstep')) b.click(); check(where + ' after touch');
     }
     const extra = Object.keys(localStorage).filter(k => !before.includes(k) && k !== 'geo-explorers'); if (extra.length) out.push('saved ' + extra);

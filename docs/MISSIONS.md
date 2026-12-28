@@ -357,8 +357,8 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `localclimate` | Turn and watch | A still, clear night. Put the house in the warmest part of this valley | South of the equator, which slope gets more sun? |
 | `mining` | Turn and watch | Find the lowest price at which this ore is worth digging, repairs included | What if the price halves? |
 | `synoptic` | Touch the picture | Read a South African weather map: find the cold front and the two winds | After a cold front passes in South Africa, the wind is usually |
-| `atmosphere` | Move the point | Send the balloon to the coldest place on this chart | Does it always get colder as you go up? |
-| `circulation` | Turn and watch | Move the rain belt as far south as it goes | Which month brings rain to the south of Africa’s belt? |
+| `atmosphere` | Move the point | Send the sensor to the coldest place on this chart | Does it always get colder as you go up? |
+| `circulation` | Turn and watch | Move the rain belt as far south as it goes | Which month brings most rain to southern Africa’s summer-rain areas? |
 | `drought` | Run a test | Keep the soil wet enough for eight weeks, adding at most 3 units of water a week | What does straw on the soil slow down? |
 | `rocks` | Turn and watch | Make a cuesta: tilt the layers gently, with hard rock on top | Which layer wears away first? |
 | `slopes` | Sort it | Sort these slope movements from slowest to fastest | Which one is too slow to see? |

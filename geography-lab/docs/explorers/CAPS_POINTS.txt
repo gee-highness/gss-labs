@@ -7,3 +7,15 @@ R.weather.2|Hot, cold, sunny, rainy and windy days
 1.homes.1|Types of homes
 1.picture-maps.1|Finding places on a picture map
 1.picture-maps.2|Finding the way
+1.homes.2|1|Homes|Homes to suit different weather conditions
+1.homes.3|1|Homes|What different homes are made of - include wood, mud, bricks, tin, stone, hardboard, plastic
+1.water.1|1|Water|Uses of water - home and school
+1.water.2|1|Water|Ways water is wasted
+1.water.3|1|Water|Ways of saving water
+1.water.4|1|Water|Safe and unsafe drinking water
+1.water.5|1|Water|Storing clean water
+R.jobs-people-do.2|R|Jobs people do|Transport e.g. train, truck and taxi drivers; traffic officers; pilots and crew
+R.jobs-people-do.3|R|Jobs people do|Health e.g. doctor, dentist, ambulance driver
+R.jobs-people-do.4|R|Jobs people do|Food e.g. shop keepers, waiters, baker, farmer
+R.jobs-people-do.5|R|Jobs people do|Services e.g. builder, plumber, electrician, painter
+R.home.4|R|Home|Different jobs we do at home

@@ -1,6 +1,7 @@
 # Changelog
 
 ## All five labs (unreleased)
+- For ages 5 to 9, Home goes straight to the picture topics. Geography has four more of them.
 - A goal is judged only when a dragged point or slider is let go, so passing over the answer no longer wins.
 - All 71 planned Geography lessons have something to do with a picture, using the app’s own maps and figures. Not checked by a teacher.
 - All 78 planned Genome lessons have something to do before reading. Not checked by a teacher.

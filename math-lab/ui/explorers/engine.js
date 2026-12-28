@@ -4,6 +4,8 @@
 // A screen: [points, big words, line for the grown-up, picture, choices, reply].
 //   points: numbers of the CAPS points of that topic ("1 2"), see docs/explorers/CAPS_POINTS.txt.
 //   choices: "picture Word", "*" marks a right one (none marked: every choice is fine).
+//   choices[0] "@x,y,gx,gy" then the thing and its goal: move it there with arrows on a 3 by 3 board.
+//   choices "#pic Box" are boxes and "pic Word|n" go in box n: tap a thing, then its box.
 //   choices starting with ">" are steps the child taps through; "+" counts taps (a tally).
 // Nothing is saved but which sets were seen.
 (() => {
@@ -31,12 +33,35 @@
     if (n === screens.length - 1) { const s = seen(); if (!s.includes(key)) { try { localStorage.setItem(KEY, JSON.stringify([...s, key])); } catch (e) { } } }
     const nodes = [button('Back to ' + l.title, '', () => lab(l), 'xback'), el('p', 'xwhere', title + ' · ' + (n + 1) + ' of ' + screens.length), el('h3', '', words)];
     const g = el('p', 'xadult'); g.append(el('b', '', 'Grown-up: '), adult); nodes.push(g);
-    if (choices.length && !choices[0].startsWith('>')) nodes.push(el('p', 'xdo', 'Touch a picture to answer.'));
+    const kind = (choices[0] || '')[0];
+    if (choices.length && !'>@#'.includes(kind)) nodes.push(el('p', 'xdo', 'Touch a picture to answer.'));
     const plate = el('div', 'xplate'), out = el('p', 'xreply'); out.setAttribute('role', 'status'); const row = el('div', 'xrow');
     if ((choices[0] || '').startsWith('>')) {
       const steps = choices.map(c => split(c.slice(1))); let at = 0; const b = el('button', 'xstep'); b.type = 'button';
       const draw = () => { b.replaceChildren(art(steps[at].pic, 'xbig'), el('span', '', steps[at].word), el('small', '', 'Touch for the next one')); };
       b.onclick = () => { at = (at + 1) % steps.length; draw(); out.textContent = steps[at].word + (at === steps.length - 1 && reply ? '. ' + reply : ''); }; draw(); plate.append(b);
+    } else if (kind === '@') {
+      let [x, y, gx, gy] = choices[0].slice(1).split(',').map(Number);
+      const thing = split(choices[1]), goal = split(choices[2]), board = el('div', 'xboard');
+      const draw = () => { board.replaceChildren(...[0, 1, 2].flatMap(r => [0, 1, 2].map(c => { const cell = el('span', 'xcell'); if (c === x && r === y) cell.append(art(thing.pic)); else if (c === gx && r === gy) cell.append(art(goal.pic)); return cell; })));
+        board.setAttribute('role', 'img'); board.setAttribute('aria-label', thing.word + ' in row ' + (y + 1) + ', place ' + (x + 1) + '. ' + goal.word + ' in row ' + (gy + 1) + ', place ' + (gx + 1) + '.'); };
+      for (const [word, arrow, dx, dy] of [['Left', '⬅️', -1, 0], ['Up', '⬆️', 0, -1], ['Down', '⬇️', 0, 1], ['Right', '➡️', 1, 0]]) row.append(button(word, arrow, () => {
+        if (x === gx && y === gy) return;
+        const nx = x + dx, ny = y + dy; if (nx < 0 || nx > 2 || ny < 0 || ny > 2) { out.textContent = 'That is the edge. Try another way.'; return; }
+        x = nx; y = ny; draw(); out.textContent = x === gx && y === gy ? reply : word + '.';
+      }));
+      draw(); plate.append(board);
+    } else if (kind === '#') {
+      const boxes = choices.filter(c => c[0] === '#').map(c => split(c.slice(1))), things = choices.filter(c => c[0] !== '#').map(c => { const [t, n] = c.split('|'); return { ...split(t), box: +n }; });
+      let held = null, left = things.length; const shelf = el('div', 'xrow');
+      const bins = boxes.map((bx, n) => { const b = button(bx.word, bx.pic, () => {
+        if (!held) { out.textContent = 'Touch a picture first.'; return; }
+        if (held.box !== n) { out.textContent = 'Try the other box.'; return; }
+        b.append(art(held.pic, 'xin')); held.b.remove(); held = null; left--; out.textContent = left ? 'Yes!' : reply;
+      }, 'xbtn xbox'); return b; });
+      const at = words.length % things.length;
+      for (const t of [...things.slice(at), ...things.slice(0, at)]) { t.b = button(t.word, t.pic, () => { held = t; shelf.querySelectorAll('button').forEach(x => x.classList.toggle('ok', x === t.b)); out.textContent = t.word + '. Now touch a box.'; }); shelf.append(t.b); }
+      plate.append(shelf); row.append(...bins);
     } else {
       plate.append(art(pic, 'xbig'));
       const tally = (choices[0] || '').startsWith('+'), counts = choices.map(() => 0);
@@ -59,6 +84,8 @@
     nav.append(n < screens.length - 1 ? button('Next', '➡️', () => screen(l, i, n + 1), 'xbtn primary') : button('Finish', '✅', () => lab(l), 'xbtn primary'));
     show(...nodes, plate, row, out, nav);
   }
-  window.XEXPLORE = { labs, home, open: (id, i, n) => screen(labs.find(l => l.id === id), i, n) };
+  // picture buttons for every topic, for a first screen that goes straight there
+  const tiles = go => { const grid = el('div', 'xgrid'); for (const l of labs) for (const [i, set] of l.sets.entries()) grid.append(button(set[1], set[2], () => { go(); screen(l, i, 0); })); return grid; };
+  window.XEXPLORE = { labs, tiles, home, open: (id, i, n) => screen(labs.find(l => l.id === id), i, n) };
   window.setupExplorers = () => { root = document.getElementById('explore-body'); if (root) home(); };
 })();
