@@ -3,11 +3,14 @@ on:
   push: { branches: [main, "build/**"] }
   workflow_dispatch:
   workflow_call:
+    inputs:
+      skip_mac: { description: "Leave out the Mac job (lesson publishing: lessons hold no Mac code)", type: boolean, default: false }
   pull_request:
 jobs:
   core:
     strategy:
-      matrix: { os: [ubuntu-latest, windows-latest, macos-latest] }
+      matrix:
+        os: ${{ fromJSON(inputs.skip_mac && '["ubuntu-latest","windows-latest"]' || '["ubuntu-latest","windows-latest","macos-latest"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
