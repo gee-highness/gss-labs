@@ -34,7 +34,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 
 ## Source checks, all labs (stage 1)
 - [x] Record file and CI check for Math, Physics and Chemistry (`scripts/check_sources.mjs`)
-- [~] Safety lines checked: Chemistry 23 of 41, Physics 17 of 31; the rest are house advice or no primary page could be opened. Chemistry hazard signs all checked. Questions: 5 Chemistry ion and gas test items confirmed, all other lessons and questions unconfirmed
+- [~] Safety lines: every one has been tried. The unconfirmed ones are mostly house advice with no fact to source. All other items are largely unconfirmed
 - [ ] Chemistry, Physics, Math: the other safety lines, then lessons and questions
 - [x] Orthologue predictions: broken crocodile CYCS removed; 59 far-off matches labelled unconfirmed
 - [x] Record file and CI check for Genome and Geography
