@@ -43,7 +43,10 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 
 ## Source checks, all labs (stage 1)
 - [x] Record file and CI check for Math, Physics and Chemistry (`scripts/check_sources.mjs`)
-- [~] Safety lines and Chemistry and Physics hazard questions: every one has been tried. Other items are largely unconfirmed
+- [~] Safety lines and Chemistry and Physics hazard questions: every one has been tried
+- [x] Sums the tests re-work are marked `recalculated`; house rules `advice`
+- [x] Teacher tick sheets for all five labs (`docs/teacher/`)
+- [owner] A teacher works through the sheets
 - [ ] Chemistry, Physics, Math: the other safety lines, then lessons and questions
 - [x] Orthologue predictions: broken crocodile CYCS removed; 59 far-off matches labelled unconfirmed
 - [x] Record file and CI check for Genome and Geography
