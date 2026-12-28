@@ -13,22 +13,6 @@ MISSION.add('equations', { goal: 'Get x alone in four moves.', way: { name: 'nex
 // the other labs: the goal is reached by setting the lab's own controls
 const M = (id, goal, reached, solve, ask, options, answer, why) => MISSION.add(id, { goal, reached: s => !!reached(s.v, s.text, s.seen), solve, ask, options, answer, why });
 const near = (a, b) => Math.abs(a - b) < 1e-9;
-M('trigfunctions', 'Make a sine graph that repeats every 180°.', v => v.fn === 'sin' && v.b === 2 && v.a !== 0, { b: 2 },
-  'What is the period of y = cos x?', ['360°', '180°'], 0, 'It takes one full turn to repeat.');
-M('trigrules', 'Set the angle so that side a is longer than 5.', (v, t) => { const m = t.match(/so a = (\d+(\.\d+)?)/); return !!m && +m[1] > 5.5; }, { A: 120 },
-  'When the angle A is 90°, the cosine rule becomes which rule?', ['Pythagoras', 'The sine rule'], 0, 'cos 90° is 0, so the last term vanishes.');
-M('trigidentities', 'Try an angle beyond 180°.', v => v.A > 180, { A: 210 },
-  'What is sin²A + cos²A?', ['1', '2'], 0, 'It is true for every angle.');
-M('datacharts', 'Make mango the most popular fruit.', v => v.mango > v.apple && v.mango > v.banana && v.mango > v.orange, { mango: 20 },
-  'In a pie chart, what angle is a quarter?', ['90°', '45°'], 0, 'A quarter of 360° is 90°.');
-M('averages', 'Make the mean equal 6.', (v, t) => { const n = v.data.split(',').map(Number); return n.length > 1 && near(n.reduce((a, b) => a + b, 0) / n.length, 6); }, { data: '2, 4, 4, 5, 15' },
-  'In 2, 4, 4, 5, 10, what is the mode?', ['4', '5'], 0, 'The mode is the value seen most often.');
-M('scatter', 'Make a negative correlation.', (v, t) => /negative correlation/i.test(t), { ys: '11, 9, 7, 5, 3' },
-  'Should you trust a value far outside the data?', ['Yes', 'No'], 1, 'The pattern may not continue outside the data.');
-M('probability', 'Run the experiment 1 000 times.', v => v.n === 1000, { n: 1000 },
-  'With more trials, where does the relative frequency usually go?', ['Nearer the theory', 'Further away'], 0, 'Chance evens out over many trials.');
-M('combined', 'Draw without putting the first ball back.', v => v.back !== 'is put back', { back: 'is kept out' },
-  'The first ball goes back. Are the two draws independent?', ['Yes', 'No'], 0, 'The bag is the same for the second draw.');
 M('counting', 'Make exactly 1 000 codes with repeats.', v => Math.pow(v.n, v.k) === 1000, { n: 10, k: 3 },
   'In how many ways can the letters of MATHS be arranged?', ['120', '25'], 0, '5 × 4 × 3 × 2 × 1.');
 M('litdocs', 'Make the business break even at 50 items.', v => v.sell > v.make && v.costs / (v.sell - v.make) === 50, { costs: 300 },
@@ -388,3 +372,49 @@ G('trigright', 'Make the angle at the corner 45°.', move('At 45° the two short
   p => p[0].x > 0 && p[0].x === p[0].y, spot('the far corner', 5, 5)),
   'Opposite 3 and hypotenuse 6. What is the angle?', ['30°', '45°'], 0, 'sin 30° is a half.', () => near(Math.asin(3 / 6) / RAD, 30) && near(Math.tan(45 * RAD), 1),
   '<path d="M80 100h160V20z" fill="none"/><path d="M115 100a35 35 0 0 0-4-16" fill="none"/>');
+
+// ---------- batch 7: trigonometry, data and chance ----------
+const wave = (a, b) => x => a * Math.sin(b * x * RAD), peak = p => ({ a: p[0].y, b: 90 / p[0].x });
+G('trigfunctions', 'Drag the first peak: height 3, and repeating every 180°.', move('y = 3 sin 2x: the 3 sets the height and the 2 halves the period.', { xr: [0, 360], yr: [-4, 4], h: 220, label: 'A sine wave from 0 to 360 degrees', points: [{ name: 'the first peak', x: 90, y: 1, step: 15, stepY: 1 }],
+  draw: (p, X, Y) => [axes(X, Y, 0, 360, -4, 4, 90), p[0].x > 0 ? curve(wave(peak(p).a, peak(p).b), 0, 360, X, Y) : null].filter(Boolean), say: p => p[0].x > 0 ? 'Height ' + p[0].y + ', repeats every ' + 4 * p[0].x + '°' : 'Drag the peak to the right.' },
+  p => p[0].x === 45 && p[0].y === 3, [{ name: 'the first peak', x: 45, y: 3 }]),
+  'What is the period of y = cos x?', ['360°', '180°'], 0, 'It takes one full turn to repeat.', () => near(Math.cos(1), Math.cos(1 + 2 * Math.PI)) && near(wave(3, 2)(45), 3));
+
+const third = p => Math.sqrt(89 - 80 * Math.cos(slope(p) * RAD));
+G('trigrules', 'Swing the side of 8 until the third side is 7.', move('c² = 25 + 64 − 2 × 5 × 8 × cos 60° = 49.', { xr: [-9, 9], yr: [0, 9], h: 182, label: 'A triangle with sides 5 and 8', points: [{ name: 'the end of the side of 8', x: -2, y: 6, step: 0.25 }],
+  draw: (p, X, Y) => { const a = slope(p) * RAD, P = [X(8 * Math.cos(a)), Y(8 * Math.sin(a))]; return [path('M' + X(0) + ' ' + Y(0) + 'H' + X(5) + 'L' + P.join(' ') + 'Z', 'area'), txt(X(2.5), Y(0) - 6, '5'), txt(P[0], P[1] - 8, '8')]; }, say: p => 'Angle ' + Math.round(slope(p)) + '°, third side ' + third(p).toFixed(1) },
+  p => Math.abs(third(p) - 7) < 0.15, [{ name: 'the end of the side of 8', x: 4, y: 7 }]),
+  'Which rule do you use with two angles and one side?', ['Sine rule', 'Cosine rule'], 0, 'It pairs each side with the angle facing it.', () => Math.sqrt(25 + 64 - 80 * 0.5) === 7,
+  '<path d="M70 100h180L120 20z" fill="none"/>');
+
+const unit = done => W().plate(300, 120, 'A right-angled triangle inside a circle of radius 1', path('M90 100H190V40Z', 'area'), txt(140, 115, 'cos x'), txt(215, 75, 'sin x'), txt(128, 62, '1'));
+G('trigidentities', 'Show why sin²x + cos²x = 1, one step at a time.', next('Pythagoras in a triangle with longest side 1.', unit, 'sin²x + cos²x = 1', [
+  step('The longest side is 1.', 'What is the side next to x?', 'cos x', ['sin x', 'That is the side facing x.'], ['tan x', 'tan is one side divided by another.']),
+  step('The sides are cos x and sin x.', 'Which rule joins the three sides?', 'Pythagoras', ['Sine rule', 'That needs a second angle.']),
+  step('Pythagoras', 'Write it for this triangle.', 'sin²x + cos²x = 1²', ['sin x + cos x = 1', 'The sides must be squared.'])]),
+  'cos x = 0,6 and x is acute. What is sin x?', ['0,8', '0,4'], 0, '1 − 0,36 = 0,64, and its root is 0,8.', () => near(Math.sqrt(1 - 0.36), 0.8) && near(Math.sin(1) ** 2 + Math.cos(1) ** 2, 1));
+
+G('datacharts', 'Build the bar chart: 5 red, 2 blue, 4 green.', build('The height of each bar is the count.', [['r', 'red', 0, 6, 1], ['b', 'blue', 0, 6, 1], ['g', 'green', 0, 6, 1]],
+  s => [line(30, 140, 270, 140), ...[1, 2, 3, 4, 5, 6].map(k => [line(30, 140 - k * 20, 270, 140 - k * 20, 'ghost'), txt(20, 144 - k * 20, k)]), ...['r', 'b', 'g'].map((c, i) => [rect(50 + i * 80, 140 - s[c] * 20, 40, s[c] * 20, i % 2 ? 'block alt' : 'block'), txt(70 + i * 80, 156, ['red', 'blue', 'green'][i])])], s => s.r === 5 && s.b === 2 && s.g === 4, { r: 5, b: 2, g: 4 }, { h: 164 }),
+  'Which chart shows parts of one whole best?', ['Pie chart', 'Line graph'], 0, 'The whole circle is the total.', () => 5 + 2 + 4 === 11);
+
+const five = p => [2, 3, 4, 6, p[0].x].sort((a, b) => a - b), avg = l => l.reduce((a, b) => a + b, 0) / l.length;
+G('averages', 'Move the fifth number until the mean is 5.', move('2 + 3 + 4 + 6 + 10 = 25, and 25 ÷ 5 = 5. The median stayed at 4.', { xr: [0, 12], yr: [0, 4], h: 130, label: 'Numbers on a line: 2, 3, 4, 6 and one you move', points: [{ name: 'the fifth number', x: 5, y: 1, fixY: true }],
+  draw: (p, X, Y) => [line(X(0), Y(0), X(12), Y(0)), ...[0, 2, 4, 6, 8, 10, 12].map(n => txt(X(n), Y(0) + 17, n)), ...[2, 3, 4, 6].map(n => dot(X(n), Y(1))), path('M' + X(avg(five(p))) + ' ' + Y(0) + 'V' + Y(3), 'ghost'), txt(X(avg(five(p))), Y(3) - 6, 'mean')], say: p => 'Mean ' + +avg(five(p)).toFixed(1) + ', median ' + five(p)[2] },
+  p => avg(five(p)) === 5, [{ name: 'the fifth number', x: 10, y: 1 }]),
+  'What is the median of 1, 9, 2?', ['2', '9'], 0, 'In order: 1, 2, 9. The middle is 2.', () => [1, 9, 2].sort((a, b) => a - b)[1] === 2);
+
+const PTS = [[1, 2], [2, 3], [3, 4], [5, 6]];
+G('scatter', 'Move the two ends until the line runs through every dot.', move('y = x + 1. Every dot sits on the line of best fit.', { xr: [0, 6], yr: [0, 7], h: 260, label: 'Four dots and a line', points: [{ name: 'the left end', x: 0, y: 4, fixX: true }, { name: 'the right end', x: 6, y: 4 }],
+  draw: (p, X, Y) => [axes(X, Y, 0, 6, 0, 7, 1), ...PTS.map(q => dot(X(q[0]), Y(q[1]))), line(X(p[0].x), Y(p[0].y), X(p[1].x), Y(p[1].y))], say: p => 'Ends at ' + p[0].y + ' and ' + p[1].y },
+  p => PTS.every(([x, y]) => near(p[0].y + (p[1].y - p[0].y) * (x - p[0].x) / (p[1].x - p[0].x), y)), [{ name: 'the left end', x: 0, y: 1 }, { name: 'the right end', x: 6, y: 7 }]),
+  'The dots rise from left to right. The correlation is?', ['Positive', 'Negative'], 0, 'As one goes up, so does the other.', () => PTS.every(([x, y]) => y === x + 1));
+
+// a fixed, mixed run of coin tosses, so everyone sees the same thing
+const heads = n => { let s = 7, h = 0; for (let i = 0; i < n; i++) { s = (s * 1103515245 + 12345) % 2147483648; if (s > 1073741823) h++; } return h; };
+G('probability', 'Toss the coin 10, 100, then 1 000 times. Watch the share of heads.', { name: 'run', won: 'The share of heads settles near a half as the tosses pile up.', options: { start: 'No tosses yet.', step: n => { const t = 10 ** Math.min(n, 3); return t + ' tosses: ' + heads(t) + ' heads, a share of ' + +(heads(t) / t).toFixed(2) + '.'; } }, reached: s => s.n >= 3, solve: { n: 3 } },
+  'A fair coin has landed heads 5 times running. The chance of heads next is?', ['1 in 2', 'Less than 1 in 2'], 0, 'The coin has no memory.', () => Math.abs(heads(1000) / 1000 - 0.5) < 0.05);
+
+const ORDER = ['red', 'red', 'blue', 'red', 'blue'];
+G('combined', 'Empty the bag without putting balls back.', { name: 'run', won: 'Each ball you keep out changes the chance for the next one.', options: { start: 'In the bag: 3 red, 2 blue.', step: n => { const k = Math.min(n, 5), left = ORDER.slice(k), r = left.filter(c => c === 'red').length; return k + ' out, last one ' + ORDER[k - 1] + '. ' + (left.length ? 'Chance of red next: ' + r + ' out of ' + left.length + '.' : 'The bag is empty.'); } }, reached: s => s.n >= 5, solve: { n: 5 } },
+  'A ball goes back before the next draw. Are the two draws independent?', ['Yes', 'No'], 0, 'The bag is the same for the second draw.', () => ORDER.filter(c => c === 'red').length === 3 && near(3 / 5 * 3 / 5, 0.36));

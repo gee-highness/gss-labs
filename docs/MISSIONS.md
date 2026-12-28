@@ -155,14 +155,14 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `volume` | Build it | Build a box that holds exactly 24 cubes, with more than one layer | Every side of a box is doubled. The volume is multiplied by? |
 | `pythagoras` | Move the point | Make the longest side exactly 10 | The two short sides are 5 and 12. What is the longest? |
 | `trigright` | Move the point | Make the angle at the corner 45° | Opposite 3 and hypotenuse 6. What is the angle? |
-| `trigfunctions` | Move the point | Make a sine graph that repeats every 180° | What is the period of y = cos x? |
-| `trigrules` | Move the point | Set the angle so that side a is longer than 5 | When the angle A is 90°, the cosine rule becomes which rule? |
-| `trigidentities` | Next move | Try an angle beyond 180° | What is sin²A + cos²A? |
-| `datacharts` | Build it | Make mango the most popular fruit | In a pie chart, what angle is a quarter? |
-| `averages` | Move the point | Make the mean equal 6 | In 2, 4, 4, 5, 10, what is the mode? |
-| `scatter` | Move the point | Make a negative correlation | Should you trust a value far outside the data? |
-| `probability` | Run a test | Run the experiment 1 000 times | With more trials, where does the relative frequency usually go? |
-| `combined` | Run a test | Draw without putting the first ball back | The first ball goes back. Are the two draws independent? |
+| `trigfunctions` | Move the point | Drag the first peak: height 3, and repeating every 180° | What is the period of y = cos x? |
+| `trigrules` | Move the point | Swing the side of 8 until the third side is 7 | Which rule do you use with two angles and one side? |
+| `trigidentities` | Next move | Show why sin²x + cos²x = 1, one step at a time | cos x = 0,6 and x is acute. What is sin x? |
+| `datacharts` | Build it | Build the bar chart: 5 red, 2 blue, 4 green | Which chart shows parts of one whole best? |
+| `averages` | Move the point | Move the fifth number until the mean is 5 | What is the median of 1, 9, 2? |
+| `scatter` | Move the point | Move the two ends until the line runs through every dot | The dots rise from left to right. The correlation is? |
+| `probability` | Run a test | Toss the coin 10, 100, then 1 000 times. Watch the share of heads | A fair coin has landed heads 5 times running. The chance of heads next is? |
+| `combined` | Run a test | Empty the bag without putting balls back | A ball goes back before the next draw. Are the two draws independent? |
 | `counting` | Build it | Make exactly 1 000 codes with repeats | In how many ways can the letters of MATHS be arranged? |
 | `litdocs` | Crack the case | Make the business break even at 50 items | At break-even, what is the profit? |
 | `litbank` | Turn and watch | Make 1 000 earn compound interest for 10 years | Which gives more over 3 years at 10%? |
