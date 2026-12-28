@@ -20,14 +20,14 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | Lab | Way to play | Do it | Predict it |
 |---|---|---|---|
 | `dna` | Build it | Build the partner strand with every pair right | Which base pairs with G? |
-| `meiosis` | Run a test | Make gametes until a pair of chromosomes fails to separate | If many more cells divide, the share of such mistakes is? |
+| `meiosis` | Run a test | Make gametes until one has a chromosome too many. Here the chance is 1 in 10, far higher than in life | If many more cells divide, the share of such mistakes is? |
 | `variation` | Turn and watch | Change the number of genes until the spread falls into just three groups | Adding more genes makes the groups? |
 | `pedigree` | Crack the case | Who in this family must be a carrier? The condition is recessive | Can two unaffected parents have an affected child? |
 | `hw` | Run a test | Of 1 000 people, 0.3 of the alleles are A and 0.7 are a. How many are Aa if mating is random? | A population with far fewer Aa people than expected. Does it fit the balanced pattern? |
 | `dihybrid` | Build it | Choose two parents whose young can show all four types | The two genes sit close together on one chromosome. What changes? |
 | `selection` | Run a test | Take malaria away, then run it again | In a small population, do the separate lines differ more or less? |
-| `drift` | Run a test | Breed a group of ten until the orange kind is lost by luck alone | Which group loses an allele faster by luck? |
-| `course` | Run a test | Carry on the treatment until no microbe is left. A model, not medical advice | Treatment stops while some microbes are left. What can happen? |
+| `drift` | Run a test | Lose a colour by luck: breed 10 until one is gone, then breed 100 for 20 generations | Which group loses an allele faster by luck? |
+| `course` | Run a test | Clear every microbe. You choose each time: carry on, or stop. A model, not medical advice | Treatment stops while some microbes are left. What can happen? |
 | `breeding` | Run a test | Goats average 10 litres. Half of the parents’ extra passes on each time. How much extra must parents give to reach 20 in 5 generations? | Choosing only the very best few parents makes change? |
 | `tree` | Build it | Put each species on its tip: the closer its cytochrome c, the nearer to us | Did humans come from chimpanzees? |
 | `align` | Move the point | Slide the lower sequence until the fewest letters mismatch | MVHLT and MVLT: does a gap (MV-LT) give more matching letters than sliding? |
@@ -44,11 +44,11 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `cases` | Crack the case | A made-up family: two healthy parents, a child with cystic fibrosis. What is the chance for the next child? | Their next two children are healthy. The chance for one more child is? |
 | `smallgenomes` | Move the point | Find the spike gene, S. It starts near letter 21 600 | Which has more genes: this virus or the bacterium E. coli? |
 | `conservation` | Move the point | Find a position in cytochrome c that is the same in every species here | A part a protein cannot do without. Over time it usually changes? |
-| `cellmodel` | Turn and watch | Give the cell just enough working copies of a recessive gene to stay healthy | Both parents carry one non-working copy. The chance a child has no working copy? |
+| `cellmodel` | Turn and watch | Give the cell just enough working copies of a gene whose condition is recessive to stay healthy | Both parents carry one non-working copy. The chance a child has no working copy? |
 | `whereexpressed` | Touch the picture | Tap the organ that uses the insulin gene most | Do your liver cells also carry the insulin gene? |
 | `organisms` | Crack the case | Find a living thing with a bigger genome than ours, about 3 100 million letters | Does a bigger genome always mean more genes? |
 | `region` | Touch the picture | HBB sits about 5 million letters along chromosome 11. Tap it, using the scale | Will a longer stretch of a chromosome hold more genes? |
-| `popscenarios` | Run a test | Let birds hunt on dark bark until most moths are dark | With new luck, would it happen in exactly the same way? |
+| `popscenarios` | Run a test | Choose a bark, then let the birds hunt until most moths match it | With new luck, would it happen in exactly the same way? |
 | `medconcepts` | Crack the case | Every newborn gets a tiny blood test, before any sign of illness. Which idea is this? Not medical advice | A family has a child with a rare illness and doctors test to find the cause. This is? |
 | `challenges` | Crack the case | Crack three codons, each with as few clues as you can | How many letters make one codon? |
 | `proteinchange` | Crack the case | Which swap changes the protein’s character most? | A swap to a very similar amino acid usually does what? |
@@ -57,40 +57,40 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `photosynthesis` | Turn and watch | Give the plant just enough light that light no longer holds it back | In dim light, what holds photosynthesis back? |
 | `transpiration` | Turn and watch | Set wind and damp so the plant loses water fastest | On a damp, still day a plant loses water? |
 | `diet` | Build it | Build a day of food that gives the body everything it needs | A plate with only pap on it gives mostly? |
-| `respiration` | Turn and watch | Push the runner until lactic acid builds up | When will breathing return to normal? |
+| `respiration` | Turn and watch | Push the runner until lactic acid builds up | After the run, when does breathing return to normal? |
 | `cellbasics` | Touch the picture | Tap three parts of this plant cell that an animal cell does not have | Which of these cells has no nucleus when mature? |
 | `classify` | Sort it | Use the clues to put each animal in its group | By shared ancestors, is a crocodile closer to a frog or a lizard? |
-| `heart` | Turn and watch | Pump 10 litres in one minute | Which side has the thicker wall? |
-| `kidney` | Turn and watch | Make the urine as dark as possible | What happens after a long hot run? |
-| `control` | Turn and watch | Bring blood sugar back to normal after a meal | Which hormone will rise first? |
-| `tropism` | Turn and watch | Make the shoot bend left | Will it bend with its tip covered? |
+| `heart` | Turn and watch | Pump exactly 10 litres in one minute | Which side of the heart has the thicker wall? |
+| `kidney` | Turn and watch | Make the urine as dark as possible | After a long, hot run, urine is usually? |
+| `control` | Turn and watch | Bring blood sugar back to 5 after a meal | After a meal, which hormone rises first? |
+| `tropism` | Turn and watch | Make the shoot bend left | The tip is covered and light comes from one side. The shoot? |
 | `reproduction` | Touch the picture | In this 28-day example, tap the day an egg is usually released. It follows the LH peak | Which hormone peaks just before an egg is released? |
 | `foodweb` | Build it | The hawk needs 10 kJ. About a tenth passes up each step, a rough figure. Give the grass just enough | Grass stores 1 000 kJ. About how much reaches the third step? |
-| `pollution` | Run a test | Keep oxygen in the pond for the fish | What does more fertiliser do to the pond? |
+| `pollution` | Run a test | Use some fertiliser, and keep enough oxygen for the fish | What does more fertiliser washing in do to a pond? |
 | `chemlife` | Crack the case | Which food is in the tubes: bread, egg white or glucose? | Which test changes colour with starch? |
 | `mitosis` | Sort it | Put the pictures of a dividing cell in order | A cell has 46 chromosomes. After mitosis each new cell has? |
 | `tissues` | Touch the picture | Tap the tissue that does each job | Why do xylem tubes have strong walls? |
-| `skeleton` | Turn and watch | Lift the weight by moving where the muscle joins | Does the muscle pull more or less than the load? |
-| `immunity` | Run a test | Get a fast second response | Will the second time be quicker or slower? |
-| `plantrepro` | Run a test | Make the seed sprout | Does a seed need light to sprout? |
+| `skeleton` | Turn and watch | The muscle can pull 150 N. Lift 20 N held 35 cm from the elbow: find the nearest place it can join | To hold the weight, the muscle pulls with a force that is? |
+| `immunity` | Run a test | Get a fast second response. You may vaccinate first, or meet the germ | The second time the body meets a germ, it responds? |
+| `plantrepro` | Run a test | Make the bean seed sprout | Does every seed need light to sprout? |
 | `animals` | Sort it | Put each animal with its own kind | Does a jellyfish have a backbone? |
-| `population` | Turn and watch | Let the herd grow without a crash | What happens near the limit? |
+| `population` | Turn and watch | Let the herd grow to its limit without a crash | As a herd gets near what the land can feed, its growth? |
 | `vertrepro` | Crack the case | Which parent’s young are each most likely to live? | Which lays more eggs: a fish or a bird? |
 | `humanevo` | Touch the picture | Tap three places where the modern skull differs from the older one | Which came first in our family tree? |
-| `senses` | Turn and watch | Focus on something very close | What will the pupil do in bright light? |
+| `senses` | Turn and watch | Make this eye focus on something very close | In bright light, the pupil? |
 | `living` | Sort it | Living, once living, or never living? | A cotton shirt is? |
 | `parts` | Touch the picture | Tap the part of the plant that does each job | A seed falls on wet ground. What grows out first? |
-| `plantneeds` | Run a test | Keep the plant healthy for two weeks | What happens with no light? |
+| `plantneeds` | Run a test | Keep the plant healthy for two weeks | A plant is kept with no light. What happens? |
 | `habitats` | Sort it | Take each one home | Why do most frogs live near water? |
 | `lifecycle` | Build it | Put the butterfly’s life in a circle | Who lays the butterfly’s eggs? |
 | `foodprocess` | Sort it | Match each food to the way it was kept | Which keeps food longest? |
 | `lifehistory` | Move the point | Put each marker at its time: life 3 500, animals 600, dinosaurs 230 million years ago | A bone has half of its carbon-14 left. About how old is it? |
-| `gasexchange` | Turn and watch | Get the most oxygen into the fish | Should the blood flow with or against the water? |
+| `gasexchange` | Turn and watch | Get the most oxygen into the fish | Why does opposite flow take up more? |
 | `bones` | Touch the picture | Tap the bone that does each job | What moves your bones? |
 | `foodchain` | Build it | Build the food chain. Start where the energy comes in | In a food chain, which way do the arrows point? |
-| `plantfood` | Run a test | Make the leaf produce starch | What if the plant sits in the dark? |
+| `plantfood` | Run a test | Make the leaf produce starch, then test it | A plant sits in the dark for two days. Its starch is? |
 | `healthyfood` | Sort it | What is each food mostly for? | What is a good plate of food? |
-| `ecosystem` | Run a test | Bring the pond back to life | What happens when the frogs disappear? |
+| `ecosystem` | Run a test | Bring the pond back to life | The frogs disappear from a pond. The insects? |
 | `digestion` | Touch the picture | Follow the meal. Tap where it goes, in order | What happens in the small intestine? |
 | `nerves` | Build it | A finger touches a thorn. Build the path that pulls the hand away | Does the hand move before or after you feel the pain? |
 | `eyeear` | Touch the picture | This eye is short-sighted. Tap the lens that brings far things into focus | What does the coloured ring of the eye, the iris, do? |

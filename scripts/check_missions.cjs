@@ -28,7 +28,13 @@ const planned = app => [...sections.find(x => x.startsWith('## ' + TITLE[app])).
         await p.evaluate(id => { localStorage.clear(); openLab(id); }, id); await p.waitForTimeout(600);
         const done = () => p.evaluate(id => MISSION.marks(id)[0], id); assert.equal(await done(), false, 'already reached at the start');
         assert.doesNotMatch(await p.evaluate(() => document.getElementById('mission').textContent), /\[object|undefined|NaN/, 'the board prints a missing value');
-        const q = await p.evaluate(id => { const m = MISSION.list()[id]; return { solve: m.solve, way: m.way ? m.way.solve : null }; }, id);
+        const q = await p.evaluate(id => { const m = MISSION.list()[id]; return { solve: m.solve, way: m.way ? m.way.solve : null, play: m.way && m.way.play }; }, id);
+        if (q.play) { // luck decides: a fixed seed, and the listed buttons pressed until the goal is met
+          await p.evaluate(() => { window.GL_SEED = 11; });
+          for (let n = 0; n < 120 && !await done(); n++) await p.evaluate(k => { const b = document.querySelector('#mission [data-k="' + k + '"]'); if (b) b.click(); }, q.play[n % q.play.length]);
+          await p.evaluate(() => { window.GL_SEED = null; });
+          q.way = null; q.solve = {};
+        }
         if (q.way) await p.evaluate(st => document.getElementById('mission').game.set(st), q.way);
         else for (const [k, v] of Object.entries(q.solve)) {
           if (k === 'press') { await p.locator('#lab-body button:text-is("' + v + '")').first().click(); continue; }
