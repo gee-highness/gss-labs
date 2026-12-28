@@ -142,7 +142,7 @@ const held = f => s => (s.held ? f(s.held) : {});
 // what a test shows: a thermometer, a beaker, or a few words on a card
 const card = (label, ...parts) => W().plate(300, 130, label, parts);
 const thermo = (name, t, lo, hi, extra) => { const x = 20 + 260 * (t - lo) / (hi - lo); return card(name + ': ' + t + ' °C. ' + (extra || ''), W().word(150, 28, name + ': ' + t + ' °C'), W().svg('rect', { x: 20, y: 46, width: 260, height: 18, rx: 9, class: 'slot' }), W().svg('rect', { x: 20, y: 46, width: Math.max(12, x - 20), height: 18, rx: 9, class: 'pr' }), extra ? W().word(150, 100, extra) : null); };
-const blank = words => W().plate(300, 50, words, W().word(150, 31, words));
+const blank = words => W().plate(300, 64, words, W().word(150, 38, words));
 const beaker = (label, n, flame) => card(label, W().svg('path', { d: 'M80 14v90a12 12 0 0 0 12 12h116a12 12 0 0 0 12-12V14', class: 'glass' }), W().svg('rect', { x: 82, y: 56, width: 136, height: 56, class: 'water' }), flame ? W().svg('path', { d: 'M150 20q-20 24 0 36q20-12 0-36', class: 'lilac' }) : null, Array.from({ length: n }, (_, i) => dot(96 + (i * 23) % 112, 66 + (i * 13) % 40, 3 + i % 3, 'bubble')), W().word(150, 127, label));
 
 // the tube: ten marks, one for each 10 cm
