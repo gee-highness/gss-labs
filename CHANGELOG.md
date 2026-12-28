@@ -1,6 +1,7 @@
 # Changelog
 
 ## All five labs (unreleased)
+- Links to the site and each lab now show a designed preview card when shared.
 - Every web app has an "Install app" button that saves the lab for use without internet, then installs it.
 - The website shows screenshots for all five labs and says Android installers are coming soon; releases skip Android for now.
 - Updates from inside the installed app: lessons and screens, only what changed, with sizes shown, undo, and a share file for people without internet.
