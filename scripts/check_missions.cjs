@@ -48,7 +48,7 @@ const named = app => Object.fromEntries([...sections.find(x => x.startsWith('## 
     const first = await p.evaluate(() => { let n = 0, f = 0; for (const m of Object.values(MISSION.list())) { n++; if (WAY.order(m.ask, m.options)[0] === m.answer) f++; if (m.way && m.way.name === 'next') for (const st of m.way.options.steps) if (st.choices.length > 1) { n++; if (st.choices[WAY.order(st.ask, st.choices.map(c => c.text))[0]].right) f++; } } return [f, n]; });
     console.log('     ' + app + ': the right choice is shown first ' + first[0] + ' of ' + first[1] + ' times');
     if (first[1] >= 8 && first[0] / first[1] > 0.65) { bad++; console.log('FAIL ' + app + ' the right choice is usually first'); }
-    console.log('     ' + app + ': ' + (Object.keys(need).length - missing.length) + ' of ' + Object.keys(need).length + ' hands-on lessons use their way; ' + plain.length + ' of ' + all.length + ' lessons have no picture');
+    console.log('     ' + app + ': ' + (Object.keys(need).length - missing.length) + ' of ' + Object.keys(need).length + ' hands-on lessons use their way; ' + plain.length + ' of ' + all.length + ' lessons have no picture' + (process.env.WHICH ? ': ' + plain.join(' ') : ''));
     if (missing.length) { bad++; console.log('FAIL ' + app + ' needs a way to play: ' + missing.join(' ')); }
     for (const pg of pages) await pg.close(); srv.close();
   }));
