@@ -29,39 +29,14 @@ M('ph', 'Dilute a strong acid to raise its pH to 3.', (v, t) => v.kind === 'stro
   'To raise a strong acid’s pH by 1, how much do you dilute it?', ['2 times', '10 times'], 1, 'The pH scale counts in powers of ten.');
 M('titration', 'Stop exactly at the end point.', (v, t) => { const m = t.match(/end point is at ([\d.]+) cm/); return !!m && Math.abs(v.vb - +m[1]) < 0.05; }, { vb: 20 },
   'Before the end point, is the flask still acidic?', ['Yes', 'No'], 0, 'There is not yet enough alkali to use up the acid.');
-M('salts', 'Find a salt that does not dissolve.', v => ['lead(II) sulfate', 'barium sulfate', 'silver chloride', 'calcium carbonate'].includes(v.s), { s: 'barium sulfate' },
-  'Will copper(II) sulfate dissolve in water?', ['Yes', 'No'], 0, 'Most sulfates dissolve.');
-M('carbonates', 'Bubble carbon dioxide through limewater.', v => v.step === 'bubble carbon dioxide through limewater', { step: 'bubble carbon dioxide through limewater' },
-  'Which gas turns limewater milky?', ['Oxygen', 'Carbon dioxide'], 1, 'It makes solid calcium carbonate in the water.');
 M('electrolysis', 'Make chlorine from strong salt water.', (v, t) => v.e.startsWith('brine') && v.I > 0 && v.t > 0 && /chlorine/i.test(t), { e: 'brine (strong salt water), carbon' },
   'With molten lead bromide, which electrode gets the lead?', ['Cathode (−)', 'Anode (+)'], 0, 'Metal ions are positive, so they move to the negative side.');
-M('galvanic', 'Build a cell with more than 3 volts.', (v, t) => { const m = t.match(/= ([\d.]+) V/); return !!m && +m[1] > 3; }, { a: 'Mg', b: 'Ag' },
-  'In a zinc and copper cell, which metal dissolves?', ['Zinc', 'Copper'], 0, 'Zinc is oxidised to Zn²⁺.');
 M('fuelcell', 'Run the fuel cell on 4 mol of hydrogen.', v => v.do === 'run the fuel cell' && v.n === 4, { n: 4 },
   'What comes out of a hydrogen fuel cell?', ['Carbon dioxide', 'Water'], 1, 'Hydrogen and oxygen make only water.');
-M('organicnames', 'Build butan-2-ol.', (v, t) => /butan-2-ol/.test(t), { kind: 'alcohol', n: 4, pos: 2 },
-  'From which end of the chain do you count?', ['The end nearer the group', 'Always the left end'], 0, 'The group gets the lowest number it can.');
-M('organicprops', 'Compare branched molecules with a straight one.', v => v.set.startsWith('branching'), { set: 'branching (C₅H₁₂)' },
-  'Does branching raise or lower the boiling point?', ['Raises it', 'Lowers it'], 1, 'Branched molecules touch each other less.');
-M('organicreact', 'Find the reaction that turns ethene into ethanol.', v => v.r === 'ethene + steam (addition)', { r: 'ethene + steam (addition)' },
-  'Ethane reacts with bromine. What does it need?', ['Ultraviolet light', 'Nothing'], 0, 'Without light, bromine water keeps its colour.');
-M('alcohols', 'Join an acid and an alcohol.', v => v.do === 'make an ester', { do: 'make an ester' },
-  'What small molecule is left over when an ester forms?', ['Water', 'Oxygen'], 0, 'The acid and alcohol join and water comes off.');
-M('polymers', 'Join ten units into a chain.', v => v.n === 10, { n: 10 },
-  'In addition polymerisation, what happens to the double bond?', ['It opens', 'It stays'], 0, 'It opens so that the units can join.');
-M('fuels', 'Burn a fuel with too little air.', v => v.do === 'burn a fuel' && v.air === 'too little', { do: 'burn a fuel', air: 'too little' },
-  'Which has shorter chains: petrol or diesel?', ['Petrol', 'Diesel'], 0, 'Petrol boils off higher up the tower than diesel.');
 M('air', 'Start with 200 cm³ of air. Take out its oxygen.', v => v.do === 'find the oxygen' && v.start === 200 && v.end === 158, { start: 200, end: 158 },
   'About how much of the air is oxygen?', ['A fifth', 'A half'], 0, 'About 21 in every 100 parts.');
 M('fertiliser', 'Run the Haber process much hotter.', v => v.do === 'Haber process' && v.T === 'much hotter', { T: 'much hotter' },
   'At a much higher temperature, is there more or less ammonia?', ['More', 'Less'], 1, 'Heat favours the backward reaction, though it goes faster.');
-M('corrosion', 'Keep the nail from rusting.', (v, t) => /does not rust/i.test(t), { tube: 'dry air' },
-  'Iron rusts when it has water and what else?', ['Oxygen', 'Nitrogen'], 0, 'Rust needs both water and oxygen.');
-M('extraction', 'Find how aluminium is taken from its ore.', v => v.m === 'aluminium', { m: 'aluminium' },
-  'Why is carbon not used to get aluminium?', ['Aluminium holds oxygen more strongly than carbon', 'Carbon is too soft'], 0, 'Aluminium is above carbon in reactivity, so electricity is used.');
-M('homesafety', 'Learn what to do when someone swallows a cleaner.', v => v.what === 'someone swallowed a cleaner', { what: 'someone swallowed a cleaner' },
-  'Is it safe to mix bleach with another cleaner?', ['Yes', 'No'], 1, 'Mixed with acid or ammonia it gives off a harmful gas.');
-
 // ---------- hands-on: the learner acts on a picture and the lab below follows ----------
 const W = () => window.WAY, G = (id, goal, way, ask, options, answer, why, art) => MISSION.add(id, { goal, way, won: way.won, ask, options, answer, why, art });
 const dot = (x, y, r, cls) => W().svg('circle', { cx: x, cy: y, r, class: cls });
@@ -292,3 +267,87 @@ sortG('reactions', 'Look closely at each change: is anything new made?', Object.
   { options: { peek: before }, way: { hide: true, sync: held(h => ({ s: h })) } },
   'Water boils into steam. Is a new substance made?', ['Yes', 'No'], 1, 'Steam is still water, with its particles further apart.', 'When particles join in new ways, a new substance is made. Otherwise the change is physical.',
   '<circle cx="70" cy="50" r="10"/><circle cx="90" cy="50" r="10"/><path d="M140 60h40m-10-10 10 10-10 10" fill="none"/><circle cx="230" cy="70" r="10"/><circle cx="246" cy="55" r="8"/>');
+
+// ---------- batch 4 ----------
+const caseG = (id, goal, won, c, extra, ask, options, answer, why, art) => G(id, goal, Object.assign({ name: 'case', won, hide: true, options: { answer: c.answer, suspects: c.suspects, tests: c.tests, art: c.art }, reached: s => s.guess === c.answer && s.used.length > 0, solve: { used: [c.tests.length - 1], guess: c.answer } }, extra), ask, options, answer, why, art);
+const last = (st, c) => c.tests[st.used[st.used.length - 1]];
+// a jar, a tube or a card that shows the latest clue
+const shows = (start, cls) => c => st => { const t = last(st, c); return card(t ? t.name + ': ' + t.clue : start, W().svg('path', { d: 'M125 8v70a25 25 0 0 0 50 0V8', class: 'glass' }), W().svg('path', { d: 'M127 40v38a23 23 0 0 0 46 0V40z', class: t && t.cls || cls }), t && t.solid ? W().svg('path', { d: 'M132 88a19 14 0 0 0 36 0z', class: 'atom-a' }) : null, t && t.bubbles ? Array.from({ length: 8 }, (_, i) => dot(134 + (i * 13) % 34, 84 - (i * 11) % 38, 3, 'bubble')) : null, W().word(150, 122, t ? t.clue : start)); };
+const made = c => { c.art = c.make(c); return c; };
+
+caseG('salts', 'A salt will not dissolve. Choose how to make it, after testing.', 'Barium sulfate is insoluble, so it is made by precipitation: mix two solutions, filter, wash, dry.',
+  made({ make: shows('Barium sulfate in water', 'water'), answer: 'Precipitation', suspects: ['Titration', 'Excess solid', 'Precipitation'], tests: [{ name: 'Shake with water', clue: 'it stays as a white solid', solid: true }, { name: 'Add more water', clue: 'still a solid', solid: true }] }), { sync: s => (s.guess === 'Precipitation' ? { s: 'barium sulfate' } : {}) },
+  'Sodium chloride dissolves and comes from an acid and an alkali. Method?', ['Titration', 'Precipitation'], 0, 'Both starting liquids dissolve, so measure them exactly.',
+  '<path d="M100 20v60a30 30 0 0 0 60 0V20M200 40l30 40 30-40z" fill="none"/><path d="M110 85a20 15 0 0 0 40 0z"/>');
+
+caseG('carbonates', 'Which gas makes limewater milky? Test the clues.', 'Carbon dioxide turns limewater milky, as solid calcium carbonate forms.',
+  made({ make: shows('A tube of clear limewater', 'water'), answer: 'Carbon dioxide', suspects: ['Oxygen', 'Hydrogen', 'Carbon dioxide'], tests: [{ name: 'Lighted splint', clue: 'the flame goes out' }, { name: 'Glowing splint', clue: 'it does not relight' }, { name: 'Bubble into limewater', clue: 'it turns milky', cls: 'milky', bubbles: true }] }), { sync: s => (s.used.includes(2) ? { step: 'bubble carbon dioxide through limewater' } : {}) },
+  'Limestone is heated strongly. What is left behind?', ['Quicklime', 'Salt'], 0, 'Calcium carbonate breaks into quicklime and carbon dioxide.',
+  '<path d="M130 15v70a30 30 0 0 0 60 0V15" fill="none"/><circle cx="150" cy="75" r="5"/><circle cx="168" cy="55" r="6"/><circle cx="155" cy="40" r="4"/>');
+
+const EN = { Mg: -2.36, Zn: -0.76, Fe: -0.44, Cu: 0.34, Ag: 0.8 };
+const volts = s => (s.left && s.right ? +(EN[s.right] - EN[s.left]).toFixed(2) : 0);
+G('galvanic', 'Build a cell with more than 3 volts.', { name: 'build', won: 'Magnesium and silver are far apart in the series, so the voltage is high: 3.16 V.', hide: true, options: { start: { left: '', right: '' }, scene: (s, change) => {
+  const jar = (x, m, side) => [W().svg('path', { d: 'M' + (x - 45) + ' 55v70h90V55', class: 'glass' }), W().svg('rect', { x: x - 43, y: 80, width: 86, height: 43, class: 'water' }), W().svg('rect', { x: x - 11, y: 45, width: 22, height: 62, class: m ? 'atom-a' : 'slot' }), W().word(x, 142, m || side)];
+  return [W().plate(300, 150, 'Cell with ' + (s.left || 'no metal') + ' and ' + (s.right || 'no metal') + ': ' + volts(s) + ' volts', [W().svg('path', { d: 'M75 45V22h150v23', class: 'orbit' }), dot(150, 22, 18, 'metal'), W().word(150, 27, 'V'), jar(75, s.left, 'left (−)'), jar(225, s.right, 'right (+)'), W().word(150, 70, s.left && s.right ? volts(s) + ' V' : '')]),
+    ...['left', 'right'].map(side => W().el('div', { class: 'way-parts', role: 'group', 'aria-label': side + ' metal' }, W().el('span', { text: side + ': ' }), Object.keys(EN).map(m => more(m, side + m, () => change({ [side]: m })))))];
+} }, sync: s => (s.left && s.right && s.left !== s.right ? { a: s.left, b: s.right } : {}), reached: s => volts(s) > 3, solve: { left: 'Mg', right: 'Ag' } },
+  'In a zinc and copper cell, which metal dissolves?', ['Zinc', 'Copper'], 0, 'Zinc gives up its electrons more readily.',
+  '<path d="M40 40v60h80V40M200 40v60h80V40M80 40V15h160v25" fill="none"/><path d="M72 30h16v55H72zM232 30h16v55h-16z"/>');
+
+G('organicnames', 'Build butan-2-ol: four carbons, with OH on the second.', { name: 'build', won: 'Four carbons is "but", a single bond is "an", and OH on carbon 2 is "2-ol".', hide: true, options: { start: { n: 1, oh: 0 }, scene: (s, change) => {
+  const parts = []; for (let i = 0; i < s.n; i++) { const x = 30 + i * 46; if (i) parts.push(W().svg('line', { x1: x - 46, y1: 70, x2: x, y2: 70, class: 'arrow' })); parts.push(W().hit(W().svg('g', {}, dot(x, 70, 18, 'metal'), W().word(x, 76, 'C')), 'Put the OH on carbon ' + (i + 1), 'c' + i, () => change({ oh: i + 1 }))); if (s.oh === i + 1) parts.push(W().svg('line', { x1: x, y1: 52, x2: x, y2: 32, class: 'arrow' }), dot(x, 22, 16, 'gas'), W().word(x, 27, 'OH')); parts.push(W().word(x, 112, String(i + 1))); }
+  return [W().plate(300, 122, s.n + ' carbons' + (s.oh ? ', OH on carbon ' + s.oh : ''), parts), W().el('div', { class: 'way-parts' }, more('+ carbon', 'ac', () => change({ n: Math.min(6, s.n + 1) })), more('− carbon', 'rc', () => change({ n: Math.max(1, s.n - 1), oh: s.oh >= s.n ? 0 : s.oh }))), W().el('p', { role: 'status', text: 'Tap a carbon to give it the OH group.' })];
+} }, sync: s => (s.n === 4 && s.oh ? { mode: 'a molecule', kind: 'alcohol', n: 4, pos: s.oh > 2 ? 5 - s.oh : s.oh } : {}), reached: s => s.n === 4 && (s.oh === 2 || s.oh === 3), solve: { n: 4, oh: 2 } },
+  'Three carbons with OH on the end one. What is its name?', ['Propan-1-ol', 'Propan-3-ol'], 0, 'Count from the end nearer the group.',
+  '<circle cx="80" cy="70" r="16"/><circle cx="130" cy="70" r="16"/><circle cx="180" cy="70" r="16"/><circle cx="230" cy="70" r="16"/><path d="M80 70h150M130 70V30" fill="none"/><circle cx="130" cy="25" r="10"/>');
+
+const BRANCH = { pentane: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]], '2-methylbutane': [[0, 0], [1, 0], [2, 0], [3, 0], [1, -1]], '2,2-dimethylpropane': [[0, 0], [1, 0], [2, 0], [1, -1], [1, 1]] };
+const shape = h => card(h ? h : 'Tap a molecule to see its shape', h ? [BRANCH[h].map(([x, y]) => dot(90 + x * 34, 60 + y * 34, 16, 'atom-c')), W().word(150, 126, h)] : W().word(150, 70, 'Tap a molecule to see its shape'));
+sortG('organicprops', 'Rank three C₅H₁₂ liquids by boiling point, from their shapes.', { pentane: 'Boils highest', '2-methylbutane': 'Middle', '2,2-dimethylpropane': 'Boils lowest' }, ['Boils lowest', 'Middle', 'Boils highest'],
+  { options: { items: ['2-methylbutane', '2,2-dimethylpropane', 'pentane'], peek: shape }, way: { hide: true, sync: () => ({ set: 'branching (C₅H₁₂)' }) } },
+  'Which boils higher: methane or octane?', ['Octane', 'Methane'], 0, 'A longer chain has more contact between molecules.', 'Long straight chains touch more. Branched balls touch less and boil lower.',
+  '<circle cx="50" cy="60" r="12"/><circle cx="74" cy="60" r="12"/><circle cx="98" cy="60" r="12"/><circle cx="220" cy="60" r="12"/><circle cx="220" cy="36" r="12"/><circle cx="244" cy="60" r="12"/><circle cx="196" cy="60" r="12"/>');
+
+caseG('organicreact', 'Find what turns ethene into ethanol.', 'Ethene and steam, with an acid catalyst, make ethanol.',
+  made({ make: shows('Ethene gas. What must be added?', 'water'), answer: 'Steam and acid catalyst', suspects: ['Hydrogen and nickel', 'Bromine', 'Steam and acid catalyst'], tests: [{ name: 'Try hydrogen with nickel', clue: 'you get ethane' }, { name: 'Try bromine water', clue: 'brown colour disappears' }, { name: 'Try steam with acid', clue: 'you get ethanol', bubbles: true }] }), { sync: s => (s.guess === 'Steam and acid catalyst' ? { r: 'ethene + steam (addition)' } : {}) },
+  'Ethane reacts with bromine. What does it need?', ['Ultraviolet light', 'Nothing'], 0, 'Without light, bromine water keeps its colour.',
+  '<circle cx="100" cy="60" r="16"/><circle cx="135" cy="60" r="16"/><path d="M100 52h35M100 68h35M180 60h40m-10-10 10 10-10 10" fill="none"/>');
+
+G('alcohols', 'Join an alcohol and an acid: what splits off?', { name: 'build', won: 'The alcohol and acid join into an ester, and one water molecule comes off.', hide: true, options: { start: { off: [] }, scene: (s, change) => {
+  const has = n => s.off.includes(n), bit = (x, label, key, cls) => has(key) ? null : W().hit(W().svg('g', {}, dot(x, 55, 17, cls), W().word(x, 61, label)), 'Take off ' + label, key, () => change({ off: s.off.concat(key) })), done = has('oh') && has('h');
+  const parts = [dot(48, 55, 30, 'metal'), W().word(48, 61, 'acid'), dot(252, 55, 30, 'gas'), W().word(252, 61, 'alcohol', { class: 'small' }), done ? W().svg('line', { x1: 78, y1: 55, x2: 222, y2: 55, class: 'arrow' }) : [bit(98, 'OH', 'oh', 'slot'), bit(202, 'H', 'h', 'slot')], done ? [dot(150, 120, 20, 'water'), W().word(150, 126, 'H₂O')] : null, W().word(150, 24, done ? 'an ester' : '')];
+  return [W().plate(300, 148, done ? 'An ester and a water molecule' : 'An acid with its OH and an alcohol with its H', parts), W().el('p', { role: 'status', text: done ? 'They join, and water comes off.' : 'Tap one part off the acid and one off the alcohol.' })];
+} }, sync: s => (s.off.length === 2 ? { do: 'make an ester' } : {}), reached: s => s.off.length === 2, solve: { off: ['oh', 'h'] } },
+  'Glucose is fermented. Which two substances form?', ['Ethanol and carbon dioxide', 'Ethanol and oxygen'], 0, 'Yeast turns sugar into ethanol and carbon dioxide, without oxygen.',
+  '<circle cx="90" cy="60" r="28"/><circle cx="230" cy="60" r="28" fill="none"/><path d="M118 60h84" fill="none"/><circle cx="160" cy="95" r="10"/>');
+
+G('polymers', 'Open each double bond and join five units into a chain.', { name: 'build', won: 'Each double bond opens into two single bonds, one to each neighbour: a polymer.', hide: true, options: { start: { open: [0, 0, 0, 0, 0] }, scene: (s, change) => {
+  const parts = []; s.open.forEach((o, i) => { const x = 8 + i * 58, unit = W().svg('g', {}, dot(x + 10, 60, 10, 'atom-c'), dot(x + 38, 60, 10, 'atom-c'), W().svg('line', { x1: x + 10, y1: o ? 60 : 55, x2: x + 38, y2: o ? 60 : 55, class: 'arrow' }), o ? null : W().svg('line', { x1: x + 10, y1: 65, x2: x + 38, y2: 65, class: 'arrow' }), W().svg('rect', { x: x - 2, y: 34, width: 52, height: 52, class: 'clear' })); parts.push(W().hit(unit, o ? 'Unit ' + (i + 1) + ' is open' : 'Open the double bond of unit ' + (i + 1), 'u' + i, () => { const open = s.open.slice(); open[i] = 1; change({ open }); })); if (i && o && s.open[i - 1]) parts.push(W().svg('line', { x1: x - 10, y1: 60, x2: x, y2: 60, class: 'arrow' })); });
+  return [W().plate(300, 110, s.open.filter(Boolean).length + ' of 5 units open', parts), W().el('p', { role: 'status', text: s.open.every(Boolean) ? 'A chain of five units.' : 'Tap a unit to open its double bond.' })];
+} }, sync: s => (s.open.every(Boolean) ? { m: 'ethene (poly(ethene))', n: 5 } : {}), reached: s => s.open.every(Boolean), solve: { open: [1, 1, 1, 1, 1] } },
+  'Is a small molecule lost when ethene makes poly(ethene)?', ['No', 'Yes'], 0, 'In addition polymerisation every atom stays in the chain.',
+  '<path d="M20 60h280" fill="none"/><circle cx="50" cy="60" r="10"/><circle cx="90" cy="60" r="10"/><circle cx="130" cy="60" r="10"/><circle cx="170" cy="60" r="10"/><circle cx="210" cy="60" r="10"/><circle cx="250" cy="60" r="10"/>');
+
+const LEVEL = { 'refinery gas': 'Top', petrol: 'Upper', diesel: 'Lower', bitumen: 'Bottom' }, BOIL = { 'refinery gas': 'very short chains, boils very low', petrol: 'short chains, boils low', diesel: 'longer chains, boils higher', bitumen: 'very long chains, boils highest' };
+const tower = h => card(h ? h + ': ' + BOIL[h] : 'A tower: cool at the top, hot at the bottom', W().svg('path', { d: 'M125 108V18q25-14 50 0v90z', class: 'glass' }), W().word(225, 30, 'cool'), W().word(225, 104, 'hot'), W().word(150, 126, h ? BOIL[h] : 'Tap a part of crude oil'));
+sortG('fuels', 'Send each part of crude oil to its level in the tower.', LEVEL, ['Top', 'Upper', 'Lower', 'Bottom'],
+  { options: { items: ['diesel', 'refinery gas', 'bitumen', 'petrol'], peek: tower }, way: { hide: true, sync: () => ({ do: 'split crude oil' }) } },
+  'Paraffin boils between petrol and diesel. Where does it come off?', ['Between them', 'At the very bottom'], 0, 'The level depends on the boiling point.', 'Low boiling points rise to the cool top. High ones stay low.',
+  '<path d="M130 110V20q30-16 60 0v90zM190 35h40M190 60h40M190 85h40" fill="none"/>');
+
+caseG('corrosion', 'What two things does iron need to rust? Test the tubes.', 'Rust forms only where iron has both water and oxygen.',
+  made({ make: shows('Iron nails in different tubes', 'water'), answer: 'Water and oxygen', suspects: ['Water only', 'Oxygen only', 'Water and oxygen'], tests: [{ name: 'Water, no air', clue: 'no rust' }, { name: 'Air, no water', clue: 'no rust', cls: 'clear' }, { name: 'Water and air', clue: 'the nail rusts', cls: 'rust' }] }), { sync: s => (s.used.includes(2) ? { tube: 'water and air' } : {}) },
+  'Salty water and air. Is rusting faster or slower?', ['Faster', 'Slower'], 0, 'Salt speeds up rusting.',
+  '<path d="M80 15v75a20 20 0 0 0 40 0V15M200 15v75a20 20 0 0 0 40 0V15M100 35v55M220 35v55" fill="none"/>');
+
+caseG('extraction', 'How should aluminium be taken from its ore? Test the clues.', 'Aluminium holds oxygen more strongly than carbon does, so electricity is needed.',
+  made({ make: shows('Aluminium oxide from bauxite', 'clear'), answer: 'Electrolysis', suspects: ['Pick it out as metal', 'Heat with carbon', 'Electrolysis'], tests: [{ name: 'Look in the rock', clue: 'no shiny metal', solid: true }, { name: 'Heat with carbon', clue: 'nothing happens', solid: true }, { name: 'Pass electricity through it, melted', clue: 'aluminium appears', bubbles: true, solid: true }] }), { sync: s => (s.guess === 'Electrolysis' ? { m: 'aluminium' } : {}) },
+  'Iron is below carbon in reactivity. How is it taken from its ore?', ['Heat with carbon', 'Pick it out as metal'], 0, 'Carbon takes the oxygen away in a blast furnace.',
+  '<path d="M60 90l40-50 30 30 30-40 40 60z"/><path d="M230 30l-18 35h16l-10 30 34-45h-18l12-20z"/>');
+
+// plain safety reading: what a label says, and which two must never meet
+caseG('homesafety', 'Read the labels. Which two cleaners must never be mixed?', 'Never mix bleach with an acid cleaner: it gives off a harmful gas. Use one cleaner at a time.',
+  made({ make: c => st => { const t = last(st, c); return card(t ? t.name + ': ' + t.clue : 'Three bottles of cleaner', ['Bleach', 'Acid', 'Soap'].map((n, i) => [W().svg('path', { d: 'M' + (55 + i * 80) + ' 30h20v15h8v55h-36V45h8z', class: 'slot' }), W().word(65 + i * 80, 118, n)]), W().word(150, 20, t ? 'Label read' : 'Tap to read a label')); }, answer: 'Bleach and the acid toilet cleaner', suspects: ['Bleach and washing-up liquid', 'Bleach and the acid toilet cleaner', 'Washing-up liquid and water'], tests: [{ name: 'Read the washing-up liquid', clue: 'mild soap' }, { name: 'Read the toilet cleaner', clue: 'contains acid' }, { name: 'Read the bleach', clue: 'never mix with acid' }] }), { sync: s => (s.guess ? { what: 'cleaning with bleach' } : {}) },
+  'A cleaner is left where a small child can reach it. What do you do?', ['Lock it up high', 'Pour it into a drink bottle'], 0, 'Keep cleaners locked away, in the bottle they came in.',
+  '<path d="M80 45h20V30h20v15h8v60H80zM180 45h20V30h20v15h8v60h-48z" fill="none"/><path d="M150 40v40M150 92v6" fill="none"/>');

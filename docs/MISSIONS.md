@@ -277,25 +277,25 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `titration` | Run a test | Stop exactly at the end point | Before the end point, is the flask still acidic? |
 | `redox` | Next move | Move the electrons from zinc to copper, step by step | Magnesium burns to Mg²⁺. Is magnesium oxidised or reduced? |
 | `oxides` | Sort it | Burn each element, test its oxide, then sort it | Calcium is a metal. What kind of oxide does it make? |
-| `salts` | Crack the case | Find a salt that does not dissolve | Will copper(II) sulfate dissolve in water? |
+| `salts` | Crack the case | A salt will not dissolve. Choose how to make it, after testing | Sodium chloride dissolves and comes from an acid and an alkali. Method? |
 | `iontests` | Crack the case | Name unknown E with as few tests as you can | Sodium hydroxide gives a blue solid. Which ion is it? |
-| `carbonates` | Crack the case | Bubble carbon dioxide through limewater | Which gas turns limewater milky? |
+| `carbonates` | Crack the case | Which gas makes limewater milky? Test the clues | Limestone is heated strongly. What is left behind? |
 | `electrolysis` | Turn and watch | Make chlorine from strong salt water | With molten lead bromide, which electrode gets the lead? |
 | `galvanic` | Build it | Build a cell with more than 3 volts | In a zinc and copper cell, which metal dissolves? |
 | `fuelcell` | Turn and watch | Run the fuel cell on 4 mol of hydrogen | What comes out of a hydrogen fuel cell? |
-| `organicnames` | Build it | Build butan-2-ol | From which end of the chain do you count? |
-| `organicprops` | Sort it | Compare branched molecules with a straight one | Does branching raise or lower the boiling point? |
-| `organicreact` | Crack the case | Find the reaction that turns ethene into ethanol | Ethane reacts with bromine. What does it need? |
-| `alcohols` | Build it | Join an acid and an alcohol | What small molecule is left over when an ester forms? |
-| `polymers` | Build it | Join ten units into a chain | In addition polymerisation, what happens to the double bond? |
-| `fuels` | Sort it | Burn a fuel with too little air | Which has shorter chains: petrol or diesel? |
+| `organicnames` | Build it | Build butan-2-ol: four carbons, with OH on the second | Three carbons with OH on the end one. What is its name? |
+| `organicprops` | Sort it | Rank three C₅H₁₂ liquids by boiling point, from their shapes | Which boils higher: methane or octane? |
+| `organicreact` | Crack the case | Find what turns ethene into ethanol | Ethane reacts with bromine. What does it need? |
+| `alcohols` | Build it | Join an alcohol and an acid: what splits off? | Glucose is fermented. Which two substances form? |
+| `polymers` | Build it | Open each double bond and join five units into a chain | Is a small molecule lost when ethene makes poly(ethene)? |
+| `fuels` | Sort it | Send each part of crude oil to its level in the tower | Paraffin boils between petrol and diesel. Where does it come off? |
 | `air` | Run a test | Start with 200 cm³ of air. Take out its oxygen | About how much of the air is oxygen? |
 | `fertiliser` | Turn and watch | Run the Haber process much hotter | At a much higher temperature, is there more or less ammonia? |
 | `metalsort` | Sort it | Test each sample below, then sort it | A new element is shiny, bends and conducts. Metal or not? |
 | `reactivity` | Sort it | Drop each metal in acid, then put them in order | Will copper push zinc out of its solution? |
-| `corrosion` | Crack the case | Keep the nail from rusting | Iron rusts when it has water and what else? |
-| `extraction` | Crack the case | Find how aluminium is taken from its ore | Why is carbon not used to get aluminium? |
-| `homesafety` | Crack the case | Learn what to do when someone swallows a cleaner | Is it safe to mix bleach with another cleaner? |
+| `corrosion` | Crack the case | What two things does iron need to rust? Test the tubes | Salty water and air. Is rusting faster or slower? |
+| `extraction` | Crack the case | How should aluminium be taken from its ore? Test the clues | Iron is below carbon in reactivity. How is it taken from its ore? |
+| `homesafety` | Crack the case | Read the labels. Which two cleaners must never be mixed? | A cleaner is left where a small child can reach it. What do you do? |
 
 ## Geography (73)
 
