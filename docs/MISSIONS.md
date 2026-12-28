@@ -42,21 +42,21 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `browser` | Touch the picture | INS, the insulin gene, is on a chromosome about 135 million letters long. Tap it | Which of these chromosomes is the longest? |
 | `pgx` | Crack the case | Which gene’s enzyme turns codeine into morphine? A teaching model, not medical advice | Why can two people break down one drug at different speeds? |
 | `cases` | Crack the case | A made-up family: two healthy parents, a child with cystic fibrosis. What is the chance for the next child? | Their next two children are healthy. The chance for one more child is? |
-| `smallgenomes` | Move the point | Find a named gene in a small genome | Which has more genes: a virus or a bacterium? |
+| `smallgenomes` | Move the point | Find the spike gene, S. It starts near letter 21 600 | Which has more genes: this virus or the bacterium E. coli? |
 | `conservation` | Move the point | Find a position in cytochrome c that is the same in every species here | A part a protein cannot do without. Over time it usually changes? |
 | `cellmodel` | Turn and watch | Bring the cell back to its healthy state | Will one working copy be enough? |
-| `whereexpressed` | Touch the picture | Find the tissue that uses each gene most | Where will the insulin gene be switched on? |
+| `whereexpressed` | Touch the picture | Tap the organ that uses the insulin gene most | Do your liver cells also carry the insulin gene? |
 | `organisms` | Crack the case | Find a living thing with a bigger genome than ours, about 3 100 million letters | Does a bigger genome always mean more genes? |
-| `region` | Touch the picture | Search a stretch of chromosome 11 and find HBB | Will a longer stretch hold more genes? |
+| `region` | Touch the picture | HBB sits about 5 million letters along chromosome 11. Tap it, using the scale | Will a longer stretch of a chromosome hold more genes? |
 | `popscenarios` | Run a test | Make the dark moths take over | Will the same thing happen twice with new luck? |
-| `medconcepts` | Crack the case | Match each idea to its example | Which idea explains this story? |
-| `challenges` | Crack the case | Beat your own best in one game | How many of ten will you get? |
-| `proteinchange` | Crack the case | Find a swap that changes the protein's character most | Will a similar amino acid change much? |
+| `medconcepts` | Crack the case | Every newborn gets a tiny blood test, before any sign of illness. Which idea is this? Not medical advice | A family has a child with a rare illness and doctors test to find the cause. This is? |
+| `challenges` | Crack the case | Crack this codon with as few clues as you can | How many letters make one codon? |
+| `proteinchange` | Crack the case | Which swap changes the protein’s character most? | A swap to a very similar amino acid usually does what? |
 | `magnify` | Turn and watch | Make a cell look 40 mm wide | If the magnification doubles, what happens to the image? |
 | `osmosis` | Turn and watch | Find the solution where the potato does not change mass | Will it gain or lose in pure water? |
 | `photosynthesis` | Turn and watch | Make the plant work as fast as it can | What holds it back in dim light? |
 | `transpiration` | Turn and watch | Make the bubble move fastest | Will wind speed it up or slow it down? |
-| `diet` | Build it | Build a day that meets every need | Which nutrient is missing from this plate? |
+| `diet` | Build it | Build a day of food that gives the body everything it needs | A plate with only pap on it gives mostly? |
 | `respiration` | Turn and watch | Push the runner until lactic acid builds up | When will breathing return to normal? |
 | `cellbasics` | Touch the picture | Tap three parts of this plant cell that an animal cell does not have | Which of these cells has no nucleus when mature? |
 | `classify` | Sort it | Use the clues to put each animal in its group | By shared ancestors, is a crocodile closer to a frog or a lizard? |
@@ -64,10 +64,10 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `kidney` | Turn and watch | Make the urine as dark as possible | What happens after a long hot run? |
 | `control` | Turn and watch | Bring blood sugar back to normal after a meal | Which hormone will rise first? |
 | `tropism` | Turn and watch | Make the shoot bend left | Will it bend with its tip covered? |
-| `reproduction` | Touch the picture | Find the day an egg is usually released | Which hormone peaks just before? |
-| `foodweb` | Build it | Keep the top hunter fed | How much energy reaches the third step? |
+| `reproduction` | Touch the picture | In this 28-day example, tap the day an egg is usually released. It follows the LH peak | Which hormone peaks just before an egg is released? |
+| `foodweb` | Build it | The hawk needs 10 kJ. About a tenth passes up each step, a rough figure. Give the grass just enough | Grass stores 1 000 kJ. About how much reaches the third step? |
 | `pollution` | Run a test | Keep oxygen in the pond for the fish | What does more fertiliser do to the pond? |
-| `chemlife` | Crack the case | Find out which food is in the tube | Which test will change colour? |
+| `chemlife` | Crack the case | Which food is in the tubes: bread, egg white or glucose? | Which test changes colour with starch? |
 | `mitosis` | Sort it | Put the pictures of a dividing cell in order | A cell has 46 chromosomes. After mitosis each new cell has? |
 | `tissues` | Touch the picture | Tap the tissue that does each job | Why do xylem tubes have strong walls? |
 | `skeleton` | Turn and watch | Lift the weight by moving where the muscle joins | Does the muscle pull more or less than the load? |
@@ -75,8 +75,8 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `plantrepro` | Run a test | Make the seed sprout | Does a seed need light to sprout? |
 | `animals` | Sort it | Put each animal with its own kind | Does a jellyfish have a backbone? |
 | `population` | Turn and watch | Let the herd grow without a crash | What happens near the limit? |
-| `vertrepro` | Crack the case | Find the parent that keeps most of its young alive | Which lays more eggs: a fish or a bird? |
-| `humanevo` | Touch the picture | Find three differences between two skulls | Which came first: walking upright or a large brain? |
+| `vertrepro` | Crack the case | Which parent’s young are each most likely to live? | Which lays more eggs: a fish or a bird? |
+| `humanevo` | Touch the picture | Tap three places where the modern skull differs from the older one | Which came first in our family tree? |
 | `senses` | Turn and watch | Focus on something very close | What will the pupil do in bright light? |
 | `living` | Sort it | Living, once living, or never living? | A cotton shirt is? |
 | `parts` | Touch the picture | Tap the part of the plant that does each job | A seed falls on wet ground. What grows out first? |
@@ -84,7 +84,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `habitats` | Sort it | Take each one home | Why do most frogs live near water? |
 | `lifecycle` | Build it | Put the butterfly’s life in a circle | Who lays the butterfly’s eggs? |
 | `foodprocess` | Sort it | Match each food to the way it was kept | Which keeps food longest? |
-| `lifehistory` | Move the point | Put each event at its place in time | How old is a bone with half its carbon-14 left? |
+| `lifehistory` | Move the point | Put each marker at its time: life 3 500, animals 600, dinosaurs 230 million years ago | A bone has half of its carbon-14 left. About how old is it? |
 | `gasexchange` | Turn and watch | Get the most oxygen into the fish | Should the blood flow with or against the water? |
 | `bones` | Touch the picture | Tap the bone that does each job | What moves your bones? |
 | `foodchain` | Build it | Build the food chain. Start where the energy comes in | In a food chain, which way do the arrows point? |
@@ -96,7 +96,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `eyeear` | Touch the picture | This eye is short-sighted. Tap the lens that brings far things into focus | What does the coloured ring of the eye, the iris, do? |
 | `bodysystems` | Touch the picture | Tap the organ that does each job | Which system carries oxygen round the body? |
 | `biomes` | Sort it | Which place does each plant come from? | Which of these gets most of its rain in winter? |
-| `healthnews` | Crack the case | Find out if a scary headline is a big risk | "Risk doubles" from 1 in 100: what is it now? |
+| `healthnews` | Crack the case | A headline says “Risk doubles!” Find out what that means here | Which tells you more about a risk? |
 | `planner` | Tool | No mission: not a lesson |  |
 | `yourdna` | Tool | No mission: not a lesson |  |
 | `packs` | Tool | No mission: not a lesson |  |
