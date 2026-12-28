@@ -9,6 +9,8 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 
 **Built (28 December 2026):** `dna` `selection` `lines` `equations` `circuits` `projectile` `metalsort` `iontests` `rivers` `southafrica`. Their rows below show what the app asks. `dna` `lines` `equations` `metalsort` `iontests` `southafrica` have their own hands-on part (build, move, next, sort, case, touch). Changed from the draft: `selection` now removes malaria, because the lab opens with the allele already kept; `circuits`, `projectile` and `rivers` use the lab's own controls with a sharper goal. A test (`scripts/check_missions.cjs`) reaches every built goal. No teacher or learner has tried them.
 
+`homesafety` is now Sort it, not Crack the case: a question with a wrong pair could be read as saying that pair is safe.
+
 **Where this stands (28 December 2026):** Chemistry is played the way named here. Math has missions but most are not yet hands-on (see `TODO.md`). Each built row shows what the app asks.
 
 337 labs: Build it 44, Run a test 30, Turn and watch 90, Crack the case 29, Move the point 65, Sort it 35, Touch the picture 25, Tool 6, Next move 13.
@@ -249,7 +251,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `periodic` | Move the point | Move to the element that grips electrons hardest | Across a period, do atoms get bigger or smaller? |
 | `classify` | Sort it | Sort six samples by looking only at their particles | Is brass, a mix of copper and zinc, a compound? |
 | `diffusion` | Move the point | Mark where the two gases will meet, before the ring shows | Two new gases enter a tube. Which one gets further, the light one or the heavy one? |
-| `materials` | Sort it | Choose the right material for each job | Would a glass bridge that bends a lot be safe? |
+| `materials` | Sort it | Choose the right material for each job | Would you make a bendy bridge from glass? |
 | `states` | Turn and watch | Heat iron until it is a liquid | Is bromine a solid, liquid or gas at 25 °C? |
 | `groups` | Sort it | Drop three metals in water, then rank how hard they react | Rubidium is below potassium in group 1. How will it react? |
 | `separate` | Run a test | Get the salt out of salt water | Will a filter catch dissolved salt? |
@@ -261,7 +263,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `metallic` | Turn and watch | Make copper harder by adding other atoms | Why do layers slide in a pure metal? |
 | `structures` | Sort it | Test each solid, then sort it by what holds it together | A solid melts at 90 °C and does not conduct. What is it likely to be? |
 | `shapes` | Build it | Three electron pairs push apart. Place them as far apart as they go | Two pairs push apart. What angle is between them? |
-| `imf` | Sort it | Rank four liquids by boiling point, using only molecule size | Butane is a longer molecule than methane. Which boils higher? |
+| `imf` | Sort it | Rank four elements by boiling point, using only molecule size | Butane is a longer molecule than methane. Which boils higher? |
 | `idealgas` | Turn and watch | Fill 24 dm³ with one mole of gas, near 101 kPa | You cool the gas and keep its volume. What happens to the pressure? |
 | `formulas` | Build it | Build aluminium oxide with no charge left over | How many chloride ions go with one calcium ion? |
 | `balance` | Next move | Balance methane burning, one move at a time | When methane burns, is any mass lost? |
@@ -295,7 +297,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `reactivity` | Sort it | Drop each metal in acid, then put them in order | Will copper push zinc out of its solution? |
 | `corrosion` | Crack the case | What two things does iron need to rust? Test the tubes | Salty water and air. Is rusting faster or slower? |
 | `extraction` | Crack the case | How should aluminium be taken from its ore? Test the clues | Iron is below carbon in reactivity. How is it taken from its ore? |
-| `homesafety` | Crack the case | Read the labels. Which two cleaners must never be mixed? | A cleaner is left where a small child can reach it. What do you do? |
+| `homesafety` | Sort it | Sort each action: safe, or never? | A cleaner is left where a small child can reach it. What do you do? |
 
 ## Geography (73)
 

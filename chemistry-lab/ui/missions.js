@@ -2,7 +2,7 @@
 MISSION.add('metalsort', { won: 'Metals are shiny, bend and conduct. Graphite conducts but is not a metal.', goal: 'Test each sample below, then sort it.', way: { name: 'sort', options: { items: ['copper', 'iron', 'aluminium', 'sulfur', 'graphite', 'mercury'], groups: ['Metal', 'Not a metal'] }, sync: s => (s.held ? { s: s.held } : {}),
   reached: s => ['copper', 'iron', 'aluminium', 'mercury'].every(x => s.in[x] === 'Metal') && ['sulfur', 'graphite'].every(x => s.in[x] === 'Not a metal'), solve: { in: { copper: 'Metal', iron: 'Metal', aluminium: 'Metal', mercury: 'Metal', sulfur: 'Not a metal', graphite: 'Not a metal' } } },
   ask: 'A new element is shiny, bends and conducts. Metal or not?', options: ['Metal', 'Not a metal'], answer: 0, why: 'Those three together are the signs of a metal.' });
-MISSION.add('iontests', { won: 'A white solid that dissolves in extra alkali but not in extra ammonia: aluminium.', goal: 'Name unknown E with as few tests as you can.', way: { name: 'case', options: { answer: 'Aluminium chloride', suspects: ['Zinc chloride', 'Aluminium chloride', 'Aluminium sulfate', 'Calcium chloride'], tests: [
+MISSION.add('iontests', { won: 'A white solid that dissolves in extra alkali but not in extra ammonia: aluminium.', goal: 'Name unknown E with as few tests as you can.', way: { name: 'case', options: { prompt: 'Which salt is it?', answer: 'Aluminium chloride', suspects: ['Zinc chloride', 'Aluminium chloride', 'Aluminium sulfate', 'Calcium chloride'], tests: [
   { name: 'Sodium hydroxide', clue: 'white solid, dissolves in extra' }, { name: 'Ammonia', clue: 'white solid, stays in extra' }, { name: 'Silver nitrate', clue: 'white solid' }, { name: 'Barium nitrate', clue: 'no solid' }, { name: 'Flame', clue: 'no useful colour' }] },
   reached: s => s.guess === 'Aluminium chloride' && s.used.length > 0, solve: { used: [1, 2], guess: 'Aluminium chloride' } },
   ask: 'Sodium hydroxide gives a blue solid. Which ion is it?', options: ['Copper', 'Calcium'], answer: 0, why: 'Copper(II) ions give a pale blue solid.' });
@@ -155,7 +155,7 @@ G('diffusion', 'Mark where the two gases will meet, before the ring shows.', { n
 
 const JOBS = { 'a window': 'glass', 'a raincoat': 'plastic', 'a cooking pot': 'steel', 'an electric wire': 'copper' }, NEEDS = { 'a window': 'see-through and waterproof', 'a raincoat': 'waterproof and able to bend', 'a cooking pot': 'strong and passes heat', 'an electric wire': 'carries electricity and bends' };
 sortG('materials', 'Choose the right material for each job.', JOBS, ['glass', 'plastic', 'steel', 'copper'], { options: { peek: h => blank(h ? h + ' must be ' + NEEDS[h] : 'Tap a job to see what it needs') }, way: { hide: true, sync: held(h => ({ job: h })) } },
-  'Would a glass bridge that bends a lot be safe?', ['Yes', 'No'], 1, 'Glass breaks instead of bending.', 'Each material was chosen for its properties.',
+  'Would you make a bendy bridge from glass?', ['Yes', 'No'], 1, 'Glass breaks instead of bending.', 'Each material was chosen for its properties.',
   '<rect x="50" y="25" width="70" height="70" fill="none"/><path d="M85 25v70M50 60h70" fill="none"/><path d="M190 95l20-70h40l20 70z" fill="none"/>');
 
 const WATER = { lithium: [5, 0], sodium: [10, 0], potassium: [18, 1] };
@@ -172,7 +172,7 @@ sortG('structures', 'Test each solid, then sort it by what holds it together.', 
 
 const INK = { 'Pen A': 0.3, 'Pen B': 0.6, 'Pen C': 0.8 };
 const paper = st => { const col = (x, name, rf, on) => [dot(x, 104, 5, 'atom-c'), on ? dot(x, 104 - 90 * rf, 9, 'atom-n') : null, W().word(x, 126, name)]; return W().plate(300, 134, 'Chromatography paper. The note’s ink rose to 0.6.', [W().svg('path', { d: 'M10 104h280M10 14h280', class: 'orbit' }), col(45, 'note', 0.6, true), Object.entries(INK).map(([n, rf], i) => col(115 + 70 * i, n, rf, st.used.includes(i)))]); };
-G('purity', 'Which pen wrote the note? Run inks and compare.', { name: 'case', won: 'Pen B’s spot rose as far as the note’s: the same Rf, 0.6.', options: { art: paper, answer: 'Pen B', suspects: Object.keys(INK), tests: Object.entries(INK).map(([n, rf]) => ({ name: 'Run ' + n, clue: 'spot rose ' + rf + ' of the way' })) },
+G('purity', 'Which pen wrote the note? Run inks and compare.', { name: 'case', won: 'Pen B’s spot rose as far as the note’s: the same Rf, 0.6.', options: { art: paper, prompt: 'Which pen wrote it?', answer: 'Pen B', suspects: Object.keys(INK), tests: Object.entries(INK).map(([n, rf]) => ({ name: 'Run ' + n, clue: 'spot rose ' + rf + ' of the way' })) },
   sync: s => (s.used.length ? { spot: +(7 * Object.values(INK)[s.used[s.used.length - 1]]).toFixed(1), front: 7 } : {}), reached: s => s.guess === 'Pen B' && s.used.includes(1), solve: { used: [1], guess: 'Pen B' } },
   'A solid melts anywhere from 76 to 80 °C. Is it pure?', ['Yes', 'No'], 1, 'A pure solid melts sharply at one temperature.',
   '<path d="M80 15h160v90H80z" fill="none"/><circle cx="120" cy="50" r="10"/><circle cx="160" cy="70" r="10"/><circle cx="200" cy="35" r="10"/>');
@@ -210,7 +210,7 @@ G('shapes', 'Three electron pairs push apart. Place them as far apart as they go
 // ---------- batch 3 ----------
 const SIZE = { fluorine: 9, chlorine: 15, bromine: 20, iodine: 25 };
 const pair = h => card(h ? h + ' molecule, drawn to size' : 'Tap a molecule to see its size', h ? [dot(150 - SIZE[h], 60, SIZE[h], 'atom-a'), dot(150 + SIZE[h], 60, SIZE[h], 'atom-a'), W().word(150, 118, h + ' molecule')] : W().word(150, 70, 'Tap a molecule to see its size'));
-sortG('imf', 'Rank four liquids by boiling point, using only molecule size.', { fluorine: 'Boils lowest', chlorine: 'Second', bromine: 'Third', iodine: 'Boils highest' }, ['Boils lowest', 'Second', 'Third', 'Boils highest'],
+sortG('imf', 'Rank four elements by boiling point, using only molecule size.', { fluorine: 'Boils lowest', chlorine: 'Second', bromine: 'Third', iodine: 'Boils highest' }, ['Boils lowest', 'Second', 'Third', 'Boils highest'],
   { options: { items: ['bromine', 'fluorine', 'iodine', 'chlorine'], peek: pair }, way: { hide: true, sync: () => ({ fam: 'halogens' }) } },
   'Butane is a longer molecule than methane. Which boils higher?', ['Butane', 'Methane'], 0, 'Longer molecules touch more, so they hold each other more strongly.', 'Bigger molecules have more electrons, so stronger forces and higher boiling points.',
   '<circle cx="60" cy="60" r="9"/><circle cx="78" cy="60" r="9"/><circle cx="135" cy="60" r="16"/><circle cx="167" cy="60" r="16"/><circle cx="235" cy="60" r="26"/><circle cx="285" cy="60" r="26"/>');
@@ -239,7 +239,7 @@ nextG('redox', 'Move the electrons from zinc to copper, step by step.', 'Zinc lo
 
 const LITMUS = { 'soap water': { 'Red litmus': ['turns blue', 'water'], 'Blue litmus': ['stays blue', 'water'], 'Universal indicator': ['turns blue: pH about 10', 'atom-n'] } };
 const tubeOf = st => { const t = ['Red litmus', 'Blue litmus', 'Universal indicator'], last = t[st.used[st.used.length - 1]], cls = last ? (last === 'Universal indicator' || last === 'Red litmus' ? 'atom-n' : 'atom-n') : 'water'; return card(last ? last + ' ' + LITMUS['soap water'][last][0] : 'An unknown liquid', W().svg('path', { d: 'M130 10v80a20 20 0 0 0 40 0V10', class: 'glass' }), W().svg('path', { d: 'M132 45v45a18 18 0 0 0 36 0V45z', class: cls }), W().word(150, 125, last ? last + ': ' + LITMUS['soap water'][last][0] : 'Unknown liquid')); };
-G('acids', 'Name the mystery liquid from the colours it makes.', { name: 'case', hide: true, won: 'Blue universal indicator means pH about 10: soap water.', options: { art: tubeOf, answer: 'Soap water', suspects: ['Lemon juice', 'Vinegar', 'Pure water', 'Soap water', 'Oven cleaner'], tests: Object.entries(LITMUS['soap water']).map(([name, v]) => ({ name, clue: v[0] })) },
+G('acids', 'Name the mystery liquid from the colours it makes.', { name: 'case', hide: true, won: 'Blue universal indicator means pH about 10: soap water.', options: { art: tubeOf, prompt: 'What is the liquid?', answer: 'Soap water', suspects: ['Lemon juice', 'Vinegar', 'Pure water', 'Soap water', 'Oven cleaner'], tests: Object.entries(LITMUS['soap water']).map(([name, v]) => ({ name, clue: v[0] })) },
   sync: s => (s.guess === 'Soap water' ? { liq: 'soap water', ind: 'universal indicator' } : {}), reached: s => s.guess === 'Soap water' && s.used.includes(2), solve: { used: [2], guess: 'Soap water' } },
   'A liquid turns universal indicator red. What is it?', ['An acid', 'An alkali'], 0, 'Red means strongly acidic.',
   '<path d="M140 15v70a20 20 0 0 0 40 0V15" fill="none"/><path d="M142 55h36v30a18 18 0 0 1-36 0z"/>');
@@ -269,19 +269,19 @@ sortG('reactions', 'Look closely at each change: is anything new made?', Object.
   '<circle cx="70" cy="50" r="10"/><circle cx="90" cy="50" r="10"/><path d="M140 60h40m-10-10 10 10-10 10" fill="none"/><circle cx="230" cy="70" r="10"/><circle cx="246" cy="55" r="8"/>');
 
 // ---------- batch 4 ----------
-const caseG = (id, goal, won, c, extra, ask, options, answer, why, art) => G(id, goal, Object.assign({ name: 'case', won, hide: true, options: { answer: c.answer, suspects: c.suspects, tests: c.tests, art: c.art }, reached: s => s.guess === c.answer && s.used.length > 0, solve: { used: [c.tests.length - 1], guess: c.answer } }, extra), ask, options, answer, why, art);
+const caseG = (id, goal, won, c, extra, ask, options, answer, why, art) => G(id, goal, Object.assign({ name: 'case', won, hide: true, options: { prompt: c.prompt, answer: c.answer, suspects: c.suspects, tests: c.tests, art: c.art }, reached: s => s.guess === c.answer && s.used.length > 0, solve: { used: [c.tests.length - 1], guess: c.answer } }, extra), ask, options, answer, why, art);
 const last = (st, c) => c.tests[st.used[st.used.length - 1]];
 // a jar, a tube or a card that shows the latest clue
 const shows = (start, cls) => c => st => { const t = last(st, c); return card(t ? t.name + ': ' + t.clue : start, W().svg('path', { d: 'M125 8v70a25 25 0 0 0 50 0V8', class: 'glass' }), W().svg('path', { d: 'M127 40v38a23 23 0 0 0 46 0V40z', class: t && t.cls || cls }), t && t.solid ? W().svg('path', { d: 'M132 88a19 14 0 0 0 36 0z', class: 'atom-a' }) : null, t && t.bubbles ? Array.from({ length: 8 }, (_, i) => dot(134 + (i * 13) % 34, 84 - (i * 11) % 38, 3, 'bubble')) : null, W().word(150, 122, t ? t.clue : start)); };
 const made = c => { c.art = c.make(c); return c; };
 
 caseG('salts', 'A salt will not dissolve. Choose how to make it, after testing.', 'Barium sulfate is insoluble, so it is made by precipitation: mix two solutions, filter, wash, dry.',
-  made({ make: shows('Barium sulfate in water', 'water'), answer: 'Precipitation', suspects: ['Titration', 'Excess solid', 'Precipitation'], tests: [{ name: 'Shake with water', clue: 'it stays as a white solid', solid: true }, { name: 'Add more water', clue: 'still a solid', solid: true }] }), { sync: s => (s.guess === 'Precipitation' ? { s: 'barium sulfate' } : {}) },
+  made({ make: shows('Barium sulfate in water', 'water'), prompt: 'How should it be made?', answer: 'Precipitation', suspects: ['Titration', 'Excess solid', 'Precipitation'], tests: [{ name: 'Shake with water', clue: 'it stays as a white solid', solid: true }, { name: 'Add more water', clue: 'still a solid', solid: true }] }), { sync: s => (s.guess === 'Precipitation' ? { s: 'barium sulfate' } : {}) },
   'Sodium chloride dissolves and comes from an acid and an alkali. Method?', ['Titration', 'Precipitation'], 0, 'Both starting liquids dissolve, so measure them exactly.',
   '<path d="M100 20v60a30 30 0 0 0 60 0V20M200 40l30 40 30-40z" fill="none"/><path d="M110 85a20 15 0 0 0 40 0z"/>');
 
 caseG('carbonates', 'Which gas makes limewater milky? Test the clues.', 'Carbon dioxide turns limewater milky, as solid calcium carbonate forms.',
-  made({ make: shows('A tube of clear limewater', 'water'), answer: 'Carbon dioxide', suspects: ['Oxygen', 'Hydrogen', 'Carbon dioxide'], tests: [{ name: 'Lighted splint', clue: 'the flame goes out' }, { name: 'Glowing splint', clue: 'it does not relight' }, { name: 'Bubble into limewater', clue: 'it turns milky', cls: 'milky', bubbles: true }] }), { sync: s => (s.used.includes(2) ? { step: 'bubble carbon dioxide through limewater' } : {}) },
+  made({ make: shows('A tube of clear limewater', 'water'), prompt: 'Which gas is it?', answer: 'Carbon dioxide', suspects: ['Oxygen', 'Hydrogen', 'Carbon dioxide'], tests: [{ name: 'Lighted splint', clue: 'the flame goes out' }, { name: 'Glowing splint', clue: 'it does not relight' }, { name: 'Bubble into limewater', clue: 'it turns milky', cls: 'milky', bubbles: true }] }), { sync: s => (s.used.includes(2) ? { step: 'bubble carbon dioxide through limewater' } : {}) },
   'Limestone is heated strongly. What is left behind?', ['Quicklime', 'Salt'], 0, 'Calcium carbonate breaks into quicklime and carbon dioxide.',
   '<path d="M130 15v70a30 30 0 0 0 60 0V15" fill="none"/><circle cx="150" cy="75" r="5"/><circle cx="168" cy="55" r="6"/><circle cx="155" cy="40" r="4"/>');
 
@@ -310,7 +310,7 @@ sortG('organicprops', 'Rank three C₅H₁₂ liquids by boiling point, from the
   '<circle cx="50" cy="60" r="12"/><circle cx="74" cy="60" r="12"/><circle cx="98" cy="60" r="12"/><circle cx="220" cy="60" r="12"/><circle cx="220" cy="36" r="12"/><circle cx="244" cy="60" r="12"/><circle cx="196" cy="60" r="12"/>');
 
 caseG('organicreact', 'Find what turns ethene into ethanol.', 'Ethene and steam, with an acid catalyst, make ethanol.',
-  made({ make: shows('Ethene gas. What must be added?', 'water'), answer: 'Steam and acid catalyst', suspects: ['Hydrogen and nickel', 'Bromine', 'Steam and acid catalyst'], tests: [{ name: 'Try hydrogen with nickel', clue: 'you get ethane' }, { name: 'Try bromine water', clue: 'brown colour disappears' }, { name: 'Try steam with acid', clue: 'you get ethanol', bubbles: true }] }), { sync: s => (s.guess === 'Steam and acid catalyst' ? { r: 'ethene + steam (addition)' } : {}) },
+  made({ make: shows('Ethene gas. What must be added?', 'water'), prompt: 'What should be added?', answer: 'Steam and acid catalyst', suspects: ['Hydrogen and nickel', 'Bromine', 'Steam and acid catalyst'], tests: [{ name: 'Try hydrogen with nickel', clue: 'you get ethane' }, { name: 'Try bromine water', clue: 'brown colour disappears' }, { name: 'Try steam with acid', clue: 'you get ethanol', bubbles: true }] }), { sync: s => (s.guess === 'Steam and acid catalyst' ? { r: 'ethene + steam (addition)' } : {}) },
   'Ethane reacts with bromine. What does it need?', ['Ultraviolet light', 'Nothing'], 0, 'Without light, bromine water keeps its colour.',
   '<circle cx="100" cy="60" r="16"/><circle cx="135" cy="60" r="16"/><path d="M100 52h35M100 68h35M180 60h40m-10-10 10 10-10 10" fill="none"/>');
 
@@ -337,19 +337,21 @@ sortG('fuels', 'Send each part of crude oil to its level in the tower.', LEVEL, 
   '<path d="M130 110V20q30-16 60 0v90zM190 35h40M190 60h40M190 85h40" fill="none"/>');
 
 caseG('corrosion', 'What two things does iron need to rust? Test the tubes.', 'Rust forms only where iron has both water and oxygen.',
-  made({ make: shows('Iron nails in different tubes', 'water'), answer: 'Water and oxygen', suspects: ['Water only', 'Oxygen only', 'Water and oxygen'], tests: [{ name: 'Water, no air', clue: 'no rust' }, { name: 'Air, no water', clue: 'no rust', cls: 'clear' }, { name: 'Water and air', clue: 'the nail rusts', cls: 'rust' }] }), { sync: s => (s.used.includes(2) ? { tube: 'water and air' } : {}) },
+  made({ make: shows('Iron nails in different tubes', 'water'), prompt: 'What does iron need to rust?', answer: 'Water and oxygen', suspects: ['Water only', 'Oxygen only', 'Water and oxygen'], tests: [{ name: 'Water, no air', clue: 'no rust' }, { name: 'Air, no water', clue: 'no rust', cls: 'clear' }, { name: 'Water and air', clue: 'the nail rusts', cls: 'rust' }] }), { sync: s => (s.used.includes(2) ? { tube: 'water and air' } : {}) },
   'Salty water and air. Is rusting faster or slower?', ['Faster', 'Slower'], 0, 'Salt speeds up rusting.',
   '<path d="M80 15v75a20 20 0 0 0 40 0V15M200 15v75a20 20 0 0 0 40 0V15M100 35v55M220 35v55" fill="none"/>');
 
 caseG('extraction', 'How should aluminium be taken from its ore? Test the clues.', 'Aluminium holds oxygen more strongly than carbon does, so electricity is needed.',
-  made({ make: shows('Aluminium oxide from bauxite', 'clear'), answer: 'Electrolysis', suspects: ['Pick it out as metal', 'Heat with carbon', 'Electrolysis'], tests: [{ name: 'Look in the rock', clue: 'no shiny metal', solid: true }, { name: 'Heat with carbon', clue: 'nothing happens', solid: true }, { name: 'Pass electricity through it, melted', clue: 'aluminium appears', bubbles: true, solid: true }] }), { sync: s => (s.guess === 'Electrolysis' ? { m: 'aluminium' } : {}) },
+  made({ make: shows('Aluminium oxide from bauxite', 'clear'), prompt: 'How should it be taken out?', answer: 'Electrolysis', suspects: ['Pick it out as metal', 'Heat with carbon', 'Electrolysis'], tests: [{ name: 'Look in the rock', clue: 'no shiny metal', solid: true }, { name: 'Heat with carbon', clue: 'nothing happens', solid: true }, { name: 'Pass electricity through it, melted', clue: 'aluminium appears', bubbles: true, solid: true }] }), { sync: s => (s.guess === 'Electrolysis' ? { m: 'aluminium' } : {}) },
   'Iron is below carbon in reactivity. How is it taken from its ore?', ['Heat with carbon', 'Pick it out as metal'], 0, 'Carbon takes the oxygen away in a blast furnace.',
   '<path d="M60 90l40-50 30 30 30-40 40 60z"/><path d="M230 30l-18 35h16l-10 30 34-45h-18l12-20z"/>');
 
-// plain safety reading: what a label says, and which two must never meet
-caseG('homesafety', 'Read the labels. Which two cleaners must never be mixed?', 'Never mix bleach with an acid cleaner: it gives off a harmful gas. Use one cleaner at a time.',
-  made({ make: c => st => { const t = last(st, c); return card(t ? t.name + ': ' + t.clue : 'Three bottles of cleaner', ['Bleach', 'Acid', 'Soap'].map((n, i) => [W().svg('path', { d: 'M' + (55 + i * 80) + ' 30h20v15h8v55h-36V45h8z', class: 'slot' }), W().word(65 + i * 80, 118, n)]), W().word(150, 20, t ? 'Label read' : 'Tap to read a label')); }, answer: 'Bleach and the acid toilet cleaner', suspects: ['Bleach and washing-up liquid', 'Bleach and the acid toilet cleaner', 'Washing-up liquid and water'], tests: [{ name: 'Read the washing-up liquid', clue: 'mild soap' }, { name: 'Read the toilet cleaner', clue: 'contains acid' }, { name: 'Read the bleach', clue: 'never mix with acid' }] }), { sync: s => (s.guess ? { what: 'cleaning with bleach' } : {}) },
+// plain safety: every mix is "Never"; no answer can be read as permission to mix
+const SAFE = { 'Use bleach on its own, window open': 'Safe', 'Lock cleaners up high, in their own bottles': 'Safe', 'Mix bleach with an acid cleaner': 'Never', 'Mix bleach with ammonia': 'Never', 'Mix bleach with any other cleaner': 'Never', 'Pour a cleaner into a drink bottle': 'Never' };
+sortG('homesafety', 'Sort each action: safe, or never?', SAFE, ['Safe', 'Never'],
+  { options: { items: ['Mix bleach with an acid cleaner', 'Use bleach on its own, window open', 'Pour a cleaner into a drink bottle', 'Mix bleach with any other cleaner', 'Lock cleaners up high, in their own bottles', 'Mix bleach with ammonia'], peek: h => card(h || 'Tap an action, then sort it', W().word(150, 70, h ? 'Safe, or never?' : 'Tap an action')) }, way: { sync: () => ({ what: 'cleaning with bleach' }) } },
   'A cleaner is left where a small child can reach it. What do you do?', ['Lock it up high', 'Pour it into a drink bottle'], 0, 'Keep cleaners locked away, in the bottle they came in.',
+  'Never mix bleach with any other cleaner. In an emergency, get into fresh air and phone for help.',
   '<path d="M80 45h20V30h20v15h8v60H80zM180 45h20V30h20v15h8v60h-48z" fill="none"/><path d="M150 40v40M150 92v6" fill="none"/>');
 
 // ---------- pictures for the lessons played with the lab's own controls ----------

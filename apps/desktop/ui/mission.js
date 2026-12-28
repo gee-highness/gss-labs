@@ -46,6 +46,11 @@
     document.getElementById('lab-view').classList.remove('spoil');
     const next = el('button', { type: 'button', class: 'primary mission-next', text: 'Next', onclick: () => { draw(); const f = card.querySelector('button'); if (f) f.focus(); } });
     card.classList.add('won');
+    if (old) {
+      for (const b of old.querySelectorAll('button')) b.disabled = true;
+      for (const t of old.querySelectorAll('.way-group li span')) t.textContent = t.textContent.replace(' ✕', ' ✓');
+      for (const h of old.querySelectorAll('[role=button]')) { h.removeAttribute('role'); h.removeAttribute('tabindex'); h.style.pointerEvents = 'none'; }
+    }
     card.replaceChildren(...[head(m, 'Done: ', q.goal), old, el('p', { class: 'mission-why', role: 'status', text: q.won || 'You did it. The lab below shows the result.' }), next].filter(Boolean));
   }
   // the hands-on part (shared/ui/ways); what it does is copied into the lab's own boxes so the lab answers too

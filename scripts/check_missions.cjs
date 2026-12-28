@@ -14,9 +14,12 @@ const named = app => Object.fromEntries([...sections.find(x => x.startsWith('## 
   await Promise.all((process.argv.length > 2 ? process.argv.slice(2) : Object.keys(ROOT)).map(async app => {
     const srv = http.createServer((q, r) => { let p = path.join(repo, ROOT[app], decodeURIComponent(q.url.split('?')[0])); if (p.endsWith('/')) p += 'index.html'; fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' }); r.end(d); } }); });
     await new Promise(r => srv.listen(0, r));
-    const p = await b.newPage({ serviceWorkers: 'block' }); await p.goto('http://127.0.0.1:' + srv.address().port + '/'); await p.waitForTimeout(1200);
+    // each page has its own storage, so several can work through the labs at once
+    const open = async () => { const p = await b.newPage({ serviceWorkers: 'block' }); await p.goto('http://127.0.0.1:' + srv.address().port + '/'); await p.waitForTimeout(1200); return p; };
+    const p = await open(), pages = [p, await open(), await open(), await open()];
+    const share = (list, fn) => { const q = [...list]; return Promise.all(pages.map(async pg => { while (q.length) await fn(pg, q.shift()); })); };
     const ids = await p.evaluate(() => Object.keys(MISSION.list())); assert.ok(ids.length, app + ' has missions');
-    for (const id of ids) {
+    await share(ids, async (p, id) => {
       try {
         await p.evaluate(id => { localStorage.clear(); openLab(id); }, id); await p.waitForTimeout(600);
         const done = () => p.evaluate(id => MISSION.marks(id)[0], id); assert.equal(await done(), false, 'already reached at the start');
@@ -30,22 +33,22 @@ const named = app => Object.fromEntries([...sections.find(x => x.startsWith('## 
         const next = p.locator('#mission .mission-next'); if (await next.count()) await next.click(); await p.click('#mission [data-guess="0"]'); assert.equal(await p.evaluate(id => MISSION.marks(id)[1], id), true, 'a guess counts');
         console.log('ok   ' + app + ' ' + id);
       } catch (e) { bad++; console.log('FAIL ' + app + ' ' + id + ': ' + e.message.split('\n')[0]); }
-    }
+    });
     // hands-on ways and pictures, over every lesson of the subject
     const need = named(app), have = await p.evaluate(() => Object.fromEntries(Object.entries(MISSION.list()).map(([k, m]) => [k, m.way ? m.way.name : null])));
     const missing = Object.keys(need).filter(k => have[k] !== need[k]), plain = [];
     const all = await p.$$eval('#lab-pick option', o => o.map(x => x.value));
-    for (const id of all) {
+    await share(all, async (p, id) => {
       await p.evaluate(id => { localStorage.clear(); openLab(id); }, id); await p.waitForTimeout(500); // as a newcomer sees it
       if (!await p.evaluate(() => [...document.querySelectorAll('#lab-view svg, #lab-view canvas, #lab-view img')].some(e => { const r = e.getBoundingClientRect(); return r.width > 100 && r.height > 60; }))) plain.push(id);
-    }
+    });
     // the right choice must not sit in the first place more than chance allows
     const first = await p.evaluate(() => { let n = 0, f = 0; for (const m of Object.values(MISSION.list())) { n++; if (WAY.order(m.ask, m.options)[0] === m.answer) f++; if (m.way && m.way.name === 'next') for (const st of m.way.options.steps) if (st.choices.length > 1) { n++; if (st.choices[WAY.order(st.ask, st.choices.map(c => c.text))[0]].right) f++; } } return [f, n]; });
     console.log('     ' + app + ': the right choice is shown first ' + first[0] + ' of ' + first[1] + ' times');
     if (first[1] >= 8 && first[0] / first[1] > 0.65) { bad++; console.log('FAIL ' + app + ' the right choice is usually first'); }
     console.log('     ' + app + ': ' + (Object.keys(need).length - missing.length) + ' of ' + Object.keys(need).length + ' hands-on lessons use their way; ' + plain.length + ' of ' + all.length + ' lessons have no picture');
     if (missing.length) { bad++; console.log('FAIL ' + app + ' needs a way to play: ' + missing.join(' ')); }
-    await p.close(); srv.close();
+    for (const pg of pages) await pg.close(); srv.close();
   }));
   await b.close(); process.exit(bad ? 1 : 0);
 })();

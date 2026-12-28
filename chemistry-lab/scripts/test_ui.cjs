@@ -16,6 +16,19 @@ const BROKEN = /NaN(?![A-Za-z₀-₉])|Infinity|undefined|\[object|TypeError|is 
 const whoText = p => p.innerText('#who').then(t => t.trim());
 const pickBand = async (p, b) => { await p.click('#who'); await p.click('[data-band=' + b + ']'); await p.waitForTimeout(100); };
 const K = 'cl';
+test('safety: no answer can be read as permission to mix cleaners', async p => {
+  const m = await p.evaluate(() => { const q = MISSION.list().homesafety; return { goal: q.goal, key: q.way.solve.in }; });
+  assert.doesNotMatch(m.goal, /which two/i); for (const [action, group] of Object.entries(m.key)) if (/mix|bleach (with|and)/i.test(action)) assert.equal(group, 'Never', action);
+  assert.ok(Object.keys(m.key).some(a => /any other cleaner/.test(a)));
+});
+test('mystery labs ask their own question; a won sorting board shows ticks and is locked', async p => {
+  const bare = await p.evaluate(() => Object.entries(MISSION.list()).filter(([, m]) => m.way && m.way.name === 'case' && !m.way.options.prompt).map(x => x[0])); assert.deepEqual(bare, []);
+  await p.evaluate(() => openLab('classify')); await p.waitForTimeout(400);
+  await p.evaluate(() => document.getElementById('mission').game.set(JSON.parse(JSON.stringify(MISSION.list().classify.way.solve)))); await p.waitForTimeout(300);
+  assert.doesNotMatch(await p.innerText('#mission'), /✕/); assert.match(await p.innerText('#mission'), /✓/); assert.equal(await p.locator('#mission .way button:not([disabled])').count(), 0);
+  await p.evaluate(() => { localStorage.clear(); openLab('atom'); }); await p.waitForTimeout(400); await p.evaluate(() => { document.getElementById('mission').game.set({ p: 6, n: 8, e: 6 }); }); await p.waitForTimeout(400); await p.evaluate(() => scrollTo(0, 0));
+  const b = await p.locator('#mission .mission-next').boundingBox(); assert.ok(b.y + b.height <= 844 - 60, 'Next is on the first screen: ' + Math.round(b.y));
+}, { width: 390, height: 844 });
 test('win: the finished picture stays, says what was shown, and Next moves on; choices are mixed', async p => {
   const id = await p.evaluate(() => Object.keys(MISSION.list()).find(k => MISSION.list()[k].way)); if (!id) return; // no hands-on lab in this subject yet
   await p.evaluate(id => openLab(id), id); await p.waitForTimeout(400);
