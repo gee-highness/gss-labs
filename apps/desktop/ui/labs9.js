@@ -43,7 +43,7 @@
     const o = out(), run = () => { const m = num('sk-m'), l = num('sk-l'), d = num('sk-d'), w = m * 9.8; o.textContent = WORDS['genome.7110'] + f(w, 0) + WORDS['genome.7111'] + f(w * l / d, 0) + ' N, ' + f(l / d, 1) + WORDS['genome.7112']; };
     body.append(o, note(WORDS['genome.7114']), head('Parts'), table(['Part', 'Job'], [[WORDS['genome.7115'], WORDS['genome.7116']], [WORDS['genome.7117'], WORDS['genome.7118']], ['Ligament', WORDS['genome.7119']], ['Tendon', WORDS['genome.7120']], ['Cartilage', WORDS['genome.7121']], [WORDS['genome.7122'], WORDS['genome.7123']]]),
       p(WORDS['genome.7124'])); run();
-    KIT_TOUCH.follow(body, 'sk-m sk-l sk-d', run);
+    KIT_TOUCH.follow(body, WORDS['genome.8723'], run);
   });
 
   lab('immunity', WORDS['genome.7125'], WORDS['genome.4493'], body => {
@@ -82,8 +82,8 @@
     body.append(o, cv, head(WORDS['genome.7174']), h('div', { class: 'row' }, field('pe-m', WORDS['genome.7175'], 'number', 40, { min: 1, max: 10000, step: 1 }), field('pe-c', WORDS['genome.7176'], 'number', 50, { min: 1, max: 10000, step: 1 }), field('pe-x', WORDS['genome.7177'], 'number', 8, { min: 0, max: 10000, step: 1 })));
     const s = out(), est = () => { const m = num('pe-m'), c = num('pe-c'), x = num('pe-x'); s.textContent = x > Math.min(m, c) ? WORDS['genome.7178'] : x === 0 ? WORDS['genome.7179'] : 'Estimate: ' + f(m * c / x, 0) + WORDS['genome.7180']; };
     body.append(s, head(WORDS['genome.7182']), list([WORDS['genome.7183'], WORDS['genome.7184'], WORDS['genome.7185'], WORDS['genome.7186']], 'ol')); run(); est();
-    KIT_TOUCH.follow(body, 'pe-n pe-r pe-k', run);
-    KIT_TOUCH.follow(body, 'pe-m pe-c pe-x', est);
+    KIT_TOUCH.follow(body, WORDS['genome.8724'], run);
+    KIT_TOUCH.follow(body, WORDS['genome.8725'], est);
   });
 
   lab('vertrepro', WORDS['genome.1920'], WORDS['genome.7187'], body => {

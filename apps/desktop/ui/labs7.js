@@ -33,7 +33,7 @@
       h('h4', { text: WORDS['genome.6748'] }), h('div', { class: 'row' }, field('os-s', WORDS['genome.6749'], 'number', 2, { min: 0.1, max: 100, step: 0.1 })));
     const s = out(), sa = () => { const a = num('os-s'); s.replaceChildren(h('p', { text: WORDS['genome.6750'] + f(6 * a * a, 2) + WORDS['genome.6751'] + f(a * a * a, 3) + WORDS['genome.6752'] + f(6 / a, 2) + WORDS['genome.6753'] })); };
     body.append(s); run(); sa();
-    KIT_TOUCH.follow(body, 'os-c os-m', run);
+    KIT_TOUCH.follow(body, WORDS['genome.8715'], run);
     KIT_TOUCH.follow(body, 'os-s', sa);
   });
 
@@ -49,7 +49,7 @@
       const xs = Array.from({ length: 101 }, (_, i) => i);
       lineChart(cv, [{ name: 'your carbon dioxide', color: C.green, xs, ys: xs.map(x => rate(x, c, t)), width: 2 }, { name: 'greenhouse, 0.1 % CO₂', color: C.orange, xs, ys: xs.map(x => rate(x, 0.1, t)), dash: [6, 4] }], { ymin: 0, ymax: 105, xmax: 100, xlabel: WORDS['genome.6764'] }); };
     body.append(o, cv, note(WORDS['genome.6766']), h('h4', { text: WORDS['genome.6767'] }), h('ul', {}, [WORDS['genome.6768'], WORDS['genome.6769']].map(x => h('li', { text: x })))); run();
-    KIT_TOUCH.follow(body, 'ph-l ph-c ph-t', run);
+    KIT_TOUCH.follow(body, WORDS['genome.8716'], run);
   });
 
   // Teaching model of a potometer: each condition multiplies the rate of water uptake.
@@ -64,7 +64,7 @@
       lineChart(cv, [{ name: 'your conditions', color: C.blue, xs, ys: xs.map(x => water(t, x, w, l)), width: 2 }, { name: 'no wind', color: C.orange, xs, ys: xs.map(x => water(t, x, 0, l)), dash: [6, 4] }], { ymin: 0, xmax: 100, xlabel: 'humidity (%)' }); };
     body.append(o, cv, note(WORDS['genome.6782']),
       h('h4', { text: WORDS['genome.6783'] }), h('ul', {}, [WORDS['genome.6784'], WORDS['genome.6785']].map(x => h('li', { text: x }))), h('h4', { text: WORDS['genome.6786'] }), h('ul', {}, [WORDS['genome.6787'], WORDS['genome.6788']].map(x => h('li', { text: x })))); run();
-    KIT_TOUCH.follow(body, 'tr-t tr-h tr-w tr-l', run);
+    KIT_TOUCH.follow(body, WORDS['genome.8717'], run);
   });
 
   // Energy and nutrients per 100 g, rounded typical values
@@ -89,6 +89,6 @@
       o.replaceChildren(h('p', { text: WORDS['genome.6821'] + rest + ' to ' + peak + WORDS['genome.6822'] + (debt ? WORDS['genome.6823'] : WORDS['genome.6824']) })); };
     body.append(o, cv, note(WORDS['genome.6826']),
       h('h4', { text: WORDS['genome.6827'] }), h('p', { text: WORDS['genome.6828'] })); run();
-    KIT_TOUCH.follow(body, 're-e re-m', run);
+    KIT_TOUCH.follow(body, WORDS['genome.8718'], run);
   });
 })();

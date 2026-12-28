@@ -25,7 +25,8 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Task 12: Me page; each person on a shared device keeps their own grade and marks; the parent PIN stays with the device
 - [x] Task 13: Labs and Practise are closed topic rows; Practise opens on the next lesson
 - [~] Stage 2: one menu and a new Home in all apps, one shared copy of the front-end files
-- [ ] Stage 3: ten showpiece labs, tried by five people before going on
+- [x] Task 14: `mission.js`, `missions.js` for the ten showpiece labs, marks on lab cards, `scripts/check_missions.cjs` in CI. No teacher or learner has tried them
+- [~] Stage 3: ten showpiece labs, tried by five people before going on
 - [ ] Stage 4: the game
 - [ ] Stage 5: all other labs
 - [ ] Stage 6: youngest and adults

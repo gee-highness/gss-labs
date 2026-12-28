@@ -167,3 +167,4 @@ jobs:
           esac
       - run: npm i --no-save playwright && npx playwright install --with-deps chromium
       - run: node scripts/check_ease.cjs ${{ matrix.app }}
+      - run: node scripts/check_missions.cjs ${{ matrix.app }}

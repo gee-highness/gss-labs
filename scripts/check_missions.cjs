@@ -1,0 +1,31 @@
+// Every mission can be reached, and is not already reached when the lab opens. Build the web apps first.
+// Usage: node scripts/check_missions.cjs [genome|math|physics|chemistry|geography ...]
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert/strict');
+const repo = path.join(__dirname, '..'), ROOT = { genome: 'site/app', math: 'site/math/app', physics: 'site/physics/app', chemistry: 'site/chemistry/app', geography: 'geography-lab/dist' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.css': 'text/css' };
+(async () => {
+  const b = await chromium.launch(); let bad = 0;
+  for (const app of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(ROOT)) {
+    const srv = http.createServer((q, r) => { let p = path.join(repo, ROOT[app], decodeURIComponent(q.url.split('?')[0])); if (p.endsWith('/')) p += 'index.html'; fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' }); r.end(d); } }); });
+    await new Promise(r => srv.listen(0, r));
+    const p = await b.newPage({ serviceWorkers: 'block' }); await p.goto('http://127.0.0.1:' + srv.address().port + '/'); await p.waitForTimeout(1200);
+    const ids = await p.evaluate(() => Object.keys(MISSION.list())); assert.ok(ids.length, app + ' has missions');
+    for (const id of ids) {
+      try {
+        await p.evaluate(id => { localStorage.clear(); openLab(id); }, id); await p.waitForTimeout(900);
+        const done = () => p.evaluate(id => MISSION.marks(id)[0], id); assert.equal(await done(), false, 'already reached at the start');
+        const q = await p.evaluate(id => { const m = MISSION.list()[id]; return { solve: m.solve, right: m.choose ? m.choose[m.right] : null }; }, id);
+        if (q.right) await p.click('#mission button:has-text("' + q.right + '")');
+        else for (const [k, v] of Object.entries(q.solve)) {
+          if (k === 'press') { await p.locator('#lab-body button:text-is("' + v + '")').first().click(); continue; }
+          for (const x of [v].flat()) await p.evaluate(([id, k, x]) => { const c = document.getElementById('in-' + id + '-' + k) || document.getElementById(k); c.value = x; for (const t of ['input', 'change']) c.dispatchEvent(new Event(t, { bubbles: true })); return new Promise(r => setTimeout(r, 450)); }, [id, k, x]);
+        }
+        await p.waitForTimeout(1500); assert.equal(await done(), true, 'the recorded solution does not reach the goal');
+        await p.click('#mission [data-guess="0"]'); assert.equal(await p.evaluate(id => MISSION.marks(id)[1], id), true, 'a guess counts');
+        console.log('ok   ' + app + ' ' + id);
+      } catch (e) { bad++; console.log('FAIL ' + app + ' ' + id + ': ' + e.message.split('\n')[0]); }
+    }
+    await p.close(); srv.close();
+  }
+  await b.close(); process.exit(bad ? 1 : 0);
+})();

@@ -104,6 +104,6 @@
     };
     body.append(o, c, note(WORDS['genome.6226']));
     run();
-    KIT_TOUCH.follow(body, 'hn-b hn-r', run);
+    KIT_TOUCH.follow(body, WORDS['genome.8714'], run);
   });
 })();

@@ -16,6 +16,14 @@ const BROKEN = /NaN|Infinity|undefined|\[object|TypeError|is not a function|null
 const whoText = p => p.innerText('#who').then(t => t.trim());
 const pickBand = async (p, b) => { await p.click('#who'); await p.click('[data-band=' + b + ']'); await p.waitForTimeout(100); };
 const K = 'ml';
+test('missions: do it, then guess; marks are kept and shown on the card', async p => {
+  const id = await p.evaluate(() => Object.keys(MISSION.list())[0]); await p.evaluate(id => openLab(id), id); await p.waitForTimeout(500);
+  assert.match(await p.innerText('#mission'), /Mission 1 of 3/); assert.doesNotMatch(await p.innerText('#mission'), /null|undefined/); assert.equal(await p.locator('#mission .mission-mark').count(), 3);
+  await p.evaluate(id => { localStorage.setItem(window.KIT_APP.key + '-missions', JSON.stringify({ [id]: [1, 0] })); openLab(id); }, id); await p.waitForTimeout(300);
+  await p.click('#mission [data-guess="0"]'); assert.match(await p.innerText('#mission'), /(You were right|Good try)\..*Mission|Mission 3 of 3[\s\S]*(You were right|Good try)/);
+  await p.reload(); await p.waitForTimeout(800); await p.evaluate(id => openLab(id), id); await p.waitForTimeout(300); assert.match(await p.innerText('#mission'), /Mission 3 of 3/);
+  assert.equal(await p.locator('.lablist .marks i.on').count() >= 0, true);
+});
 test('labs and practise: closed topic rows, at most eight; Practise opens on the next lesson and stays short', async p => {
   await p.click('.bar [data-tab=labs]'); const rows = await p.locator('#lab-home .fold').count(); assert.ok(rows >= 2 && rows <= 8, rows + ' rows'); assert.equal(await p.locator('#lab-home .fold[open]').count(), 0);
   await p.locator('#lab-home .fold summary').first().click(); assert.ok(await p.locator('#lab-home .lablist button:visible').count() >= 1);

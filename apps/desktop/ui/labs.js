@@ -146,7 +146,7 @@
       } catch (e) { fail(o, e); }
     }
     run();
-    KIT_TOUCH.follow(body, 'h-aa h-ab h-bb', run);
+    KIT_TOUCH.follow(body, WORDS['genome.8713'], run);
   });
 
   // ---------- 6. Dihybrid ----------

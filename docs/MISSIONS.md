@@ -7,6 +7,8 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 - **Explain it**: the third mission is the two checkpoint questions every lab already has.
 - A mission joins the app only when a test has reached its goal in the lab and the fact it teaches is in `docs/CHECKS.tsv`.
 
+**Built (28 December 2026):** `dna` `selection` `lines` `equations` `circuits` `projectile` `metalsort` `iontests` `rivers` `southafrica`. Their rows below show what the app asks. Changed from the draft because the lab has nothing to move, drag or tap for it: `equations` (no move-by-move yet), `lines` (no stars to pass through), `southafrica` (no map to touch), `metalsort` and `iontests` (no sorting or test counting yet); `selection` now removes malaria because the lab opens with the allele already kept. A test (`scripts/check_missions.cjs`) reaches every built goal. No teacher or learner has tried them.
+
 337 labs: Build it 44, Run a test 30, Turn and watch 90, Crack the case 29, Move the point 65, Sort it 35, Touch the picture 25, Tool 6, Next move 13.
 
 ## Genome (82)
@@ -19,7 +21,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `pedigree` | Crack the case | Work out who must be a carrier | Can two unaffected parents have an affected child? |
 | `hw` | Run a test | Set counts that match the balanced pattern exactly | Will too few Aa people pass the test? |
 | `dihybrid` | Build it | Choose parents whose young show all four types | What changes when the genes sit close together? |
-| `selection` | Run a test | Keep the sickle-cell allele in the population | Will the harmful allele vanish when malaria is gone? |
+| `selection` | Run a test | Take malaria away and run it again | Do small populations differ more or less? |
 | `drift` | Run a test | Lose an allele by luck alone | Which loses alleles faster: 10 people or 1000? |
 | `course` | Run a test | Clear every microbe | What happens if treatment stops early? |
 | `breeding` | Run a test | Raise the average as far as you can in 15 generations | Does choosing fewer parents speed up change? |
@@ -122,11 +124,11 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `series` | Turn and watch | Make a series that never passes 16 | What if the ratio is bigger than 1? |
 | `expressions` | Next move | Multiply out two brackets, one tile at a time | What sign will the last term have? |
 | `factorising` | Next move | Find the two numbers that add to 5 and multiply to 6 | Which pair will work? |
-| `equations` | Next move | Get x alone in four moves | What happens if you change only one side? |
+| `equations` | Next move | Change the numbers so that x equals 10 | If you add 1 to one side only, does x stay the same? |
 | `quadratics` | Move the point | Drag the curve until it touches the axis once | How many roots when it floats above the axis? |
 | `simultaneous` | Next move | Make one letter disappear | What if the two lines are parallel? |
 | `inequalities` | Move the point | Find the best point in the shaded region | What happens to the sign when you divide by a negative? |
-| `lines` | Move the point | Pass the line through both stars | What is the gradient of a flat line? |
+| `lines` | Move the point | Give the line a gradient of exactly 2 | What is the gradient of a flat line? |
 | `travel` | Move the point | Shape the graph so the car goes 700 m | Does the steepest part mean fastest or speeding up most? |
 | `functions` | Move the point | Find the input that gives 11 | Where do a function and its inverse meet? |
 | `curves` | Move the point | Fit the curve over the dotted one | Which way does it move when p grows? |
@@ -189,11 +191,11 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `energycons` | Turn and watch | Drop the ball so it lands at 10 m/s | Does a heavier ball land faster? |
 | `workpower` | Turn and watch | Move the crate with the least work | Does pulling at an angle help or waste? |
 | `ohm` | Turn and watch | Light the lamp without burning it out | Is a hot lamp's resistance higher or lower? |
-| `circuits` | Build it | Make both lamps as bright as possible | What happens to the others when one lamp breaks? |
+| `circuits` | Build it | Wire the lamps so each gets the full 12 V | One lamp in parallel breaks. What do the others do? |
 | `homepower` | Turn and watch | Cut the bill in half | Which costs more: a geyser or a light left on? |
 | `waves` | Turn and watch | Fit exactly three waves on the rope | If the frequency doubles, what does the wavelength do? |
 | `momentum` | Run a test | Crash the trolleys so both stop | Does a softer stop take more or less time? |
-| `projectile` | Run a test | Throw the ball so it lands after exactly 5 seconds | At the very top, what is the acceleration? |
+| `projectile` | Run a test | From the ground, land the ball after exactly 5 seconds | Twice the speed: how high now? |
 | `doppler` | Turn and watch | Hear a higher note than the siren makes | What changes as it drives past? |
 | `internalr` | Turn and watch | Get the most power out of the battery | Why does the voltage drop when the load is on? |
 | `induction` | Turn and watch | Light the lamp with the magnet | Does a still magnet make a voltage? |
@@ -274,7 +276,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `redox` | Next move | Follow the electrons from one metal to the other | Which one is oxidised? |
 | `oxides` | Sort it | Sort oxides into acid and base | What colour will litmus turn with burnt sulfur? |
 | `salts` | Crack the case | Pick the right method for the salt | Will this salt dissolve? |
-| `iontests` | Crack the case | Name the unknown in the fewest tests | What does the white solid do in extra alkali? |
+| `iontests` | Crack the case | Find the unknown that fizzes in dilute acid | Does the aluminium white solid dissolve in extra alkali? |
 | `carbonates` | Crack the case | Turn limestone into limewater | What turns limewater milky? |
 | `electrolysis` | Turn and watch | Collect a metal at one side | Which side does the metal go to? |
 | `galvanic` | Build it | Build the cell with the highest voltage | Which metal will dissolve? |
@@ -287,7 +289,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `fuels` | Sort it | Send each part of crude oil to its level | Which has the shorter chains: petrol or diesel? |
 | `air` | Run a test | Find how much of the air is oxygen | What will the syringe read at the end? |
 | `fertiliser` | Turn and watch | Make the most ammonia for the least cost | Does hotter give more or less ammonia? |
-| `metalsort` | Sort it | Test each sample and sort it | Does graphite count as a metal? |
+| `metalsort` | Sort it | Look at all six samples | Is graphite a metal? |
 | `reactivity` | Sort it | Put the metals in order by testing them | Will copper push zinc out of its solution? |
 | `corrosion` | Crack the case | Keep one nail shiny for a week | Which tube will rust first? |
 | `extraction` | Crack the case | Choose how to get each metal out | Why not use carbon for aluminium? |
@@ -311,7 +313,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `warming` | Turn and watch | Keep warming under 2 °C | Does doubling it again add the same or more? |
 | `biomes` | Sort it | Match each climate to its biome | What grows where it is warm and dry? |
 | `quakes` | Touch the picture | Find the edge of a plate from its earthquakes | Where are there almost none? |
-| `rivers` | Turn and watch | Save the town from the flood | Does paving the land make the peak earlier or later? |
+| `rivers` | Turn and watch | Get the peak flow to 60 m³/s or less | Does paving make the peak sooner or later? |
 | `tectonics` | Turn and watch | Push until the rock folds | What does pulling make: a fold or a gap? |
 | `slope` | Turn and watch | Make the slope safe again | Will rain hold it together or loosen it? |
 | `coasts` | Turn and watch | Build a sandy spit | Which way will the sand travel? |
@@ -324,7 +326,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `food` | Turn and watch | Choose the best month to plant | Which month is too dry? |
 | `risk` | Turn and watch | Cut the risk without stopping the storm | Same storm, two towns: is the risk the same? |
 | `eswatini` | Touch the picture | Travel from west to east and name each region | Which region is hottest? |
-| `southafrica` | Touch the picture | Find the driest place on the map | Which coast is wetter: east or west? |
+| `southafrica` | Touch the picture | Pick the driest place from the table | Which side is wetter: east or west? |
 | `myplace` | Move the point | Put your own place on the map | Is it wetter or drier than Mbabane? |
 | `fieldwork` | Build it | Plan a fair survey of the river | Will 3 sites or 30 give a truer answer? |
 | `graphs` | Sort it | Match each set of data to a graph | Which graph shows change over time? |

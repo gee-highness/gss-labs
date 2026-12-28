@@ -42,7 +42,7 @@
     body.append(o, cv, h('h4', { text: WORDS['genome.6878'] }), list([WORDS['genome.6879'], WORDS['genome.6880'], WORDS['genome.6881'], WORDS['genome.6882']], 'ol'),
       h('h4', { text: WORDS['genome.6883'] }), table(['Part', WORDS['genome.6884']], [['Artery', WORDS['genome.6885']], ['Vein', WORDS['genome.6886']], ['Capillary', WORDS['genome.6887']], [WORDS['genome.6888'], WORDS['genome.6889']], [WORDS['genome.6890'], WORDS['genome.6891']], ['Platelets', WORDS['genome.6892']], ['Plasma', WORDS['genome.6893']]]),
       note(WORDS['genome.6894'])); run();
-    KIT_TOUCH.follow(body, 'he-r he-s', run);
+    KIT_TOUCH.follow(body, WORDS['genome.8719'], run);
   });
 
   lab('kidney', WORDS['genome.6895'], WORDS['genome.6896'], body => {
@@ -53,7 +53,7 @@
     body.append(o, note(WORDS['genome.6905']),
       h('h4', { text: WORDS['genome.6906'] }), table(['Substance', WORDS['genome.6907'], WORDS['genome.6908']], [['Glucose', 'yes', WORDS['genome.6909']], ['Water', 'yes', WORDS['genome.6910']], ['Salts', 'yes', WORDS['genome.6911']], ['Urea', 'yes', WORDS['genome.6912']], [WORDS['genome.6913'], WORDS['genome.6914'], WORDS['genome.6915']]]),
       h('p', { text: WORDS['genome.6916'] })); run();
-    KIT_TOUCH.follow(body, 'ki-w ki-s', run);
+    KIT_TOUCH.follow(body, WORDS['genome.8720'], run);
   });
 
   lab('control', WORDS['genome.6917'], WORDS['genome.6918'], body => {
@@ -111,7 +111,7 @@
     body.append(o, cv, h('h4', { text: WORDS['genome.6998'] }), list([WORDS['genome.6999'], WORDS['genome.7000'], WORDS['genome.7001'], WORDS['genome.7002']]),
       h('h4', { text: WORDS['genome.7003'] }), list([WORDS['genome.7004'], WORDS['genome.7005'], WORDS['genome.7006']]),
       h('h4', { text: WORDS['genome.7007'] }), list([WORDS['genome.7008'], WORDS['genome.7009'], WORDS['genome.7010']])); run();
-    KIT_TOUCH.follow(body, 'fw-e fw-p', run);
+    KIT_TOUCH.follow(body, WORDS['genome.8721'], run);
   });
 
   lab('pollution', WORDS['genome.7011'], WORDS['genome.7012'], body => {
@@ -124,6 +124,6 @@
     const s = out(), est = () => { s.textContent = 'Estimate: ' + f(num('po-n') / num('po-q') * num('po-a'), 0) + WORDS['genome.7026']; };
     body.append(s, h('h4', { text: WORDS['genome.7028'] }), h('ul', {}, [WORDS['genome.7029'], WORDS['genome.7030'], WORDS['genome.7031']].map(x => h('li', { text: x }))), h('h4', { text: WORDS['genome.7032'] }), list([WORDS['genome.7033'], WORDS['genome.7034'], WORDS['genome.7035'], WORDS['genome.7036']])); run(); est();
     KIT_TOUCH.follow(body, 'po-f', run);
-    KIT_TOUCH.follow(body, 'po-n po-q po-a', est);
+    KIT_TOUCH.follow(body, WORDS['genome.8722'], est);
   });
 })();

@@ -132,7 +132,7 @@ table.t td,table.t th,main table th,main table td{padding:7px 12px 7px 0;text-al
 /* sliders beside number boxes (touch.js) */
 #lab-body label:has(>.slide){flex:1 1 260px;max-width:360px}input.slide{display:inline-block;width:calc(100% - 8rem);max-width:240px;vertical-align:middle;margin-right:10px}.slide+input{width:7rem}
 #lab-body .result svg.fig{max-height:300px;width:100%}#lab-body .result>p{margin:4px 0}
-@media (max-width:600px){#lab-body .result svg.fig,#lab-body .result canvas{max-height:200px;width:auto;max-width:100%!important;margin-inline:auto;display:block}}
+@media (max-width:600px){#lab-body .result svg.fig,#lab-body .result canvas{max-height:184px;width:auto;max-width:100%!important;margin-inline:auto;display:block}}
 /* the grade button (who.js) */
 .bar-in #who{margin-left:auto;min-height:var(--tap);white-space:nowrap}.bar-in #who+.prefs{margin-left:0}#who::after{content:" \25BE"}
 .bar #who{background:transparent;color:inherit;border-color:rgb(255 255 255/.5);padding:8px 10px}
@@ -158,3 +158,4 @@ table.t td,table.t th,main table th,main table td{padding:7px 12px 7px 0;text-al
 body[data-view=lab] #more-labs{display:none}
 .fold{border-top:1px solid var(--line)}.fold>summary{display:flex;gap:10px;align-items:center;min-height:56px;cursor:pointer;list-style:none}.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:"\25B8";margin-left:8px}.fold[open]>summary::after{content:"\25BE"}.fold>summary .n{margin-left:auto;color:var(--muted,inherit);font-size:.9rem}.fold ul{margin:0 0 8px}.fold .card{margin:0 0 8px}.next-lesson{border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:8px 0 16px;max-width:640px}
 .foldlist{list-style:none;margin:0 0 8px;padding:0}
+.mission{border:2px solid var(--accent);border-radius:12px;padding:6px 14px 8px;margin:4px 0 8px;background:var(--surface);max-width:640px}.mission p{margin:4px 0}.mission-head{display:flex;justify-content:space-between;gap:8px}.mission-goal{font-weight:650}.mission .hint:empty{display:none}.marks{display:inline-flex;gap:4px;align-items:center}.marks i{width:12px;height:12px;border-radius:50%;border:2px solid var(--accent)}.marks i.on{background:var(--accent)}

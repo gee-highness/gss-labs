@@ -1,0 +1,55 @@
+// Three missions for a lab: do it, predict it, explain it. One source for every app (shared/ui). The lab's own list is in missions.js.
+(function () {
+  const all = {}, seen = {};
+  window.MISSION = { add: (lab, m) => { all[lab] = m; }, list: () => all, has: id => !!all[id], marks, state };
+  if (!window.document) return;
+  const $ = id => document.getElementById(id);
+  const el = (t, a, ...kids) => { const e = document.createElement(t); for (const k in a || {}) if (a[k] != null) k === 'text' ? e.textContent = a[k] : k.startsWith('on') ? e[k] = a[k] : e.setAttribute(k, a[k]); e.append(...kids.flat().filter(x => x != null && x !== false)); return e; };
+  const read = k => { try { return JSON.parse(localStorage.getItem(window.KIT_APP.key + '-' + k)) || {}; } catch (e) { return {}; } };
+  function marks(id) { const m = read('missions')[id] || [0, 0]; return [!!m[0], !!m[1], !!(read('checkpoints')[id] || {}).attempts]; }
+  const save = (id, i) => { const a = read('missions'); a[id] = a[id] || [0, 0]; a[id][i] = 1; try { localStorage.setItem(window.KIT_APP.key + '-missions', JSON.stringify(a)); } catch (e) { } };
+  // what the learner has set, what they have looked at, and what the lab says
+  function state(id) {
+    const body = $('lab-body'), v = {}, was = seen[id] = seen[id] || {};
+    for (const c of body.querySelectorAll('input:not([type=range]), select, textarea')) {
+      if (!c.id) continue; const k = c.id.replace('in-' + id + '-', ''), x = c.type === 'checkbox' ? c.checked : c.type === 'number' ? (c.value === '' ? NaN : +c.value) : c.value;
+      v[k] = x; (was[k] = was[k] || new Set()).add(String(x));
+    }
+    return { v, seen: was, text: body.innerText };
+  }
+  let now = null, card = null, due = 0;
+  const dots = m => el('span', { class: 'marks', role: 'img', 'aria-label': m.filter(Boolean).length + ' of 3 missions done' }, m.map(on => el('i', { class: 'mission-mark' + (on ? ' on' : '') })));
+  function draw(guess) {
+    const id = now, q = all[id], m = marks(id), at = m.indexOf(false);
+    const head = el('p', { class: 'mission-head' }, el('b', { text: at < 0 ? 'All three missions done' : 'Mission ' + (at + 1) + ' of 3' }), dots(m));
+    const kids = [head];
+    if (at === 0) kids.push(el('p', { class: 'mission-goal', text: q.goal }), q.choose ? el('div', { class: 'row' }, q.choose.map((c, i) => el('button', { type: 'button', text: c, onclick: () => { if (i === q.right) { save(id, 0); draw(); } else card.querySelector('[role=status]').textContent = 'Not that one. Look again.'; } }))) : null);
+    else if (at === 1) kids.push(el('p', { class: 'mission-goal', text: 'Guess first: ' + q.ask }), el('div', { class: 'row' }, q.options.map((o, i) => el('button', { type: 'button', 'data-guess': String(i), text: o, onclick: () => { save(id, 1); draw(i); } }))));
+    else if (at === 2) kids.push(el('p', { class: 'mission-goal', text: 'Explain it: answer the two questions under the lab.' }), el('button', { type: 'button', text: 'Show the questions', onclick: () => { const d = $('cp-box'); if (d) { const x = d.tagName === 'DETAILS' ? d : d.querySelector('details'); if (x) x.open = true; d.scrollIntoView(); } } }));
+    if (guess != null) kids.push(el('p', { class: 'mission-why', text: (guess === q.answer ? 'You were right. ' : 'Good try. ') + q.why }));
+    kids.push(el('p', { class: 'hint', role: 'status', text: at === 1 && m[0] && guess == null ? 'You did it.' : '' }));
+    card.replaceChildren(...kids.filter(Boolean));
+  }
+  function check() {
+    due = 0; if (!now || !card.isConnected) return; const s = state(now), m = marks(now), q = all[now];
+    if (!m[0] && q.reached && q.reached(s)) { save(now, 0); draw(); }
+    else if (!m[2] !== !card.dataset.cp) { card.dataset.cp = m[2] ? '1' : ''; draw(); }
+  }
+  const soon = () => { if (!due) due = setTimeout(check, 350); };
+  function open() {
+    const pick = $('lab-pick'), body = $('lab-body'); if (!pick || !body) return;
+    const id = pick.value; if (card) card.remove(); now = null; if (!all[id]) return;
+    now = id; delete seen[id]; card = el('section', { id: 'mission', class: 'mission', 'aria-label': 'Mission' }); card.dataset.cp = marks(id)[2] ? '1' : ''; body.before(card); draw(); soon();
+  }
+  function start() {
+    const body = $('lab-body'); if (!body || !window.openLab) return;
+    for (const ev of ['input', 'change', 'click']) $('lab-view').addEventListener(ev, soon);
+    new MutationObserver(soon).observe(body, { childList: true, subtree: true });
+    const plain = window.openLab; window.openLab = id => { plain(id); open(); };
+    $('lab-pick').addEventListener('change', open);
+    addEventListener('popstate', () => setTimeout(open, 0));
+    if (document.body.dataset.view === 'lab') open();
+  }
+  const ready = (n = 0) => { if (window.KIT_CFG && $('lab-view')) start(); else if (n < 600) setTimeout(() => ready(n + 1), 50); };
+  if (document.readyState === 'complete') ready(); else addEventListener('load', () => ready());
+})();
