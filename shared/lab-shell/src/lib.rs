@@ -3,6 +3,8 @@
 //!
 //! In the app: `let (builder, context) = lab_shell::attach(builder, context, &[("math", "")]);`
 //! and `.invoke_handler(lab_shell::handler![own_command, ...])`.
+//! The app's `Cargo.toml` must also list `lab-share`, `tauri-plugin-dialog`, `tauri-plugin-fs` and
+//! `tauri-plugin-opener` itself, or the Android build leaves their native parts out.
 pub mod client;
 pub mod cmd;
 pub mod serve;

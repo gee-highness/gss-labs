@@ -1860,9 +1860,13 @@ dependencies = [
 name = "lab-shell-example"
 version = "0.1.0"
 dependencies = [
+ "lab-share",
  "lab-shell",
  "tauri",
  "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-fs",
+ "tauri-plugin-opener",
 ]
 
 [[package]]
