@@ -147,14 +147,14 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `circles` | Move the point | Move P until the angle at P is 130° | P is on a circle and AB is a diameter. What is the angle at P? |
 | `circlegeom` | Move the point | Move the circle so it passes through the star | What angle does a tangent make with the radius where they meet? |
 | `transforms` | Move the point | Slide the triangle onto its shadow | Does a reflection change the size of a shape? |
-| `position` | Move the point | Walk to block D1 | You face north and turn right. Which way do you face? |
-| `vectors` | Move the point | Make vector b parallel to vector a | What is the length of the vector (3 ; 4)? |
-| `units` | Sort it | Change a mass instead of a length | How many millimetres are in 2.5 cm? |
-| `time` | Turn and watch | Make a time span of exactly 2 hours | What is 13:45 on a 12-hour clock? |
-| `area` | Move the point | Make a rectangle with an area of 48 | What is the area of a 7 by 5 rectangle? |
-| `volume` | Build it | Make a box with a volume of 60 | Every length doubles. What happens to the volume? |
-| `pythagoras` | Move the point | Make a right-angled triangle with longest side 13 | Is 3, 4, 5 a right-angled triangle? |
-| `trigright` | Move the point | Make the opposite side half of 20 | What is sin 30°? |
+| `position` | Move the point | Put the point exactly halfway between A and B | What is the distance from (0 ; 0) to (3 ; 4)? |
+| `vectors` | Move the point | Add the vector b to a. Drag the end to where they finish | What is the length of the vector (6 ; 8)? |
+| `units` | Sort it | Sort the lengths: shorter than a metre, or longer | How many square centimetres are in one square metre? |
+| `time` | Turn and watch | Make the journey arrive the next day | How many minutes is 2 h 45 min? |
+| `area` | Move the point | Stretch the triangle until its area is 12 squares | A square has a perimeter of 20. What is its area? |
+| `volume` | Build it | Build a box that holds exactly 24 cubes, with more than one layer | Every side of a box is doubled. The volume is multiplied by? |
+| `pythagoras` | Move the point | Make the longest side exactly 10 | The two short sides are 5 and 12. What is the longest? |
+| `trigright` | Move the point | Make the angle at the corner 45° | Opposite 3 and hypotenuse 6. What is the angle? |
 | `trigfunctions` | Move the point | Make a sine graph that repeats every 180° | What is the period of y = cos x? |
 | `trigrules` | Move the point | Set the angle so that side a is longer than 5 | When the angle A is 90°, the cosine rule becomes which rule? |
 | `trigidentities` | Next move | Try an angle beyond 180° | What is sin²A + cos²A? |

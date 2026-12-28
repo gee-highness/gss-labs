@@ -13,22 +13,6 @@ MISSION.add('equations', { goal: 'Get x alone in four moves.', way: { name: 'nex
 // the other labs: the goal is reached by setting the lab's own controls
 const M = (id, goal, reached, solve, ask, options, answer, why) => MISSION.add(id, { goal, reached: s => !!reached(s.v, s.text, s.seen), solve, ask, options, answer, why });
 const near = (a, b) => Math.abs(a - b) < 1e-9;
-M('position', 'Walk to block D1.', (v, t) => /you are in block D1\b/i.test(t), { row: 1 },
-  'You face north and turn right. Which way do you face?', ['East', 'West'], 0, 'Clockwise from north comes east.');
-M('vectors', 'Make vector b parallel to vector a.', v => v.a * v.d === v.b * v.c && (v.c || v.d), { c: 6, d: 8 },
-  'What is the length of the vector (3 ; 4)?', ['5', '7'], 0, 'Use Pythagoras: √(9 + 16).');
-M('units', 'Change a mass instead of a length.', v => v.q === 'mass', { q: 'mass' },
-  'How many millimetres are in 2.5 cm?', ['25', '250'], 0, 'There are 10 mm in 1 cm.');
-M('time', 'Make a time span of exactly 2 hours.', v => (v.h2 * 60 + v.m2) - (v.h1 * 60 + v.m1) === 120, { h2: 15, m2: 45 },
-  'What is 13:45 on a 12-hour clock?', ['1:45 p.m.', '3:45 p.m.'], 0, 'Take 12 from the hours.');
-M('area', 'Make a rectangle with an area of 48.', v => v.s === 'rectangle' && v.a * v.b === 48, { a: 8, b: 6 },
-  'What is the area of a 7 by 5 rectangle?', ['35', '24'], 0, '24 is its perimeter.');
-M('volume', 'Make a box with a volume of 60.', v => v.s === 'rectangular prism' && near(v.a * v.b * v.h, 60), { a: 5, b: 3 },
-  'Every length doubles. What happens to the volume?', ['× 2', '× 8'], 1, '2 × 2 × 2 = 8.');
-M('pythagoras', 'Make a right-angled triangle with longest side 13.', v => v.c === 13 && near(v.a * v.a + v.b * v.b, 169), { a: 5, b: 12, c: 13 },
-  'Is 3, 4, 5 a right-angled triangle?', ['Yes', 'No'], 0, '9 + 16 = 25.');
-M('trigright', 'Make the opposite side half of 20.', v => v.A === 30 && v.h === 20, { h: 20 },
-  'What is sin 30°?', ['1/2', '√3/2'], 0, 'The opposite side is half the hypotenuse.');
 M('trigfunctions', 'Make a sine graph that repeats every 180°.', v => v.fn === 'sin' && v.b === 2 && v.a !== 0, { b: 2 },
   'What is the period of y = cos x?', ['360°', '180°'], 0, 'It takes one full turn to repeat.');
 M('trigrules', 'Set the angle so that side a is longer than 5.', (v, t) => { const m = t.match(/so a = (\d+(\.\d+)?)/); return !!m && +m[1] > 5.5; }, { A: 120 },
@@ -318,42 +302,89 @@ G('solids', 'Choose six squares that fold up into a cube.', { name: 'build', won
   '<path d="M140 10h30v30h-30zM110 40h120v30H110zM140 70h30v30h-30z" fill="none"/>');
 
 const turn = p => ((Math.atan2(p[0].y, p[0].x) / RAD) + 360) % 360;
-G('angles', 'Open the angle until it is a reflex angle.', move('A reflex angle is more than 180° and less than 360°.', { xr: [-5, 5], yr: [-5, 5], h: 260, label: 'An angle with a moving arm', points: [{ name: 'the moving arm', x: 3, y: 3 }],
+G('angles', 'Open the angle until it is a reflex angle.', move('A reflex angle is more than 180° and less than 360°.', { xr: [-5, 5], yr: [-5, 5], h: 320, label: 'An angle with a moving arm', points: [{ name: 'the moving arm', x: 3, y: 3 }],
   draw: (p, X, Y) => { const a = turn(p), r = 40, end = [X(0) + r * Math.cos(a * RAD), Y(0) - r * Math.sin(a * RAD)]; return [line(X(0), Y(0), X(5), Y(0), 'line'), line(X(0), Y(0), X(p[0].x), Y(p[0].y), 'line'), path('M' + (X(0) + r) + ' ' + Y(0) + 'A' + r + ' ' + r + ' 0 ' + (a > 180 ? 1 : 0) + ' 0 ' + end.join(' '), 'ghost')]; }, say: p => Math.round(turn(p)) + '°' },
   p => turn(p) > 180, [{ name: 'the moving arm', x: 0, y: -4 }]),
   'What do the outside angles of any polygon add up to?', ['360°', '180°'], 0, 'Walking all the way round turns you once.', () => [3, 4, 6, 10].every(n => near(n * (180 - (n - 2) * 180 / n), 360)),
   '<path d="M160 60h90M160 60l-40 45" fill="none"/><path d="M195 60a35 35 0 1 0-58 26" fill="none"/>');
 
 const gap = (p, x, y) => Math.hypot(p[0].x - x, p[0].y - y);
-G('construct', 'Find the third corner: 4 from A and 5 from B.', move('The corner is where the two compass arcs cross.', { xr: [-1, 7], yr: [-4.5, 4.5], h: 260, label: 'Points A and B, 6 apart, and two compass circles', points: [{ name: 'corner C', x: 1, y: 1, step: 0.25 }],
+G('construct', 'Find the third corner: 4 from A and 5 from B.', move('The corner is where the two compass arcs cross.', { xr: [-5, 12], yr: [-5.2, 5.2], h: 213, label: 'Points A and B, 6 apart, and two compass circles', points: [{ name: 'corner C', x: 1, y: 1, step: 0.25 }],
   draw: (p, X, Y) => { const u = X(1) - X(0); return [W().svg('ellipse', { cx: X(0), cy: Y(0), rx: 4 * u, ry: Y(0) - Y(4), class: 'ghost' }), W().svg('ellipse', { cx: X(6), cy: Y(0), rx: 5 * u, ry: Y(0) - Y(5), class: 'ghost' }), path('M' + X(0) + ' ' + Y(0) + 'L' + X(6) + ' ' + Y(0) + 'L' + X(p[0].x) + ' ' + Y(p[0].y) + 'Z', 'area'), txt(X(0) - 10, Y(0) + 4, 'A'), txt(X(6) + 10, Y(0) + 4, 'B')]; }, say: p => 'From A: ' + gap(p, 0, 0).toFixed(1) + '. From B: ' + gap(p, 6, 0).toFixed(1) + '.' },
   p => Math.abs(gap(p, 0, 0) - 4) < 0.2 && Math.abs(gap(p, 6, 0) - 5) < 0.2, [{ name: 'corner C', x: 2.25, y: 3.25 }]),
   'Can sides of 2, 3 and 6 make a triangle?', ['No', 'Yes'], 0, '2 and 3 together cannot reach across 6.', () => 2 + 3 < 6,
   '<path d="M60 100h200L130 30z" fill="none"/><path d="M110 20q30 5 45 30M160 20q-30 10-45 35" fill="none"/>');
 
-G('similarity', 'Drag the corner until the area is four times as big.', move('Both sides doubled, so the area is 2 × 2 = 4 times as big.', { xr: [0, 10], yr: [0, 8], h: 220, label: 'A 3 by 2 rectangle and its enlargement', points: [{ name: 'the corner', x: 3, y: 2, step: 0.5 }],
+G('similarity', 'Drag the corner until the area is four times as big.', move('Both sides doubled, so the area is 2 × 2 = 4 times as big.', { xr: [0, 10], yr: [0, 8], h: 265, label: 'A 3 by 2 rectangle and its enlargement', points: [{ name: 'the corner', x: 3, y: 2, step: 0.5 }],
   draw: (p, X, Y) => { const k = p[0].x / 3; return [axes(X, Y, 0, 10, 0, 8, 1), path('M' + X(0) + ' ' + Y(0) + 'H' + X(3 * k) + 'V' + Y(2 * k) + 'H' + X(0) + 'Z', 'area'), path('M' + X(0) + ' ' + Y(0) + 'H' + X(3) + 'V' + Y(2) + 'H' + X(0) + 'Z', 'ghost')]; }, say: p => { const k = p[0].x / 3; return 'Scale ' + +k.toFixed(2) + ', area ' + +(6 * k * k).toFixed(1) + ' (was 6)'; } },
   p => p[0].x === 6, [{ name: 'the corner', x: 6, y: 4 }]),
   'All sides of a shape are doubled. The area is multiplied by?', ['4', '2'], 0, 'Two lengths are multiplied for area.', () => (2 * 3) * (2 * 2) === 4 * (3 * 2),
   '<path d="M60 70h60v30H60zM160 40h120v60H160z" fill="none"/>');
 
 const onRing = p => Math.atan2(p[0].y, p[0].x) / RAD, AB = [220, 320], minor = a => { const d = (a + 360) % 360; return d > AB[0] && d < AB[1]; };
-G('circles', 'Move P until the angle at P is 130°.', move('On the short arc the angle is 130°. Everywhere on the long arc it is 50°.', { xr: [-6, 6], yr: [-6, 6], h: 280, label: 'A circle with chord AB and a point P', points: [{ name: 'point P', x: 0, y: 5, step: 0.5 }],
+G('circles', 'Move P until the angle at P is 130°.', move('On the short arc the angle is 130°. Everywhere on the long arc it is 50°.', { xr: [-6, 6], yr: [-6, 6], h: 320, label: 'A circle with chord AB and a point P', points: [{ name: 'point P', x: 0, y: 5, step: 0.5 }],
   draw: (p, X, Y) => { const a = onRing(p), P = [X(5 * Math.cos(a * RAD)), Y(5 * Math.sin(a * RAD))], E = AB.map(d => [X(5 * Math.cos(d * RAD)), Y(5 * Math.sin(d * RAD))]); return [W().svg('ellipse', { cx: X(0), cy: Y(0), rx: X(5) - X(0), ry: Y(0) - Y(5), class: 'axis' }), path('M' + E[0].join(' ') + 'L' + P.join(' ') + 'L' + E[1].join(' '), 'line'), line(...E[0], ...E[1]), dot(...P), txt(E[0][0] - 8, E[0][1] + 16, 'A'), txt(E[1][0] + 8, E[1][1] + 16, 'B')]; }, say: p => 'Angle at P: ' + (minor(onRing(p)) ? 130 : 50) + '°' },
   p => minor(onRing(p)), [{ name: 'point P', x: 0, y: -5 }]),
   'P is on a circle and AB is a diameter. What is the angle at P?', ['90°', '180°'], 0, 'Half of the 180° at the centre.', () => 180 / 2 === 90,
   '<circle cx="160" cy="60" r="55" fill="none"/><path d="M115 92L150 7l55 85z" fill="none"/>');
 
-G('circlegeom', 'Move the circle so it passes through the star.', move('The star is exactly one radius, 3, from the centre.', { xr: [-4, 8], yr: [-4, 6], h: 260, label: 'A circle of radius 3 and a marked point at 4, 1', points: [{ name: 'the centre', x: -1, y: 0 }],
+G('circlegeom', 'Move the circle so it passes through the star.', move('The star is exactly one radius, 3, from the centre.', { xr: [-4, 8], yr: [-4, 6], h: 274, label: 'A circle of radius 3 and a marked point at 4, 1', points: [{ name: 'the centre', x: -1, y: 0 }],
   draw: (p, X, Y) => [axes(X, Y, -4, 8, -4, 6, 1), W().svg('ellipse', { cx: X(p[0].x), cy: Y(p[0].y), rx: X(3) - X(0), ry: Y(0) - Y(3), class: 'line' }), txt(X(4), Y(1) + 6, '★')], say: p => 'Centre (' + p[0].x + ' ; ' + p[0].y + '), distance to the star ' + +gap(p, 4, 1).toFixed(2) },
   p => near(gap(p, 4, 1), 3), [{ name: 'the centre', x: 1, y: 1 }]),
-  'What angle does a tangent make with the radius where they meet?', ['90°', '45°'], 0, 'The tangent only touches, square to the radius.', () => [[3, 0], [0, 3]].every(([rx, ry]) => rx * -ry + ry * rx === 0),
+  'What angle does a tangent make with the radius where they meet?', ['90°', '45°'], 0, 'The tangent only touches, square to the radius.', () => [-2, -1, 1, 2].every(t => Math.hypot(3, t) > 3), // a tangent's nearest point is where it touches
   '<circle cx="140" cy="60" r="45" fill="none"/><circle cx="140" cy="60" r="4"/><path d="M185 10v100" fill="none"/>');
 
-G('transforms', 'Slide the triangle onto its shadow.', move('A slide is a translation: every corner moved 5 right and 2 up.', { xr: [-5, 6], yr: [-4, 5], h: 240, label: 'A triangle and its shadow', points: [{ name: 'the triangle', x: -3, y: -2 }],
+G('transforms', 'Slide the triangle onto its shadow.', move('A slide is a translation: every corner moved 5 right and 2 up.', { xr: [-5, 6], yr: [-4, 5], h: 270, label: 'A triangle and its shadow', points: [{ name: 'the triangle', x: -3, y: -2 }],
   draw: (p, X, Y) => { const tri = (x, y, cls) => path('M' + X(x) + ' ' + Y(y) + 'L' + X(x + 2) + ' ' + Y(y) + 'L' + X(x) + ' ' + Y(y + 2) + 'Z', cls); return [axes(X, Y, -5, 6, -4, 5, 1), tri(2, 0, 'ghost'), tri(p[0].x, p[0].y, 'area')]; }, say: p => 'Moved ' + (p[0].x + 3) + ' right and ' + (p[0].y + 2) + ' up.' },
   p => p[0].x === 2 && p[0].y === 0, [{ name: 'the triangle', x: 2, y: 0 }]),
   'Does a reflection change the size of a shape?', ['No', 'Yes'], 0, 'It only flips it over.', () => Math.hypot(2 - 0, 0) === Math.hypot(-2 - 0, 0),
   '<path d="M60 100h50L60 50z"/><path d="M200 70h50l-50-50z" fill="none"/>');
 
-for (const id of ['simultaneous', 'inequalities', 'functions', 'expressions', 'factorising', 'surds']) MISSION.list()[id].way.hide = true; // the lab below would give the answer away
+for (const id of ['solids', 'simultaneous', 'inequalities', 'functions', 'expressions', 'factorising', 'surds']) MISSION.list()[id].way.hide = true; // the lab below would give the answer away
+
+// ---------- batch 6: position, vectors, measuring and triangles ----------
+const spot = (name, x, y) => [{ name, x, y }], square = (p, X, Y) => axes(X, Y, -1, 9, -1, 7, 1);
+G('position', 'Put the point exactly halfway between A and B.', move('(5 ; 3): halfway across and halfway up.', { xr: [-1, 9], yr: [-1, 7], h: 265, label: 'Points A at 1, 1 and B at 9, 5', points: spot('the midpoint', 1, 5),
+  draw: (p, X, Y) => [square(p, X, Y), dot(X(1), Y(1)), dot(X(9), Y(5)), txt(X(1), Y(1) + 18, 'A (1 ; 1)'), txt(X(9) - 14, Y(5) - 10, 'B (9 ; 5)')], say: p => 'Your point: (' + p[0].x + ' ; ' + p[0].y + ')' },
+  p => p[0].x === 5 && p[0].y === 3, spot('the midpoint', 5, 3)),
+  'What is the distance from (0 ; 0) to (3 ; 4)?', ['5', '7'], 0, 'It is the long side of a 3, 4, 5 triangle.', () => Math.hypot(3, 4) === 5,
+  '<path d="M60 100L260 30" fill="none"/><circle cx="60" cy="100" r="6"/><circle cx="160" cy="65" r="6"/><circle cx="260" cy="30" r="6"/>');
+
+const arrow = (X, Y, x0, y0, x1, y1, cls) => { const a = Math.atan2(Y(y1) - Y(y0), X(x1) - X(x0)), tip = d => (X(x1) - 10 * Math.cos(a + d)) + ' ' + (Y(y1) - 10 * Math.sin(a + d)); return path('M' + X(x0) + ' ' + Y(y0) + 'L' + X(x1) + ' ' + Y(y1) + 'M' + tip(0.45) + 'L' + X(x1) + ' ' + Y(y1) + 'L' + tip(-0.45), cls); };
+G('vectors', 'Add the vector b to a. Drag the end to where they finish.', move('a + b = (3 ; 1) + (1 ; 4) = (4 ; 5).', { xr: [-1, 9], yr: [-1, 7], h: 265, label: 'Vectors a and b from the origin', points: spot('the end of a + b', 6, 2),
+  draw: (p, X, Y) => [square(p, X, Y), arrow(X, Y, 0, 0, 3, 1, 'line'), arrow(X, Y, 0, 0, 1, 4, 'line'), arrow(X, Y, 0, 0, p[0].x, p[0].y, 'ghost'), txt(X(3) + 12, Y(1) + 4, 'a'), txt(X(1) - 12, Y(4), 'b')], say: p => 'Your arrow: (' + p[0].x + ' ; ' + p[0].y + ')' },
+  p => p[0].x === 4 && p[0].y === 5, spot('the end of a + b', 4, 5)),
+  'What is the length of the vector (6 ; 8)?', ['10', '14'], 0, '36 + 64 = 100, and the root is 10.', () => Math.hypot(6, 8) === 10,
+  '<path d="M80 100L180 75L240 20M80 100L240 20" fill="none"/>');
+
+G('units', 'Sort the lengths: shorter than a metre, or longer.', sortW('1 m is 100 cm, or 1 000 mm. 1 km is 1 000 m.', [['short', 'Under 1 m'], ['long', 'Over 1 m']], null, [['90 cm', 'short'], ['1 200 mm', 'long'], ['0,002 km', 'long'], ['450 mm', 'short']]),
+  'How many square centimetres are in one square metre?', ['10 000', '100'], 0, '100 cm along and 100 cm across: 100 × 100.', () => 100 * 100 === 10000 && 0.002 * 1000 > 1 && 450 / 1000 < 1,
+  '<path d="M50 80h220v20H50zM70 80v10M90 80v10M110 80v10M130 80v10M150 80v10M170 80v10" fill="none"/>');
+
+T('time', 'Make the journey arrive the next day.', 'Past midnight the clock starts again at 00:00.', v => +v.h * 60 + +v.m + +v.j >= 1440, { h: 23, m: 30, j: 90 },
+  '<circle cx="160" cy="60" r="50" fill="none"/><path d="M160 25v35l25 15" fill="none"/>',
+  'How many minutes is 2 h 45 min?', ['165', '245'], 0, '2 × 60 = 120, and 45 more.', () => 2 * 60 + 45 === 165 && 23 * 60 + 30 + 90 >= 1440);
+
+G('area', 'Stretch the triangle until its area is 12 squares.', move('Half of the base times the height. Moving the top sideways changes nothing.', { xr: [-1, 9], yr: [-1, 7], h: 265, label: 'A triangle with base 6', points: spot('the top corner', 2, 2),
+  draw: (p, X, Y) => [square(p, X, Y), path('M' + X(1) + ' ' + Y(0) + 'H' + X(7) + 'L' + X(p[0].x) + ' ' + Y(p[0].y) + 'Z', 'area'), txt(X(4), Y(0) + 17, 'base 6')], say: p => 'Area: ' + 3 * Math.abs(p[0].y) + ' squares' },
+  p => Math.abs(p[0].y) === 4 && p[0].y > 0, spot('the top corner', 2, 4)),
+  'A square has a perimeter of 20. What is its area?', ['25', '400'], 0, 'Each side is 5.', () => (20 / 4) ** 2 === 25 && 6 * 4 / 2 === 12,
+  '<path d="M60 100h200L110 30z"/>');
+
+G('volume', 'Build a box that holds exactly 24 cubes, with more than one layer.', build('Volume is length × width × height, however you stack it.', [['l', 'length', 1, 6, 6], ['w', 'width', 1, 4, 4], ['t', 'height', 1, 4, 1]],
+  s => [count(s.t, k => count(s.w, j => count(s.l, i => rect(60 + i * 26 + (s.w - j) * 10, 150 - k * 24 - (s.w - j) * 8 - 22, 24, 22, 'block')))), txt(150, 16, s.l * s.w * s.t + ' cubes')], s => s.l * s.w * s.t === 24 && s.t > 1, { l: 3, w: 4, t: 2 }),
+  'Every side of a box is doubled. The volume is multiplied by?', ['8', '2'], 0, '2 × 2 × 2 = 8.', () => (2 * 2) * (2 * 3) * (2 * 4) === 8 * (2 * 3 * 4),
+  '<path d="M90 45h100v60H90zM90 45l40-25h100l-40 25M230 20v60l-40 25" fill="none"/>');
+
+G('pythagoras', 'Make the longest side exactly 10.', move('6² + 8² = 36 + 64 = 100 = 10².', { xr: [0, 10], yr: [0, 9], h: 292, label: 'A right-angled triangle', points: spot('the far corner', 3, 3),
+  draw: (p, X, Y) => [axes(X, Y, 0, 10, 0, 9, 1), path('M' + X(0) + ' ' + Y(0) + 'H' + X(p[0].x) + 'V' + Y(p[0].y) + 'Z', 'area')], say: p => 'Sides ' + p[0].x + ' and ' + p[0].y + '. Longest: ' + +Math.hypot(p[0].x, p[0].y).toFixed(2) },
+  p => near(Math.hypot(p[0].x, p[0].y), 10), spot('the far corner', 8, 6)),
+  'The two short sides are 5 and 12. What is the longest?', ['13', '17'], 0, '25 + 144 = 169, the square of 13.', () => Math.hypot(5, 12) === 13,
+  '<path d="M80 100h160V20z" fill="none"/><path d="M225 100V85h15" fill="none"/>');
+
+const slope = p => Math.atan2(p[0].y, p[0].x) / RAD;
+G('trigright', 'Make the angle at the corner 45°.', move('At 45° the two short sides are equal, so tan 45° = 1.', { xr: [0, 10], yr: [0, 9], h: 292, label: 'A right-angled triangle with a movable corner', points: spot('the far corner', 8, 3),
+  draw: (p, X, Y) => [axes(X, Y, 0, 10, 0, 9, 1), path('M' + X(0) + ' ' + Y(0) + 'H' + X(p[0].x) + 'V' + Y(p[0].y) + 'Z', 'area')], say: p => 'Angle: ' + Math.round(slope(p)) + '°. Opposite ' + p[0].y + ', next to it ' + p[0].x },
+  p => p[0].x > 0 && p[0].x === p[0].y, spot('the far corner', 5, 5)),
+  'Opposite 3 and hypotenuse 6. What is the angle?', ['30°', '45°'], 0, 'sin 30° is a half.', () => near(Math.asin(3 / 6) / RAD, 30) && near(Math.tan(45 * RAD), 1),
+  '<path d="M80 100h160V20z" fill="none"/><path d="M115 100a35 35 0 0 0-4-16" fill="none"/>');
