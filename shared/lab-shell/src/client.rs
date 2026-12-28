@@ -17,6 +17,28 @@ type Signed = (Manifest, Vec<u8>, String);
 
 const MANIFEST_MAX: u64 = 4 << 20;
 
+/// The real network.
+pub fn http_fetch(url: &str, max: u64) -> Result<Vec<u8>, String> {
+    use std::io::Read;
+    let response = ureq::AgentBuilder::new()
+        .timeout(std::time::Duration::from_secs(120))
+        .redirects(3)
+        .build()
+        .get(url)
+        .call()
+        .map_err(|_| NO_NET.to_string())?;
+    let mut data = Vec::new();
+    response
+        .into_reader()
+        .take(max + 1)
+        .read_to_end(&mut data)
+        .map_err(|_| NO_NET.to_string())?;
+    if data.len() as u64 > max {
+        return Err(Refusal::Damaged.to_string());
+    }
+    Ok(data)
+}
+
 /// Only https; plain http to this computer is allowed in test builds.
 pub fn base_url(built_with: Option<&str>, debug: bool) -> Result<String, String> {
     let url = built_with.unwrap_or("").trim().trim_end_matches('/');
@@ -37,23 +59,55 @@ pub struct Available {
     pub needs_app: bool,
 }
 
-fn manifest(base: &str, channel: &str, store: &Store, keys: &[&str], fetch: &Fetch) -> Result<Result<Signed, Refusal>, String> {
+fn manifest(
+    base: &str,
+    channel: &str,
+    store: &Store,
+    keys: &[&str],
+    fetch: &Fetch,
+) -> Result<Result<Signed, Refusal>, String> {
     let url = format!("{base}/{}/{channel}/manifest.json", store.subject());
     let json = fetch(&url, MANIFEST_MAX)?;
-    let sig = String::from_utf8(fetch(&format!("{url}.sig"), 4096)?).map_err(|_| Refusal::BadSignature.to_string())?;
-    let rules = Rules { subject: store.subject(), channel, shell: SHELL_API, have: store.number(), keys };
+    let sig = String::from_utf8(fetch(&format!("{url}.sig"), 4096)?)
+        .map_err(|_| Refusal::BadSignature.to_string())?;
+    let rules = Rules {
+        subject: store.subject(),
+        channel,
+        shell: SHELL_API,
+        have: store.number(),
+        keys,
+    };
     Ok(verify_manifest(&json, &sig, &rules).map(|m| (m, json, sig)))
 }
 
 /// `None` when this subject is already up to date.
-pub fn check(base: &str, channel: &str, store: &Store, keys: &[&str], fetch: &Fetch) -> Result<Option<Available>, String> {
-    let found = |number, size, changes, needs_app| Some(Available { subject: store.subject().into(), number, size, changes, needs_app });
+pub fn check(
+    base: &str,
+    channel: &str,
+    store: &Store,
+    keys: &[&str],
+    fetch: &Fetch,
+) -> Result<Option<Available>, String> {
+    let found = |number, size, changes, needs_app| {
+        Some(Available {
+            subject: store.subject().into(),
+            number,
+            size,
+            changes,
+            needs_app,
+        })
+    };
     match manifest(base, channel, store, keys, fetch)? {
         Ok((m, ..)) => {
             let mut sizes: HashMap<&str, u64> = HashMap::new();
             let missing = store.missing(&m);
             sizes.extend(missing.iter().map(|f| (f.sha256.as_str(), f.size)));
-            Ok(found(m.number, sizes.values().sum(), m.changes.clone(), false))
+            Ok(found(
+                m.number,
+                sizes.values().sum(),
+                m.changes.clone(),
+                false,
+            ))
         }
         Err(Refusal::NotNewer) => Ok(None),
         // signed by us but for a newer app: say so instead of failing the whole check
@@ -63,7 +117,14 @@ pub fn check(base: &str, channel: &str, store: &Store, keys: &[&str], fetch: &Fe
 }
 
 /// Downloads what is missing and installs it. `progress(done, total)` returns false to stop.
-pub fn apply(base: &str, channel: &str, store: &Store, keys: &[&str], fetch: &Fetch, progress: &mut dyn FnMut(u64, u64) -> bool) -> Result<(), String> {
+pub fn apply(
+    base: &str,
+    channel: &str,
+    store: &Store,
+    keys: &[&str],
+    fetch: &Fetch,
+    progress: &mut dyn FnMut(u64, u64) -> bool,
+) -> Result<(), String> {
     let (m, json, sig) = manifest(base, channel, store, keys, fetch)?.map_err(|r| r.to_string())?;
     let mut wanted = store.missing(&m);
     let mut seen = std::collections::HashSet::new();
@@ -85,7 +146,9 @@ pub fn apply(base: &str, channel: &str, store: &Store, keys: &[&str], fetch: &Fe
             return Err(CANCELLED.into());
         }
     }
-    store.install(&m, &json, &sig, &files).map_err(|e| e.to_string())
+    store
+        .install(&m, &json, &sig, &files)
+        .map_err(|e| e.to_string())
 }
 
 #[derive(Debug, PartialEq, Serialize)]
@@ -108,19 +171,35 @@ struct Download {
 }
 
 fn version(v: &str) -> Vec<u64> {
-    v.trim_start_matches('v').split('.').map(|p| p.parse().unwrap_or(0)).collect()
+    v.trim_start_matches('v')
+        .split('.')
+        .map(|p| p.parse().unwrap_or(0))
+        .collect()
 }
 
 /// A newer installer for this kind of device, from the signed `latest.json`.
-pub fn app_check(base: &str, app: &str, have: &str, platform: &str, keys: &[&str], fetch: &Fetch) -> Result<Option<AppUpdate>, String> {
+pub fn app_check(
+    base: &str,
+    app: &str,
+    have: &str,
+    platform: &str,
+    keys: &[&str],
+    fetch: &Fetch,
+) -> Result<Option<AppUpdate>, String> {
     let url = format!("{base}/apps/{app}/latest.json");
     let json = fetch(&url, MANIFEST_MAX)?;
-    let sig = String::from_utf8(fetch(&format!("{url}.sig"), 4096)?).map_err(|_| Refusal::BadSignature.to_string())?;
+    let sig = String::from_utf8(fetch(&format!("{url}.sig"), 4096)?)
+        .map_err(|_| Refusal::BadSignature.to_string())?;
     verify_signed(&json, &sig, keys).map_err(|r| r.to_string())?;
-    let mut latest: Latest = serde_json::from_slice(&json).map_err(|_| Refusal::Damaged.to_string())?;
+    let mut latest: Latest =
+        serde_json::from_slice(&json).map_err(|_| Refusal::Damaged.to_string())?;
     Ok(latest
         .platforms
         .remove(platform)
         .filter(|d| d.url.starts_with("https://") && version(&latest.version) > version(have))
-        .map(|d| AppUpdate { version: latest.version, size: d.size, url: d.url }))
+        .map(|d| AppUpdate {
+            version: latest.version,
+            size: d.size,
+            url: d.url,
+        }))
 }

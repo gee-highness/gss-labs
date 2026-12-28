@@ -7,6 +7,7 @@ description = "Lets a lab app update its own screens: signed downloads, share fi
 
 [dependencies]
 fs4 = "0.13"
+getrandom = "0.3"
 lab-update = { path = "../../crates/lab-update" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

@@ -5,6 +5,7 @@
 //! and `.invoke_handler(lab_shell::handler![own_command, ...])`.
 pub mod client;
 pub mod cmd;
+pub mod serve;
 
 use lab_update::Store;
 use std::borrow::Cow;
@@ -29,6 +30,8 @@ pub struct Lab {
     pub(crate) cancel: Arc<AtomicBool>,
     /// One download or install at a time.
     pub(crate) busy: Arc<Mutex<()>>,
+    /// The room, while this computer is sharing with a class.
+    pub(crate) class: Arc<Mutex<Option<serve::Class>>>,
 }
 
 impl Lab {
@@ -39,7 +42,10 @@ impl Lab {
     /// The downloaded file for an app address such as `/math/index.html`, if there is one.
     fn file(&self, key: &str) -> Option<Vec<u8>> {
         let path = key.trim_start_matches('/');
-        self.stores.get()?.iter().find_map(|m| m.store.read(path.strip_prefix(m.mount)?))
+        self.stores
+            .get()?
+            .iter()
+            .find_map(|m| m.store.read(path.strip_prefix(m.mount)?))
     }
 }
 
@@ -47,7 +53,10 @@ impl Lab {
 pub(crate) fn keys() -> Vec<&'static str> {
     match option_env!("LAB_UPDATE_KEYS") {
         Some(list) => list.split(',').collect(),
-        None => include_str!("../keys.txt").lines().filter(|l| !l.is_empty() && !l.starts_with('#')).collect(),
+        None => include_str!("../keys.txt")
+            .lines()
+            .filter(|l| !l.is_empty() && !l.starts_with('#'))
+            .collect(),
     }
 }
 
@@ -63,7 +72,10 @@ struct Over<R: Runtime> {
 
 impl<R: Runtime> Assets<R> for Over<R> {
     fn get(&self, key: &AssetKey) -> Option<Cow<'_, [u8]>> {
-        self.lab.file(key.as_ref()).map(Cow::Owned).or_else(|| self.builtin.get(key))
+        self.lab
+            .file(key.as_ref())
+            .map(Cow::Owned)
+            .or_else(|| self.builtin.get(key))
     }
     fn iter(&self) -> Box<AssetsIter<'_>> {
         self.builtin.iter()
@@ -133,10 +145,22 @@ fn data_dir<R: Runtime>(app: &AppHandle<R>) -> Option<PathBuf> {
 }
 
 /// `subjects` are `(id, mount)`; a one-subject app mounts at `""`.
-pub fn attach<R: Runtime>(builder: Builder<R>, mut context: Context<R>, subjects: &'static [(&'static str, &'static str)]) -> (Builder<R>, Context<R>) {
-    let lab = Lab { stores: Default::default(), cancel: Arc::new(AtomicBool::new(false)), busy: Default::default() };
+pub fn attach<R: Runtime>(
+    builder: Builder<R>,
+    mut context: Context<R>,
+    subjects: &'static [(&'static str, &'static str)],
+) -> (Builder<R>, Context<R>) {
+    let lab = Lab {
+        stores: Default::default(),
+        cancel: Arc::new(AtomicBool::new(false)),
+        busy: Default::default(),
+        class: Default::default(),
+    };
     let builtin = Arc::new(context.set_assets(Box::new(Nothing)));
-    context.set_assets(Box::new(Over { builtin: builtin.clone(), lab: lab.clone() }));
+    context.set_assets(Box::new(Over {
+        builtin: builtin.clone(),
+        lab: lab.clone(),
+    }));
     let plugin = tauri::plugin::Builder::<R>::new("lab-shell")
         .setup(move |app, _| {
             let dir = data_dir(app).ok_or("no data folder")?;
@@ -144,7 +168,11 @@ pub fn attach<R: Runtime>(builder: Builder<R>, mut context: Context<R>, subjects
                 .iter()
                 .map(|&(id, mount)| {
                     let builtin = builtin.clone();
-                    let store = Store::open(&dir, id, built()).with_builtin(move |p| builtin.get(&AssetKey::from(format!("{mount}{p}"))).map(Cow::into_owned));
+                    let store = Store::open(&dir, id, built()).with_builtin(move |p| {
+                        builtin
+                            .get(&AssetKey::from(format!("{mount}{p}")))
+                            .map(Cow::into_owned)
+                    });
                     Mounted { store, mount }
                 })
                 .collect();
@@ -154,7 +182,11 @@ pub fn attach<R: Runtime>(builder: Builder<R>, mut context: Context<R>, subjects
             Ok(())
         })
         .build();
-    let builder = builder.plugin(tauri_plugin_dialog::init()).plugin(tauri_plugin_fs::init()).plugin(tauri_plugin_opener::init()).plugin(plugin);
+    let builder = builder
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_fs::init())
+        .plugin(tauri_plugin_opener::init())
+        .plugin(plugin);
     (builder, context)
 }
 
@@ -166,7 +198,7 @@ macro_rules! handler {
             $crate::cmd::update_status, $crate::cmd::update_check, $crate::cmd::update_apply, $crate::cmd::update_cancel,
             $crate::cmd::update_reload, $crate::cmd::update_confirm, $crate::cmd::update_undo, $crate::cmd::update_export,
             $crate::cmd::update_preview, $crate::cmd::update_import, $crate::cmd::update_opened, $crate::cmd::free_space_ok,
-            $crate::cmd::app_check, $crate::cmd::app_download,
+            $crate::cmd::app_check, $crate::cmd::app_download, $crate::cmd::class_start, $crate::cmd::class_stop, $crate::cmd::class_fetch,
             $($own),*
         ]
     };
