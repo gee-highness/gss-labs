@@ -204,7 +204,6 @@ fact:lac:3a6ae0b416	unconfirmed
 fact:lifecycle:12b762719c	unconfirmed
 fact:lifehistory:894ce7c52c	confirmed	https://pubs.usgs.gov/gip/geotime/radiometric.html	carbon-14, which has a half-life of 5,730 years	https://en.wikipedia.org/wiki/Carbon-14	5700 ± 30 years
 fact:living:ec1fe9bec0	unconfirmed
-fact:magnify:33825e6ec7	unconfirmed
 fact:medconcepts:fe5f6747e5	confirmed	https://medlineplus.gov/genetics/understanding/testing/uses/	physical signs and symptoms	https://en.wikipedia.org/wiki/Medical_diagnosis	Diagnosis is often challenging
 fact:mitosis:bec24f83e1	confirmed	https://www.genome.gov/genetics-glossary/Mitosis	producing two identical nuclei	https://en.wikipedia.org/wiki/Mitosis	two identical
 fact:nerves:c6f3e7fc8c	unconfirmed

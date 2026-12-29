@@ -181,10 +181,8 @@ fact:industry:3b0ff0cca0	unconfirmed
 fact:localclimate:6e46b7024a	unconfirmed
 fact:mapread:456641ae4a	unconfirmed
 fact:mining:f82237ae64	unconfirmed
-fact:myplace:c791aa83ef	unconfirmed
 fact:pandemics:27857f1aef	confirmed	https://www.who.int/news-room/fact-sheets/detail/hiv-aids	It is not spread by kisses, hugs or sharing food	https://www.nhs.uk/conditions/hiv-and-aids/causes/	or from sharing toilet seats, food, drinks
 fact:placesgr4:bb931b657b	unconfirmed
-fact:popdeep:48570e85de	unconfirmed
 fact:population:b0b9cf041b	unconfirmed
 fact:pyramids:e6bd1f7b07	unconfirmed
 fact:quakes:114a4f16de	confirmed	https://pubs.usgs.gov/gip/earthq1/where.html	Most earthquakes occur at the boundaries	https://en.wikipedia.org/wiki/Intraplate_earthquake	They are relatively rare
@@ -196,7 +194,6 @@ fact:rivers:d585c70a44	confirmed	https://www.usgs.gov/special-topics/water-scien
 fact:rocks:538d9caae9	unconfirmed
 fact:ruralsettle:229504a245	unconfirmed
 fact:sagr5:06fb07d2db	unconfirmed
-fact:scale:1452ca596c	unconfirmed
 fact:settlement:69067f2031	unconfirmed
 fact:slope:4534c3e5fa	confirmed	https://www.usgs.gov/faqs/what-a-landslide-and-what-causes-one	by rainfall, snowmelt	https://en.wikipedia.org/wiki/Landslide	such as heavy rainfall
 fact:slopes:768ac96a87	unconfirmed

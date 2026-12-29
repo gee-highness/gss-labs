@@ -229,6 +229,9 @@
  "explorers/myworld": [
   "little"
  ],
+ "explorers/aroundme": [
+  "little"
+ ],
  "packs": [
   "primary",
   "high",

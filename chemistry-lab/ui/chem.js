@@ -179,7 +179,7 @@
     '2,1': ['bent (angular)', 'a little under 120°', tri.slice(1)], '3,1': ['trigonal pyramidal', 'about 107°', T.slice(1)], '2,2': ['bent (angular)', 'about 104.5°', T.slice(2)],
     '5,0': ['trigonal bipyramidal', '90° and 120°', [[0, 1, 0], [0, -1, 0], [1, 0, 0], [-0.5, 0, 0.866], [-0.5, 0, -0.866]]], '6,0': ['octahedral', '90°', oct]
   };
-  const COL = { H: '#ffffff', C: '#555555', N: '#3b5bdb', O: '#e03131', F: '#74c69d', Cl: '#2b9348', Br: '#9c4221', I: '#7048a8', S: '#f2c200', P: '#e8890c', B: '#f4a5ae', Be: '#b5e48c', Si: '#c9a227', Na: '#9d7ad6', Mg: '#69b34c', X: '#999999' };
+  const COL = { H: '#ffffff', C: '#555555', N: '#3b5bdb', O: '#e03131', F: '#74c69d', Cl: '#1e7a38', Br: '#9c4221', I: '#7048a8', S: '#f2c200', P: '#e8890c', B: '#f4a5ae', Be: '#b5e48c', Si: '#c9a227', Na: '#7a58b8', Mg: '#69b34c', X: '#6b6b6b' };
   // turn about the upright axis by a degrees, then tip towards the viewer by b degrees; returns drawing items for CL.svg
   function ballStick(atoms, bonds, a = 25, b = 15, label) {
     const ca = Math.cos(a * Math.PI / 180), sa = Math.sin(a * Math.PI / 180), cb = Math.cos(b * Math.PI / 180), sb = Math.sin(b * Math.PI / 180);

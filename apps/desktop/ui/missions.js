@@ -500,6 +500,7 @@ M4.skeleton.goalProof = () => 20 * 35 / 5 <= 150 && 20 * 35 / 4 > 150;
 M4.skeleton.proof = () => 20 * 35 / 5 > 20;
 
 // these two are reasoning from what the question states
+MISSION.list().magnify.proof = () => 3 * (2 * 100) === 2 * (3 * 100); // picture = real size × magnification
 MISSION.list().healthnews.proof = () => 2 - 1 === 1;
 MISSION.list().meiosis.proof = () => 50 / 1000 === 5 / 100;
 

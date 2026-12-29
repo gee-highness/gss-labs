@@ -171,3 +171,4 @@ jobs:
       - run: node scripts/check_missions.cjs ${{ matrix.app }}
       - run: node scripts/check_explorers.cjs ${{ matrix.app }}
       - run: node scripts/check_goals.cjs ${{ matrix.app }}
+      - run: node scripts/check_contrast.cjs ${{ matrix.app }}

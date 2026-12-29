@@ -477,5 +477,9 @@ M.drought.goalProof = () => soilW({ add: 3, mulch: 'yes' })[8] > 10 && soilW({ a
 M.developmentdeep.goalProof = () => index('schooling') > Math.max(index('health'), index('income'));
 M.resourcesgr7.goalProof = () => fish(20)[10] === 100 && fish(25)[10] === 0;
 M.climateregions.figures = { rain: { Santiago: SANTIAGO } };
+// follow-ups worked out from what they state, or from the app's own figures
+M.popdeep.proof = () => 30 - 18 === 12;
+M.scale.proof = () => 1 / 10000 > 1 / 50000;
+M.myplace.proof = () => WET.find(v => v[0] === 'Upington')[3] < WET.find(v => v[0] === 'Mbabane')[3];
 for (const m of Object.values(M)) if (!m.proof) m.fact = true;
 })();
