@@ -1,16 +1,17 @@
 // Family tab: "My progress" (learner) and "Parent view". Everything is computed on this device from local data, or from a report file
 // the learner/parent chose to export and send. No accounts, no server. See docs/PARENT_MODE_PLAN.md.
 (function () {
-  const F = window.GL_FAMILY, { h, canvas, bars, table, note, button, C } = window.GLH, $ = id => document.getElementById(id);
+  const A = window.KIT_APP, W = n => window[A.ns + '_' + n], K = n => A.key + '-' + n; // per app: app.js
+  const F = W('FAMILY'), { h, canvas, bars, table, note, button, C } = window[A.h], $ = id => document.getElementById(id);
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
   const dl = (name, text, type) => { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name }); document.body.append(a); a.click(); a.remove(); };
-  const me = () => Object.assign({ name: '', goal: 60, pin: null }, get('ml-family-me', {}));
-  const hash = async (pin, salt) => { const t = salt + ':' + pin; if (window.GL_PACKS) { const d = await GL_PACKS.sha256(t); if (d) return d; } let x = 5381; for (const c of t) x = ((x * 33) ^ c.charCodeAt(0)) >>> 0; return 'x' + x; };
+  const me = () => Object.assign({ name: '', goal: 60, pin: null }, get(K('family-me'), {}));
+  const hash = async (pin, salt) => { const t = salt + ':' + pin; if (W('PACKS')) { const d = await W('PACKS').sha256(t); if (d) return d; } let x = 5381; for (const c of t) x = ((x * 33) ^ c.charCodeAt(0)) >>> 0; return 'x' + x; };
 
-  const titles = () => { const t = {}; for (const l of window.GL_LESSONS || []) t[l.id] = l.title; for (const q of window.GL_NSC || []) t['nsc:' + q.id] = 'Exam practice: ' + q.title; return t; };
+  const titles = () => { const t = {}; for (const l of W('LESSONS') || []) t[l.id] = l.title; for (const q of W(A.ns === 'GEO' ? 'EXAMS' : 'NSC') || []) t[(A.ns === 'GEO' ? 'exam:' : 'nsc:') + q.id] = 'Exam practice: ' + q.title; return t; };
   const labList = () => [...document.querySelectorAll('#lab-pick option')].map(o => ({ id: o.value, title: o.textContent }));
-  const current = () => { const m = me(); return F.report({ name: m.name || 'You', goal: m.goal, activity: GL_TRACK.read(), progress: get('ml-progress', {}), checkpoints: get('ml-checkpoints', {}), games: get('ml-game-best', {}), labs: labList(), titles: titles() }, Date.now()); };
+  const current = () => { const m = me(); return F.report({ name: m.name || 'You', goal: m.goal, activity: W('TRACK').read(), progress: get(K('progress'), {}), checkpoints: get(K('checkpoints'), {}), games: get(K('game-best'), {}), labs: labList(), titles: titles() }, Date.now()); };
 
   const STARTERS = ['What was the most surprising thing you saw in “{t}”?', 'Can you explain “{t}” to me in two sentences?', 'If you could change one setting in “{t}”, what do you think would happen?', 'What is one question “{t}” made you want to ask?', 'Show me your favourite part of “{t}”.'];
   const pct = v => (v == null ? '—' : v + '%');
@@ -26,14 +27,14 @@
     const r = current();
     root.append(h('h3', { text: r.name === 'You' ? 'My progress' : r.name + '’s progress' }),
       window.KIT.strip(r.touched, r.labs.length),
-      facts([[r.week.minutes + ' of ' + r.goal + ' min', 'this week’s goal'], [r.streak ? days(r.streak) : 'Not started', r.streak ? 'in a row' : 'Do 1 minute today to start a streak'], [r.marks.overall == null ? 'No marks yet' : pct(r.marks.overall), r.marks.overall == null ? 'Answer a quiz or a checkpoint' : 'average mark']]),
+      facts([[r.week.minutes + ' of ' + r.goal + ' min', 'this week’s goal'], [r.week.activeDays ? days(r.week.activeDays) : 'Not started', r.week.activeDays ? 'active this week' : 'Do 1 minute today to start'], [r.marks.overall == null ? 'No marks yet' : pct(r.marks.overall), r.marks.overall == null ? 'Answer a quiz or a checkpoint' : 'average mark']]),
       h('h4', { text: 'Minutes, last 7 days' }), weekRow(r),
       r.badges.length ? h('ul', { class: 'badges', 'aria-label': 'Badges' }, r.badges.map(b => h('li', {}, h('span', { class: 'ic badge-ic', 'aria-hidden': 'true' }), b))) : h('p', { text: 'Try a lab to earn your first badge.' }),
       h('h4', { text: 'Your next steps' }));
     const todo = r.labs.filter(l => l.status === 'not started').slice(0, 3).map(l => h('li', {}, 'Try ', h('a', { href: '#', onclick: e => { e.preventDefault(); window.openLab(l.id); }, text: l.title }), '.')), redo = r.labs.filter(l => l.cp.attempts && l.cp.best < l.cp.of).slice(0, 2).map(l => h('li', {}, 'Revisit ', h('a', { href: '#', onclick: e => { e.preventDefault(); window.openLab(l.id); }, text: l.title }), ' and retry its two questions.'));
     root.append(h('ul', {}, [...redo, ...todo].length ? [...redo, ...todo] : h('li', { text: 'You have tried every lab. Pick one to master or try the challenges.' })), h('h4', { text: 'Your marks' }), marksTable(r), window.GSS_COURSE ? GSS_COURSE.report(r) : '',
       h('details', { class: 'card' }, h('summary', { text: 'What is recorded about me?' }), h('p', { text: 'Only this: the minutes you use each lab or tab, and how many times you open a lab. Also your scores in lessons, exams, lab checkpoints and games. Also your nickname and weekly goal. Parents see exactly this same report. Not recorded: anything you type or load, names of people, your location, or anything online.' })),
-      h('p', {}, button('Save a report file for my parent', () => dl('math-lab-report-' + (r.name || 'me').replace(/\W+/g, '-') + '.json', JSON.stringify({ format: 'ml-family', v: 1, created: new Date().toISOString(), report: r }, null, 1), 'application/json')), ' ', h('span', { class: 'hint', text: 'You choose when to send it (WhatsApp, e-mail or USB).' })), honest());
+      h('p', {}, button('Save a report file for my parent', () => dl(A.file + '-report-' + (r.name || 'me').replace(/\W+/g, '-') + '.json', JSON.stringify({ format: K('family'), v: 1, created: new Date().toISOString(), report: r }, null, 1), 'application/json')), ' ', h('span', { class: 'hint', text: 'You choose when to send it (WhatsApp, e-mail or USB).' })), honest());
   }
 
   // ---------- parent ----------
@@ -51,47 +52,47 @@
     if (window.GSS_COURSE) root.append(GSS_COURSE.report(r));
     const top = r.labs.find(l => l.id === r.topLab) || used[0];
     root.append(h('h4', { text: 'A way to help this week' }), h('p', { text: top ? STARTERS[(new Date().getDate()) % STARTERS.length].replace('{t}', top.title) : 'Sit with them for ten minutes in any lab and ask what they notice.' }), h('p', { class: 'hint', text: 'Curiosity helps more than checking. Ask them to show you something, rather than asking for a score.' }),
-      h('p', {}, button('Print this report', () => printReport(r)), ' ', button('Download CSV', () => dl('math-lab-' + r.name.replace(/\W+/g, '-') + '.csv', csv(r), 'text/csv'))), honest());
+      h('p', {}, button('Print this report', () => printReport(r)), ' ', button('Download CSV', () => dl(A.csv + '-' + r.name.replace(/\W+/g, '-') + '.csv', csv(r), 'text/csv'))), honest());
   }
   const csv = r => { const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; return ['lab,status,minutes_total,minutes_this_week,last_used,checkpoint_best,checkpoint_of', ...r.labs.map(l => [l.title, l.status, l.min, l.weekMin, l.last, l.cp.best, l.cp.of].map(q).join(','))].join('\n') + '\n'; };
-  function printReport(r) { let a = $('print-area'); if (!a) { a = h('div', { id: 'print-area' }); document.body.append(a); } const k = h('div'); dash(k, r); a.replaceChildren(h('h1', { text: 'Math Lab weekly report: ' + r.name }), h('p', { text: 'Week ending ' + r.asOf }), ...k.childNodes); window.print(); }
+  function printReport(r) { let a = $('print-area'); if (!a) { a = h('div', { id: 'print-area' }); document.body.append(a); } const k = h('div'); dash(k, r); a.replaceChildren(h('h1', { text: A.name + ' weekly report: ' + r.name }), h('p', { text: 'Week ending ' + r.asOf }), ...k.childNodes); window.print(); }
 
   function settings(root, rerender) {
     const m = me(), d = h('details', { class: 'card' }, h('summary', { text: 'Settings for this device (parent)' })), name = h('input', { value: m.name, 'aria-label': 'Nickname', placeholder: 'Nickname (optional)' }), goal = h('input', { type: 'number', min: 10, max: 600, step: 10, value: m.goal, 'aria-label': 'Weekly goal in minutes' }), pin = h('input', { type: 'password', inputmode: 'numeric', maxlength: 8, 'aria-label': 'New PIN', placeholder: '4 to 8 digits' }), msg = h('p', { role: 'status', class: 'hint' });
-    d.append(h('label', {}, 'Nickname ', name), ' ', h('label', {}, 'Weekly goal (minutes) ', goal), ' ', button('Save', () => { const x = me(); x.name = name.value.trim().slice(0, 30); x.goal = Math.max(10, Math.min(600, +goal.value || 60)); put('ml-family-me', x); rerender(); }),
-      h('br'), h('label', {}, 'Parent PIN ', pin), ' ', button(m.pin ? 'Change PIN' : 'Set PIN', async () => { if (!/^\d{4,8}$/.test(pin.value)) { msg.textContent = 'Use 4 to 8 digits.'; return; } const x = me(), salt = Math.random().toString(36).slice(2); x.pin = { salt, hash: await hash(pin.value, salt) }; put('ml-family-me', x); sessionStorage.setItem('ml-fam-ok', '1'); msg.textContent = 'PIN saved.'; pin.value = ''; }), m.pin ? button('Remove PIN', () => { const x = me(); x.pin = null; put('ml-family-me', x); rerender(); }) : '',
+    d.append(h('label', {}, 'Nickname ', name), ' ', h('label', {}, 'Weekly goal (minutes) ', goal), ' ', button('Save', () => { const x = me(); x.name = name.value.trim().slice(0, 30); x.goal = Math.max(10, Math.min(600, +goal.value || 60)); put(K('family-me'), x); rerender(); }),
+      h('br'), h('label', {}, 'Parent PIN ', pin), ' ', button(m.pin ? 'Change PIN' : 'Set PIN', async () => { if (!/^\d{4,8}$/.test(pin.value)) { msg.textContent = 'Use 4 to 8 digits.'; return; } const x = me(), salt = Math.random().toString(36).slice(2); x.pin = { salt, hash: await hash(pin.value, salt) }; put(K('family-me'), x); sessionStorage.setItem(K('fam-ok'), '1'); msg.textContent = 'PIN saved.'; pin.value = ''; }), m.pin ? button('Remove PIN', () => { const x = me(); x.pin = null; put(K('family-me'), x); rerender(); }) : '',
       h('p', { class: 'hint', text: 'The PIN keeps casual changes out on a shared device. It is not strong security: anyone who can use your device’s browser storage can bypass it.' }),
-      h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: !GL_TRACK.isOn(), onchange: e => GL_TRACK.pause(e.target.checked) }), ' Pause recording (this session)'), h('br'),
-      button('Delete all recorded activity', () => { if (confirm('Delete all recorded time and lab use on this device? Marks stay.')) { GL_TRACK.reset(); rerender(); } }), msg);
+      h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: !W('TRACK').isOn(), onchange: e => W('TRACK').pause(e.target.checked) }), ' Pause recording (this session)'), h('br'),
+      button('Delete all recorded activity', () => { if (confirm('Delete all recorded time and lab use on this device? Marks stay.')) { W('TRACK').reset(); rerender(); } }), msg);
     root.append(d);
   }
 
   function parent(root) {
-    const m = me(), kids = get('ml-family-kids', {});
+    const m = me(), kids = get(K('family-kids'), {});
     const render = () => { root.replaceChildren(); parent(root); };
-    if (m.pin && sessionStorage.getItem('ml-fam-ok') !== '1') {
+    if (m.pin && sessionStorage.getItem(K('fam-ok')) !== '1') {
       const inp = h('input', { type: 'password', inputmode: 'numeric', 'aria-label': 'Parent PIN' }), msg = h('p', { role: 'status', class: 'hint' });
-      root.append(h('h3', { text: 'Parent view' }), h('p', { text: 'Enter the parent PIN to open the report.' }), h('label', {}, 'PIN ', inp), ' ', button('Open', async () => { if (await hash(inp.value, m.pin.salt) === m.pin.hash) { sessionStorage.setItem('ml-fam-ok', '1'); render(); } else msg.textContent = 'That PIN is not right.'; }), msg, h('p', { class: 'hint', text: 'Forgotten PIN: it can be reset by clearing Math Lab’s data for this site, which also clears progress.' })); return;
+      root.append(h('h3', { text: 'Parent view' }), h('p', { text: 'Enter the parent PIN to open the report.' }), h('label', {}, 'PIN ', inp), ' ', button('Open', async () => { if (await hash(inp.value, m.pin.salt) === m.pin.hash) { sessionStorage.setItem(K('fam-ok'), '1'); render(); } else msg.textContent = 'That PIN is not right.'; }), msg, h('p', { class: 'hint', text: 'Forgotten PIN: it can be reset by clearing ' + A.name + '’s data for this site, which also clears progress.' })); return;
     }
     const sel = h('select', { 'aria-label': 'Learner' }, new Option('This device' + (m.name ? ' (' + m.name + ')' : ''), '__me'), ...Object.keys(kids).map(n => new Option(n + ' (report file, ' + kids[n].report.asOf + ')', n)));
     const body = h('div'), file = h('input', { type: 'file', accept: '.json', multiple: true, 'aria-label': 'Open report files' });
-    file.onchange = async () => { const ok = []; for (const f of file.files) { try { const j = JSON.parse(await f.text()); if (j.format !== 'ml-family' || !j.report || !Array.isArray(j.report.labs)) throw 0; const k = get('ml-family-kids', {}); const nm = String(j.report.name || 'Learner').slice(0, 30); if (!k[nm] || k[nm].report.asOf <= j.report.asOf) k[nm] = { report: j.report, imported: new Date().toISOString() }; put('ml-family-kids', k); ok.push(nm); } catch (e) { } } msg.textContent = ok.length ? 'Opened: ' + ok.join(', ') : 'That is not a Math Lab report file.'; if (ok.length) { render(); } };
+    file.onchange = async () => { const ok = []; for (const f of file.files) { try { const j = JSON.parse(await f.text()); if (j.format !== K('family') || !j.report || !Array.isArray(j.report.labs)) throw 0; const k = get(K('family-kids'), {}); const nm = String(j.report.name || 'Learner').slice(0, 30); if (!k[nm] || k[nm].report.asOf <= j.report.asOf) k[nm] = { report: j.report, imported: new Date().toISOString() }; put(K('family-kids'), k); ok.push(nm); } catch (e) { } } msg.textContent = ok.length ? 'Opened: ' + ok.join(', ') : 'That is not a ' + A.name + ' report file.'; if (ok.length) { render(); } };
     const msg = h('p', { role: 'status', class: 'hint' });
-    const show = () => { body.replaceChildren(); dash(body, sel.value === '__me' ? current() : kids[sel.value].report); if (sel.value !== '__me') body.append(button('Remove this report', () => { const k = get('ml-family-kids', {}); delete k[sel.value]; put('ml-family-kids', k); render(); })); };
+    const show = () => { body.replaceChildren(); dash(body, sel.value === '__me' ? current() : kids[sel.value].report); if (sel.value !== '__me') body.append(button('Remove this report', () => { const k = get(K('family-kids'), {}); delete k[sel.value]; put(K('family-kids'), k); render(); })); };
     sel.onchange = show; root.append(h('h3', { text: 'Parent view' }), h('div', { class: 'row' }, h('label', {}, 'Learner ', sel), h('label', {}, 'Add a report file from another device ', file)), msg, body); show(); settings(root, render);
   }
 
   // ---------- tab ----------
   const tabs = $('tabs'); if (!tabs) return;
   const btn = h('button', { role: 'tab', 'data-tab': 'family', text: 'Family' }), pane = h('section', { id: 'pane-family', role: 'tabpanel', 'data-pane': 'family', hidden: true });
-  tabs.append(btn); $('pane-data').before(pane); btn.addEventListener('click', () => draw());
+  tabs.append(btn); ($('pane-data') ? $('pane-data')[A.key === 'gl' ? 'after' : 'before'](pane) : $('pane-settings').after(pane)); btn.addEventListener('click', () => draw());
   let view = 'learner';
   function draw() {
     pane.replaceChildren(h('h2', { text: 'Family: progress for learners and parents' }), h('p', { class: 'hint', text: 'Every lab counts here. Time and marks stay on this device. Learner and parent see the same facts.' }));
     const lb = button('My progress', () => { view = 'learner'; draw(); }), pb = button('Parent view', () => { view = 'parent'; draw(); });
     lb.setAttribute('aria-pressed', String(view === 'learner')); pb.setAttribute('aria-pressed', String(view === 'parent'));
     const body = h('div'); pane.append(h('div', { class: 'row', role: 'group', 'aria-label': 'View' }, lb, pb), body); (view === 'learner' ? learner : parent)(body);
-    if (window.GL_PROMO) body.append(GL_PROMO.card(view));
+    if (W('PROMO')) body.append(W('PROMO').card(view));
   }
-  window.GL_FAMILY_UI = { draw };
+  window[A.ns + '_FAMILY_UI'] = { draw };
 })();

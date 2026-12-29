@@ -109,6 +109,27 @@ cp:waves:1ea874783e	unconfirmed
 cp:waves:648dd66972	unconfirmed
 cp:workpower:1d46dac290	unconfirmed
 cp:workpower:7403440cbf	unconfirmed
+fact:cells:cb7c7a260e	unconfirmed
+fact:charge:34dd79da17	confirmed	https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf	friction involves only a transfer of negative charge (electrons)	https://en.wikipedia.org/wiki/Electric_charge	giving the object from which a negative charge is taken a positive charge
+fact:circular:bd939bfb53	unconfirmed
+fact:coulomb:3dc7d1013a	confirmed	https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf	positive charges attract negative charges	https://en.wikipedia.org/wiki/Coulomb's_law	unlike charges attract each other
+fact:emfield:28b82736ed	unconfirmed
+fact:energyforms:874818ab9d	confirmed	https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf	principle of the conservation of energy	https://en.wikipedia.org/wiki/Conservation_of_energy	Energy can neither be created nor destroyed
+fact:everyday-fuse:c62c853275	confirmed	https://www.london-fire.gov.uk/safety/the-home/electrical-items/	fuses that blow or circuit-breakers that trip	https://en.wikipedia.org/wiki/Fuse_(electrical)	melts when too much current flows through it
+fact:gravity:7431174217	confirmed	https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf	mass is a measure of the quantity of matter	https://en.wikipedia.org/wiki/Mass	but it would still have the same mass
+fact:induction:af4cb7a33a	confirmed	https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf	changing magnetic field linking with a conductor can induce	https://en.wikipedia.org/wiki/Electromagnetic_induction	conductor in a changing magnetic field
+fact:internalr:f40d2785ae	unconfirmed
+fact:magnets:9b3a256d1d	unconfirmed
+fact:motion:29134aeed5	unconfirmed
+fact:motorgen:ef99f793be	unconfirmed
+fact:nucleus:6757c97844	confirmed	https://www.nrc.gov/about-nrc/radiation/health-effects/radiation-basics.html	can be blocked by a sheet of paper	https://en.wikipedia.org/wiki/Alpha_particle	absorbed by tissue paper
+fact:pulses:3f3901d455	unconfirmed
+fact:reflect:b27c202b41	unconfirmed
+fact:sound:e2fbbf7f49	confirmed	https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf	a medium is needed to transmit sound waves	https://en.wikipedia.org/wiki/Sound	sound cannot propagate through a vacuum
+fact:spectrum:6da3aaf1a2	unconfirmed
+fact:springs:4e13b5bad8	unconfirmed
+fact:statechange:a31afda7a6	confirmed	https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf	melting and boiling in terms of energy input without a change in temperature	https://en.wikipedia.org/wiki/Latent_heat	without change of the body
+fact:transformer:9656c54467	unconfirmed
 lesson:capacitor	unconfirmed
 lesson:cells	unconfirmed
 lesson:charge	unconfirmed
@@ -639,7 +660,7 @@ q:workpower:8f8bb48841	recalculated
 q:workpower:981f88c27b	recalculated
 q:workpower:9c5d092ad0	unconfirmed
 safety:capacitor:6080c9bae1	unconfirmed
-safety:cells:4606f9efa7	advice
+safety:cells:a5ef6747f7	unconfirmed
 safety:charge:ab0dbc17d7	confirmed	https://www.weather.gov/safety/lightning-outdoors	Stay away from tall, isolated trees	https://en.wikipedia.org/wiki/Lightning_strike	trees also attract lightning strikes
 safety:circuits:702d840074	confirmed	https://www.hse.gov.uk/pubns/indg139.pdf	short-circuiting the battery	https://en.wikipedia.org/wiki/Short_circuit	rapid increase of temperature
 safety:circular:ee17c3d940	advice
@@ -664,7 +685,7 @@ safety:photo:ddcaa1469d	confirmed	https://www.gov.uk/government/publications/las
 safety:reflect:8eb9ebd6b9	confirmed	https://www.gov.uk/government/publications/laser-radiation-safety-advice/laser-radiation-safety-advice	risks to the eyes range from temporary visual impairment to permanent sight loss	https://en.wikipedia.org/wiki/Laser_safety	can lead to permanent eye injuries
 safety:refract:2ae83a8b51	confirmed	https://www.gov.uk/government/publications/laser-radiation-safety-advice/laser-radiation-safety-advice	risks to the eyes range from temporary visual impairment to permanent sight loss	https://en.wikipedia.org/wiki/Laser_safety	can lead to permanent eye injuries
 safety:semicon:58d291de1e	advice
-safety:sound:6a369a813a	confirmed	https://www.nhs.uk/conditions/hearing-loss/	damage from loud noise over many years	https://en.wikipedia.org/wiki/Hearing_loss	most commonly caused by long-term exposure to loud noises
+safety:sound:6a369a813a	confirmed	https://www.nhs.uk/conditions/hearing-loss/	damage from loud noise over many years	https://en.wikipedia.org/wiki/Noise-induced_hearing_loss	long-term exposure to sound levels over 85 dB(A) can cause permanent hearing loss
 safety:spectrum:da5284fede	confirmed	https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation	Acute effects of UVR include DNA damage	https://en.wikipedia.org/wiki/Ultraviolet	UV damages DNA
 safety:statechange:5334fa11fb	confirmed	https://www.nhs.uk/conditions/burns-and-scalds/	Scalds are caused by hot liquids or steam	https://en.wikipedia.org/wiki/Scalding	Hot liquids, steam
 safety:temperature:1d46447c25	confirmed	https://www.nhs.uk/conditions/burns-and-scalds/	Scalds are caused by hot liquids or steam	https://en.wikipedia.org/wiki/Scalding	Hot liquids, steam

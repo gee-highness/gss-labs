@@ -1755,7 +1755,7 @@
  "physics.1754": "conductors.test|6|A lamp lights with a nail in the gap. What does this show?|the nail is a conductor|Current flows through the nail",
  "physics.1755": "Making a cell",
  "physics.1756": "Push zinc and copper into a lemon. Then join cells.",
- "physics.1757": "Never cut open a battery. Do not eat fruit used in the experiment.",
+ "physics.1757": "Never cut open a battery. Never put a real cell in backwards: it can get hot and leak. Do not eat fruit used in the experiment.",
  "physics.1758": "the cell’s own resistance, so real lemon cells give very little current",
  "physics.1759": "a row of 1.5 V cells",
  "physics.1760": "Number of cells in the row",

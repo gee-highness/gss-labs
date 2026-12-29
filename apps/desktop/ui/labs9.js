@@ -41,8 +41,9 @@
     body.append(p(WORDS['genome.7106']),
       h('div', { class: 'row' }, field('sk-m', WORDS['genome.7107'], 'number', 5, { min: 0, max: 100, step: 0.5 }), field('sk-l', WORDS['genome.7108'], 'number', 35, { min: 15, max: 60, step: 1 }), field('sk-d', WORDS['genome.7109'], 'number', 4, { min: 2, max: 10, step: 0.5 })));
     const o = out(), run = () => { const m = num('sk-m'), l = num('sk-l'), d = num('sk-d'), w = m * 9.8; o.textContent = WORDS['genome.7110'] + f(w, 0) + WORDS['genome.7111'] + f(w * l / d, 0) + ' N, ' + f(l / d, 1) + WORDS['genome.7112']; };
-    body.append(button(WORDS['genome.7113'], run), o, note(WORDS['genome.7114']), head('Parts'), table(['Part', 'Job'], [[WORDS['genome.7115'], WORDS['genome.7116']], [WORDS['genome.7117'], WORDS['genome.7118']], ['Ligament', WORDS['genome.7119']], ['Tendon', WORDS['genome.7120']], ['Cartilage', WORDS['genome.7121']], [WORDS['genome.7122'], WORDS['genome.7123']]]),
+    body.append(o, note(WORDS['genome.7114']), head('Parts'), table(['Part', 'Job'], [[WORDS['genome.7115'], WORDS['genome.7116']], [WORDS['genome.7117'], WORDS['genome.7118']], ['Ligament', WORDS['genome.7119']], ['Tendon', WORDS['genome.7120']], ['Cartilage', WORDS['genome.7121']], [WORDS['genome.7122'], WORDS['genome.7123']]]),
       p(WORDS['genome.7124'])); run();
+    KIT_TOUCH.follow(body, WORDS['genome.8723'], run);
   });
 
   lab('immunity', WORDS['genome.7125'], WORDS['genome.4493'], body => {
@@ -52,8 +53,9 @@
     const run = () => { const d = num('im-v'), xs = Array.from({ length: 91 }, (_, i) => i);
       lineChart(cv, [{ name: 'antibody level', color: C.blue, xs, ys: xs.map(t => hump(t, 12, 20) + hump(t - d, 6, 90)), width: 2 }], { ymin: 0, ymax: 110, xmax: 90, xlabel: 'days' });
       o.textContent = WORDS['genome.7129'] + d + WORDS['genome.7130']; };
-    body.append(button(WORDS['genome.7131'], run), o, cv, note(WORDS['genome.7132']), head('Germs'), table(['Group', WORDS['genome.7133'], WORDS['genome.7134']], [['Virus', WORDS['genome.7135'], 'no'], ['Bacterium', WORDS['genome.7136'], WORDS['genome.7137']], ['Protist', 'malaria', WORDS['genome.7138']], ['Fungus', WORDS['genome.7139'], WORDS['genome.7140']]]),
+    body.append(o, cv, note(WORDS['genome.7132']), head('Germs'), table(['Group', WORDS['genome.7133'], WORDS['genome.7134']], [['Virus', WORDS['genome.7135'], 'no'], ['Bacterium', WORDS['genome.7136'], WORDS['genome.7137']], ['Protist', 'malaria', WORDS['genome.7138']], ['Fungus', WORDS['genome.7139'], WORDS['genome.7140']]]),
       p(WORDS['genome.7141'])); run();
+    KIT_TOUCH.follow(body, 'im-v', run);
   });
 
   lab('plantrepro', WORDS['genome.648'], WORDS['genome.4493'], body => {
@@ -77,9 +79,11 @@
     const o = out(), cv = canvas('pe-cv', 700, 220, WORDS['genome.7171']);
     const run = () => { const n = num('pe-n'), r = num('pe-r'), k = num('pe-k'), xs = Array.from({ length: 31 }, (_, i) => i), ys = xs.map(t => k / (1 + (k - n) / n * Math.exp(-r * t)));
       lineChart(cv, [{ name: 'population', color: C.green, xs, ys, width: 2 }, { name: 'carrying capacity', color: '#999', xs, ys: xs.map(() => k), dash: [4, 4] }], { ymin: 0, ymax: Math.max(k, n) * 1.1, xmax: 30, xlabel: 'years' }); o.textContent = WORDS['genome.7172'] + f(ys[30], 0) + '.'; };
-    body.append(button(WORDS['genome.7173'], run), o, cv, head(WORDS['genome.7174']), h('div', { class: 'row' }, field('pe-m', WORDS['genome.7175'], 'number', 40, { min: 1, max: 10000, step: 1 }), field('pe-c', WORDS['genome.7176'], 'number', 50, { min: 1, max: 10000, step: 1 }), field('pe-x', WORDS['genome.7177'], 'number', 8, { min: 0, max: 10000, step: 1 })));
+    body.append(o, cv, head(WORDS['genome.7174']), h('div', { class: 'row' }, field('pe-m', WORDS['genome.7175'], 'number', 40, { min: 1, max: 10000, step: 1 }), field('pe-c', WORDS['genome.7176'], 'number', 50, { min: 1, max: 10000, step: 1 }), field('pe-x', WORDS['genome.7177'], 'number', 8, { min: 0, max: 10000, step: 1 })));
     const s = out(), est = () => { const m = num('pe-m'), c = num('pe-c'), x = num('pe-x'); s.textContent = x > Math.min(m, c) ? WORDS['genome.7178'] : x === 0 ? WORDS['genome.7179'] : 'Estimate: ' + f(m * c / x, 0) + WORDS['genome.7180']; };
-    body.append(button(WORDS['genome.7181'], est), s, head(WORDS['genome.7182']), list([WORDS['genome.7183'], WORDS['genome.7184'], WORDS['genome.7185'], WORDS['genome.7186']], 'ol')); run(); est();
+    body.append(s, head(WORDS['genome.7182']), list([WORDS['genome.7183'], WORDS['genome.7184'], WORDS['genome.7185'], WORDS['genome.7186']], 'ol')); run(); est();
+    KIT_TOUCH.follow(body, WORDS['genome.8724'], run);
+    KIT_TOUCH.follow(body, WORDS['genome.8725'], est);
   });
 
   lab('vertrepro', WORDS['genome.1920'], WORDS['genome.7187'], body => {

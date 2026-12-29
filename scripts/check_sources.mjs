@@ -22,7 +22,7 @@ if (process.argv.includes('--add')) {
   rows.splice(0, rows.length, ...all);
 }
 // Official bodies and laws.
-const PRIMARY = /(^|\.)(gov|gov\.uk|gov\.za|europa\.eu|who\.int|nist\.gov|rsc\.org|iupac\.org|nhs\.uk|cambridgeinternational\.org|examscouncil\.org\.sz)$|^pubchem\.ncbi\.nlm\.nih\.gov$/;
+const PRIMARY = /(^|\.)(gov|gov\.uk|gov\.za|europa\.eu|who\.int|un\.org|undrr\.org|nist\.gov|rsc\.org|iupac\.org|nhs\.uk|cambridgeinternational\.org|examscouncil\.org\.sz)$|^pubchem\.ncbi\.nlm\.nih\.gov$/;
 const site = u => new URL(u).hostname.replace(/^www\./, '').split('.').slice(-3).join('.');
 let bad = 0; const fail = m => { bad++; console.log('FAIL', m); };
 const plain = s => s.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').toLowerCase();

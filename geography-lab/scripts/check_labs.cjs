@@ -13,6 +13,7 @@ srv.listen(0, async () => {
   for (const id of ids) {
     errs.length = 0; const miss = bad[id] = [];
     await p.evaluate(id => openLab(id), id); await p.waitForTimeout(300);
+    await p.evaluate(() => { const b = document.querySelector('#lab-view .apart-open'); if (b) b.click(); });
     miss.push(...await p.evaluate(({ id, study }) => {
       const out = [], B = document.getElementById('lab-body'), need = (ok, what) => { if (!ok) out.push(what); };
       if (study) {
@@ -54,12 +55,13 @@ srv.listen(0, async () => {
     for (const id of ids) {
       outside.length = 0; fails.length = 0; const t0 = Date.now();
       await q.evaluate(id => openLab(id), id); await q.waitForFunction(() => document.querySelector('#lab-body').childElementCount > 0); const ms = Date.now() - t0; await q.waitForTimeout(250);
+      await q.evaluate(() => { const b = document.querySelector('#lab-view .apart-open'); if (b) b.click(); });
       bad[id].push(...(await q.evaluate(scheme => {
         const out = [], B = document.getElementById('lab-body'); B.querySelectorAll('details').forEach(d => { d.open = true; });
         for (const e of B.querySelectorAll('button, select, summary, input:not([type=checkbox]):not([type=radio]):not([type=file])')) { const r = e.getBoundingClientRect(); if (r.width && r.height < 43.5) out.push('too small to tap: ' + (e.textContent || e.getAttribute('aria-label') || e.id).trim().slice(0, 30)); if (e.tabIndex < 0) out.push('not reachable by keyboard: ' + (e.id || e.textContent.slice(0, 30))); }
         const rgb = c => (c.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 4).map(Number), lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
         const page = () => { for (let e = B; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length < 4 || c[3] > 0) return c; } return [255, 255, 255]; };
-        const pick = B.querySelector('#part-pick'), check = () => { for (const s of B.querySelectorAll('.parts svg, .flow svg')) { const shapes = [...s.querySelectorAll('rect, circle')]; for (const t of s.querySelectorAll('text')) { const r = t.getBBox(), x = r.x + r.width / 2, y = r.y + r.height / 2; let under = page(); for (const sh of shapes) { if (!(sh.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)) continue; const q = sh.getBBox(), f = getComputedStyle(sh).fill; if (f !== 'none' && x >= q.x && x <= q.x + q.width && y >= q.y && y <= q.y + q.height) under = rgb(f); } const a = lum(rgb(getComputedStyle(t).fill).slice(0, 3)), b = lum(under.slice(0, 3)), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); if (ratio < 4.5) out.push('hard to read in ' + scheme + ': "' + t.textContent + '" ' + ratio.toFixed(1) + ':1'); } } };
+        const pick = B.querySelector('#part-pick'), check = () => { for (const s of B.querySelectorAll('.parts svg, .flow svg')) { const shapes = [...s.querySelectorAll('rect, circle')]; for (const t of s.querySelectorAll('text')) { const r = t.getBBox(); if (!r.width && t.textContent.trim()) { out.push('label not drawn: "' + t.textContent + '"'); continue; } const x = r.x + r.width / 2, y = r.y + r.height / 2; let under = page(); for (const sh of shapes) { if (!(sh.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)) continue; const q = sh.getBBox(), f = getComputedStyle(sh).fill; if (f !== 'none' && x >= q.x && x <= q.x + q.width && y >= q.y && y <= q.y + q.height) under = rgb(f); } const a = lum(rgb(getComputedStyle(t).fill).slice(0, 3)), b = lum(under.slice(0, 3)), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); if (ratio < 4.5) out.push('hard to read in ' + scheme + ': "' + t.textContent + '" ' + ratio.toFixed(1) + ':1'); } } };
         check(); if (pick) for (const o of [...pick.options]) { pick.value = o.value; pick.onchange(); check(); }
         return out;
       }, scheme)));

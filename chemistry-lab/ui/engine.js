@@ -87,23 +87,27 @@
   CL.values = (d, raw) => Object.fromEntries(d.in.map(([k, , def]) => [k, raw && k in raw ? raw[k] : Array.isArray(def) ? def[0] : def]));
   const GHS = ['', 'Explosive', 'Flammable', 'Oxidiser', 'Gas under pressure', 'Corrosive', 'Toxic', 'Harmful or irritant', 'Health hazard', 'Harms water life'];
   function build(d, body) {
-    const { h, field, num, val, table, out, C } = root.GLH, box = out(), id = k => 'in-' + d.id + '-' + k;
+    const { h, field, num, val, table, out, C } = root.GLH, box = out(), more = h('div', { class: 'out more' }), id = k => 'in-' + d.id + '-' + k;
     const fields = d.in.map(([k, label, def, min, max, step]) => Array.isArray(def) ? field(id(k), label, 'select', def[0], { options: def.map(v => [v, v]) }) : typeof def === 'string' ? field(id(k), label, 'text', def, { size: 24 }) : field(id(k), label, 'number', def, { min, max, step: step || 1 }));
     const go = () => {
       const v = Object.fromEntries(d.in.map(([k, , def]) => [k, typeof def === 'number' ? num(id(k)) : val(id(k))]));
-      box.replaceChildren();
+      box.replaceChildren(); more.replaceChildren();
       try {
         const r = d.run(v);
-        for (const s of r.say || []) box.append(h('p', { text: s }));
-        if (r.svg) box.append(CL.svg(r.svg, (r.say || [])[0]));
-        (r.lines || (r.line ? [r.line] : [])).forEach((L, n) => { const c = root.GLH.canvas('cl-line' + (n || ''), 520, 260, L.o.label); box.append(c); root.KIT.lineChart(c, L.series.map((s, i) => Object.assign({ color: [C.purple, C.teal, C.orange][(i + n) % 3] }, s)), L.o); });
-        if (r.bars) { const c = root.GLH.canvas('cl-bars', 520, 240, r.bars.label); box.append(c); root.KIT.bars(c, r.bars.cats, r.bars.series.map((s, i) => Object.assign({ color: [C.purple, C.teal][i % 2] }, s)), { label: r.bars.label }); }
-        if (r.table) box.append(h('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Table of values' }, table(r.table.head, r.table.rows)));
+        (r.say || []).forEach((s, i) => (i < 3 ? box : more).append(h('p', { text: s })));
+        const fig = () => box.querySelector('svg.fig, canvas') ? more : box; // one picture above the controls
+        if (r.svg) fig().append(CL.svg(r.svg, (r.say || [])[0]));
+        (r.lines || (r.line ? [r.line] : [])).forEach((L, n) => { const c = root.GLH.canvas('cl-line' + (n || ''), 520, 260, L.o.label); fig().append(c); root.KIT.lineChart(c, L.series.map((s, i) => Object.assign({ color: [C.purple, C.teal, C.orange][(i + n) % 3] }, s)), L.o); });
+        if (r.bars) { const c = root.GLH.canvas('cl-bars', 520, 240, r.bars.label); fig().append(c); root.KIT.bars(c, r.bars.cats, r.bars.series.map((s, i) => Object.assign({ color: [C.purple, C.teal][i % 2] }, s)), { label: r.bars.label }); }
+        if (r.table) more.append(h('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Table of values' }, table(r.table.head, r.table.rows)));
       } catch (e) { box.append(h('div', { class: 'err', text: e.message })); }
     };
-    body.append(h('p', { text: d.about }), h('p', {}, h('small', { text: 'The facts here are not yet checked against two sources.' })), ...(d.safety ? [h('div', { class: 'note' }, h('p', { text: 'Safety: ' + d.safety }), d.haz ? h('details', { class: 'haz', open: d.haz.length < 3 }, h('summary', { text: 'Hazard signs (' + d.haz.length + (d.haz.length > 1 ? ' chemicals)' : ' chemical)') }), ...d.haz.map(n => h('p', {}, h('b', { text: n[0].toUpperCase() + n.slice(1) + ': ' }), ...(root.CL_DATA.haz[n] || []).map(c => h('span', { class: 'ghs', text: GHS[c] + ' (GHS0' + c + ')' })))), h('p', {}, h('small', { text: 'The signs are for the pure or concentrated substance. A dilute school solution is less hazardous, but still needs eye protection.' }))) : null)] : []), h('form', { class: 'row', novalidate: true, onsubmit: e => { e.preventDefault(); go(); } }, ...fields, h('button', { type: 'submit', class: 'primary', text: 'Run' })), box, ...(d.leaves ? [h('div', { class: 'note' }, h('small', { text: 'This model leaves out:' }), h('ul', {}, d.leaves.split('; ').map(t => h('li', {}, h('small', { text: t + '.' })))))] : []));
+    box.removeAttribute('aria-live'); box.classList.add('result');
+    const form = h('form', { class: 'row', novalidate: true }, ...fields, d.press ? h('button', { type: 'submit', class: 'primary', text: 'Run' }) : null);
+    body.append(...[h('p', { text: d.about }), ...(d.safety ? [h('div', { class: 'note' }, h('p', { text: 'Safety: ' + d.safety }), null)] : []), box, form, more, d.safety && d.haz ? h('details', { class: 'haz', open: true }, h('summary', { text: 'Hazard signs (' + d.haz.length + (d.haz.length > 1 ? ' chemicals)' : ' chemical)') }), ...d.haz.map(n => h('p', {}, h('b', { text: n[0].toUpperCase() + n.slice(1) + ': ' }), ...(root.CL_DATA.haz[n] || []).map(c => h('span', { class: 'ghs', text: GHS[c] + ' (GHS0' + c + ')' })))), h('p', {}, h('small', { text: 'The signs are for the pure or concentrated substance. A dilute school solution is less hazardous, but still needs eye protection.' }))) : null, h('p', {}, h('small', { text: 'Sources for the facts here are still being checked.' })), ...(d.leaves ? [h('div', { class: 'note' }, h('small', { text: 'This model leaves out:' }), h('ul', {}, d.leaves.split('; ').map(t => h('li', {}, h('small', { text: t + '.' })))))] : [])].filter(Boolean)); // an absent part must not print as "null"
+    root.KIT_TOUCH.live(form, go, box);
     // d.only = { field: [choices] }: show a field only when the lab's first choice list is on one of them
-    if (d.only) { const pick = fields[0].querySelector('select'), show = () => d.in.forEach(([k], i) => { if (d.only[k]) fields[i].hidden = !d.only[k].includes(pick.value); }); pick.addEventListener('change', () => { show(); go(); }); show(); }
+    if (d.only) { const pick = fields[0].querySelector('select'), show = () => d.in.forEach(([k], i) => { if (d.only[k]) fields[i].hidden = !d.only[k].includes(pick.value); }); pick.addEventListener('change', show); show(); }
     go();
     if (d.extra) d.extra(body);
   }

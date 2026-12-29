@@ -3,6 +3,47 @@
 Last audit: 2026-12-09 (branch `build/full`). This file is the single tracker. Rules: offline first on every device; online only for updates and optional downloads; safety rules in `docs/UPDATED_PLAN.md` section 5; merge to `main` only when section Z is all ticked (owner items aside).
 Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs the owner's accounts, devices or people · [blocked] needs an input I do not have.
 
+## Easy and fun (plan: docs/superpowers/specs/2026-12-28-easy-and-fun-labs-design.md)
+- [x] All five apps and 337 labs opened and measured on a phone-sized screen
+- [x] Every lab operated and given a way to play and two missions (`docs/MISSIONS.md`, first draft)
+- [x] Build plan, 21 tasks (`docs/superpowers/plans/2026-12-28-easy-and-fun-labs.md`)
+- [x] Owner approved: "implement all fixes"
+- [-] Stage 0 (clickable model): skipped on the owner's instruction; stage 1 in the real apps takes its place
+- [x] Stage 1: 182 Math, Physics and Chemistry labs react as you touch them; grade button on every page (today the choice is nearly impossible to change); Maths Literacy in Math Lab clears the grade in other labs and blanks the Learn syllabus box; install banner; "Start again"
+- [x] Task 1: sliders beside number boxes in all five apps (`shared/ui/touch.js`)
+- [x] Task 2: all 182 Math, Physics and Chemistry labs react as you touch them; words and picture above the controls. No lab needed a Run button (all their sums are repeatable)
+- [x] Task 3: 16 calculating Genome labs react without a Run button
+- [x] Task 4: Maths Literacy, Technical and Additional Maths no longer clear the grade elsewhere or blank the Learn box; age band saved (`gss-band`)
+- [x] Task 5: grade button at the top of all five apps; two taps, Undo, works from Little Explorers; says so when progress cannot be saved; hidden in SCORM
+- [x] Task 6: the choice shortens the Labs list, with "Show all N labs"; search looks everywhere; tools placed in bands by hand in `scripts/lab_ages.mjs`
+- [x] Task 7: no install banner on the first screen (now under Settings); "Start again" beside every lab title; "not yet checked" once per lab; safety words never folded
+- [x] Task 8: `scripts/check_ease.cjs` records today's numbers in `docs/ease.json` and fails in CI if one gets worse (not yet run on GitHub)
+- [~] Task 9: activity, Family, Display, Teacher and the Little Explorers engine are one shared copy (`shared/ui`, per-app values in `ui/app.js`). Not moved: `learn.js` (the five copies behave differently)
+- [x] The "labels:" test failures: two Genome labs read a control after another lab had opened (fixed). 16 runs under load passed after that
+- [x] Task 10: the menu is Home, Labs, Practise, Me in all five apps; other pages open from Labs or Me; `?lab=` works everywhere; Back works
+- [x] Task 11: first question, then Home (moving picture, Play, Next for you, Today's puzzle, "Not you? Change")
+- [x] Task 12: Me page; each person on a shared device keeps their own grade and marks; the parent PIN stays with the device
+- [x] Task 13: Labs and Practise are closed topic rows; Practise opens on the next lesson
+- [~] Stage 2: one menu and a new Home in all apps, one shared copy of the front-end files
+- [x] Task 14: `mission.js`, `missions.js` for the ten showpiece labs, marks on lab cards, `scripts/check_missions.cjs` in CI. No teacher or learner has tried them
+- [~] Stage 3: ten showpiece labs, tried by five people before going on
+- [x] Task 15: eight ways to play (`shared/ui/ways/`), each answers to tap and keyboard
+- [x] Task 16: the ten showpiece labs (two per subject), goals and science checked by tests. **Waiting on people: nobody has tried them**
+- [ ] Stage 4: the game
+- [~] Task 17: missions fill a garden under Me, one bed per topic; opening a lab grows nothing; "days this week" replaces the streak; Quiet rewards switch. Not done: fact cards (only 4 checkpoint facts are marked confirmed in docs/CHECKS.tsv, too few)
+- [x] Review of the branch: Home leads with a mission lab and asks its goal; each card shows a picture; pictures on the age choice; lab introductions fold under missions; Undo message goes when you move on; no lab is longer than three screens
+- [ ] Task 18: today's puzzle is on Home (chosen by date). Not done: challenge codes ("make your own"), two players
+- [x] Task 19: missions, one subject at a time. `scripts/check_missions.cjs` now fails until every lesson `docs/MISSIONS.md` names Build, Sort, Move, Touch, Case or Next move is played that way (all five subjects now pass)
+  - [x] Chemistry: 38 of 38 hands-on lessons use their way, all 52 have a picture, won screen with Next. Checked by tests and screenshots only: **no learner or teacher has tried them**
+  - [x] Genome: all 78 planned lessons have a mission with a drawing, as `docs/MISSIONS.md` names them. Facts have no source opened yet (rows `fact:` in `docs/CHECKS.tsv`). Not tried by a teacher or learner. 
+  - [x] Geography: all 71 planned lessons have a mission. Two follow-up facts (HIV, causes of warming) have opened sources; the rest have none yet. Not tried by a teacher or learner
+  - [x] Math: all 75 have a mission played as `docs/MISSIONS.md` names it (62 of 62 hands-on) and a picture; every answer is worked out again in a test. Not tried by a teacher or learner
+  - [x] Physics: all 55 have a mission played as `docs/MISSIONS.md` names it, with a picture. Sums are worked out in a test; facts have no source opened yet (rows `fact:` in each `docs/CHECKS.tsv`). Not tried by a teacher or learner
+- [~] Task 20: part 1 done: four more picture topics for ages 5 to 9 in Geography (directions, homes, water, day jobs), with move and sort games, and Home for that age leads straight to them. No child, parent or teacher has tried them. Part 2 done: four everyday missions for adults in each lab, first on Home; not tried by an adult; bread and the sums have no primary source. Still open: parent and teacher views, website pictures and words, LMS packages
+- [ ] Look again: tools and settings on Android, Windows, macOS and a real phone
+- [x] Stage 5: all other labs. Every planned lesson has a mission; nobody has tried them
+- [ ] Stage 6: youngest and adults
+
 ## Lab content updates (plan: docs/superpowers/plans/2026-12-28-lab-content-updates.md)
 - [x] Task 1 spike: desktop gate passes (results in the spec). Android and file association untested.
 - [x] Tasks 2, 3, 4, 11: update crate `crates/lab-update` (31 tests)
@@ -26,7 +67,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Task 6: questions no longer count. First honest totals (27 December 2026): 1258 of 1527 topic points taught in a linked place, 210 taught only elsewhere, 59 untaught (46 different). Math Lab needs no change: it already asks for three lab steps.
 - [x] Task 5: wording corrections.
 - [x] Tasks 2 to 4: no dead ends on the web; chicken CYCS fixed.
-- [ ] Check the other bundled orthologues for broken predictions like the chicken CYCS one (crocodile CYCS looks broken too).
+- [x] Bundled orthologues checked: crocodile CYCS was already left out; horse PAX6 and cow SOX9 (far below their relatives) are now left out too (scripts/make_ortholog_pack.py).
 
 ## Plans
 - [x] Every plan checked against the app (27 December 2026); `docs/PLANS.md` says which are current and what is next
@@ -51,7 +92,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 ## Website
 - [x] Published 28 December 2026 (`main` at c527662); live pages checked in a browser at 320px and 1280px, not on real devices
 - [owner] Give dates for the Now / Next / Later roadmap, and confirm its order
-- [ ] Geography Lab's own about page does not yet list the installers of the other labs
+- [x] Geography Lab's about page links to all five labs and their installers
 
 ## Source checks, all labs (stage 1)
 - [x] Record file and CI check for Math, Physics and Chemistry (`scripts/check_sources.mjs`)
@@ -152,7 +193,7 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [ ] Publish Geography Lab installers (tag `geo-v0.0.2`), then re-tag `v0.0.2`
 
 ### Open design items (docs/CRITIQUE.md)
-- [ ] Long introductions on phones; "reset this lab"; first-use guide; one way of updating; wide table; sliders
+- [x] Long introductions fold; "Start again" beside each title; first-opening question; updates shared by all apps; no sideways scroll at 320px; sliders checked. Each is held by a UI test
 
 ## Audit summary (what exists today)
 Update 27 December 2026: web app has no dead ends; 1527 of 1527 topic points taught; 81 labs pass check_labs; Math Lab has 24 proofs. The older lines below are from before that.

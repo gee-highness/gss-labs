@@ -8,6 +8,7 @@
   const rc = s => s.split('').reverse().map(c => COMP[c] || 'N').join('');
   const B = 'TCAG', AA = 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';
   const CODON = {}; let n = 0; for (const a of B) for (const b of B) for (const c of B) CODON[a + b + c] = AA[n++];
+  window.GL_CODON = CODON; // the missions pick codons from this table
   const translate = (s, mito) => { let p = ''; for (let i = 0; i + 2 < s.length; i += 3) { let c = s.slice(i, i + 3), a = CODON[c] || 'X'; if (mito) { if (c === 'AGA' || c === 'AGG') a = '*'; else if (c === 'ATA') a = 'M'; else if (c === 'TGA') a = 'W'; } if (a === '*') break; p += a; } return p; };
   let cache = null;
   async function load() { if (cache) return cache; const d = await (await fetch('small_genomes.json')).json(); cache = d; return d; }

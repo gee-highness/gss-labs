@@ -71,6 +71,9 @@ jobs:
       - run: node --experimental-vm-modules scripts/check_js.mjs
       - run: node scripts/test_cell_model.mjs
       - run: node scripts/test_family.mjs
+      - run: node scripts/test_everyday.mjs
+      - run: node scripts/test_touch.mjs
+      - run: node scripts/test_home.mjs
       - run: node scripts/test_protein.mjs
       - run: node scripts/test_data.mjs
       - run: node scripts/check_syllabus.mjs
@@ -145,3 +148,27 @@ jobs:
           bash geography-lab/scripts/build_web.sh
           mkdir -p site/geography && rm -rf site/geography/app && cp -r geography-lab/dist site/geography/app
           node scripts/check_site.cjs
+  ease:
+    # how easy each app is (scripts/check_ease.cjs), the five side by side
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { app: [genome, math, physics, chemistry, geography] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: wasm32-unknown-unknown }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          case ${{ matrix.app }} in
+            genome) ./scripts/build_web.sh ;;
+            geography) (cd geography-lab && ./scripts/build_web.sh) ;;
+            *) bash ${{ matrix.app }}-lab/scripts/build_web.sh ;;
+          esac
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: node scripts/check_ease.cjs ${{ matrix.app }}
+      - run: node scripts/check_missions.cjs ${{ matrix.app }}
+      - run: node scripts/check_explorers.cjs ${{ matrix.app }}
+      - run: node scripts/check_goals.cjs ${{ matrix.app }}
+      - run: node scripts/check_contrast.cjs ${{ matrix.app }}

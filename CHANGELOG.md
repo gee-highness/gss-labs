@@ -1,6 +1,37 @@
 # Changelog
 
 ## All five labs (unreleased)
+- Words in drawings are no longer cut off or on top of each other, and faint drawing text is fixed; a check guards this. Two broken species predictions left out.
+- Sources opened for 36 more facts in Genome and Geography. Questions with no source were reworded (leftover food, a doubled risk, the epicentre). Rain figures for Eswatini show their years.
+- Home asks "Can you…?" only where it reads right; hover colours no longer stick on touch screens. Sources opened for 31 more mission facts in Chemistry, Physics and Math; two questions reworded to match them.
+- Adults get four everyday missions in each lab, first on Home. Made-up prices and rates are marked. Not advice, and not tried by anyone.
+- Children’s screens show no adverts or data credits; a long list of picture topics shows six, with More.
+- Ages 5 to 9: each game now fits on one phone screen, choosing the age goes straight to the topics, and each topic ends with a Well done. Not tried by a child.
+- For ages 5 to 9, Home goes straight to the picture topics. Geography has four more of them.
+- A goal is judged only when a dragged point or slider is let go, so passing over the answer no longer wins.
+- All 71 planned Geography lessons have something to do with a picture, using the app’s own maps and figures. Not checked by a teacher.
+- All 78 planned Genome lessons have something to do before reading. Not checked by a teacher.
+- All 55 Physics labs now have something to do, with a picture. Not checked by a teacher.
+- The lemon-cell lab now warns never to put a real cell in backwards.
+- All 75 Math labs now have a hands-on mission or a next-move lesson, each with a picture. Not checked by a teacher.
+- Chemistry labs have missions. Not checked by a teacher.
+- All 52 Chemistry labs have a picture, and 38 are played on it by tapping. Winning keeps the finished picture and says what it showed.
+- Home offers a lab with a mission, with its goal as a question and a picture. Long labs are now three screens or less: later parts open when tapped.
+- Finished missions grow a garden under Me. "Days in a row" is now "days this week". Rewards can be made quiet.
+- Hands-on parts in six of them: build a DNA strand, drag a line onto two stars, solve an equation move by move, sort metals, name a mystery powder, find the driest place on a map.
+- Ten labs (two in each subject) have three missions: do it, guess it, explain it. Not yet tried by a teacher or learner.
+- The same four places in every lab: Home, Labs, Practise, Me. A first opening asks one question: "Who is learning?"
+- Home suggests one lab to play now, three more and a puzzle of the day.
+- Several people can share one device, each with their own grade and marks.
+- Labs and lessons are grouped into topic rows that open when tapped. Practise starts with your next lesson.
+- "Start again" beside the title of every lab.
+- A button at the top of every page shows the grade or age. Two taps change it, with Undo. "Just let me look around" shows everything.
+- The Labs list now shows your grade first, then "Show all labs". Nothing is locked. The old syllabus form on the Labs page is gone.
+- Choosing Maths Literacy, Technical or Additional Mathematics no longer removes your grade in the other labs.
+- Genome Lab: the calculating labs change as you move a slider.
+- Math, Physics and Chemistry labs change while you move a slider. No Run button. The picture now sits above the controls.
+- The "Install app" button moved into Settings.
+- A slider beside every number box that has limits. Typing an exact value still works, also beyond the end of the slider.
 - Links to the site and each lab now show a designed preview card when shared.
 - Every web app has an "Install app" button that saves the lab for use without internet, then installs it.
 - The website shows screenshots for all five labs and says Android installers are coming soon; releases skip Android for now.

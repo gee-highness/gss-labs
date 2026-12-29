@@ -287,5 +287,38 @@
  ],
  "explorers/weather": [
   "little"
+ ],
+ "browser": [
+  "high",
+  "adult"
+ ],
+ "yourdna": [
+  "high",
+  "adult"
+ ],
+ "whereexpressed": [
+  "high",
+  "adult"
+ ],
+ "region": [
+  "high",
+  "adult"
+ ],
+ "challenges": [
+  "high",
+  "adult"
+ ],
+ "proteinchange": [
+  "high",
+  "adult"
+ ],
+ "genetree": [
+  "high",
+  "adult"
+ ],
+ "packs": [
+  "primary",
+  "high",
+  "adult"
  ]
 }

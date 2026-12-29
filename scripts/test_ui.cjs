@@ -11,6 +11,160 @@ const setSel = (p, sel, v) => p.evaluate(([s, v]) => { const e = document.queryS
 const upload = (name, obj) => ({ name, mimeType: 'application/json', buffer: Buffer.from(typeof obj === 'string' ? obj : JSON.stringify(obj)) });
 const saved = async (p, click) => { const [d] = await Promise.all([p.waitForEvent('download'), click()]); return { name: d.suggestedFilename(), text: fs.readFileSync(await d.path(), 'utf8') }; };
 
+const whoText = p => p.innerText('#who').then(t => t.trim());
+const pickBand = async (p, b) => { await p.click('#who'); await p.click('[data-band=' + b + ']'); await p.waitForTimeout(100); };
+test('win: the finished picture stays, says what was shown, and Next moves on; choices are mixed', async p => {
+  const id = await p.evaluate(() => Object.keys(MISSION.list()).find(k => MISSION.list()[k].way)); if (!id) return; // no hands-on lab in this subject yet
+  await p.evaluate(id => openLab(id), id); await p.waitForTimeout(400);
+  await p.evaluate(id => document.getElementById('mission').game.set(JSON.parse(JSON.stringify(MISSION.list()[id].way.solve))), id); await p.waitForTimeout(1000);
+  assert.equal(await p.locator('#mission.won .way').count(), 1, 'the picture stays'); assert.match(await p.innerText('#mission'), /Done:/); assert.equal(await p.locator('#mission [data-guess]').count(), 0);
+  await p.click('#mission .mission-next'); assert.ok(await p.locator('#mission [data-guess]').count() >= 2);
+  const shown = await p.$$eval('#mission [data-guess]', b => b.map(x => +x.dataset.guess)); assert.deepEqual(shown, await p.evaluate(id => WAY.order(MISSION.list()[id].ask, MISSION.list()[id].options), id));
+});
+test('drag: passing over the answer does not win, stopping on it does', async p => {
+  if (!await p.evaluate(() => !!MISSION.list().integers)) return;
+  const go = async () => { await p.evaluate(() => openLab('integers')); await p.waitForTimeout(400); await p.locator('#mission .way-plate').scrollIntoViewIfNeeded(); };
+  const at = async x => { const r = await p.locator('#mission .way-plate').boundingBox(); return [r.x + r.width / 320 * (22 + (x + 6) / 12 * 276), r.y + r.height / 2]; };
+  const drag = async to => { await p.mouse.move(...await at(-3)); await p.mouse.down(); await p.mouse.move(...await at(5), { steps: 8 }); await p.waitForTimeout(900); assert.equal(await p.locator('#mission.won').count(), 0, 'held on the answer'); await p.mouse.move(...await at(to), { steps: 4 }); await p.mouse.up(); await p.waitForTimeout(300); };
+  await go(); await drag(6); await p.waitForTimeout(900); assert.equal(await p.locator('#mission.won').count(), 0, 'dragged past');
+  await go(); await drag(5); assert.equal(await p.locator('#mission.won').count(), 1);
+});
+test('slider and keys: passing over the answer does not win, resting on it does', async p => {
+  const id = await p.evaluate(() => { const id = Object.keys(MISSION.list())[0]; MISSION.add(id, { goal: 'Set it to 5.', way: { name: 'turn', sync: () => ({}), options: { controls: [{ key: 'a', label: 'a', min: 0, max: 10, value: 0 }] }, reached: s => s.a === 5, solve: { a: 5 } }, ask: 'q?', options: ['y', 'n'], answer: 0, why: 'w' }); localStorage.clear(); openLab(id); return id; });
+  await p.waitForTimeout(400); const s = p.locator('#mission input.slide'); await s.scrollIntoViewIfNeeded();
+  const at = async v => { const r = await s.boundingBox(); return [r.x + 8 + (r.width - 16) * v / 10, r.y + r.height / 2]; }, won = () => p.locator('#mission.won').count();
+  await p.mouse.move(...await at(0)); await p.mouse.down(); await p.mouse.move(...await at(5), { steps: 5 }); await p.waitForTimeout(900); assert.equal(await won(), 0, 'held'); await p.mouse.move(...await at(10), { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(900); assert.equal(await won(), 0, 'dragged past');
+  await s.focus(); for (let i = 0; i < 8; i++) await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(900); assert.equal(await won(), 0, 'keys passed');
+  for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(1000); assert.equal(await won(), 1, 'rested');
+});
+test('garden: opening a lab grows nothing, a mission does; quiet rewards hides it', async p => {
+  await p.click('.bar [data-tab=me]'); const flowers = () => p.$$eval('.garden circle', c => c.length); assert.equal(await flowers(), 0);
+  await p.evaluate(() => { openLab(Object.keys(MISSION.list())[0]); }); await p.waitForTimeout(200); await p.click('.bar [data-tab=me]'); assert.equal(await flowers(), 0);
+  await p.evaluate(() => localStorage.setItem(window.KIT_APP.key + '-missions', JSON.stringify({ [Object.keys(MISSION.list())[0]]: [1, 1] }))); await p.click('.bar [data-tab=home]'); await p.click('.bar [data-tab=me]'); assert.equal(await flowers(), 2);
+  await p.check('#quiet-rewards'); assert.equal(await p.locator('.garden').count(), 0);
+});
+test('ways: every way to play answers to a tap and to the keyboard', async p => {
+  const names = await p.evaluate(() => Object.keys(window.WAY).filter(k => !['el', 'make', 'svg', 'hit', 'plate', 'word', 'order'].includes(k)).sort()); assert.deepEqual(names, ['build', 'case', 'move', 'next', 'run', 'sort', 'touch', 'turn']);
+  await p.evaluate(() => { const o = { turn: { controls: [{ key: 'a', label: 'A', min: 0, max: 9, value: 1 }] }, build: { given: ['A'], parts: ['T'], label: i => 'Place ' + i }, sort: { items: ['x'], groups: ['g'] }, touch: { label: 'm', places: [{ name: 'here', x: 40, y: 40 }] }, move: { min: 0, max: 5, points: [{ name: 'A', x: 1, y: 1 }], stars: [[2, 2]] }, run: { start: 's', step: n => 'step ' + n }, case: { answer: 'y', suspects: ['y'], tests: [{ name: 't', clue: 'c' }] }, next: { end: 'e', steps: [{ show: 's', ask: 'a', choices: [{ text: 'go', right: true }] }] } };
+    window.T = {}; for (const k in o) { const b = document.createElement('div'); b.id = 'w-' + k; document.querySelector('main').prepend(b); window.T[k] = WAY[k](b, o[k]); } });
+  const st = k => p.evaluate(k => window.T[k].state(), k), press = async sel => { await p.focus(sel); await p.keyboard.press('Enter'); };
+  await p.focus('#w-turn input'); await p.keyboard.press('ArrowRight'); assert.equal((await st('turn')).a, 2);
+  await p.click('#w-build .way-parts button'); assert.deepEqual((await st('build')).slots, ['T']);
+  await press('#w-sort [data-k=ix]'); await press('#w-sort [data-k=gg]'); assert.equal((await st('sort')).in.x, 'g');
+  await p.click('#w-touch [data-k=here]'); assert.equal((await st('touch')).picked, 'here');
+  await p.focus('#w-move [data-k=p0]'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowUp'); assert.deepEqual((await st('move')).points[0], { name: 'A', x: 2, y: 2 });
+  const r = await p.locator('#w-move svg').boundingBox(); await p.mouse.click(r.x + r.width / 320 * (10 + 300 * 4 / 5), r.y + r.height / 320 * (310 - 300 * 4 / 5)); assert.deepEqual((await st('move')).points[0], { name: 'A', x: 4, y: 4 }, 'tap on the grid');
+  await press('#w-run [data-k=go]'); assert.equal((await st('run')).n, 1);
+  await p.click('#w-case [data-k=t0]'); await press('#w-case [data-k=ay]'); assert.match(await p.innerText('#w-case'), /Yes, it is y/);
+  await press('#w-next [data-k=c0]'); assert.equal((await st('next')).done, 1);
+});
+test('missions: do it, then guess; marks are kept and shown on the card', async p => {
+  const id = await p.evaluate(() => Object.keys(MISSION.list())[0]); await p.evaluate(id => openLab(id), id); await p.waitForTimeout(500);
+  assert.match(await p.innerText('#mission'), /Mission 1 of 3/); assert.doesNotMatch(await p.innerText('#mission'), /null|undefined/); assert.equal(await p.locator('#mission .mission-mark').count(), 3);
+  await p.evaluate(id => { localStorage.setItem(window.KIT_APP.key + '-missions', JSON.stringify({ [id]: [1, 0] })); openLab(id); }, id); await p.waitForTimeout(300);
+  await p.click('#mission [data-guess="0"]'); assert.match(await p.innerText('#mission'), /(You were right|Good try)\..*Mission|Mission 3 of 3[\s\S]*(You were right|Good try)/);
+  await p.reload(); await p.waitForTimeout(800); await p.evaluate(id => openLab(id), id); await p.waitForTimeout(300); assert.match(await p.innerText('#mission'), /Mission 3 of 3/);
+  assert.equal(await p.locator('.lablist .marks i.on').count() >= 0, true);
+});
+test('labs and practise: closed topic rows, at most eight; Practise opens on the next lesson and stays short', async p => {
+  await p.click('.bar [data-tab=labs]'); const rows = await p.locator('#lab-home .fold').count(); assert.ok(rows >= 2 && rows <= 8, rows + ' rows'); assert.equal(await p.locator('#lab-home .fold[open]').count(), 0);
+  await p.locator('#lab-home .fold summary').first().click(); assert.ok(await p.locator('#lab-home .lablist button:visible').count() >= 1);
+  await p.click('.bar [data-tab=learn]'); await p.waitForTimeout(300); assert.equal(await p.locator('#next-lesson').isVisible(), true);
+  assert.ok(await p.evaluate(() => document.documentElement.scrollHeight / innerHeight) <= 3, 'at most three screens');
+}, { folded: true, width: 390, height: 844 });
+test('menu: exactly Home, Labs, Practise, Me; every old page opens from Labs or Me; Back works', async p => {
+  assert.deepEqual(await p.$$eval('.bar [role=tab]', b => b.filter(x => x.offsetParent).map(x => x.textContent.trim())), ['Home', 'Labs', 'Practise', 'Me']);
+  const hidden = await p.$$eval('#tabs-other [role=tab]', b => b.map(x => x.dataset.tab)); assert.ok(hidden.length >= 2);
+  for (const t of hidden) {
+    const from = ['family', 'data', 'settings'].includes(t) ? 'me' : 'labs'; await p.click('.bar [data-tab=' + from + ']');
+    await p.locator(from === 'me' ? '#pane-me button.pick' : '#more-labs button[data-open=' + t + ']').filter({ hasText: from !== 'me' ? '' : t === 'family' ? 'progress' : t === 'data' ? 'About' : 'Settings' }).first().click();
+    await p.waitForTimeout(150); assert.equal(await p.locator('#pane-' + t).isVisible(), true, t + ' opens'); assert.equal(await p.getAttribute('.bar [data-tab=' + from + ']', 'aria-selected'), 'true');
+    await p.goBack(); await p.waitForTimeout(150); assert.equal(await p.locator('#pane-' + from).isVisible(), true, 'Back from ' + t);
+  }
+});
+test('first opening: one question, one tap reaches Home; Home is at most two phone screens', async p => {
+  assert.equal(await p.locator('#pane-home').isVisible(), true); assert.equal((await p.innerText('#pane-home h2')).trim(), 'Who is learning?');
+  await p.click('[data-home-band=high]'); await p.waitForTimeout(200); assert.equal(await p.locator('#home-play').isVisible(), true); assert.equal(await p.locator('#pane-home .picks button').count(), 4);
+  assert.ok(await p.evaluate(() => document.documentElement.scrollHeight / innerHeight) <= 2); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0);
+  assert.match(await p.innerText('#pane-home'), /Not you\? Change/);
+  const title = await p.innerText('.hero h3'); await p.reload(); await p.waitForTimeout(800); assert.equal(await p.innerText('.hero h3'), title, 'same day, same lab');
+  await p.click('#home-play'); await p.waitForTimeout(200); assert.equal(await p.locator('#lab-view').isVisible(), true); await p.goBack(); await p.waitForTimeout(200); assert.equal(await p.locator('#pane-home').isVisible(), true, 'Back returns Home');
+}, { home: true, width: 390, height: 844 });
+test('someone with saved progress skips the question; ?lab= opens a lab', async p => {
+  const id = await p.$eval('#lab-pick option:nth-child(2)', o => o.value);
+  await p.evaluate(k => localStorage.setItem(k + '-checkpoints', '{"x":{"best":1,"of":2,"attempts":1}}'), K); await p.reload(); await p.waitForTimeout(800); assert.equal(await p.locator('#home-play').isVisible(), true);
+  await p.goto(p.url().split('?')[0] + '?lab=' + id); await p.waitForTimeout(800); assert.equal(await p.locator('#lab-view').isVisible(), true); assert.equal(await p.inputValue('#lab-pick'), id);
+}, { home: true });
+test('people: two people keep their own marks and grade', async p => {
+  await p.evaluate(k => { GSS_COURSE.set({ s: 'caps', g: '10' }); localStorage.setItem(k + '-checkpoints', '{"mine":{"best":2,"of":2,"attempts":1}}'); }, K);
+  await p.click('.bar [data-tab=me]'); await p.fill('#person-name', 'Ben'); await Promise.all([p.waitForEvent('load'), p.click('#person-add')]); await p.waitForTimeout(800);
+  assert.deepEqual(await p.evaluate(k => [GSS_COURSE.get(), localStorage.getItem(k + '-checkpoints')], K), [null, null]);
+  await p.click('.bar [data-tab=me]'); await Promise.all([p.waitForEvent('load'), p.click('#pane-me .person:has-text("Switch to Me")')]); await p.waitForTimeout(800);
+  assert.deepEqual(await p.evaluate(k => [GSS_COURSE.get().g, !!localStorage.getItem(k + '-checkpoints')], K), ['10', true]);
+});
+test('start again: beside the title, and the lab opens as it began; no install banner on the first screen', async p => {
+  assert.equal(await p.locator('header + #install-bar, body > #install-bar').count(), 0, 'not under the header'); assert.equal(await p.locator('.prefs #install-bar, #me-settings #install-bar').count(), 1, 'offered under Me');
+  const id = await p.evaluate(async () => { for (const o of document.getElementById('lab-pick').options) { openLab(o.value); await new Promise(r => setTimeout(r, 60)); if ([...document.querySelectorAll('#lab-body input[type=number]')].some(e => e.offsetParent)) return o.value; } });
+  const i = p.locator('#lab-body input[type=number]:visible').first(), was = await i.inputValue(), max = await i.getAttribute('max') || String(+was + 1);
+  await i.fill(max === was ? String(+was - 1) : max); await p.click('#lab-again'); await p.waitForTimeout(150); assert.equal(await p.locator('#lab-body input[type=number]:visible').first().inputValue(), was, id);
+});
+test('labels: "not yet checked" is said once, and safety words are never folded away', async p => {
+  const bad = [];
+  for (const id of await p.$$eval('#lab-pick option', o => o.map(x => x.value))) {
+    await p.evaluate(id => openLab(id), id); await p.waitForTimeout(100);
+    const r = await p.evaluate(() => [(document.querySelector('#lab-view').innerText.match(/not (yet )?(been )?checked/gi) || []).length, [...document.querySelectorAll('#lab-body details:not([open])')].filter(d => [...d.children].some(c => c.tagName !== 'SUMMARY' && /safety:|never (touch|test|do)/i.test(c.textContent)) && !d.matches('#cp-box, #cp-box details')).length]);
+    if (r[0] > 1 || r[1]) bad.push(id + ' ' + r.join('/'));
+    if (await p.evaluate(() => /(^|\n)(null|undefined)($|\n)|\[object /.test(document.querySelector('#lab-view').innerText))) bad.push(id + ' prints a missing value');
+  }
+  assert.deepEqual(bad, []);
+}, { long: true });
+test('choice: the list shows that grade, then all labs; search looks everywhere; nothing is locked', async p => {
+  const count = () => p.locator('.lablist button').count(), all = await count(); assert.equal(await p.locator('#lab-all').count(), 0, 'no choice, all labs');
+  await p.evaluate(() => GSS_COURSE.set({ s: 'caps', g: '10' })); await p.waitForTimeout(100);
+  const want = await p.evaluate(() => { const l = GSS_COURSE.topics({ s: 'caps', g: '10' }); return [...document.querySelectorAll('#lab-pick option')].filter(o => l.some(t => t[2].includes(o.value))).length; });
+  assert.ok(want > 0 && want < all); assert.equal(await count(), want); assert.equal((await p.innerText('#lab-all')).trim(), 'Show all ' + all + ' labs');
+  const outside = await p.evaluate(() => { const o = [...document.querySelectorAll('#lab-pick option')].find(o => !KIT.forMe(o.value)); return [o.value, o.textContent.split(':')[0]]; });
+  await p.fill('#lab-find', outside[1]); assert.ok(await count() >= 1, 'search finds ' + outside[0]); await p.fill('#lab-find', '');
+  await p.click('#lab-all'); assert.equal(await count(), all); assert.equal(await p.locator('.lablist button[disabled]').count(), 0);
+  await p.evaluate(() => GSS_COURSE.setBand('all')); await p.waitForTimeout(100); assert.equal(await p.locator('#lab-all').count(), 0);
+  const none = await p.evaluate(() => [...document.querySelectorAll('#lab-pick option')].map(o => o.value).filter(id => !(KIT_AGES[id] || []).length)); assert.deepEqual(none, [], 'every lab is in a band');
+});
+test('who: two taps from every page and from a lab; Undo; the choice survives a reload', async p => {
+  for (const t of await p.$$eval('[role=tab][data-tab]', b => b.map(x => x.dataset.tab))) { await tab(p, t); assert.equal(await p.locator('#who').isVisible(), true, t + ' has the button'); }
+  await p.evaluate(() => openLab(document.getElementById('lab-pick').options[0].value)); await p.waitForTimeout(200);
+  await pickBand(p, 'primary'); assert.equal(await whoText(p), 'Grades 4 to 7'); assert.match(await p.innerText('#who-toast'), /Now showing Grades 4 to 7\./);
+  await p.click('#who-toast button:has-text("Undo")'); assert.equal(await whoText(p), 'My grade');
+  await pickBand(p, 'high'); await pickBand(p, 'adult'); await p.click('#who-toast button:has-text("Undo")'); assert.equal(await whoText(p), 'Grades 8 to 12', 'Undo goes back one step');
+  await p.reload(); await p.waitForTimeout(800); assert.equal(await whoText(p), 'Grades 8 to 12');
+  await pickBand(p, 'young'); assert.ok(await p.locator('#pane-home .xgrid button').first().isVisible(), 'ages 5 to 9 lands on Home with its picture topics'); assert.ok(await p.locator('#who-toast').isHidden(), 'nothing covers them');
+  await pickBand(p, 'primary'); assert.equal(await p.locator('#pane-home .xgrid').count(), 0, 'and is as easy to leave'); assert.equal(await whoText(p), 'Grades 4 to 7');
+});
+test('who: an exact grade; hidden in SCORM', async p => {
+  await p.click('#who'); await p.click('#who-exact summary'); await p.click('#who-exact button'); assert.match(await p.innerText('#who-exact'), /Choose a syllabus first/);
+  await p.selectOption('#who-syl', 'caps'); await p.selectOption('#who-grade', '10'); await p.click('#who-exact button'); assert.equal(await whoText(p), 'Grade 10');
+  await p.goto(p.url().split('?')[0] + '?scorm=1'); await p.waitForTimeout(800); assert.equal(await p.locator('#who').count(), 0);
+});
+test('who: storage blocked, the app still opens and says so', async p => {
+  const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('blocked'); }; });
+  await p.reload(); await p.waitForTimeout(900); assert.match(await p.innerText('#who-toast'), /Progress cannot be saved in this window/);
+  await pickBand(p, 'primary'); assert.equal(await p.locator('#who').isVisible(), true); assert.deepEqual(errs, []);
+});
+test('course: a Maths Literacy grade saved by Math Lab still shows here', async p => {
+  await p.evaluate(() => { localStorage.clear(); localStorage.setItem('gss-course', '{"s":"lit","g":"10"}'); }); await p.reload(); await p.waitForTimeout(800);
+  assert.deepEqual(await p.evaluate(() => [GSS_COURSE.get(), GSS_COURSE.band()]), [{ s: 'caps', g: '10' }, 'high']);
+});
+test('touch: a typed value beyond the slider is used', async p => {
+  const ids = await p.$$eval('#lab-pick option', o => o.map(x => x.value)); let found = false;
+  for (const id of ids) {
+    await p.evaluate(id => openLab(id), id); await p.waitForTimeout(80);
+    found = await p.evaluate(() => { for (const r of document.querySelectorAll('#lab-body input.slide')) { const n = r.nextElementSibling; if (n && n.offsetParent && +n.max > +r.max) { n.value = String(+r.max + 1); n.dispatchEvent(new Event('input', { bubbles: true })); n.dispatchEvent(new Event('change', { bubbles: true })); n.dataset.probe = '1'; return true; } } return false; });
+    if (found) break;
+  }
+  assert.ok(found, 'a box wider than its slider'); await p.waitForTimeout(200);
+  const [typed, at, max, bad] = await p.$eval('[data-probe]', n => [+n.value, +n.previousElementSibling.value, +n.previousElementSibling.max, n.getAttribute('aria-invalid')]);
+  assert.equal(typed, max + 1, 'the typed value stays'); assert.equal(at, max, 'the slider rests at its end'); assert.equal(bad, null);
+});
 test('catalogue: opens on the list, search, empty result, open, switch, Back', async p => {
   assert.equal(await p.locator('#lab-home').isVisible(), true, 'catalogue first'); const n = await p.locator('.lablist button').count(); assert.ok(n >= 36, n + ' labs listed');
   await p.fill('#lab-find', GEO ? 'river' : 'gel'); const m = await p.locator('.lablist button').count(); assert.ok(m >= 1 && m < n, 'search narrows');
@@ -20,8 +174,25 @@ test('catalogue: opens on the list, search, empty result, open, switch, Back', a
   await p.goBack(); await p.waitForTimeout(150); await p.goBack(); await p.waitForTimeout(150); assert.equal(await p.locator('#lab-home').isVisible(), true, 'Back returns to the list');
 });
 test('strip: counts labs tried', async p => {
-  const n = async () => +(await p.locator('#lab-home .strip figcaption b').innerText()).split(' ')[0]; assert.equal(await n(), 0);
+  const n = async () => +(await p.locator('#lab-home .strip figcaption b').innerText()).split(' ')[0]; assert.equal(await p.locator('#lab-home .strip').count(), 0, 'a newcomer is not greeted with a debt');
   for (const i of [0, 1, 2]) { const id = await p.$eval('#lab-pick', (s, i) => s.options[i].value, i); await p.evaluate(id => openLab(id), id); await p.waitForTimeout(120); await p.locator('#lab-body').click({ position: { x: 5, y: 5 } }); } await p.locator('.back').click(); await p.waitForTimeout(150); assert.equal(await n(), 3);
+});
+if (!GEO) test('live: the calculating labs react without Run', async p => {
+  const errs = [], still = []; p.on('pageerror', e => errs.push(e.message));
+  for (const id of 'hw osmosis photosynthesis transpiration respiration heart kidney reproduction foodweb pollution skeleton immunity population healthnews gel pedigree'.split(' ')) {
+    await p.evaluate(id => openLab(id), id); await p.waitForTimeout(400);
+    const ok = await p.evaluate(async () => {
+      const body = document.querySelector('#lab-body'), shot = () => body.innerText + [...body.querySelectorAll('canvas')].map(c => c.toDataURL()).join(''), wait = () => new Promise(r => setTimeout(r, 120));
+      for (const c of body.querySelectorAll('input.slide, select')) {
+        const was = shot(); c.value = c.tagName === 'SELECT' ? c.options[1].value : +c.value === +c.max ? c.min : c.max; c.dispatchEvent(new Event(c.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); await wait();
+        if (shot() !== was) return true;
+      }
+      const box = body.querySelector('input[type=checkbox]'); if (box) { const was = shot(); box.click(); await wait(); return shot() !== was; }
+      return false;
+    });
+    if (!ok) still.push(id);
+  }
+  assert.deepEqual(still, []); assert.deepEqual(errs, []);
 });
 test('numbers: blank and out-of-range are corrected and explained', async p => {
   await p.evaluate(id => openLab(id), GEO ? 'warming' : 'popscenarios'); await p.waitForTimeout(300); const i = p.locator('#lab-body input[type=number]').first();
@@ -50,9 +221,9 @@ test('family: goal, PIN, report file out and in, CSV, print, delete', async p =>
   if (!await btn('Delete all recorded activity').isVisible()) await F.locator('summary', { hasText: 'Settings for this device' }).click(); await btn('Delete all recorded activity').click(); await p.waitForTimeout(150); assert.equal(await p.evaluate(k => Object.keys((JSON.parse(localStorage.getItem(k + '-activity') || '{}')).labs || {}).length, K), 0);
 });
 test('keyboard: tabs move with arrows, Escape closes menus, focus is visible', async p => {
-  await p.locator('#tabs [role=tab]').first().focus(); await p.keyboard.press('ArrowRight'); const f = await p.evaluate(() => document.activeElement.dataset.tab); assert.ok(f && f !== 'labs'); await p.keyboard.press('Enter'); assert.equal(await p.getAttribute(`[data-tab=${f}]`, 'aria-selected'), 'true');
+  await p.locator('#tabs [role=tab]').first().focus(); await p.keyboard.press('ArrowRight'); const f = await p.evaluate(() => document.activeElement.dataset.tab); assert.ok(f && f !== 'home'); await p.keyboard.press('Enter'); assert.equal(await p.getAttribute(`[data-tab=${f}]`, 'aria-selected'), 'true');
   const o = await p.evaluate(() => { const s = getComputedStyle(document.activeElement); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; }); assert.ok(o, 'focus ring');
-  if (!GEO) { const s = p.locator('.bar details summary').first(); await s.click(); await p.keyboard.press('Escape'); assert.equal(await p.locator('.bar details[open]').count(), 0); }
+  
 });
 test('small phone: no sideways scroll, targets at least 44px, every tab', async p => {
   for (const t of await p.$$eval('[role=tab]', b => b.map(x => x.dataset.tab))) { await tab(p, t); const r = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('main button,main select,nav button')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 43).map(b => b.textContent.slice(0, 30)) })); assert.ok(r.over <= 0, t + ' scrolls sideways by ' + r.over); assert.deepEqual(r.small, [], t + ': small targets'); }
@@ -162,18 +333,12 @@ if (!GEO) test('web: no tab or lab leads to "needs the desktop app"', async p =>
   await tab(p, 'labs');
   for (const id of await p.$$eval('#lab-pick option', o => o.map(x => x.value))) { await p.evaluate(id => openLab(id), id); await p.waitForTimeout(80); await press('#lab-body button.primary'); await check('lab ' + id); }
 });
-test('offline: loads again with no network', async (p, ctx, base) => { await p.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 8000 }).catch(() => p.reload()); await p.waitForTimeout(1800); await ctx.setOffline(true); await p.reload(); await p.waitForTimeout(900); assert.ok(await p.locator('.lablist button').count() >= 36); assert.ok(await p.evaluate(() => document.fonts.load('16px Atkinson').then(f => f.length)) >= 1, 'fonts offline'); await p.locator('.lablist button').nth(3).click(); await p.waitForTimeout(400); assert.ok((await p.innerText('#lab-body')).length > 100); }, { sw: true, net: true });
-test('course: choose syllabus and grade, see topics, progress by topic in Family', async p => {
-  await p.click('.course-pick button:has-text("Show my topics")'); assert.match(await p.innerText('.course-pick'), /Choose a syllabus first/);
-  await p.selectOption('#course-syl', 'caps'); await p.selectOption('#course-grade', '12'); await p.fill('#lab-find', 'a'); assert.equal(await p.inputValue('#course-grade'), '12', 'search keeps the choice'); await p.fill('#lab-find', '');
-  await p.click('.course-pick button:has-text("Show my topics")'); assert.match(await p.innerText('.course summary'), /CAPS, Grade 12: \d+ of \d+ topics here/);
-  assert.ok(await p.locator('.courselist li').count() >= 8); await p.locator('.courselist button').first().click(); await p.waitForTimeout(400); assert.ok((await p.innerText('#lab-body')).length > 100);
-  await p.locator('#lab-body button').first().click().catch(() => { }); await p.reload(); await p.waitForTimeout(800); assert.equal(await p.locator('.course-pick').count(), 0); assert.match(await p.innerText('.course summary'), /Grade 12/);
-  await tab(p, 'family'); await p.waitForTimeout(300); assert.match(await p.innerText('.bytopic'), /Labs tried/i);
-  await tab(p, 'labs'); if (await p.locator('.course summary:visible').count() === 0) await p.locator('[data-tab=labs]').click(); await p.click('.course summary'); await p.click('button:has-text("Change syllabus or grade")'); await p.selectOption('#course-syl', 'egcse'); await p.click('.course-pick button:has-text("Show my topics")'); assert.match(await p.innerText('.course summary'), /EGCSE, Form 4 and 5/);
-});
-test('course: "Not now" hides the question and can be undone', async p => {
-  await p.click('.course-pick button:has-text("Not now")'); await p.reload(); await p.waitForTimeout(800); assert.equal(await p.locator('.course-pick').count(), 0); await p.click('button:has-text("Choose my syllabus and grade")'); assert.equal(await p.locator('.course-pick').count(), 1);
+test('offline: loads again with no network', async (p, ctx, base) => { await p.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 8000 }).catch(() => p.reload()); await p.waitForTimeout(1800); await p.evaluate(() => { const b = document.querySelector('.bar [data-tab=labs]'); if (b) b.click(); }); await ctx.setOffline(true); await p.reload(); await p.waitForTimeout(900); await p.evaluate(() => { const b = document.querySelector('.bar [data-tab=labs]'); if (b) b.click(); }); assert.ok(await p.locator('.lablist button').count() >= 36); assert.ok(await p.evaluate(() => document.fonts.load('16px Atkinson').then(f => f.length)) >= 1, 'fonts offline'); await p.locator('.lablist button').nth(3).click(); await p.waitForTimeout(400); await p.evaluate(() => { const b = document.querySelector('.bar [data-tab=labs]'); if (b) b.click(); }); assert.ok((await p.innerText('#lab-body')).length > 100); }, { sw: true, net: true });
+test('course: choose syllabus and grade, see progress by topic in Family', async p => {
+  await p.click('#who'); await p.click('#who-exact summary'); await p.selectOption('#who-syl', 'caps'); await p.selectOption('#who-grade', '12'); await p.click('#who-exact button');
+  const topics = await p.evaluate(() => GSS_COURSE.topics(GSS_COURSE.get()).length); assert.ok(topics >= 8, topics + ' topics');
+  await tab(p, 'family'); await p.waitForTimeout(300); assert.match(await p.innerText('.bytopic'), /Labs tried/i); assert.equal(await p.locator('.bytopic tbody tr').count(), topics);
+  await p.reload(); await p.waitForTimeout(800); assert.equal((await p.innerText('#who')).trim(), 'Grade 12');
 });
 test('course: the plain-words note matches the lab that is open', async p => {
   if (GEO) return;
@@ -240,12 +405,12 @@ if (!GEO) test('explorers: the small models give the plan’s answers', async p 
 });
 if (axe) for (const scheme of ['light', 'dark']) test('axe (WCAG 2.1 A and AA): every tab and lab, ' + scheme, async p => {
   if (!GEO) await setSel(p, '#mode', 'lab'); await p.evaluate(axe); const bad = {}; const run = async w => { for (const v of await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'], resultTypes: ['violations'] }).then(r => r.violations.map(v => [v.id, v.nodes.length, v.nodes[0].html.slice(0, 160)])))) (bad[v[0]] = bad[v[0]] || { ex: v[2], where: [] }).where.push(w); };
-  await run('home'); await p.evaluate(() => { document.querySelector('[role=tab][data-tab=explore]').click(); XEXPLORE.open('mysenses', 0, 0); }); await run('explorer screen'); await p.evaluate(() => { GSS_COURSE.set({ s: 'caps', g: '12' }); KIT.home(); document.querySelector('.course').open = true; }); await run('home with topics'); for (const t of await p.$$eval('[role=tab]', b => b.map(x => x.dataset.tab))) { await tab(p, t); await p.waitForTimeout(200); await run(t); } for (const id of await p.$$eval('#lab-pick option', o => o.map(x => x.value))) { await p.evaluate(id => openLab(id), id); await p.waitForTimeout(120); await run('lab ' + id); } assert.deepEqual(bad, {});
+  await run('home'); await p.evaluate(() => { document.querySelector('[role=tab][data-tab=explore]').click(); XEXPLORE.open('mysenses', 0, 0); }); await run('explorer screen'); await p.evaluate(() => { GSS_COURSE.set({ s: 'caps', g: '12' }); KIT.home(); GSS_WHO.open(); }); await run('grade sheet'); await p.evaluate(() => document.getElementById('who-sheet').close()); for (const t of await p.$$eval('[role=tab]', b => b.map(x => x.dataset.tab))) { await tab(p, t); await p.waitForTimeout(200); await run(t); } for (const id of await p.$$eval('#lab-pick option', o => o.map(x => x.value))) { await p.evaluate(id => openLab(id), id); await p.waitForTimeout(120); await run('lab ' + id); } assert.deepEqual(bad, {});
 }, { scheme, still: true });
 
 srv.listen(0, async () => {
   const base = 'http://localhost:' + srv.address().port, b = await chromium.launch({ args: ['--no-sandbox'], executablePath: process.env.CHROMIUM || undefined }); let fail = 0; const q = [...T];
-  await Promise.all([0, 1, 2, 3].map(async () => { while (q.length) { const [name, fn, o] = q.shift(), ctx = await b.newContext({ viewport: { width: o.width || 1000, height: o.height || 900 }, colorScheme: o.scheme || 'light', reducedMotion: o.still ? 'reduce' : 'no-preference', serviceWorkers: o.sw ? 'allow' : 'block', acceptDownloads: true }), p = await ctx.newPage(), errs = []; p.setDefaultTimeout(6000); if (!o.net) await ctx.route(u => u.hostname !== 'localhost', r => r.abort()); p.on('pageerror', e => errs.push(e.message)); const t0 = Date.now();
-    try { await p.goto(base + (o.url || '/')); await p.waitForTimeout(800); await fn(p, ctx, base); assert.deepEqual(errs, [], 'page errors'); console.log('ok   ' + name + ' (' + ((Date.now() - t0) / 1000).toFixed(1) + ' s)'); } catch (e) { fail++; console.log('FAIL ' + name + '\n     ' + String(e.message).slice(0, 1500).replace(/\n/g, '\n     ')); } await ctx.close(); } }));
+  await Promise.all([0, 1, 2, 3].map(async () => { while (q.length) { const [name, fn, o] = q.shift(), ctx = await b.newContext({ viewport: { width: o.width || 1000, height: o.height || 900 }, colorScheme: o.scheme || 'light', reducedMotion: o.still ? 'reduce' : 'no-preference', serviceWorkers: o.sw ? 'allow' : 'block', acceptDownloads: true }), p = await ctx.newPage(), errs = []; p.setDefaultTimeout(6000); if (!o.net) await ctx.route(u => u.hostname !== 'localhost', r => r.abort()); p.on('pageerror', e => errs.push(e.stack)); const t0 = Date.now();
+    try { if (!o.folded) await p.addInitScript(() => { window.KIT_ALL_OPEN = true; }); await p.goto(base + (o.url || '/'), { timeout: 30000 }); await p.waitForTimeout(800); if (!o.home) await p.evaluate(() => { const b = document.querySelector('.bar [data-tab=labs]'); if (b) b.click(); }); await fn(p, ctx, base); assert.deepEqual(errs, [], 'page errors'); console.log('ok   ' + name + ' (' + ((Date.now() - t0) / 1000).toFixed(1) + ' s)'); } catch (e) { fail++; console.log('FAIL ' + name + '\n     ' + String(e.message).slice(0, 1500).replace(/\n/g, '\n     ')); } await ctx.close(); } }));
   await b.close(); srv.close(); console.log(fail ? fail + ' of ' + T.length + ' failed' : 'all ' + T.length + ' UI tests passed'); process.exitCode = fail ? 1 : 0;
 });

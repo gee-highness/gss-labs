@@ -2,7 +2,7 @@
 // GLART(name, { letters: { part: 'A' } }) returns an <svg>; svg.focus(['part']) lights up parts and fades the rest.
 (function () {
   const ART = {}, INK = '#22303c';
-  const grads = { red: ['#f59a8c', '#b8322b'], blue: ['#9cc0ee', '#2e5ea6'], flesh: ['#f9d3c2', '#e09a86'], pink: ['#fde4de', '#efa29b'], bone: ['#fffaf0', '#dfc899'], mus: ['#d8695f', '#8a2b2b'], leaf: ['#a9db78', '#3d8a3a'], liver: ['#b96a55', '#6d2c25'], yel: ['#ffedab', '#e3a529'],
+  const grads = { red: ['#f59a8c', '#b8322b'], blue: ['#a9caf2', '#5286ca'], flesh: ['#f9d3c2', '#e09a86'], pink: ['#fde4de', '#efa29b'], bone: ['#fffaf0', '#dfc899'], mus: ['#d8695f', '#8a2b2b'], leaf: ['#a9db78', '#3d8a3a'], liver: ['#b96a55', '#6d2c25'], yel: ['#ffedab', '#e3a529'],
     skin: ['#c99470', '#8b583a'], water: ['#ecf8ff', '#a6d6f0'], wood: ['#d6a872', '#8a5a2f'], soil: ['#9a6b43', '#5e3d22'], purp: ['#d9b8ee', '#8650ad'], grey: ['#f1f4f7', '#b6c2cd'], sky: ['#d9efff', '#f6fbff'], fat: ['#fff3c4', '#f1cf74'], brain: ['#fbd3cb', '#d98e88'], green: ['#d9efc4', '#a8d08a'], orange: ['#ffd08a', '#e0801c'], glass: ['#ffffff', '#dfeaf2'] };
   let uid = 0;
   const defs = u => '<defs>' + Object.entries(grads).map(([k, [a, b]]) => `<linearGradient id="${u}${k}" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="${u}${k}o" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`).join('')

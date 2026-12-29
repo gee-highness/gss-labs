@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Four picture topics for ages 5 to 9: directions, homes, water and day jobs. Not checked by a teacher.
+- All 71 planned lessons have something to do before reading. Not checked by a teacher.
 - Updates and sharing from inside the installed app (see the changelog at the top of the repository).
 - 114 exam questions with climate graphs, age charts, hydrographs, contour and weather maps, land-use models and landform sketches.
 - All 70 lessons are fuller, with a named example, a common mistake and a written-answer question.

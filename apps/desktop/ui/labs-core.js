@@ -31,9 +31,9 @@
     if (opts.size) c.size = opts.size;
     return h('label', { class: opts.class || '' }, h('span', { text: label }), h('br'), c);
   }
-  const val = id => { const e = $(id); return e.type === 'checkbox' ? e.checked : e.value; };
+  const val = id => { const e = $(id); return !e ? '' : e.type === 'checkbox' ? e.checked : e.value; }; // '' when a slow lab answers after another one is open
   const num = id => window.KIT.num(id);
-  const setv = (id, v) => { const e = $(id); if (e.type === 'checkbox') e.checked = !!v; else e.value = v; };
+  const setv = (id, v) => { const e = $(id); if (e.type === 'checkbox') e.checked = !!v; else { e.value = v; const r = e.previousElementSibling; if (r && r.classList.contains('slide')) r.value = e.value; } };
 
   async function api(op, params) {
     const raw = await invoke('api', { request: JSON.stringify(Object.assign({ op }, params || {})) });

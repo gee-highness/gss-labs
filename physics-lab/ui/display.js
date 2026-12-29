@@ -1,6 +1,6 @@
 // Display modes: normal, classroom/projector (large text, high contrast), low-end (no 3D, no animation), kiosk (no Data tab, big buttons).
 (function () {
-  const KEY = 'pl-display', MODES = [['normal', 'Normal'], ['classroom', 'Classroom / projector'], ['lowend', 'Low-end device'], ['kiosk', 'Kiosk (shared screen)']];
+  const KEY = window.KIT_APP.key + '-display', MODES = [['normal', 'Normal'], ['classroom', 'Classroom / projector'], ['lowend', 'Low-end device'], ['kiosk', 'Kiosk (shared screen)']];
   const css = document.createElement('style');
   css.textContent = `
 body.d-classroom main{font-size:22px;max-width:1200px}body.d-classroom button,body.d-classroom select,body.d-classroom input{min-height:52px;font-size:1.05rem}
@@ -32,8 +32,8 @@ body.d-kiosk main{font-size:20px}body.d-kiosk button,body.d-kiosk select{min-hei
     if (c.dataset.save || c.closest('#viewer') || !c.id) return; c.dataset.save = '1';
     const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Save picture (PNG)'; b.className = 'savepng'; 
     b.onclick = () => { const w = document.createElement('canvas'); [w.width, w.height] = KIT.native(c); const x = w.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w.width, w.height); x.drawImage(c, 0, 0);
-      w.toBlob(bl => { const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = 'physics-lab-' + c.id + '.png'; document.body.append(a); a.click(); a.remove(); }); };
-    c.after(b);
+      w.toBlob(bl => { const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = window.KIT_APP.file + '-' + c.id + '.png'; document.body.append(a); a.click(); a.remove(); }); };
+    const res = c.closest('.result'), more = res && res.parentElement.querySelector('.out.more'); more ? more.append(b) : c.after(b); // below the controls in engine labs
   };
   const scan = () => document.querySelectorAll('canvas').forEach(addBtn);
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });

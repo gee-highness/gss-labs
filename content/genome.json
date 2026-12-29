@@ -4375,7 +4375,7 @@
  "genome.4374": "Gene editing (CRISPR): the idea",
  "genome.4375": "A guide RNA matches a chosen DNA sequence; a protein (Cas9) cuts there; the cell’s repair changes or fixes the gene. Some approved treatments, for example for sickle cell disease, use this idea in specialised hospitals. Editing eggs, sperm or embryos (changes that pass to children) raises serious ethical questions and is heavily restricted in many countries. Genome Lab explains concepts only and provides no editing protocols.",
  "genome.4376": "Syllabus links: ",
- "genome.4377": " (topic level; check your own syllabus). The facts here are not yet checked against two sources.",
+ "genome.4377": " (topic level; check your own syllabus). Sources for the facts here are still being checked.",
  "genome.4378": "Try it",
  "genome.4379": "Key words",
  "genome.4380": "You sorted ",
@@ -8710,5 +8710,18 @@
  "genome.8709": "Talk about what could blow away outside.",
  "genome.8710": "🏠 Stay inside, away from windows*",
  "genome.8711": "🪁 Fly a kite",
- "genome.8712": "Stay inside until a grown-up says it is safe."
+ "genome.8712": "Stay inside until a grown-up says it is safe.",
+ "genome.8713": "h-aa h-ab h-bb",
+ "genome.8714": "hn-b hn-r",
+ "genome.8715": "os-c os-m",
+ "genome.8716": "ph-l ph-c ph-t",
+ "genome.8717": "tr-t tr-h tr-w tr-l",
+ "genome.8718": "re-e re-m",
+ "genome.8719": "he-r he-s",
+ "genome.8720": "ki-w ki-s",
+ "genome.8721": "fw-e fw-p",
+ "genome.8722": "po-n po-q po-a",
+ "genome.8723": "sk-m sk-l sk-d",
+ "genome.8724": "pe-n pe-r pe-k",
+ "genome.8725": "pe-m pe-c pe-x"
 }

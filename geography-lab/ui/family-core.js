@@ -55,7 +55,7 @@
     for (const l of labs) { if (l.cp.attempts && l.cp.best === l.cp.of) strengths.push(l.title); else if (l.cp.attempts && l.cp.best < l.cp.of) needsHelp.push(l.title); }
     for (const [id, r] of Object.entries(data.progress || {})) if (r.of && r.right / r.of < 0.5) needsHelp.push((data.titles && data.titles[id]) || id);
     const badges = [];
-    if (touched >= 1) badges.push('First lab'); if (streak >= 3) badges.push('3-day streak'); if (streak >= 7) badges.push('7-day streak'); if (touched >= 10) badges.push('Explorer (10 labs)'); if (labs.filter(l => l.cp.attempts && l.cp.best === l.cp.of).length >= 5) badges.push('Sharp (5 perfect checkpoints)');
+    if (touched >= 1) badges.push('First lab'); if (activeDays >= 3) badges.push('3 days this week'); if (activeDays >= 7) badges.push('Every day this week'); if (touched >= 10) badges.push('Explorer (10 labs)'); if (labs.filter(l => l.cp.attempts && l.cp.best === l.cp.of).length >= 5) badges.push('Sharp (5 perfect checkpoints)');
     return { name, asOf: today, goal, week: { days, minutes, activeDays, prevMinutes: Math.round(prev / 60), goalPct: Math.min(100, Math.round(100 * minutes / goal)) }, fortnight, streak, status: { level, message }, labs, touched, topLab: top && top.id, marks: m, strengths, needsHelp, badges };
   }
   const api = { dayKey, addDays, track, opened, acted, marks, report, MIN_DAY, DONE_SEC };

@@ -1,0 +1,52 @@
+{
+ "genome": {
+  "gradeTaps": 2,
+  "places": 4,
+  "openScreens": 1,
+  "labs": 82,
+  "pictureFirst": 76,
+  "touch": 82,
+  "missions": 78,
+  "long": 0
+ },
+ "math": {
+  "gradeTaps": 2,
+  "places": 4,
+  "openScreens": 1,
+  "labs": 75,
+  "pictureFirst": 75,
+  "touch": 75,
+  "missions": 75,
+  "long": 0
+ },
+ "physics": {
+  "gradeTaps": 2,
+  "places": 4,
+  "openScreens": 1,
+  "labs": 55,
+  "pictureFirst": 55,
+  "touch": 55,
+  "missions": 55,
+  "long": 0
+ },
+ "chemistry": {
+  "gradeTaps": 2,
+  "places": 4,
+  "openScreens": 1,
+  "labs": 52,
+  "pictureFirst": 52,
+  "touch": 52,
+  "missions": 52,
+  "long": 0
+ },
+ "geography": {
+  "gradeTaps": 2,
+  "places": 4,
+  "openScreens": 1,
+  "labs": 73,
+  "pictureFirst": 42,
+  "touch": 73,
+  "missions": 2,
+  "long": 0
+ }
+}
