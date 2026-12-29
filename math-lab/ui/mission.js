@@ -46,7 +46,7 @@
   // lessons played with the lab's own controls: a picture that follows them (q.pic(state) -> svg)
   function picture() {
     const box = card && card.querySelector('.mission-pic'); if (!box || !now) return;
-    const svg = all[now].pic(state(now)); if (box.dataset.was !== svg.outerHTML) { box.dataset.was = svg.outerHTML; box.replaceChildren(svg); }
+    const svg = all[now].pic(state(now)); if (box.dataset.was !== svg.outerHTML) { box.dataset.was = svg.outerHTML; box.replaceChildren(svg); window.WAY.make.tidy(box); }
   }
   // the goal is reached: the finished picture stays, marked as done, until the learner moves on
   function win(id) {

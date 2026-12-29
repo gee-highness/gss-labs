@@ -1,4 +1,5 @@
-// Every word inside a drawing can be read, light and dark: 4.5 to 1 against what is painted under it.
+// Every word inside a drawing can be read, light and dark: 4.5 to 1 against what is painted under it,
+// whole (1px inside the drawing) and not on top of another word.
 // Checks each mission (at the start and solved) and each lab's lesson drawings. Build the web apps first.
 // Usage: node scripts/check_contrast.cjs [genome|math|physics|chemistry|geography ...]
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
@@ -16,7 +17,16 @@ const look = where => {
   for (const svg of view.querySelectorAll('svg')) {
     if (!svg.getClientRects().length) continue;
     const shapes = [...svg.querySelectorAll('rect, circle, ellipse, path, polygon')];
+    const frame = svg.getBoundingClientRect(), placed = [];
     for (const t of svg.querySelectorAll('text')) {
+      const box = t.getBoundingClientRect(), said = t.textContent.trim();
+      if (said && box.width && getComputedStyle(t).visibility !== 'hidden') {
+        // the box of a line of text has room above and below its letters
+        const top = box.top + box.height * 0.14, bottom = box.bottom - box.height * 0.14;
+        if (box.left < frame.left + 1 || box.right > frame.right - 1 || top < frame.top || bottom > frame.bottom) out.push(where + ' "' + said.slice(0, 30) + '" cut off or at the edge [' + [box.left - frame.left, frame.right - box.right, top - frame.top, frame.bottom - bottom].map(Math.round).join() + ']');
+        for (const [other, o, a, b] of placed) if (Math.min(box.right, o.right) - Math.max(box.left, o.left) > 1 && Math.min(bottom, b) - Math.max(top, a) > 1) out.push(where + ' "' + said.slice(0, 20) + '" on "' + other.slice(0, 20) + '"');
+        placed.push([said, box, top, bottom]);
+      }
       const words = t.textContent.trim(), r = t.getBoundingClientRect(); if (!words || !r.width || getComputedStyle(t).visibility === 'hidden') continue;
       const mx = r.x + r.width / 2, my = r.y + r.height / 2;
       behind(svg);
@@ -51,7 +61,7 @@ const look = where => {
         const solved = await p.evaluate(id => { const c = document.getElementById('mission'), m = window.MISSION && MISSION.list()[id]; if (!c || !c.game || !m || !m.way || !m.way.solve) return false; c.game.set(m.way.solve); return true; }, id);
         if (solved) { await p.waitForTimeout(820); (await p.evaluate(look, id + ' solved:')).forEach(f => found.add(f)); }
       }
-      if (found.size) bad++; console.log((found.size ? 'FAIL ' : 'ok   ') + app + ' ' + scheme + ': ' + (found.size ? found.size + ' words hard to read' : ids.length + ' labs'));
+      if (found.size) bad++; console.log((found.size ? 'FAIL ' : 'ok   ') + app + ' ' + scheme + ': ' + (found.size ? found.size + ' faint, cut or overlapping words' : ids.length + ' labs'));
       for (const f of [...found].slice(0, process.env.ALL ? 1e9 : 12)) console.log('     ' + f);
       await p.close();
     }

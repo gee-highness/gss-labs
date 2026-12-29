@@ -30,7 +30,7 @@ def align(src_seq,src_cig,tgt_seq,tgt_cig):
         if sres: si+=1; out.append(t if t else '-')
     return ''.join(out)
 # Predictions seen to be broken: left out. (Crocodile cytochrome c matches human 54%; other reptiles and birds about 90%.)
-DROP={('CYCS','crocodylus_porosus')}
+DROP={('CYCS','crocodylus_porosus'),('PAX6','equus_caballus'),('SOX9','bos_taurus')}
 def mark(pack):
     """Flag matches far below both the gene's usual match and its animal group's: they may be faulty predictions."""
     import statistics

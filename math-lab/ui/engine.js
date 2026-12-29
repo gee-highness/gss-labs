@@ -56,7 +56,7 @@
     const [x0, y0, x1, y1] = s.box, W = 520, k = W / (x1 - x0), ky = s.tall ? s.tall / (y1 - y0) : k, H = Math.max(40, (y1 - y0) * ky), X = x => +((x - x0) * k).toFixed(1), Y = y => +((y1 - y) * ky).toFixed(1), svg = root.GLH.svg;
     const e = svg('svg', { viewBox: '0 0 ' + W + ' ' + H.toFixed(0), class: 'fig', role: 'img', 'aria-label': label || s.alt || 'Diagram' });
     const line = (a, b, c, d, cls) => e.append(svg('line', { x1: X(a), y1: Y(b), x2: X(c), y2: Y(d), class: cls }));
-    const text = (x, y, t, a) => { const wide = String(t).length * 9.5, at = a === 'start' ? [3, W - 3 - wide] : a === 'end' ? [3 + wide, W - 3] : [3 + wide / 2, W - 3 - wide / 2]; e.append(svg('text', { x: Math.max(at[0], Math.min(at[1], X(x))), y: Math.max(16, Math.min(H - 4, Y(y))), 'font-size': 20, 'text-anchor': a || 'middle' }, String(t))); };
+    const text = (x, y, t, a) => { const wide = String(t).length * 11.5, at = a === 'start' ? [3, W - 3 - wide] : a === 'end' ? [3 + wide, W - 3] : [3 + wide / 2, W - 3 - wide / 2]; e.append(svg('text', { x: Math.max(at[0], Math.min(at[1], X(x))), y: Math.max(16, Math.min(H - 4, Y(y))), 'font-size': 20, 'text-anchor': a || 'middle' }, String(t))); };
     if (s.grid) {
       const step = v => { const p = 10 ** Math.floor(Math.log10(v / 8)); return [1, 2, 5, 10].map(m => m * p).find(m => v / m <= 10); }, sx = step(x1 - x0), sy = step(y1 - y0);
       for (let x = Math.ceil(x0 / sx) * sx; x <= x1; x += sx) line(x, y0, x, y1, 'g');

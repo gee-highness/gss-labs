@@ -150,7 +150,7 @@ G('patterns', 'Build a rule whose sixth term is 31.', build('Start plus five ste
 
 const squareDots = [1, 2, 3, 4].map(n => ({ name: 'dot ' + n, x: n, y: 1, fixY: false }));
 G('sequences', 'Drag the dots to match the rule n².', move('1, 4, 9, 16: the gaps grow by 2 each time.', { xr: [0, 5], yr: [0, 18], h: 210, label: 'Terms of a sequence', points: squareDots,
-  draw: (p, X, Y) => [axes(X, Y, 0, 5, 0, 18, 1), p.map(q => txt(X(q.x) + 16, Y(q.y) - 8, String(q.y))), txt(230, 24, 'rule: n²')], say: p => 'Your terms: ' + p.map(q => q.y).join(', ') },
+  draw: (p, X, Y) => [axes(X, Y, 0, 5, 0, 18, 1), p.map(q => txt(X(q.x) + 16, Y(q.y) - 8, String(q.y))), txt(80, 24, 'rule: n²')], say: p => 'Your terms: ' + p.map(q => q.y).join(', ') },
   p => p.every((q, i) => q.x === i + 1 && q.y === (i + 1) * (i + 1)), squareDots.map(q => ({ name: q.name, x: q.x, y: q.x * q.x }))),
   'In 1, 4, 9, 16, do the second differences stay the same?', ['Yes', 'No'], 0, 'The gaps are 3, 5, 7: each grows by 2.', () => (9 - 4) - (4 - 1) === (16 - 9) - (9 - 4),
   '<circle cx="60" cy="100" r="6"/><circle cx="110" cy="88" r="6"/><circle cx="160" cy="65" r="6"/><circle cx="210" cy="30" r="6"/>');

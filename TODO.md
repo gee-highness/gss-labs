@@ -67,7 +67,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Task 6: questions no longer count. First honest totals (27 December 2026): 1258 of 1527 topic points taught in a linked place, 210 taught only elsewhere, 59 untaught (46 different). Math Lab needs no change: it already asks for three lab steps.
 - [x] Task 5: wording corrections.
 - [x] Tasks 2 to 4: no dead ends on the web; chicken CYCS fixed.
-- [ ] Check the other bundled orthologues for broken predictions like the chicken CYCS one (crocodile CYCS looks broken too).
+- [x] Bundled orthologues checked: crocodile CYCS was already left out; horse PAX6 and cow SOX9 (far below their relatives) are now left out too (scripts/make_ortholog_pack.py).
 
 ## Plans
 - [x] Every plan checked against the app (27 December 2026); `docs/PLANS.md` says which are current and what is next
@@ -92,7 +92,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 ## Website
 - [x] Published 28 December 2026 (`main` at c527662); live pages checked in a browser at 320px and 1280px, not on real devices
 - [owner] Give dates for the Now / Next / Later roadmap, and confirm its order
-- [ ] Geography Lab's own about page does not yet list the installers of the other labs
+- [x] Geography Lab's about page links to all five labs and their installers
 
 ## Source checks, all labs (stage 1)
 - [x] Record file and CI check for Math, Physics and Chemistry (`scripts/check_sources.mjs`)
@@ -193,7 +193,7 @@ How far we are: `docs/COVERAGE_PLAN.md`. How to build: `docs/BUILD_PLAN.md`. Wha
 - [ ] Publish Geography Lab installers (tag `geo-v0.0.2`), then re-tag `v0.0.2`
 
 ### Open design items (docs/CRITIQUE.md)
-- [ ] Long introductions on phones; "reset this lab"; first-use guide; one way of updating; wide table; sliders
+- [x] Long introductions fold; "Start again" beside each title; first-opening question; updates shared by all apps; no sideways scroll at 320px; sliders checked. Each is held by a UI test
 
 ## Audit summary (what exists today)
 Update 27 December 2026: web app has no dead ends; 1527 of 1527 topic points taught; 81 labs pass check_labs; Math Lab has 24 proofs. The older lines below are from before that.
