@@ -105,6 +105,26 @@ test('a code from Home opens the same mission fresh; two players race, the first
   await p.click('.bar [data-tab=home]'); await p.evaluate(id => { EVERYDAY.open(id); EVERYDAY.set(EVERYDAY.list().find(m => m.id === id).solve); }, e); await p.waitForTimeout(1200);
   await p.click('.code-go'); assert.equal(await p.evaluate(() => CODE.read(document.querySelector('.code').textContent).id), 'everyday-' + e);
 }, { folded: true });
+test('Home: every lesson has its own picture, tools are never suggested, no message lies over the tiles', async p => {
+  const bad = await p.evaluate(() => { const out = [], E = window.TILE_LIST; for (const o of document.getElementById('lab-pick').options) { const m = window.MISSION && MISSION.list()[o.value]; if (!(m && m.art) && !(E[o.value] && E[o.value].every(t => window.CARD_PICS[t.replace(/\uFE0F/g, '')] || !/\p{Extended_Pictographic}/u.test(t)))) out.push(o.value); } return out; });
+  assert.deepEqual(bad, []);
+  for (const band of ['primary', 'high', 'adult', 'all']) {
+    await p.evaluate(b => { localStorage.clear(); GSS_WHO.choose(b); showTab('home'); }, band); await p.waitForTimeout(150);
+    const r = await p.evaluate(() => { const t = document.querySelector('#who-toast'), pictures = [...document.querySelectorAll('#pane-home .home-art')]; return { empty: pictures.filter(a => !a.querySelector('svg, .card-big') || a.querySelector('canvas')).length, titles: [...document.querySelectorAll('#pane-home .card-pick b, #pane-home .hero p')].map(b => b.textContent).filter(x => /^(Content packs|Teacher tools|Organism packs|Your own sequences|Investigation planner|Fieldwork planner)/.test(x)), over: getComputedStyle(t).position === 'fixed' }; });
+    assert.deepEqual(r, { empty: 0, titles: [], over: false }, band);
+  }
+});
+test('teacher: two taps from the teacher page reach a lesson; code, sheet and projector view', async p => {
+  await p.evaluate(() => { window.print = () => { window.__printed = 1; }; GSS_WHO.choose('adult'); }); await p.click('.bar [data-tab=me]'); await p.click('#for-teachers');
+  await p.locator('#me-top [data-grade]').first().click(); await p.locator('#me-top [data-lesson]').first().click(); assert.match(await p.innerText('#me-top'), /Show large/);
+  await p.click('#me-top button:has-text("Print check sheet")'); assert.equal(await p.evaluate(() => window.__printed), 1); assert.match(await p.evaluate(() => document.getElementById('print-area').textContent), /Right/);
+  if (await p.locator('#me-top button:has-text("Challenge code")').count()) { await p.click('#me-top button:has-text("Challenge code")'); assert.ok(await p.locator('#me-top .code').count()); }
+  await p.click('#me-top button:has-text("Show large")'); assert.equal(await p.evaluate(() => document.body.classList.contains('projector')), true); await p.click('.stage-leave'); assert.equal(await p.evaluate(() => document.body.classList.contains('projector')), false);
+});
+test('Me leads to a progress page with words on it, and to the parent view', async p => {
+  await p.evaluate(() => GSS_WHO.choose('adult')); await p.click('.bar [data-tab=me]'); await p.locator('#pane-me button.pick', { hasText: 'progress' }).click(); await p.waitForTimeout(300);
+  await p.locator('#pane-family button', { hasText: 'Parent view' }).click(); const t = await p.innerText('#pane-family'); assert.match(t, /Something to talk about/); assert.match(t, /Something to do together/); assert.doesNotMatch(t, /streak|On track|Could use a hand|null|undefined/);
+});
 test('fact cards: only after all three missions, never taken back, quiet rewards keeps them', async p => {
   const me = async () => { await p.click('.bar [data-tab=home]'); await p.click('.bar [data-tab=me]'); }, got = () => p.locator('.fact-card:not(.empty)').count();
   await me(); assert.equal(await got(), 0);

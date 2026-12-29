@@ -3,6 +3,8 @@
 ## All five labs (unreleased)
 - Fact cards under Me and on the Done screen: finish a lesson’s three missions to get one. From facts checked against sources, or sums worked out in the lesson; many lessons have none yet.
 - Me no longer prints “nullnull”.
+- “My progress and parent view” no longer opens an empty page.
+- Every lesson on Home has a picture. A simpler parent view, and a page for teachers under Me.
 - Challenge someone with a short code, or play a mission with two people on one device. Ages 5 to 9 can take turns with a grown-up.
 - Words in drawings are no longer cut off or on top of each other, and faint drawing text is fixed; a check guards this. Two broken species predictions left out.
 - Sources opened for 36 more facts in Genome and Geography. Questions with no source were reworded (leftover food, a doubled risk, the epicentre). Rain figures for Eswatini show their years.

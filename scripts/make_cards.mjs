@@ -30,8 +30,12 @@ for (const line of readFileSync(join(dir, 'docs/CHECKS.tsv'), 'utf8').split('\n'
 for (const [lab, m] of Object.entries(missions)) if (!m.fact && m.proof) add(workedKey(lab, m), lab, '');
 for (const key of words.keys()) fails.push('sentence with no confirmed fact or worked sum behind it: ' + key);
 
-const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}/u, used = [...new Set(Object.values(cards).flatMap(c => c.p).filter(t => EMOJI.test(t)).map(t => t.replace(/\uFE0F/g, '')))].sort();
-const text = '// Made by scripts/make_cards.mjs from docs/CARDS.tsv. Do not edit.\nwindow.CARD_LIST = {\n' + Object.keys(cards).sort().map(k => JSON.stringify(k) + ': ' + JSON.stringify(cards[k])).join(',\n') + '\n};\n';
+// the picture of each lesson, on Home
+const tiles = {};
+for (const line of readFileSync(join(dir, 'docs/TILES.tsv'), 'utf8').split('\n')) if (line && line[0] !== '#') { const [id, pic] = line.split('\t'); tiles[id] = pic.split(' '); }
+for (const [id, m] of Object.entries(missions)) if (!m.art && !tiles[id]) fails.push('lesson with no Home picture in docs/TILES.tsv: ' + id);
+const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u, used = [...new Set(Object.values(cards).flatMap(c => c.p).concat(Object.values(tiles).flat()).filter(t => EMOJI.test(t)).map(t => t.replace(/\uFE0F/g, '')))].sort();
+const text = '// Made by scripts/make_cards.mjs from docs/CARDS.tsv. Do not edit.\nwindow.CARD_LIST = {\n' + Object.keys(cards).sort().map(k => JSON.stringify(k) + ': ' + JSON.stringify(cards[k])).join(',\n') + '\n};\nwindow.TILE_LIST = ' + JSON.stringify(tiles) + ';\n';
 const at = process.argv.indexOf('--pics');
 if (at > 0) {
   const pics = {};

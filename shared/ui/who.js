@@ -52,7 +52,7 @@
     const bar = document.querySelector('.bar-in'); if (!bar || !G()) return;
     btn = h('button', { type: 'button', id: 'who', onclick: open }); bar.insertBefore(btn, bar.querySelector('.prefs'));
     sheet = h('dialog', { id: 'who-sheet', 'aria-labelledby': 'who-title' }); sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
-    toast = h('div', { id: 'who-toast', role: 'status' }); toast.hidden = true; document.body.append(sheet, toast);
+    toast = h('div', { id: 'who-toast', role: 'status' }); toast.hidden = true; document.body.append(sheet); (document.querySelector('main') || document.body.firstChild).before(toast); // in the page, so it lies over nothing
     // the Undo message goes at the first tap that moves on
     document.addEventListener('click', e => { if (undoing && !toast.contains(e.target)) toast.hidden = true; }, true);
     G().on(paint); paint();

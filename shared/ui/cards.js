@@ -42,5 +42,5 @@
   }
   // the card itself, small, when a lesson has just been finished
   const won = id => !quiet() && !young() && all()[id] && earned().has(id) ? el('div', { class: 'card-won' }, el('p', { class: 'hint', text: 'Your new card, kept under Me:' }), card(id, 'div')) : null;
-  window.FACTCARDS = { earned, section, won };
+  window.FACTCARDS = { earned, section, won, picture };
 })();

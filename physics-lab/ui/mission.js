@@ -87,7 +87,9 @@
   function over() {
     const d = duel; d.over = true; const old = card.querySelector('.way, .mission-pic'), pic = old && old.querySelector('svg');
     if (old) { for (const b of old.querySelectorAll('button, input')) b.disabled = true; for (const h of old.querySelectorAll('[role=button]')) { h.removeAttribute('role'); h.removeAttribute('tabindex'); h.style.pointerEvents = 'none'; } }
-    const text = d.o.done(Math.max(1, d.n), pic ? pic.cloneNode(true) : null);
+    let show = pic ? pic.cloneNode(true) : null;
+    if (d.q.way && d.q.way.name === 'sort') { const s = card.game.state(), o = d.q.way.options; show = el('ul', {}, (o.groups || []).map(g => el('li', { text: g + ': ' + Object.keys(s.in).filter(i => s.in[i] === g).join(', ') }))); }
+    const text = d.o.done(Math.max(1, d.n), show);
     if (!text) { duel = null; return; }
     card.classList.add('won'); d.say.textContent = text;
     const stop = card.querySelector('.duel-stop'); stop.textContent = 'Finish'; stop.onclick = () => { duel = null; window.openLab(d.id); };
