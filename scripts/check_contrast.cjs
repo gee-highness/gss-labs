@@ -24,7 +24,7 @@ const look = where => {
         // the box of a line of text has room above and below its letters
         const top = box.top + box.height * 0.14, bottom = box.bottom - box.height * 0.14;
         if (box.left < frame.left + 1 || box.right > frame.right - 1 || top < frame.top || bottom > frame.bottom) out.push(where + ' "' + said.slice(0, 30) + '" cut off or at the edge [' + [box.left - frame.left, frame.right - box.right, top - frame.top, frame.bottom - bottom].map(Math.round).join() + ']');
-        for (const [other, o, a, b] of placed) if (Math.min(box.right, o.right) - Math.max(box.left, o.left) > 1 && Math.min(bottom, b) - Math.max(top, a) > 1) out.push(where + ' "' + said.slice(0, 20) + '" on "' + other.slice(0, 20) + '"');
+        for (const [other, o, a, b] of placed) if (Math.min(box.right, o.right) - Math.max(box.left, o.left) > 1 && Math.min(box.bottom, o.bottom) - Math.max(box.top, o.top) > box.height * 0.2) out.push(where + ' "' + said.slice(0, 20) + '" on "' + other.slice(0, 20) + '"');
         placed.push([said, box, top, bottom]);
       }
       const words = t.textContent.trim(), r = t.getBoundingClientRect(); if (!words || !r.width || getComputedStyle(t).visibility === 'hidden') continue;
