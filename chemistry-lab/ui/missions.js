@@ -1,5 +1,5 @@
 // Missions of the showpiece labs (docs/MISSIONS.md). `solve` is what scripts/check_missions.cjs does to reach the goal.
-MISSION.add('metalsort', { won: 'Metals are shiny, bend and conduct. Graphite conducts but is not a metal.', goal: 'Test each sample below, then sort it.', way: { name: 'sort', options: { items: ['copper', 'iron', 'aluminium', 'sulfur', 'graphite', 'mercury'], groups: ['Metal', 'Not a metal'] }, sync: s => (s.held ? { s: s.held } : {}),
+MISSION.add('metalsort', { won: 'Most metals are shiny, bend and conduct. Mercury is a liquid metal. Graphite conducts but is not a metal.', goal: 'Test each sample below, then sort it.', way: { name: 'sort', options: { items: ['copper', 'iron', 'aluminium', 'sulfur', 'graphite', 'mercury'], groups: ['Metal', 'Not a metal'] }, sync: s => (s.held ? { s: s.held } : {}),
   reached: s => ['copper', 'iron', 'aluminium', 'mercury'].every(x => s.in[x] === 'Metal') && ['sulfur', 'graphite'].every(x => s.in[x] === 'Not a metal'), solve: { in: { copper: 'Metal', iron: 'Metal', aluminium: 'Metal', mercury: 'Metal', sulfur: 'Not a metal', graphite: 'Not a metal' } } },
   ask: 'A new element is shiny, bends and conducts. Metal or not?', options: ['Metal', 'Not a metal'], answer: 0, why: 'Those three together are the signs of a metal.' });
 MISSION.add('iontests', { won: 'A white solid that dissolves in extra alkali but not in extra ammonia: aluminium.', goal: 'Name unknown E with as few tests as you can.', way: { name: 'case', options: { prompt: 'Which salt is it?', answer: 'Aluminium chloride', suspects: ['Zinc chloride', 'Aluminium chloride', 'Aluminium sulfate', 'Calcium chloride'], tests: [
@@ -350,7 +350,7 @@ caseG('extraction', 'How should aluminium be taken from its ore? Test the clues.
 const SAFE = { 'Use bleach on its own, window open': 'Safe', 'Lock cleaners up high, in their own bottles': 'Safe', 'Mix bleach with an acid cleaner': 'Never', 'Mix bleach with ammonia': 'Never', 'Mix bleach with any other cleaner': 'Never', 'Pour a cleaner into a drink bottle': 'Never' };
 sortG('homesafety', 'Sort each action: safe, or never?', SAFE, ['Safe', 'Never'],
   { options: { items: ['Mix bleach with an acid cleaner', 'Use bleach on its own, window open', 'Pour a cleaner into a drink bottle', 'Mix bleach with any other cleaner', 'Lock cleaners up high, in their own bottles', 'Mix bleach with ammonia'], peek: h => blank(h ? 'Safe, or never?' : 'Tap an action') }, way: { sync: () => ({ what: 'cleaning with bleach' }) } },
-  'A cleaner is left where a small child can reach it. What do you do?', ['Lock it up high', 'Pour it into a drink bottle'], 0, 'Keep cleaners high up, out of reach, or locked away.',
+  'A cleaner is left where a small child can reach it. What do you do?', ['Lock it up high', 'Pour it into a drink bottle'], 0, 'Keep cleaners high up or locked away, in the bottle they came in.',
   'Never mix bleach with any other cleaner. In an emergency, get into fresh air and phone for help.',
   '<path d="M80 45h20V30h20v15h8v60H80zM180 45h20V30h20v15h8v60h-48z" fill="none"/><path d="M150 40v40M150 92v6" fill="none"/>');
 
@@ -419,4 +419,4 @@ const PROOF = {
   rate: () => 8 * 6 * 1 > 6 * 4, // eight small cubes have more surface than one big one
   redox: () => 12 - 10 === outer(12) && outer(12) > 0 // the ion keeps 10 of its 12 electrons, so it has lost its outer ones
 };
-for (const [id, m] of Object.entries(MISSION.list())) { if (GOAL[id]) m.goalProof = GOAL[id]; if (PROOF[id]) m.proof = PROOF[id]; else m.fact = 'source not yet opened'; }
+for (const [id, m] of Object.entries(MISSION.list())) { if (GOAL[id]) m.goalProof = GOAL[id]; if (PROOF[id]) m.proof = PROOF[id]; else m.fact = true; }

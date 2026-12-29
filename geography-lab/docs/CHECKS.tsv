@@ -145,7 +145,7 @@ cp:wind:b2f042e8fd	unconfirmed
 cp:wind:f8dfb291e3	unconfirmed
 cp:worldgr6:246f13dce3	unconfirmed
 cp:worldgr6:8ecbc5fed1	unconfirmed
-fact:atmosphere:d79d8f76fb	unconfirmed
+fact:atmosphere:d79d8f76fb	confirmed	https://science.nasa.gov/earth/earth-atmosphere/earths-atmosphere-a-multi-layered-cake/	the higher up you go into the stratosphere, the warmer temperatures become	https://en.wikipedia.org/wiki/Stratosphere	increase of temperature with altitude is characteristic of the stratosphere
 fact:biomes:34e1bef689	unconfirmed
 fact:circulation:111bc21942	unconfirmed
 fact:climate:3a2fd0ac55	unconfirmed
@@ -156,11 +156,11 @@ fact:coasts:7f9c833b09	unconfirmed
 fact:contours:23d7b7abdc	unconfirmed
 fact:coords:cbc4c940c3	unconfirmed
 fact:cyclone:1721fe3501	unconfirmed
-fact:cyclonedeep:d29e554f86	unconfirmed
+fact:cyclonedeep:d29e554f86	confirmed	https://www.nhc.noaa.gov/aboutgloss.shtml	comparatively light winds that encompasses the center of a severe tropical cyclone	https://en.wikipedia.org/wiki/Eye_(cyclone)	contains the storm's strongest winds
 fact:development:03d6c01c3a	unconfirmed
 fact:developmentdeep:2b92b0962e	unconfirmed
 fact:drought:8d53ba61c1	unconfirmed
-fact:earthgr7:9638afe18a	unconfirmed
+fact:earthgr7:503b94efd9	confirmed	https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes	above it on the surface of the earth is called the epicenter	https://en.wikipedia.org/wiki/Epicenter	directly above
 fact:economy:0cbc6087dc	unconfirmed
 fact:energy:5c30066ade	unconfirmed
 fact:eswatini:407f8518c0	unconfirmed
@@ -168,11 +168,11 @@ fact:everyday-forecast:7e5e1e0c69	confirmed	https://www.weather.gov/lmk/pops	Pro
 fact:farming:27cd25a049	unconfirmed
 fact:fieldwork:33b640808f	unconfirmed
 fact:food:a8bd857297	unconfirmed
-fact:gamecapitals:81a71b4e36	unconfirmed
+fact:gamecapitals:81a71b4e36	confirmed	https://www.gov.za/about-sa/south-africas-provinces	South Africa has three capitals	https://en.wikipedia.org/wiki/South_Africa	capital
 fact:gamecoords:2b2e85ecdf	unconfirmed
 fact:gamesymbols:0271617a1d	unconfirmed
 fact:gis:deeee5e362	unconfirmed
-fact:globe:209746e95d	unconfirmed
+fact:globe:209746e95d	confirmed	https://spaceplace.nasa.gov/seasons/en/	Earth's tilted axis causes the seasons	https://en.wikipedia.org/wiki/December_solstice	the day with the longest period of daylight
 fact:graphs:7c35f0bd29	unconfirmed
 fact:greenhouse:ec8408928a	unconfirmed
 fact:gridref:4af42e7376	unconfirmed
@@ -187,25 +187,25 @@ fact:placesgr4:bb931b657b	unconfirmed
 fact:popdeep:48570e85de	unconfirmed
 fact:population:b0b9cf041b	unconfirmed
 fact:pyramids:e6bd1f7b07	unconfirmed
-fact:quakes:114a4f16de	unconfirmed
+fact:quakes:114a4f16de	confirmed	https://pubs.usgs.gov/gip/earthq1/where.html	Most earthquakes occur at the boundaries	https://en.wikipedia.org/wiki/Intraplate_earthquake	They are relatively rare
 fact:rainshadow:7aec4791f5	unconfirmed
 fact:resourcesgr7:0d8f2cf41a	unconfirmed
-fact:risk:1e8ffe452e	unconfirmed
+fact:risk:1e8ffe452e	confirmed	https://www.undrr.org/terminology/disaster-risk	function of hazard, exposure, vulnerability and capacity	https://en.wikipedia.org/wiki/Risk	hazard
 fact:riverland:57e4be8a62	unconfirmed
-fact:rivers:d585c70a44	unconfirmed
+fact:rivers:d585c70a44	confirmed	https://www.usgs.gov/special-topics/water-science-school/science/impervious-surfaces-and-flooding	quickly into local creeks	https://en.wikipedia.org/wiki/Urban_flooding	increase the speed of flowing water
 fact:rocks:538d9caae9	unconfirmed
 fact:ruralsettle:229504a245	unconfirmed
 fact:sagr5:06fb07d2db	unconfirmed
 fact:scale:1452ca596c	unconfirmed
 fact:settlement:69067f2031	unconfirmed
-fact:slope:4534c3e5fa	unconfirmed
+fact:slope:4534c3e5fa	confirmed	https://www.usgs.gov/faqs/what-a-landslide-and-what-causes-one	by rainfall, snowmelt	https://en.wikipedia.org/wiki/Landslide	such as heavy rainfall
 fact:slopes:768ac96a87	unconfirmed
 fact:soil:d3cc630a6b	unconfirmed
 fact:southafrica:23eb17271e	unconfirmed
 fact:sustain:35a5588e34	unconfirmed
 fact:synoptic:87bdc555b2	unconfirmed
-fact:tectonicdeep:b04c5c6fbf	unconfirmed
-fact:tectonics:8a5ec80638	unconfirmed
+fact:tectonicdeep:b04c5c6fbf	confirmed	https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity	32 times more energy release	https://en.wikipedia.org/wiki/Moment_magnitude_scale	32
+fact:tectonics:8a5ec80638	confirmed	https://pubs.usgs.gov/gip/dynamic/understanding.html	plates are moving apart and new crust is created	https://en.wikipedia.org/wiki/Rift	lithosphere is being pulled apart
 fact:thermal:ab062f6a7d	unconfirmed
 fact:tourism:d4aa62e20e	unconfirmed
 fact:townmodels:8ebe238de7	unconfirmed

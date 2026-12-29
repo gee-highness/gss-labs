@@ -1,6 +1,7 @@
 # Changelog
 
 ## All five labs (unreleased)
+- Sources opened for 36 more facts in Genome and Geography. Questions with no source were reworded (leftover food, a doubled risk, the epicentre). Rain figures for Eswatini show their years.
 - Home asks "Can you…?" only where it reads right; hover colours no longer stick on touch screens. Sources opened for 31 more mission facts in Chemistry, Physics and Math; two questions reworded to match them.
 - Adults get four everyday missions in each lab, first on Home. Made-up prices and rates are marked. Not advice, and not tried by anyone.
 - Children’s screens show no adverts or data credits; a long list of picture topics shows six, with More.

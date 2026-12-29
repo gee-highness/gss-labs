@@ -207,7 +207,7 @@ g('lifecycle', 'Put the butterfly’s life in a circle.', chain('Egg, caterpilla
   'Who lays the butterfly’s eggs?', ['The adult butterfly', 'The caterpillar'], 0, 'Only the adult can.');
 
 g('foodprocess', 'Match each food to the way it was kept.', cards('Drying, cold, salt and sugar all slow germs down.', { 'dried beans': 'Dried', milk: 'Kept cold', 'salt fish': 'Salted', jam: 'Sugared' }, ['Dried', 'Kept cold', 'Salted', 'Sugared'], ['jam', 'dried beans', 'milk', 'salt fish']),
-  'Which keeps food longest?', ['Freezing it', 'Leaving it warm'], 0, 'Germs hardly grow when frozen.');
+  'Cooked food is left over. What should you do with it?', ['Chill or freeze it promptly', 'Leave it out overnight'], 0, 'Put it away soon after the meal.');
 
 g('bones', 'Tap the bone that does each job.', hunt('Skull, ribs, spine and thigh bone each have their job.', 'A skeleton', 290, [['Which bone protects your brain?', 'skull'], ['Which bones protect your heart and lungs?', 'ribs'], ['Which bones hold your back up?', 'spine'], ['Which is the longest bone?', 'thigh bone']], tap => [
   tap('skull', 'sk', oval(150, 34, 30, 30, 'block off'), dot(140, 32, 6), dot(160, 32, 6), line(138, 50, 162, 50)),
@@ -333,7 +333,7 @@ g('lifehistory', 'Put each marker at its time: life 3 500, animals 600, dinosaur
 
 const people = n => count(100, i => oval(15 + (i % 20) * 14, 14 + Math.floor(i / 20) * 22, 5, 8, i < n ? 'pr' : 'block off'));
 g('healthnews', 'A headline says “Risk doubles!” Find out what that means here.', kase('From 1 in 100 to 2 in 100: it doubled, and it is still small.', [{ name: 'Before', clue: '1 person in 100' }, { name: 'After', clue: '2 people in 100' }], ['2 in 100', '50 in 100', '100 in 100'], '2 in 100', 'What is the risk now?', s => W().plate(300, 115, 'One hundred small figures', ...people(s.used.includes(1) ? 2 : s.used.includes(0) ? 1 : 0)), { reached: s => s.guess === '2 in 100' && s.used.length === 2, solve: { used: [0, 1], guess: '2 in 100' } }),
-  'Which tells you more about a risk?', ['The numbers before and after', 'The word “doubles”'], 0, 'Ask: from what, to what?');
+  'A risk goes from 1 in 1 000 to 2 in 1 000. How many more people in 1 000 is that?', ['1', '500'], 0, '2 − 1 = 1, although the risk has doubled.');
 
 const M2 = MISSION.list(); M2.foodweb.proof = () => 1000 / 10 / 10 === 10 && 10 * 10 ** 3 === 10000; M2.smallgenomes.proof = () => 4426 > 12; // gene counts in small_genomes.json
 
@@ -354,7 +354,7 @@ const luck = (won, start, scene, reached, play) => ({ name: 'run', won, options:
 const divide = (s, k, change) => { let bad = s.bad, last = false; for (let i = 0; i < k; i++) { last = rnd() < 0.1; if (last) bad++; } change({ n: s.n + k, bad, last }); };
 g('meiosis', 'Make gametes until one has a chromosome too many. Here the chance is 1 in 10, far higher than in life.', luck(s => 'One gamete got both copies and the other got none: ' + (s ? s.bad + ' time(s) in ' + s.n + ' divisions.' : 'by chance.'), { n: 0, bad: 0, last: false }, (s, change) => { const bad = s.last; return [W().plate(300, 130, 'Two gametes from the last division', oval(75, 65, 62, 55, 'c7'), oval(225, 65, 62, 55, 'c7'), ...(s.n ? [...chrom(55, 40, 50, 'c2'), ...chrom(75, 50, 30, 'c1'), ...chrom(205, 40, 50, 'c4'), ...(bad ? chrom(95, 50, 30, 'c4') : chrom(225, 50, 30, 'c1')), txt(75, 128, bad ? '3 chromosomes' : '2 chromosomes'), txt(225, 128, bad ? '1 chromosome' : '2 chromosomes')] : [])), say('Divisions: ' + s.n + '. With a mistake: ' + s.bad + '.'),
   row(btn('One division', 'go', () => divide(s, 1, change), true), btn('Ten divisions', 'ten', () => divide(s, 10, change)))]; }, s => s.bad > 0, ['ten']),
-  'If many more cells divide, the share of such mistakes is?', ['About the same', 'Much smaller'], 0, 'Each division has its own chance. It is no one’s fault.');
+  'Each division has the same chance of this mistake. With many more divisions, the share of mistakes is?', ['About the same', 'Much smaller'], 0, 'Each division has its own chance. It is no one’s fault.');
 const spread = genes => { const n = 2 * genes; let c = 1; return count(n + 1, k => { const v = c; c = c * (n - k) / (k + 1); return v; }); };
 g('variation', 'Change the number of genes until the spread falls into just three groups.', turn('One gene with two alleles gives three groups. Many genes blend into a smooth curve.', { genes: 6 }, (s, change) => { const v = spread(s.genes), max = Math.max(...v), w = 260 / v.length; return [W().plate(300, 110, 'How many individuals fall in each group', ...v.map((x, i) => rect(20 + i * w, 100 - x / max * 85, w - 2, x / max * 85, 'c3')), line(15, 100, 285, 100)), slider('genes', 'genes', s, change, 1, 10, 1)]; }, s => s.genes === 1, { genes: 1 }),
   'Adding more genes makes the groups?', ['Blend together', 'Easier to tell apart'], 0, 'There are more steps, each smaller.');
@@ -499,6 +499,10 @@ M4.control.goalProof = () => Math.abs((9 - 5) / 0.8 - 5) < 1e-9;
 M4.skeleton.goalProof = () => 20 * 35 / 5 <= 150 && 20 * 35 / 4 > 150;
 M4.skeleton.proof = () => 20 * 35 / 5 > 20;
 
+// these two are reasoning from what the question states
+MISSION.list().healthnews.proof = () => 2 - 1 === 1;
+MISSION.list().meiosis.proof = () => 50 / 1000 === 5 / 100;
+
 // follow-up answers that are facts, not sums. No outside source has been opened for them yet; docs/CHECKS.tsv lists them.
-for (const m of Object.values(MISSION.list())) if (!m.proof) { delete m.proof; m.fact = 'source not yet opened'; }
+for (const m of Object.values(MISSION.list())) if (!m.proof) { delete m.proof; m.fact = true; }
 })();

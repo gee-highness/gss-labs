@@ -685,7 +685,7 @@ safety:photo:ddcaa1469d	confirmed	https://www.gov.uk/government/publications/las
 safety:reflect:8eb9ebd6b9	confirmed	https://www.gov.uk/government/publications/laser-radiation-safety-advice/laser-radiation-safety-advice	risks to the eyes range from temporary visual impairment to permanent sight loss	https://en.wikipedia.org/wiki/Laser_safety	can lead to permanent eye injuries
 safety:refract:2ae83a8b51	confirmed	https://www.gov.uk/government/publications/laser-radiation-safety-advice/laser-radiation-safety-advice	risks to the eyes range from temporary visual impairment to permanent sight loss	https://en.wikipedia.org/wiki/Laser_safety	can lead to permanent eye injuries
 safety:semicon:58d291de1e	advice
-safety:sound:6a369a813a	confirmed	https://www.nhs.uk/conditions/hearing-loss/	damage from loud noise over many years	https://en.wikipedia.org/wiki/Hearing_loss	most commonly caused by long-term exposure to loud noises
+safety:sound:6a369a813a	confirmed	https://www.nhs.uk/conditions/hearing-loss/	damage from loud noise over many years	https://en.wikipedia.org/wiki/Noise-induced_hearing_loss	long-term exposure to sound levels over 85 dB(A) can cause permanent hearing loss
 safety:spectrum:da5284fede	confirmed	https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation	Acute effects of UVR include DNA damage	https://en.wikipedia.org/wiki/Ultraviolet	UV damages DNA
 safety:statechange:5334fa11fb	confirmed	https://www.nhs.uk/conditions/burns-and-scalds/	Scalds are caused by hot liquids or steam	https://en.wikipedia.org/wiki/Scalding	Hot liquids, steam
 safety:temperature:1d46447c25	confirmed	https://www.nhs.uk/conditions/burns-and-scalds/	Scalds are caused by hot liquids or steam	https://en.wikipedia.org/wiki/Scalding	Hot liquids, steam

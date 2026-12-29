@@ -477,4 +477,4 @@ G('adtrig', 'Find sin 150° from sin 30°, one step at a time.', next('sin 150°
   'What is cos 120°?', ['−0,5', '0,5'], 0, 'Second quarter, so negative: −cos 60°.', () => near(Math.sin(150 * RAD), 0.5) && near(Math.cos(120 * RAD), -0.5));
 
 // these follow-up answers are facts, not sums: nothing here can work them out. No outside source has been opened for them yet.
-for (const id of ['shapes', 'trigrules', 'datacharts', 'scatter', 'litgraphs', 'probability', 'litchance']) { const m = MISSION.list()[id]; delete m.proof; m.fact = 'source not yet opened'; }
+for (const id of ['shapes', 'trigrules', 'datacharts', 'scatter', 'litgraphs', 'probability', 'litchance']) { const m = MISSION.list()[id]; delete m.proof; m.fact = true; }

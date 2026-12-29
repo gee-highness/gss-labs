@@ -20,7 +20,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | Lab | Way to play | Do it | Predict it |
 |---|---|---|---|
 | `dna` | Build it | Build the partner strand with every pair right | Which base pairs with G? |
-| `meiosis` | Run a test | Make gametes until one has a chromosome too many. Here the chance is 1 in 10, far higher than in life | If many more cells divide, the share of such mistakes is? |
+| `meiosis` | Run a test | Make gametes until one has a chromosome too many. Here the chance is 1 in 10, far higher than in life | Each division has the same chance of this mistake. With many more divisions, the share of mistakes is? |
 | `variation` | Turn and watch | Change the number of genes until the spread falls into just three groups | Adding more genes makes the groups? |
 | `pedigree` | Crack the case | Who in this family must be a carrier? The condition is recessive | Can two unaffected parents have an affected child? |
 | `hw` | Run a test | Of 1 000 people, 0.3 of the alleles are A and 0.7 are a. How many are Aa if mating is random? | A population with far fewer Aa people than expected. Does it fit the balanced pattern? |
@@ -83,7 +83,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `plantneeds` | Run a test | Keep the plant healthy for two weeks | A plant is kept with no light. What happens? |
 | `habitats` | Sort it | Take each one home | Why do most frogs live near water? |
 | `lifecycle` | Build it | Put the butterfly’s life in a circle | Who lays the butterfly’s eggs? |
-| `foodprocess` | Sort it | Match each food to the way it was kept | Which keeps food longest? |
+| `foodprocess` | Sort it | Match each food to the way it was kept | Cooked food is left over. What should you do with it? |
 | `lifehistory` | Move the point | Put each marker at its time: life 3 500, animals 600, dinosaurs 230 million years ago | A bone has half of its carbon-14 left. About how old is it? |
 | `gasexchange` | Turn and watch | Get the most oxygen into the fish | Why does opposite flow take up more? |
 | `bones` | Touch the picture | Tap the bone that does each job | What moves your bones? |
@@ -96,7 +96,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `eyeear` | Touch the picture | This eye is short-sighted. Tap the lens that brings far things into focus | What does the coloured ring of the eye, the iris, do? |
 | `bodysystems` | Touch the picture | Tap the organ that does each job | Which system carries oxygen round the body? |
 | `biomes` | Sort it | Which place does each plant come from? | Which of these gets most of its rain in winter? |
-| `healthnews` | Crack the case | A headline says “Risk doubles!” Find out what that means here | Which tells you more about a risk? |
+| `healthnews` | Crack the case | A headline says “Risk doubles!” Find out what that means here | A risk goes from 1 in 1 000 to 2 in 1 000. How many more people in 1 000 is that? |
 | `planner` | Tool | No mission: not a lesson |  |
 | `yourdna` | Tool | No mission: not a lesson |  |
 | `packs` | Tool | No mission: not a lesson |  |
@@ -372,7 +372,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `worldgr6` | Move the point | Move the cocoa to where it is made into chocolate | How much of the shop price does a cocoa farmer get? |
 | `resourcesgr7` | Run a test | Catch as many fish as you can each year and never run out | What happens if you catch twice as many? |
 | `transportgr8` | Sort it | Send each load the best way | Which way for fresh flowers going far? |
-| `earthgr7` | Touch the picture | Find where the earthquake starts, then the place right above it | Which place usually shakes most? |
+| `earthgr7` | Touch the picture | Find where the earthquake starts, then the place right above it | What is the point on the ground above the focus called? |
 | `sustain` | Crack the case | Choose a plan that works for people, money and nature | Which plan fails one of the three? |
 | `packs` | Tool | No mission: not a lesson |  |
 | `teacher` | Tool | No mission: not a lesson |  |

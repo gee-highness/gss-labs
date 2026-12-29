@@ -122,7 +122,7 @@ fact:fuelcell:c252e18d61	confirmed	https://www.cambridgeinternational.org/Images
 fact:fuels:50fccdfa74	unconfirmed
 fact:galvanic:365b919294	unconfirmed
 fact:groups:8c6385a3a8	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	(c) increasing reactivity	https://en.wikipedia.org/wiki/Alkali_metal	The reactivities of the alkali metals increase going down the group
-fact:homesafety:68f70a69e3	confirmed	https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/	Keep cleaning products high up out of reach	https://en.wikipedia.org/wiki/Childproofing	potentially dangerous chemicals under the kitchen
+fact:homesafety:68f70a69e3	confirmed	https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/	Keep cleaning products high up out of reach	https://en.wikipedia.org/wiki/Childproofing	potentially dangerous chemicals under the kitchen	https://www.nhs.uk/conditions/poisoning/	liquid cleaning products and chemicals in their original containers to avoid them being mistaken for drinks
 fact:imf:b75d8e0c1a	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	lower boiling points	https://en.wikipedia.org/wiki/Boiling_point	as the size of the molecule (or molecular mass ) increases, the normal boiling point increases
 fact:iontests:108b24450d	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	light blue ppt	https://en.wikipedia.org/wiki/Copper(II)_hydroxide	Blue solid
 fact:materials:b166f80f45	unconfirmed
@@ -609,7 +609,7 @@ q:water:fbb76d8aae	unconfirmed
 safety:acids:e2c915395c	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/313/JSON?heading=GHS+Classification	H314	https://en.wikipedia.org/wiki/Hydrochloric_acid	H314
 safety:air:691dbdd38f	advice
 safety:alcohols:200421d4f4	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/887/JSON?heading=GHS+Classification	H370	https://en.wikipedia.org/wiki/Methanol	cause blindness
-safety:carbonates:202404523e	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/14778/JSON?heading=GHS+Classification	H318	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6093208/JSON?heading=GHS+Classification	H315	https://en.wikipedia.org/wiki/Calcium_hydroxide	can cause skin burns
+safety:carbonates:202404523e	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/14778/JSON?heading=GHS+Classification	H318	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6093208/JSON?heading=GHS+Classification	H315	https://en.wikipedia.org/wiki/Calcium_oxide	quicklime causes severe irritation when inhaled or placed in contact with moist skin or eyes
 safety:corrosion:069afcb60c	unconfirmed
 safety:diffusion:322f81b030	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/222/JSON?heading=GHS+Classification	H314	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/222/JSON?heading=GHS+Classification	H331	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/313/JSON?heading=GHS+Classification	H314	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/313/JSON?heading=GHS+Classification	H331	https://en.wikipedia.org/wiki/Ammonia	H314
 safety:electrolysis:7a53f298b3	confirmed	https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24526/JSON?heading=GHS+Classification	H331	https://en.wikipedia.org/wiki/Halogen	toxic chlorine gas

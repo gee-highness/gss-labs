@@ -288,4 +288,4 @@ G('capacitor', 'How many volts put 2.4 mC of charge on a 100 μF capacitor?', tu
   'The two plates move closer. What happens to the capacitance?', ['It goes up', 'It goes down'], 0, 'Capacitance is bigger when the gap is smaller.', () => 2.4e-3 / 100e-6 > 23.999 && 2.4e-3 / 100e-6 < 24.001 && 1 / 0.5 > 1 / 1);
 
 // these follow-up answers are facts, not sums: nothing here can work them out. No outside source has been opened for them yet.
-for (const id of ['motion', 'spectrum', 'nucleus', 'charge', 'pulses', 'reflect', 'magnets', 'energyforms', 'cells', 'springs', 'gravity', 'induction', 'motorgen', 'transformer', 'emfield', 'circular', 'statechange', 'sound', 'coulomb', 'internalr']) { const m = MISSION.list()[id]; delete m.proof; m.fact = 'source not yet opened'; }
+for (const id of ['motion', 'spectrum', 'nucleus', 'charge', 'pulses', 'reflect', 'magnets', 'energyforms', 'cells', 'springs', 'gravity', 'induction', 'motorgen', 'transformer', 'emfield', 'circular', 'statechange', 'sound', 'coulomb', 'internalr']) { const m = MISSION.list()[id]; delete m.proof; m.fact = true; }

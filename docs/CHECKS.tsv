@@ -163,69 +163,67 @@ cp:yourdna:456edc42dc	unconfirmed
 cp:yourdna:631830d5be	unconfirmed
 cp:zoom:40e9c44fc0	unconfirmed
 cp:zoom:5e9e00bb69	unconfirmed
-fact:animals:8fb29e4ccf	unconfirmed
+fact:animals:8fb29e4ccf	confirmed	https://oceanservice.noaa.gov/facts/jellyfish.html	These simple invertebrates are members	https://en.wikipedia.org/wiki/Jellyfish	invertebrate
 fact:biomes:0cd9301d22	unconfirmed
 fact:biotech:89aed1a006	unconfirmed
-fact:bodysystems:e3490992ba	unconfirmed
+fact:bodysystems:e3490992ba	confirmed	https://medlineplus.gov/ency/anatomyvideos/000104.htm	transport oxygen to the body	https://en.wikipedia.org/wiki/Red_blood_cell	delivering oxygen
 fact:bones:82affb08d3	unconfirmed
 fact:breeding:29d00f5fae	unconfirmed
 fact:cellbasics:4461c7ca28	unconfirmed
-fact:challenges:ecd8845328	unconfirmed
+fact:challenges:ecd8845328	confirmed	https://medlineplus.gov/genetics/understanding/howgeneswork/makingprotein/	Each sequence of three nucleotides, called a codon	https://www.genome.gov/genetics-glossary/Codon	sequence of three nucleotides
 fact:chemlife:922eebdd22	unconfirmed
 fact:classify:45274fb5ae	unconfirmed
 fact:conservation:f648b1fc9e	unconfirmed
-fact:control:00e3bff647	unconfirmed
-fact:course:ee63522530	unconfirmed
-fact:diet:e9bdc4258e	unconfirmed
-fact:digestion:2ed2a00fe5	unconfirmed
-fact:dihybrid:a82a6d97e2	unconfirmed
-fact:dna:a167180bdf	unconfirmed
-fact:drift:7941f01a71	unconfirmed
+fact:control:00e3bff647	confirmed	https://medlineplus.gov/bloodsugar.html	signals your pancreas to release insulin	https://en.wikipedia.org/wiki/Blood_sugar_regulation	insulin
+fact:course:ee63522530	confirmed	https://medlineplus.gov/antibiotics.html	If you stop taking them too soon, some bacteria may survive and re-infect you	https://www.nhs.uk/medicines/amoxicillin/how-and-when-to-take-amoxicillin/	keep taking your medicine for as long as has been prescribed
+fact:diet:e9bdc4258e	confirmed	https://www.nhs.uk/live-well/eat-well/food-types/starchy-foods-and-carbohydrates/	Starchy foods are a good source of energy	https://en.wikipedia.org/wiki/Maize	corn starch
+fact:digestion:2ed2a00fe5	confirmed	https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works	digested nutrients into your bloodstream	https://en.wikipedia.org/wiki/Small_intestine	absor
+fact:dihybrid:a82a6d97e2	confirmed	https://www.genome.gov/genetics-glossary/Linkage	the greater the probability that they will be inherited together	https://en.wikipedia.org/wiki/Genetic_linkage	inherited together
+fact:dna:a167180bdf	confirmed	https://www.genome.gov/genetics-glossary/Base-Pair	cytosine pairs with guanine	https://en.wikipedia.org/wiki/Base_pair	guanine
+fact:drift:7941f01a71	confirmed	https://www.genome.gov/genetics-glossary/Genetic-Drift	primarily affects small, isolated populations	https://en.wikipedia.org/wiki/Genetic_drift	Smaller populations achieve fixation faster
 fact:ecosystem:0548096636	unconfirmed
 fact:enzyme:227bcffec9	unconfirmed
 fact:everyday-foodlabel:8f0994b31c	confirmed	https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/how-to-read-food-labels/	per 100 grams or per 100 millilitres	https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label	the number of servings in the package
 fact:everyday-medicine:590c84c1b2	confirmed	https://www.nhs.uk/medicines/amoxicillin/how-and-when-to-take-amoxicillin/	for as long as has been prescribed, even if you start to feel better	https://medlineplus.gov/antibiotics.html	Finish your medicine even if you feel better
 fact:everyday-skips:62d73a16ee	confirmed	https://medlineplus.gov/genetics/understanding/inheritance/inheritancepatterns/	typically not seen in every generation of an affected family	https://www.nhs.uk/conditions/cystic-fibrosis/causes/	This is called being a carrier
 fact:everyday-vaccine:52d781f190	confirmed	https://medlineplus.gov/vaccines.html	immune system to recognize and defend against harmful germs	https://www.who.int/news-room/questions-and-answers/item/vaccines-and-immunization-what-is-vaccination	Vaccines train your immune system to create antibodies
-fact:eyeear:c4a5386cd0	unconfirmed
+fact:eyeear:c4a5386cd0	confirmed	https://www.nei.nih.gov/learn-about-eye-health/healthy-vision/how-eyes-work	The iris (the colored part of the eye) controls how much light the pupil lets in	https://en.wikipedia.org/wiki/Iris_(anatomy)	the amount of light reaching the retina
 fact:foodchain:62eb0ecd24	unconfirmed
-fact:foodprocess:3552bac1ad	unconfirmed
+fact:foodprocess:3c8196a22c	confirmed	https://medlineplus.gov/ency/article/002434.htm	Refrigerate or freeze food promptly	https://en.wikipedia.org/wiki/Food_safety	Always refrigerate perishable food within 2 hours
 fact:gasexchange:cc1d91c5d0	unconfirmed
-fact:gel:daa354c037	unconfirmed
+fact:gel:daa354c037	confirmed	https://www.genome.gov/genetics-glossary/Electrophoresis	allowing smaller molecules to move faster than larger molecules	https://en.wikipedia.org/wiki/Gel_electrophoresis	smaller molecules move faster
 fact:habitats:ac9bce2fd9	unconfirmed
-fact:healthnews:b04cf13d5f	unconfirmed
-fact:healthyfood:0d77f9e637	unconfirmed
+fact:healthyfood:0d77f9e637	confirmed	https://www.who.int/news-room/fact-sheets/detail/healthy-diet	A variety of minimally processed and unprocessed foods	https://en.wikipedia.org/wiki/Healthy_diet	a variety of plant-based and animal-based foods
 fact:heart:37563d3e7c	unconfirmed
 fact:humanevo:7fd198513a	unconfirmed
 fact:hw:546627a05d	unconfirmed
-fact:immunity:c4ddc8108e	unconfirmed
-fact:karyotype:72d7ab23bc	unconfirmed
-fact:kidney:6159f2968e	unconfirmed
+fact:immunity:c4ddc8108e	confirmed	https://medlineplus.gov/ency/article/000821.htm	respond faster and more efficiently the next time	https://en.wikipedia.org/wiki/Immunological_memory	quickly and specifically recognize
+fact:karyotype:72d7ab23bc	confirmed	https://medlineplus.gov/genetics/understanding/basics/howmanychromosomes/	Females have two copies of the X chromosome	https://en.wikipedia.org/wiki/Sex_chromosome	female phenotype
+fact:kidney:6159f2968e	confirmed	https://medlineplus.gov/dehydration.html	Dark-colored urine	https://en.wikipedia.org/wiki/Urine	Dark yellow urine is often indicative of dehydration
 fact:lac:3a6ae0b416	unconfirmed
 fact:lifecycle:12b762719c	unconfirmed
-fact:lifehistory:894ce7c52c	unconfirmed
+fact:lifehistory:894ce7c52c	confirmed	https://pubs.usgs.gov/gip/geotime/radiometric.html	carbon-14, which has a half-life of 5,730 years	https://en.wikipedia.org/wiki/Carbon-14	5700 ± 30 years
 fact:living:ec1fe9bec0	unconfirmed
 fact:magnify:33825e6ec7	unconfirmed
-fact:medconcepts:fe5f6747e5	unconfirmed
-fact:meiosis:4fe548afbd	unconfirmed
-fact:mitosis:bec24f83e1	unconfirmed
+fact:medconcepts:fe5f6747e5	confirmed	https://medlineplus.gov/genetics/understanding/testing/uses/	physical signs and symptoms	https://en.wikipedia.org/wiki/Medical_diagnosis	Diagnosis is often challenging
+fact:mitosis:bec24f83e1	confirmed	https://www.genome.gov/genetics-glossary/Mitosis	producing two identical nuclei	https://en.wikipedia.org/wiki/Mitosis	two identical
 fact:nerves:c6f3e7fc8c	unconfirmed
 fact:osmosis:61ad00ee70	unconfirmed
 fact:parts:a6b9c9a055	unconfirmed
-fact:pgx:a4cb2e41a3	unconfirmed
+fact:pgx:a4cb2e41a3	confirmed	https://medlineplus.gov/genetics/gene/cyp2c19/	decrease the enzyme's ability to convert the drug	https://en.wikipedia.org/wiki/CYP2D6	while others slowly (poor metabolizers)
 fact:photosynthesis:4b88986bf8	unconfirmed
 fact:plantfood:d424b211bc	unconfirmed
 fact:plantneeds:81423ab244	unconfirmed
 fact:plantrepro:deafa4ab02	unconfirmed
-fact:pollution:404689d529	unconfirmed
+fact:pollution:404689d529	confirmed	https://oceanservice.noaa.gov/facts/eutrophication.html	increasing the amount of plant and algae growth	https://en.wikipedia.org/wiki/Eutrophication	may deplete the oxygen in the water
 fact:popscenarios:124b58902f	unconfirmed
 fact:population:be28a0eccc	unconfirmed
 fact:proteinchange:859e0908cb	unconfirmed
 fact:region:73802ef099	unconfirmed
-fact:reproduction:0d50211514	unconfirmed
+fact:reproduction:0d50211514	confirmed	https://medlineplus.gov/ency/article/003708.htm	LH level at mid-cycle causes the release of eggs	https://en.wikipedia.org/wiki/Luteinizing_hormone	triggers ovulation
 fact:respiration:ebb3258ddd	unconfirmed
-fact:selection:55b3b51f76	unconfirmed
-fact:senses:92187a9fad	unconfirmed
+fact:selection:55b3b51f76	confirmed	https://www.genome.gov/genetics-glossary/Genetic-Drift	primarily affects small, isolated populations	https://en.wikipedia.org/wiki/Genetic_drift	Smaller populations achieve fixation faster
+fact:senses:92187a9fad	confirmed	https://medlineplus.gov/ency/article/003314.htm	larger in dim light and smaller in bright light	https://en.wikipedia.org/wiki/Pupil	In bright light, the pupils constrict
 fact:timeline:d972707b41	unconfirmed
 fact:tissues:e805161377	unconfirmed
 fact:transpiration:107273fdfd	unconfirmed
