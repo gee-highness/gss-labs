@@ -1,6 +1,6 @@
 // Everyday missions for adults. Distances are made up; rain at Manzini is from the app's climate data.
 (() => {
-  const ROADS = { north: [[12, 9], '40 30 150 20 260 60'], middle: [[30], '40 60 260 60'], south: [[8, 8, 7], '40 90 110 105 190 100 260 60'] };
+  const ROADS = { north: [[12, 9], '45 60 150 22 260 60'], middle: [[30], '45 60 260 60'], south: [[8, 8, 7], '45 60 110 102 190 102 260 60'] };
   EVERYDAY.add({ id: 'trip', title: 'Plan a trip on a map', goal: 'Which road from home to the clinic is shortest?', start: { r: '' },
     draw: (s, k) => [k.plate('Three roads with distances', 120, ...Object.entries(ROADS).map(([n, [, pts]]) => k.svg('polyline', { points: pts, class: s.r === n ? 'line' : 'axis', fill: 'none' })), k.word(150, 14, 'north: 12 + 9 km'), k.word(150, 54, 'middle: 30 km'), k.word(150, 118, 'south: 8 + 8 + 7 km'), k.word(28, 58, 'home'), k.word(280, 58, 'clinic')), k.pick('Take the road', 'r', ['north', 'middle', 'south']), k.say(s.r ? ROADS[s.r][0].reduce((a, b) => a + b, 0) + ' km. The straightest looking line is not always shortest.' : 'Made-up map. Add the parts of each road.')],
     done: s => s.r === 'north', solve: { r: 'north' }, won: '21 km. On a real trip also ask about the road surface, floods and transport times.' });

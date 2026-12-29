@@ -311,7 +311,7 @@ sortG('organicprops', 'Rank three C₅H₁₂ liquids by boiling point, from the
 
 caseG('organicreact', 'Find what turns ethene into ethanol.', 'Ethene and steam, with an acid catalyst, make ethanol.',
   made({ make: shows('Ethene gas. What must be added?', 'water'), prompt: 'What should be added?', answer: 'Steam and acid catalyst', suspects: ['Hydrogen and nickel', 'Bromine', 'Steam and acid catalyst'], tests: [{ name: 'Try hydrogen with nickel', clue: 'you get ethane' }, { name: 'Try bromine water', clue: 'brown colour disappears' }, { name: 'Try steam with acid', clue: 'you get ethanol', bubbles: true }] }), { sync: s => (s.guess === 'Steam and acid catalyst' ? { r: 'ethene + steam (addition)' } : {}) },
-  'Ethane reacts with bromine. What does it need?', ['Ultraviolet light', 'Nothing'], 0, 'Without light, bromine water keeps its colour.',
+  'Ethane reacts with chlorine. What does it need?', ['Ultraviolet light', 'Nothing'], 0, 'Light starts the reaction.',
   '<circle cx="100" cy="60" r="16"/><circle cx="135" cy="60" r="16"/><path d="M100 52h35M100 68h35M180 60h40m-10-10 10 10-10 10" fill="none"/>');
 
 G('alcohols', 'Join an alcohol and an acid: what splits off?', { name: 'build', won: 'The alcohol and acid join into an ester, and one water molecule comes off.', hide: true, options: { start: { off: [] }, scene: (s, change) => {
@@ -350,7 +350,7 @@ caseG('extraction', 'How should aluminium be taken from its ore? Test the clues.
 const SAFE = { 'Use bleach on its own, window open': 'Safe', 'Lock cleaners up high, in their own bottles': 'Safe', 'Mix bleach with an acid cleaner': 'Never', 'Mix bleach with ammonia': 'Never', 'Mix bleach with any other cleaner': 'Never', 'Pour a cleaner into a drink bottle': 'Never' };
 sortG('homesafety', 'Sort each action: safe, or never?', SAFE, ['Safe', 'Never'],
   { options: { items: ['Mix bleach with an acid cleaner', 'Use bleach on its own, window open', 'Pour a cleaner into a drink bottle', 'Mix bleach with any other cleaner', 'Lock cleaners up high, in their own bottles', 'Mix bleach with ammonia'], peek: h => blank(h ? 'Safe, or never?' : 'Tap an action') }, way: { sync: () => ({ what: 'cleaning with bleach' }) } },
-  'A cleaner is left where a small child can reach it. What do you do?', ['Lock it up high', 'Pour it into a drink bottle'], 0, 'Keep cleaners locked away, in the bottle they came in.',
+  'A cleaner is left where a small child can reach it. What do you do?', ['Lock it up high', 'Pour it into a drink bottle'], 0, 'Keep cleaners high up, out of reach, or locked away.',
   'Never mix bleach with any other cleaner. In an emergency, get into fresh air and phone for help.',
   '<path d="M80 45h20V30h20v15h8v60H80zM180 45h20V30h20v15h8v60h-48z" fill="none"/><path d="M150 40v40M150 92v6" fill="none"/>');
 

@@ -153,7 +153,7 @@ fact:datacharts:23a29ba7e8	unconfirmed
 fact:litchance:ddf9cbebd4	unconfirmed
 fact:litgraphs:9d7b2f8b81	unconfirmed
 fact:probability:4f37013dee	unconfirmed
-fact:scatter:56cabe0e50	unconfirmed
+fact:scatter:56cabe0e50	confirmed	https://www.itl.nist.gov/div898/handbook/eda/section3/scatter2.htm	The slope of the line is positive	https://en.wikipedia.org/wiki/Scatter_plot	slopes from lower left to upper right, it indicates a positive correlation
 fact:shapes:7ecd255a1c	unconfirmed
 fact:trigrules:1c8a2f4681	unconfirmed
 lesson:adbinomial	unconfirmed

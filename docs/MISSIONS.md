@@ -287,7 +287,7 @@ First draft, 28 December 2026. Written after opening each lab and reading its co
 | `fuelcell` | Turn and watch | Make exactly 72 g of water in the fuel cell | Which two gases feed a hydrogen fuel cell? |
 | `organicnames` | Build it | Build butan-2-ol: four carbons, with OH on the second | Three carbons with OH on the end one. What is its name? |
 | `organicprops` | Sort it | Rank three C₅H₁₂ liquids by boiling point, from their shapes | Which boils higher: methane or octane? |
-| `organicreact` | Crack the case | Find what turns ethene into ethanol | Ethane reacts with bromine. What does it need? |
+| `organicreact` | Crack the case | Find what turns ethene into ethanol | Ethane reacts with chlorine. What does it need? |
 | `alcohols` | Build it | Join an alcohol and an acid: what splits off? | Glucose is fermented. Which two substances form? |
 | `polymers` | Build it | Open each double bond and join five units into a chain | Is a small molecule lost when ethene makes poly(ethene)? |
 | `fuels` | Sort it | Send each part of crude oil to its level in the tower | Paraffin boils between petrol and diesel. Where does it come off? |

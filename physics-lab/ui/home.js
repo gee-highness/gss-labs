@@ -41,7 +41,9 @@
     if (small && t) return el('div', { class: 'home-art swatch', 'aria-hidden': 'true' }, el('span', { class: 'key k-' + t[0] }));
     return svg(ART[A.key] || ART.gl);
   }
-  const ask = m => 'Can you ' + m.goal.charAt(0).toLowerCase() + m.goal.slice(1).replace(/\.$/, '') + '?';
+  // "Can you …?" reads right only for one sentence that starts with something to do; any other goal is shown as written
+  const DO = /^(Add|Balance|Borrow|Bring|Build|Burn|Catch|Change|Choose|Clear|Count|Crack|Cut|Dilute|Drag|Drop|Earn|Empty|Expand|Fence|Fill|Find|Finish|Fit|Follow|Get|Give|Heat|Hit|Hold|Join|Keep|Land|Let|Lift|Light(?= th)|Look|Lose|Make|Mark|Match|Measure|Move|Multiply|Name|Open|Pair|Pass|Pick|Plan|Pump|Push|Put|Raise|Rank|Read|Roll|Save|Send|Set|Shape|Share|Show|Simplify|Slide|Solve|Sort|Start|Stop|Stretch|Swing|Switch|Take|Tap|Test|Throw|Toss|Translate|Trap|Travel|Turn|Use|Wire|Write|Zoom)\b/;
+  const ask = m => DO.test(m.goal) && !/[.?!] |[?!]$/.test(m.goal) ? 'Can you ' + m.goal.charAt(0).toLowerCase() + m.goal.slice(1).replace(/\.$/, '') + '?' : m.goal;
   const PRIMARY = ['home', 'labs', 'learn', 'me'], FROM_ME = ['family', 'data', 'settings'];
   const labOf = id => { const o = [...$('lab-pick').options].find(o => o.value === id); if (!o) return null; const [t, ...r] = o.textContent.split(': '); return { id, title: t, sub: r.join(': ') }; };
   const allIds = () => [...$('lab-pick').options].filter(o => !o.disabled).map(o => o.value);

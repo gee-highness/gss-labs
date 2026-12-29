@@ -104,44 +104,44 @@ cp:titration:ce847f3e86	unconfirmed
 cp:water:9bbbb6f4a6	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	chlorination to kill microbes	https://en.wikipedia.org/wiki/Water_chlorination	kill bacteria, viruses and other microbes
 cp:water:b319d3a4a2	unconfirmed
 fact:acids:8ce579ebad	unconfirmed
-fact:air:b30b084b92	unconfirmed
-fact:alcohols:4d369c6e0d	unconfirmed
-fact:carbonates:5582f1c672	unconfirmed
-fact:classify:ab1903288e	unconfirmed
+fact:air:b30b084b92	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	clean, dry air as approximately 78% nitrogen	https://en.wikipedia.org/wiki/Nitrogen	78.1% of the volume of the atmosphere
+fact:alcohols:4d369c6e0d	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	fermentation of aqueous glucose	https://en.wikipedia.org/wiki/Ethanol_fermentation	producing ethanol and carbon dioxide as by-products
+fact:carbonates:5582f1c672	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	thermal decomposition of calcium carbonate / limestone to produce calcium oxide	https://en.wikipedia.org/wiki/Calcium_oxide	leaving quicklime behind
+fact:classify:ab1903288e	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	brass as a mixture of copper and zinc	https://en.wikipedia.org/wiki/Brass	Brass is an alloy of copper and zinc
 fact:corrosion:102a95b4f5	unconfirmed
-fact:electrolysis:e9411b9744	unconfirmed
-fact:energychange:c37044319f	unconfirmed
+fact:electrolysis:e9411b9744	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	metals or hydrogen are formed at the cathode	https://en.wikipedia.org/wiki/Downs_cell	The cathode reaction is: 2Na
+fact:energychange:c37044319f	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	bond breaking is an endothermic process and bond making is an exothermic process	https://en.wikipedia.org/wiki/Endothermic_process	if more energy is needed to break the bonds than the energy being released, energy is taken up
 fact:equilibrium:dcbb3d8b74	unconfirmed
 fact:everyday-bread:38d2a8f2c2	unconfirmed
 fact:everyday-cleaners:bc91c9c17d	confirmed	https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers	Sodium hypochlorite reacts with ammonia, drain cleaners, and other acids	https://en.wikipedia.org/wiki/Sodium_hypochlorite	will release toxic chlorine gas
 fact:everyday-hardwater:28c5e6ac30	confirmed	https://www.usgs.gov/special-topics/water-science-school/science/hardness-water	soap reacts with the calcium	https://en.wikipedia.org/wiki/Hard_water	no soap scum forms during normal washing
 fact:everyday-label:6eccccfbb8	confirmed	https://www.epa.gov/pesticide-labels/pesticide-labels-and-ghs-comparison-and-samples	a flame symbol for certain highly flammable	https://en.wikipedia.org/wiki/GHS_hazard_pictograms	Flammable liquids
-fact:extraction:c753da9991	unconfirmed
+fact:extraction:c753da9991	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	extraction of iron from hematite in the blast furnace	https://en.wikipedia.org/wiki/Blast_furnace	Rising carbon monoxide reduces iron oxides to pure iron
 fact:fertiliser:12cf0ef443	unconfirmed
-fact:fuelcell:c252e18d61	unconfirmed
+fact:fuelcell:c252e18d61	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	fuel cell uses hydrogen and oxygen to produce electricity	https://en.wikipedia.org/wiki/Fuel_cell	(often hydrogen ) and an oxidizing agent (often oxygen)
 fact:fuels:50fccdfa74	unconfirmed
 fact:galvanic:365b919294	unconfirmed
-fact:groups:8c6385a3a8	unconfirmed
-fact:homesafety:68f70a69e3	unconfirmed
-fact:imf:b75d8e0c1a	unconfirmed
-fact:iontests:108b24450d	unconfirmed
+fact:groups:8c6385a3a8	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	(c) increasing reactivity	https://en.wikipedia.org/wiki/Alkali_metal	The reactivities of the alkali metals increase going down the group
+fact:homesafety:68f70a69e3	confirmed	https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/	Keep cleaning products high up out of reach	https://en.wikipedia.org/wiki/Childproofing	potentially dangerous chemicals under the kitchen
+fact:imf:b75d8e0c1a	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	lower boiling points	https://en.wikipedia.org/wiki/Boiling_point	as the size of the molecule (or molecular mass ) increases, the normal boiling point increases
+fact:iontests:108b24450d	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	light blue ppt	https://en.wikipedia.org/wiki/Copper(II)_hydroxide	Blue solid
 fact:materials:b166f80f45	unconfirmed
-fact:metallic:d4c9e58cca	unconfirmed
-fact:metalsort:1e0c194a93	unconfirmed
-fact:organicnames:c2b8d12662	unconfirmed
-fact:organicprops:b9829aab3f	unconfirmed
-fact:organicreact:4d704213ca	unconfirmed
-fact:oxides:3c3636e3ef	unconfirmed
+fact:metallic:d4c9e58cca	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	the different sized atoms in alloys mean the layers can no longer	https://en.wikipedia.org/wiki/Alloy	larger atoms exert a compressive force on neighboring atoms
+fact:metalsort:1e0c194a93	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	good electrical conductivity (b) malleability and ductility	https://en.wikipedia.org/wiki/Metal	shows a lustrous appearance, and conducts electricity
+fact:organicnames:c2b8d12662	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	alcohols, including propan‑1‑ol	https://en.wikipedia.org/wiki/1-Propanol	also propan-1-ol
+fact:organicprops:b9829aab3f	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	lower boiling points	https://en.wikipedia.org/wiki/Boiling_point	as the size of the molecule (or molecular mass ) increases, the normal boiling point increases
+fact:organicreact:ae6a5aafc0	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	substitution reaction of alkanes with chlorine as a photochemical reaction, with ultraviolet light	https://en.wikipedia.org/wiki/Free-radical_halogenation	Ultraviolet radiation splits
+fact:oxides:3c3636e3ef	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	or basic, including CuO and CaO	https://en.wikipedia.org/wiki/Base_(chemistry)	Metal oxides , hydroxides , and especially alkoxides are basic
 fact:periodic:fb3078d9d8	unconfirmed
 fact:polymers:9a15c26ae4	unconfirmed
 fact:purity:5d1f366264	unconfirmed
 fact:reactions:6a1f99205e	unconfirmed
-fact:reactivity:9a67e947a3	unconfirmed
-fact:salts:0b98a72173	unconfirmed
+fact:reactivity:9a67e947a3	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	aluminium, carbon, zinc, iron, hydrogen, copper	https://en.wikipedia.org/wiki/Single_displacement_reaction	is not the more reactive metal
+fact:salts:0b98a72173	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	an alkali by titration	https://en.wikipedia.org/wiki/Salt_(chemistry)	can be formed by acid–base reactions
 fact:separate:5e7a0e9a5a	unconfirmed
 fact:solutions:58ec78ec47	unconfirmed
-fact:states:cc0c07a2f8	unconfirmed
-fact:structures:a0831967bd	unconfirmed
+fact:states:cc0c07a2f8	confirmed	https://periodic-table.rsc.org/element/35/bromine	Bromine is a deep-red, oily liquid	https://en.wikipedia.org/wiki/Bromine	red-brown liquid at room temperature
+fact:structures:a0831967bd	confirmed	https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf	low melting points and boiling points in terms of weak intermolecular forces	https://en.wikipedia.org/wiki/Molecular_solid	Molecular solids have low melting
 fact:titration:a57dac970f	unconfirmed
 fact:water:8f756c5845	unconfirmed
 lesson:acids	unconfirmed
