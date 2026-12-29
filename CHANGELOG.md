@@ -1,6 +1,7 @@
 # Changelog
 
 ## All five labs (unreleased)
+- Ages 5 to 9: each game now fits on one phone screen, choosing the age goes straight to the topics, and each topic ends with a Well done. Not tried by a child.
 - For ages 5 to 9, Home goes straight to the picture topics. Geography has four more of them.
 - A goal is judged only when a dragged point or slider is let go, so passing over the answer no longer wins.
 - All 71 planned Geography lessons have something to do with a picture, using the app’s own maps and figures. Not checked by a teacher.

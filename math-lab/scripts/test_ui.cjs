@@ -139,8 +139,8 @@ test('who: two taps from every page and from a lab; Undo; the choice survives a 
   await p.click('#who-toast button:has-text("Undo")'); assert.equal(await whoText(p), 'My grade');
   await pickBand(p, 'high'); await pickBand(p, 'adult'); await p.click('#who-toast button:has-text("Undo")'); assert.equal(await whoText(p), 'Grades 8 to 12', 'Undo goes back one step');
   await p.reload(); await p.waitForTimeout(800); assert.equal(await whoText(p), 'Grades 8 to 12');
-  await pickBand(p, 'young'); assert.equal(await p.getAttribute('[data-tab=explore]', 'aria-selected'), 'true', 'ages 5 to 9 opens its own screen');
-  await pickBand(p, 'primary'); assert.equal(await p.getAttribute('[data-tab=explore]', 'aria-selected'), 'false', 'and is as easy to leave'); assert.equal(await whoText(p), 'Grades 4 to 7');
+  await pickBand(p, 'young'); assert.ok(await p.locator('#pane-home .xgrid button').first().isVisible(), 'ages 5 to 9 lands on Home with its picture topics'); assert.ok(await p.locator('#who-toast').isHidden(), 'nothing covers them');
+  await pickBand(p, 'primary'); assert.equal(await p.locator('#pane-home .xgrid').count(), 0, 'and is as easy to leave'); assert.equal(await whoText(p), 'Grades 4 to 7');
 });
 test('who: an exact grade; hidden in SCORM', async p => {
   await p.click('#who'); await p.click('#who-exact summary'); await p.click('#who-exact button'); assert.match(await p.innerText('#who-exact'), /Choose a syllabus first/);

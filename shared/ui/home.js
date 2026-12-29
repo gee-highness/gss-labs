@@ -59,7 +59,7 @@
     // ages 5 to 9 go straight to the picture topics
     if (G && G.chosen() && G.band() === 'young' && window.XEXPLORE && $('pane-explore')) {
       box.replaceChildren(el('h2', { class: 'sr-only', text: 'Home' }), window.GSS_WHO ? el('p', { class: 'notyou' }, el('span', { text: 'Showing: ' + GSS_WHO.label() + '. ' }), el('button', { type: 'button', text: 'Not you? Change', onclick: () => GSS_WHO.open() })) : '',
-        el('h3', { text: 'Touch a picture' }), XEXPLORE.tiles(() => goto('explore'))); return;
+        el('h3', { text: 'Touch a picture' }), XEXPLORE.tiles(() => goto('explore'), () => goto('home'))); return;
     }
     const ids = allIds(), mine = ids.filter(window.KIT.forMe), today = new Date(), p = pick(G ? G.band() : 'all', done, today.getFullYear() + '-' + today.getMonth() + '-' + today.getDate(), mine.length >= 5 ? mine : ids, window.MISSION ? Object.keys(MISSION.list()) : []), goal = window.MISSION && MISSION.list()[p.main];
     const main = labOf(p.main), card = l => l && el('li', {}, el('button', { type: 'button', class: 'pick card-pick', onclick: () => open(l.id) }, art(l.id, true), el('b', { text: l.title }), l.sub ? el('span', { text: l.sub }) : null));

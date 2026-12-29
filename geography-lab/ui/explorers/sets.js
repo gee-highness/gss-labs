@@ -31,11 +31,11 @@ XLAB('aroundme', WORDS['geography.5807'], '🧭', [
   ['1.homes.1', WORDS['geography.5834'], WORDS['geography.5835'], '🏙️', ['+🏠 House', '+🏢 Flat', WORDS['geography.5836']]],
 ]],
 ['water', WORDS['geography.5837'], '💧', [
-  ['1.water.1', WORDS['geography.5838'], WORDS['geography.5839'], '', ['>🌧️ Rain', '>🏞️ River', '>🌊 Dam', '>🚰 Tap'], WORDS['geography.5840']],
-  ['1.water.4', WORDS['geography.5841'], WORDS['geography.5839'], '', ['#✅ Drink', '#✋ Do not drink', WORDS['geography.5842'], '🏞️ River|1', '🧼 Soapy|1'], WORDS['geography.5843']],
-  ['1.water.3', WORDS['geography.5844'], WORDS['geography.5839'], '🪥', [WORDS['geography.5845'], WORDS['geography.5846']], WORDS['geography.5847']],
-  ['1.water.2', WORDS['geography.5848'], WORDS['geography.5839'], '💧', [WORDS['geography.5849'], WORDS['geography.5850']], WORDS['geography.5851']],
-  ['1.water.5', WORDS['geography.5852'], WORDS['geography.5839'], '🫙', ['#🫙 Lid on', '#🪣 No lid', WORDS['geography.5853'], WORDS['geography.5854']], WORDS['geography.5855']],
+  ['1.water.1', WORDS['geography.5838'], WORDS['geography.5875'], '', ['>🌧️ Rain', '>🏞️ River', '>🌊 Dam', '>🚰 Tap'], WORDS['geography.5840'], WORDS['geography.5876']],
+  ['1.water.4', WORDS['geography.5841'], WORDS['geography.5875'], '', ['#✅ Drink', '#✋ Do not drink', WORDS['geography.5842'], '🏞️ River|1', '🧼 Soapy|1'], WORDS['geography.5843'], WORDS['geography.5876']],
+  ['1.water.3', WORDS['geography.5844'], WORDS['geography.5875'], '🪥', [WORDS['geography.5845'], WORDS['geography.5846']], WORDS['geography.5847'], WORDS['geography.5876']],
+  ['1.water.2', WORDS['geography.5848'], WORDS['geography.5875'], '💧', [WORDS['geography.5849'], WORDS['geography.5850']], WORDS['geography.5851'], WORDS['geography.5876']],
+  ['1.water.5', WORDS['geography.5852'], WORDS['geography.5875'], '🫙', ['#🫙 Lid on', '#🪣 No lid', WORDS['geography.5853'], WORDS['geography.5854']], WORDS['geography.5855'], WORDS['geography.5876']],
 ]],
 ['jobs', WORDS['geography.5856'], '👷', [
   [WORDS['geography.5857'], WORDS['geography.5858'], WORDS['geography.5859'], '', ['#👨‍🍳 Cook', '#👩‍🔧 Fixer', '🥣 Bowl|0', '🔧 Spanner|1', '🍞 Bread|0', '🔩 Bolt|1'], WORDS['geography.5860']],

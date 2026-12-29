@@ -18,23 +18,35 @@
   const split = c => { const right = c.endsWith('*'), t = right ? c.slice(0, -1) : c, i = t.indexOf(' '); return { pic: t.slice(0, i), word: t.slice(i + 1), right }; };
   const button = (label, pic, fn, cls) => { const b = el('button', cls || 'xbtn'); b.type = 'button'; if (pic) b.append(art(pic)); b.append(el('span', '', label)); b.onclick = fn; return b; };
   let root;
-  function show(...nodes) { root.replaceChildren(...nodes); const h = root.querySelector('h3'); if (h && root.offsetParent) { h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'nearest' }); } }
+  function show(...nodes) { root.replaceChildren(...nodes); const h = root.querySelector('h3'); if (h && root.offsetParent) { h.tabIndex = -1; h.focus({ preventScroll: true }); if (root.closest('.xon')) scrollTo(0, 0); else h.scrollIntoView({ block: 'nearest' }); } }
+  let from = null; // where the back button goes when a topic was opened from Home
+  const full = on => { const pane = root.closest('[data-pane]'); if (pane) pane.classList.toggle('xon', on); };
   function home() {
+    full(false);
     const grid = el('div', 'xgrid'); for (const l of labs) grid.append(button(l.title, l.pic, () => lab(l)));
     show(el('p', '', 'For ages 5 to 9. A grown-up or older child reads the words aloud. The child touches the pictures.'), grid);
   }
   function lab(l) {
+    full(false);
     const grid = el('div', 'xgrid'), s = seen();
     l.sets.forEach((set, i) => { const b = button(set[1], set[2], () => screen(l, i, 0)); if (s.includes(set[0])) b.append(el('small', '', 'seen')); grid.append(b); });
     show(button('All explorers', '', home, 'xback'), el('h3', '', l.title), grid);
   }
+  // the row above a screen: one way out, and how far along
+  const top = (l, where) => { const row = el('div', 'xtop'); row.append(button(from ? '‹ Home' : '‹ Topics', '', () => from ? from() : lab(l), 'xback'), el('span', 'xwhere', where)); return row; };
+  function done(l, i) {
+    const all = labs.flatMap(x => x.sets.map((set, k) => [x, k, set])), next = all[all.findIndex(a => a[0] === l && a[1] === i) + 1], plate = el('div', 'xplate');
+    full(true); plate.append(art('🌟', 'xbig'));
+    show(top(l, ''), el('h3', '', 'Well done!'), plate, next ? button('Next: ' + next[2][1], next[2][2], () => screen(next[0], next[1], 0), 'xbtn primary xnext') : button('All topics', '🌟', home, 'xbtn primary xnext'));
+  }
   function screen(l, i, n) {
-    const [key, title, , screens] = l.sets[i], [, words, adult, pic, choices = [], reply = ''] = screens[n];
+    full(true);
+    const [key, title, , screens] = l.sets[i], [, words, adult, pic, choices = [], reply = '', safe = ''] = screens[n];
     if (n === screens.length - 1) { const s = seen(); if (!s.includes(key)) { try { localStorage.setItem(KEY, JSON.stringify([...s, key])); } catch (e) { } } }
-    const nodes = [button('Back to ' + l.title, '', () => lab(l), 'xback'), el('p', 'xwhere', title + ' · ' + (n + 1) + ' of ' + screens.length), el('h3', '', words)];
+    const nodes = [top(l, (n + 1) + ' of ' + screens.length), el('h3', '', words)];
+    if (safe) nodes.push(el('p', 'xsafe', safe));
     const g = el('p', 'xadult'); g.append(el('b', '', 'Grown-up: '), adult); nodes.push(g);
     const kind = (choices[0] || '')[0];
-    if (choices.length && !'>@#'.includes(kind)) nodes.push(el('p', 'xdo', 'Touch a picture to answer.'));
     const plate = el('div', 'xplate'), out = el('p', 'xreply'); out.setAttribute('role', 'status'); const row = el('div', 'xrow');
     if ((choices[0] || '').startsWith('>')) {
       const steps = choices.map(c => split(c.slice(1))); let at = 0; const b = el('button', 'xstep'); b.type = 'button';
@@ -81,11 +93,11 @@
     }
     const nav = el('div', 'xnav');
     if (n) nav.append(button('Back', '⬅️', () => screen(l, i, n - 1)));
-    nav.append(n < screens.length - 1 ? button('Next', '➡️', () => screen(l, i, n + 1), 'xbtn primary') : button('Finish', '✅', () => lab(l), 'xbtn primary'));
+    nav.append(n < screens.length - 1 ? button('Next', '➡️', () => screen(l, i, n + 1), 'xbtn primary') : button('Finish', '✅', () => done(l, i), 'xbtn primary'));
     show(...nodes, plate, row, out, nav);
   }
   // picture buttons for every topic, for a first screen that goes straight there
-  const tiles = go => { const grid = el('div', 'xgrid'); for (const l of labs) for (const [i, set] of l.sets.entries()) grid.append(button(set[1], set[2], () => { go(); screen(l, i, 0); })); return grid; };
-  window.XEXPLORE = { labs, tiles, home, open: (id, i, n) => screen(labs.find(l => l.id === id), i, n) };
+  const tiles = (go, back) => { const grid = el('div', 'xgrid'); for (const l of labs) for (const [i, set] of l.sets.entries()) grid.append(button(set[1], set[2], () => { go(); from = back; screen(l, i, 0); })); return grid; };
+  window.XEXPLORE = { labs, tiles, home, open: (id, i, n) => (from = null, screen)(labs.find(l => l.id === id), i, n) };
   window.setupExplorers = () => { root = document.getElementById('explore-body'); if (root) home(); };
 })();

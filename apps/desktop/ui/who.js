@@ -26,8 +26,10 @@
   }
   function pick(change, words) {
     const was = G().snapshot(), tab = tabNow(); const saved = change(); if (sheet.open) sheet.close(); paint();
-    if (G().band() === 'young') go('explore'); else if (tab === 'explore') go(document.querySelector('[data-tab=home]') ? 'home' : 'labs');
-    said(saved === false ? 'Now showing ' + words() + '. It cannot be saved in this window.' : 'Now showing ' + words() + '.', was, tab);
+    const young = G().band() === 'young';
+    if (young) go(document.querySelector('[data-tab=home]') ? 'home' : 'explore'); else if (tab === 'explore') go(document.querySelector('[data-tab=home]') ? 'home' : 'labs');
+    // nothing may lie over the pictures; Home says who it is showing, with a way to change
+    if (young && saved !== false) toast.hidden = true; else said(saved === false ? 'Now showing ' + words() + '. It cannot be saved in this window.' : 'Now showing ' + words() + '.', was, tab);
     btn.focus();
   }
   const choose = b => pick(() => { if (b === 'adult' && G().SYL.adult) { G().set({ s: 'adult', g: 'adult' }); return G().get() !== null; } return G().setBand(b); }, label);
@@ -51,6 +53,8 @@
     btn = h('button', { type: 'button', id: 'who', onclick: open }); bar.insertBefore(btn, bar.querySelector('.prefs'));
     sheet = h('dialog', { id: 'who-sheet', 'aria-labelledby': 'who-title' }); sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
     toast = h('div', { id: 'who-toast', role: 'status' }); toast.hidden = true; document.body.append(sheet, toast);
+    // the Undo message goes at the first tap that moves on
+    document.addEventListener('click', e => { if (undoing && !toast.contains(e.target)) toast.hidden = true; }, true);
     G().on(paint); paint();
     try { localStorage.setItem('gss-try', '1'); localStorage.removeItem('gss-try'); } catch (e) { toast.hidden = false; toast.replaceChildren(h('span', { text: 'Progress cannot be saved in this window.' }), h('button', { type: 'button', text: 'OK', onclick: () => { toast.hidden = true; } })); }
   }

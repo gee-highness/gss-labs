@@ -194,3 +194,21 @@ body[data-view=lab] #more-labs{display:none}
 .way-plate path.c1,.way-plate .c1{fill:#f2a65a}.way-plate path.c2,.way-plate .c2{fill:#9fd68f}.way-plate path.c3,.way-plate .c3{fill:#a9d4f7}.way-plate path.c4,.way-plate .c4{fill:#f7b3cc}.way-plate path.c5,.way-plate .c5{fill:#d3ab78}.way-plate path.c6,.way-plate .c6{fill:#ffe08a}.way-plate path.c7,.way-plate .c7{fill:#c9c5d3}.way-over{flex-basis:100%}
 .way-parts.tiny button{padding:2px 6px;font-size:.85rem;display:flex;flex-direction:column;align-items:center}
 .way-plate path.ink{fill:#1b1f4a;stroke:#1b1f4a}.way-plate .land{fill:#dfe8cf;stroke:#8a8598;stroke-width:.6}
+
+/* explorers: one screen, one game, nothing below the fold */
+#pane-explore.xon>h2,#pane-explore.xon>p{display:none}
+.xtop{display:flex;justify-content:space-between;align-items:center;gap:8px}.xtop .xbtn,.xtop .xback{flex:none;max-width:none;margin:0}.xtop .xwhere{margin:0}
+#pane-explore.xon h3{font-size:1.35rem;margin:6px 0 2px}
+#pane-explore.xon .xadult,#pane-explore.xon .xsafe{margin:2px 0;line-height:1.35}.xsafe{font-weight:700}
+#pane-explore.xon .xplate{padding:8px;margin:6px 0}
+#pane-explore.xon .xrow{gap:8px;margin:6px 0;justify-content:center}
+#pane-explore.xon .xrow .xbtn{flex:1 1 76px;max-width:170px;min-height:64px;padding:4px;gap:2px;font-size:.95rem;line-height:1.2}
+#pane-explore.xon .xplate .xrow{margin:0}
+#pane-explore.xon .xp svg{width:36px;height:36px}
+#pane-explore.xon .xbig svg{width:72px;height:72px}
+#pane-explore.xon .xstep{padding:8px}
+#pane-explore.xon .xboard{max-width:190px}#pane-explore.xon .xcell{min-width:0}
+#pane-explore.xon .xbox{flex-direction:row;flex-wrap:wrap;justify-content:center}
+#pane-explore.xon .xreply{margin:4px 0;font-size:1.1rem;min-height:1.4em}
+#pane-explore.xon .xnav{margin:4px 0}#pane-explore.xon .xnav .xbtn{flex-direction:row;min-height:56px;padding:4px 12px}#pane-explore.xon .xnav .xp svg{width:24px;height:24px}
+#pane-explore .xnext{margin:12px auto;max-width:360px}

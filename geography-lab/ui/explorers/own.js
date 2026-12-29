@@ -1,0 +1,2 @@
+// Our own drawings, over the shared pictures.
+window.XPICS['🏢'] = '<svg viewBox="0 0 36 36"><path fill="#c96f4a" d="M6 4h24v30H6z"/><path fill="#8d4a30" d="M5 3h26v3H5z"/><path fill="#cfe8fb" d="M9 9h5v5H9zM16 9h4v5h-4zM22 9h5v5h-5zM9 17h5v5H9zM16 17h4v5h-4zM22 17h5v5h-5zM9 25h5v5H9zM22 25h5v5h-5z"/><path fill="#5b3424" d="M8 14h7v1.5H8zM21 14h7v1.5h-7zM8 22h7v1.5H8zM21 22h7v1.5h-7zM16 26h4v8h-4z"/></svg>';
