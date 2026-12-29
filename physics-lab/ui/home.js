@@ -50,6 +50,12 @@
   const goto = tab => { push(tab); window.showTab(tab); scrollTo(0, 0); };
   let opens = 9;
 
+  // a long list of topics shows six (a different six each day); the rest open in place
+  function some(grid) {
+    const t = [...grid.children]; if (t.length <= 8) return grid;
+    const at = (new Date().getDate() * 6) % t.length, first = [...t.slice(at), ...t.slice(0, at)]; first.forEach((b, i) => { b.hidden = i >= 6; grid.append(b); });
+    grid.append(el('button', { type: 'button', class: 'xbtn xmore', text: 'More pictures', onclick: e => { first.forEach(b => { b.hidden = false; }); e.target.remove(); } })); return grid;
+  }
   function drawHome() {
     const box = $('pane-home'), G = window.GSS_COURSE, done = window.KIT.tried();
     if (G && !G.chosen() && !done.size && window.GSS_WHO) {
@@ -59,12 +65,13 @@
     // ages 5 to 9 go straight to the picture topics
     if (G && G.chosen() && G.band() === 'young' && window.XEXPLORE && $('pane-explore')) {
       box.replaceChildren(el('h2', { class: 'sr-only', text: 'Home' }), window.GSS_WHO ? el('p', { class: 'notyou' }, el('span', { text: 'Showing: ' + GSS_WHO.label() + '. ' }), el('button', { type: 'button', text: 'Not you? Change', onclick: () => GSS_WHO.open() })) : '',
-        el('h3', { text: 'Touch a picture' }), XEXPLORE.tiles(() => goto('explore'), () => goto('home'))); return;
+        el('h3', { text: 'Touch a picture' }), some(XEXPLORE.tiles(() => goto('explore'), () => goto('home')))); return;
     }
     const ids = allIds(), mine = ids.filter(window.KIT.forMe), today = new Date(), p = pick(G ? G.band() : 'all', done, today.getFullYear() + '-' + today.getMonth() + '-' + today.getDate(), mine.length >= 5 ? mine : ids, window.MISSION ? Object.keys(MISSION.list()) : []), goal = window.MISSION && MISSION.list()[p.main];
     const main = labOf(p.main), card = l => l && el('li', {}, el('button', { type: 'button', class: 'pick card-pick', onclick: () => open(l.id) }, art(l.id, true), el('b', { text: l.title }), l.sub ? el('span', { text: l.sub }) : null));
     box.replaceChildren(el('h2', { class: 'sr-only', text: 'Home' }),
       opens <= 3 && G && window.GSS_WHO ? el('p', { class: 'notyou' }, el('span', { text: 'Showing: ' + GSS_WHO.label() + '. ' }), el('button', { type: 'button', text: 'Not you? Change', onclick: () => GSS_WHO.open() })) : '',
+      window.EVERYDAY && G && G.chosen() && G.band() === 'adult' ? EVERYDAY.tiles() : '',
       main ? el('section', { class: 'hero' }, art(main.id), el('h3', { text: goal ? ask(goal) : main.title }), goal ? el('p', { text: main.title }) : main.sub ? el('p', { text: main.sub }) : '', el('button', { type: 'button', class: 'primary', id: 'home-play', text: 'Play', onclick: () => open(main.id) })) : '',
       el('h3', { text: 'Next for you' }), el('ul', { class: 'picks' }, p.next.map(labOf).map(card)),
       p.puzzle ? el('h3', { text: 'Today’s puzzle: what happens if you change it?' }) : '', p.puzzle ? el('ul', { class: 'picks' }, card(labOf(p.puzzle))) : '');
@@ -86,6 +93,7 @@
     const l = P && P.list ? P.list() : null, msg = el('p', { class: 'hint', role: 'status' }), name = el('input', { type: 'text', id: 'person-name', maxlength: '20', size: '16' });
     const use = id => { if (P.use(id)) location.reload(); else msg.textContent = 'Could not switch: this window cannot save. Nothing changed.'; };
     box.replaceChildren(el('h2', { text: 'Me' }), window.KIT.tried().size ? el('p', { text: window.KIT.tried().size + ' of ' + allIds().length + ' labs tried.' }) : null,
+      window.GSS_COURSE && GSS_COURSE.band() === 'young' && window.XEXPLORE ? el('p', { class: 'hint', text: 'Picture games for ages 5 to 9. Pictures: Twemoji, CC BY 4.0. No teacher has checked them yet.' }) : null,
       quiet() ? null : garden(),
       el('ul', { class: 'picks' }, link('My progress and parent view', 'family'), $('pane-data') ? link('About ' + A.name, 'data') : null, $('pane-settings') ? link('Settings and help', 'settings') : null),
       l ? el('section', { 'aria-label': 'People' }, el('h3', { text: 'Who uses this device' }), el('ul', { class: 'picks' }, l.all.map(x => el('li', {}, el('button', { type: 'button', class: 'pick person', 'aria-pressed': String(x.id === l.cur), onclick: () => use(x.id) }, el('b', { text: x.name }), el('span', { text: x.id === l.cur ? 'Now using' : 'Switch to ' + x.name }))))),
@@ -116,10 +124,11 @@
       plain(name);
       for (const b of document.querySelectorAll('[role=tab][data-tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === name)); // some apps only mark their own bar
       const parent = PRIMARY.includes(name) ? name : FROM_ME.includes(name) ? 'me' : 'labs'; tab(parent).setAttribute('aria-selected', 'true');
+      document.body.classList.toggle('kid', !!(window.GSS_COURSE && GSS_COURSE.chosen() && GSS_COURSE.band() === 'young') && (name === 'home' || name === 'explore'));
       document.body.dataset.page = name; if (name === 'home') drawHome(); if (name === 'me') drawMe();
     };
     addEventListener('popstate', e => { const s = e.state || {}; window.showTab(s.lab ? 'labs' : s.tab || 'home'); }, true);
-    if (window.GSS_COURSE) GSS_COURSE.on(() => { if (!$('pane-home').hidden) drawHome(); });
+    if (window.GSS_COURSE) GSS_COURSE.on(() => { if (!$('pane-home').hidden) drawHome(); document.body.classList.toggle('kid', GSS_COURSE.band() === 'young' && ['home', 'explore'].includes(document.body.dataset.page)); });
     try { opens = (+localStorage.getItem('gss-opens') || 0) + 1; localStorage.setItem('gss-opens', opens); } catch (e) { }
     const want = new URLSearchParams(location.search).get('lab');
     try { history.replaceState({ tab: 'home' }, ''); } catch (e) { }

@@ -115,6 +115,7 @@ fact:circular:bd939bfb53	unconfirmed
 fact:coulomb:3dc7d1013a	unconfirmed
 fact:emfield:28b82736ed	unconfirmed
 fact:energyforms:874818ab9d	unconfirmed
+fact:everyday-fuse:c62c853275	confirmed	https://www.london-fire.gov.uk/safety/the-home/electrical-items/	fuses that blow or circuit-breakers that trip	https://en.wikipedia.org/wiki/Fuse_(electrical)	melts when too much current flows through it
 fact:gravity:7431174217	unconfirmed
 fact:induction:af4cb7a33a	unconfirmed
 fact:internalr:f40d2785ae	unconfirmed

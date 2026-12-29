@@ -183,6 +183,10 @@ fact:dna:a167180bdf	unconfirmed
 fact:drift:7941f01a71	unconfirmed
 fact:ecosystem:0548096636	unconfirmed
 fact:enzyme:227bcffec9	unconfirmed
+fact:everyday-foodlabel:8f0994b31c	confirmed	https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/how-to-read-food-labels/	per 100 grams or per 100 millilitres	https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label	the number of servings in the package
+fact:everyday-medicine:590c84c1b2	confirmed	https://www.nhs.uk/medicines/amoxicillin/how-and-when-to-take-amoxicillin/	for as long as has been prescribed, even if you start to feel better	https://medlineplus.gov/antibiotics.html	Finish your medicine even if you feel better
+fact:everyday-skips:62d73a16ee	confirmed	https://medlineplus.gov/genetics/understanding/inheritance/inheritancepatterns/	typically not seen in every generation of an affected family	https://www.nhs.uk/conditions/cystic-fibrosis/causes/	This is called being a carrier
+fact:everyday-vaccine:52d781f190	confirmed	https://medlineplus.gov/vaccines.html	immune system to recognize and defend against harmful germs	https://www.who.int/news-room/questions-and-answers/item/vaccines-and-immunization-what-is-vaccination	Vaccines train your immune system to create antibodies
 fact:eyeear:c4a5386cd0	unconfirmed
 fact:foodchain:62eb0ecd24	unconfirmed
 fact:foodprocess:3552bac1ad	unconfirmed

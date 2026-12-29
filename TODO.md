@@ -39,7 +39,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
   - [x] Geography: all 71 planned lessons have a mission. Two follow-up facts (HIV, causes of warming) have opened sources; the rest have none yet. Not tried by a teacher or learner
   - [x] Math: all 75 have a mission played as `docs/MISSIONS.md` names it (62 of 62 hands-on) and a picture; every answer is worked out again in a test. Not tried by a teacher or learner
   - [x] Physics: all 55 have a mission played as `docs/MISSIONS.md` names it, with a picture. Sums are worked out in a test; facts have no source opened yet (rows `fact:` in each `docs/CHECKS.tsv`). Not tried by a teacher or learner
-- [~] Task 20: part 1 done: four more picture topics for ages 5 to 9 in Geography (directions, homes, water, day jobs), with move and sort games, and Home for that age leads straight to them. No child, parent or teacher has tried them. Still open: adults’ everyday missions, parent and teacher views, website pictures and words, LMS packages
+- [~] Task 20: part 1 done: four more picture topics for ages 5 to 9 in Geography (directions, homes, water, day jobs), with move and sort games, and Home for that age leads straight to them. No child, parent or teacher has tried them. Part 2 done: four everyday missions for adults in each lab, first on Home; not tried by an adult; bread and the sums have no primary source. Still open: parent and teacher views, website pictures and words, LMS packages
 - [ ] Look again: tools and settings on Android, Windows, macOS and a real phone
 - [x] Stage 5: all other labs. Every planned lesson has a mission; nobody has tried them
 - [ ] Stage 6: youngest and adults

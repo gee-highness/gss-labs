@@ -112,6 +112,10 @@ fact:corrosion:102a95b4f5	unconfirmed
 fact:electrolysis:e9411b9744	unconfirmed
 fact:energychange:c37044319f	unconfirmed
 fact:equilibrium:dcbb3d8b74	unconfirmed
+fact:everyday-bread:38d2a8f2c2	unconfirmed
+fact:everyday-cleaners:bc91c9c17d	confirmed	https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers	Sodium hypochlorite reacts with ammonia, drain cleaners, and other acids	https://en.wikipedia.org/wiki/Sodium_hypochlorite	will release toxic chlorine gas
+fact:everyday-hardwater:28c5e6ac30	confirmed	https://www.usgs.gov/special-topics/water-science-school/science/hardness-water	soap reacts with the calcium	https://en.wikipedia.org/wiki/Hard_water	no soap scum forms during normal washing
+fact:everyday-label:6eccccfbb8	confirmed	https://www.epa.gov/pesticide-labels/pesticide-labels-and-ghs-comparison-and-samples	a flame symbol for certain highly flammable	https://en.wikipedia.org/wiki/GHS_hazard_pictograms	Flammable liquids
 fact:extraction:c753da9991	unconfirmed
 fact:fertiliser:12cf0ef443	unconfirmed
 fact:fuelcell:c252e18d61	unconfirmed

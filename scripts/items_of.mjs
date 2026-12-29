@@ -18,6 +18,9 @@ function withFacts(dir, out) {
     vm.runInNewContext(readFileSync(missions, 'utf8'), { window: { WAY: stub }, WAY: stub, WORDS: {}, MISSION: { add: (id, m) => { all[id] = m; }, list: () => all } });
     for (const [id, m] of Object.entries(all)) if (m.fact) out.set(`fact:${id}:${hash(m.ask + '|' + m.options[m.answer])}`, { lab: id, kind: 'mission follow-up', text: m.ask, answer: m.options[m.answer], recalculated: false });
   }
+  // facts said by the everyday missions
+  const list = [join(dir, 'ui/everyday-list.js'), join(dir, 'apps/desktop/ui/everyday-list.js')].find(existsSync);
+  if (list) vm.runInNewContext(readFileSync(list, 'utf8'), { EVERYDAY: { add: m => { if (m.fact) out.set(`fact:everyday-${m.id}:${hash(m.fact)}`, { lab: 'everyday ' + m.id, kind: 'everyday mission', text: m.goal, answer: m.fact, recalculated: false }); } } });
   return out;
 }
 export async function itemsOf(dir) {

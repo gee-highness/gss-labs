@@ -212,3 +212,16 @@ body[data-view=lab] #more-labs{display:none}
 #pane-explore.xon .xreply{margin:4px 0;font-size:1.1rem;min-height:1.4em}
 #pane-explore.xon .xnav{margin:4px 0}#pane-explore.xon .xnav .xbtn{flex-direction:row;min-height:56px;padding:4px 12px}#pane-explore.xon .xnav .xp svg{width:24px;height:24px}
 #pane-explore .xnext{margin:12px auto;max-width:360px}
+
+/* children's screens: nothing for grown-ups; pictures fill the room there is */
+body.kid footer.hint,body.kid #pane-explore>p>small{display:none}
+.xgrid [hidden]{display:none}
+#pane-explore.xon .xbig svg{width:clamp(72px,13vh,130px);height:clamp(72px,13vh,130px)}
+#pane-explore.xon .xboard{max-width:min(300px,30vh)}
+#pane-explore.xon .xcell .xp svg{width:clamp(36px,7vh,60px);height:clamp(36px,7vh,60px)}
+#pane-explore.xon .xrow .xbtn{min-height:max(64px,9vh)}
+#pane-explore.xon .xrow .xp svg{width:clamp(36px,5.5vh,56px);height:clamp(36px,5.5vh,56px)}
+/* everyday missions */
+.ev-back{margin:0}.ev-goal{margin:8px 0 4px;font-size:1.25rem}.ev-safe{font-weight:700;margin:4px 0}
+.ev-board .way-parts{margin:4px 0}.ev-board label{display:block;margin:4px 0}.ev-board .way-plate{max-height:24vh}
+.ev-say{margin:4px 0}.ev-end{font-weight:700;margin:6px 0;color:var(--good)}

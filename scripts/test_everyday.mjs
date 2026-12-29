@@ -1,0 +1,21 @@
+// The everyday missions' figures, worked out here apart from the missions' own code.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const read = p => readFileSync(new URL('../' + p + '/ui/everyday-list.js', import.meta.url), 'utf8');
+const [m, p, g] = ['math-lab', 'physics-lab', 'geography-lab'].map(read);
+assert.ok(38 / 2 > 85 / 5 && 185 / 10 > 85 / 5 && m.includes("s.bag === '5 kg'") && 85 / 5 === 17, 'price per kilogram');
+const paid = n => { for (let pay = 1; ; pay++) { let owed = 10000; for (let i = 0; i < n; i++) owed = owed * 1.02 - pay; if (owed <= 0) return pay * n; } };
+assert.ok(paid(12) < paid(24) && paid(24) < paid(36), 'a shorter loan costs less in total');
+assert.equal(10 / (2 + 3) * 2, 4); assert.equal(8000 - 8000 * (7.5 + 10 + 1) / 100, 6520);
+assert.ok(3 * 3 * 30 > Math.max(2 * 0.25, 0.15 * 8, 0.1 * 5) * 30 && p.includes("s.a === 'geyser'"), 'the geyser uses most');
+const metres = kmh => { const v = kmh * 1000 / 3600; let d = v * 1.5, s = v; while (s > 0) { d += s * 0.001; s -= 7 * 0.001; } return d; };
+assert.ok(metres(70) <= 60 && metres(80) > 60, 'stopping distance'); assert.equal(Math.round(metres(70)), 56); assert.equal(Math.round(metres(80)), 69);
+assert.ok(40 * 10 * 0.2 / 1.2 <= 100 && 40 * 10 * 0.4 / 1.2 > 100, 'wheelbarrow');
+assert.ok(9 + 1 + 0.3 <= 13 && 9 + 5 > 13 && 9 + 7 > 13, 'fuse');
+const rain = JSON.parse(readFileSync(new URL('../geography-lab/ui/climate.json', import.meta.url))).places.find(x => x.name === 'Manzini').rain;
+assert.ok(g.includes('[' + rain.join(', ') + ']'), 'Manzini rain is the app data');
+const four = i => [0, 1, 2, 3].reduce((a, k) => a + rain[(i + k) % 12], 0);
+assert.equal([5, 6, 7, 8, 9, 10, 11].find(i => four(i) >= 400), 8); assert.equal(four(8), 413); assert.equal(four(7), 320);
+assert.equal(12 + 9, 21); assert.ok(21 < 30 && 21 < 8 + 8 + 7);
+assert.ok(Math.abs(86400 / 20 * 30 / 1000 - 130) < 1, 'dripping tap');
+console.log('everyday missions: the sums agree');

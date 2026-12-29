@@ -1,5 +1,6 @@
 // Ages 5 to 9, from a first start on a 390 x 844 phone: on every explorers screen the task and every button needed to finish it
-// are on screen without scrolling, and nothing covers them. Build the web apps first. Usage: node scripts/check_explorers.cjs [app ...]
+// are on screen without scrolling, and nothing covers them. The same for the adults' everyday missions, which must also be
+// won by their answer and not before. Build the web apps first. Usage: node scripts/check_explorers.cjs [app ...]
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = { genome: 'site/app', math: 'site/math/app', physics: 'site/physics/app', chemistry: 'site/chemistry/app', geography: 'geography-lab/dist' };
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm' };
@@ -18,8 +19,8 @@ const look = () => { const out = [], root = document.getElementById('explore-bod
     p.on('pageerror', e => { bad++; console.log('FAIL ' + app + ' ' + e.message); });
     await p.goto('http://127.0.0.1:' + srv.address().port + '/'); await p.waitForTimeout(900);
     await p.click('[data-home-band="young"]'); await p.waitForTimeout(500);
-    const start = await p.evaluate(() => ({ tiles: document.querySelectorAll('#pane-home .xgrid button').length, topics: window.XEXPLORE ? XEXPLORE.labs.reduce((n, l) => n + l.sets.length, 0) : 0, toast: !!document.querySelector('#who-toast:not([hidden])') }));
-    if (start.tiles !== start.topics || start.toast) { bad++; console.log('FAIL ' + app + ' first start: ' + start.tiles + ' tiles for ' + start.topics + ' topics' + (start.toast ? ', a message covers the page' : '')); }
+    const start = await p.evaluate(() => ({ tiles: document.querySelectorAll('#pane-home .xgrid button:not(.xmore)').length, shown: document.querySelectorAll('#pane-home .xgrid button:not([hidden]):not(.xmore)').length, topics: window.XEXPLORE ? XEXPLORE.labs.reduce((n, l) => n + l.sets.length, 0) : 0, toast: !!document.querySelector('#who-toast:not([hidden])') }));
+    if (start.tiles !== start.topics || start.shown > 8 || start.toast) { bad++; console.log('FAIL ' + app + ' first start: ' + start.tiles + ' tiles for ' + start.topics + ' topics' + (start.toast ? ', a message covers the page' : '')); }
     const tile = p.locator('#pane-home .xgrid button').first();
     if (start.tiles && await tile.isVisible()) await tile.click(); else { bad++; console.log('FAIL ' + app + ' no topic can be tapped on the first page'); await p.evaluate(() => showTab('explore')); }
     await p.waitForTimeout(300);
@@ -33,6 +34,22 @@ const look = () => { const out = [], root = document.getElementById('explore-bod
       if (found.length) { failed++; if (process.env.VERBOSE) console.log('     ' + app + ' ' + id + ' ' + i + '.' + n + ' ' + [...new Set(found)].slice(0, 3).join('; ')); }
     }
     if (failed) bad++; console.log((failed ? 'FAIL ' : 'ok   ') + app + ': ' + failed + ' of ' + all + ' screens do not fit');
+    // adults
+    await p.evaluate(() => localStorage.clear()); await p.goto('http://127.0.0.1:' + srv.address().port + '/'); await p.waitForTimeout(900);
+    await p.click('[data-home-band="adult"]'); await p.waitForTimeout(500);
+    const ids = await p.evaluate(() => [...document.querySelectorAll('#pane-home [data-every]')].map(b => b.dataset.every)), wrong = [];
+    if (ids.length !== 4 || !await p.evaluate(() => { const e = document.querySelector('#pane-home .everyday'); return !!e && e.getBoundingClientRect().top < 200; })) wrong.push('Home does not start with four everyday missions');
+    for (const id of ids) {
+      await p.locator('[data-every="' + id + '"]').click(); await p.waitForTimeout(100);
+      const fits = () => p.evaluate(() => [...document.querySelectorAll('.ev button, .ev input, .ev h3, .ev p')].filter(e => e.textContent || e.type === 'range').flatMap(e => { const r = e.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return r.top < -1 || r.bottom > innerHeight + 1 ? ['off screen: ' + e.textContent.slice(0, 30)] : hit && (e === hit || e.contains(hit)) ? [] : ['covered: ' + e.textContent.slice(0, 30)]; }));
+      const found = await fits(), said = () => p.evaluate(() => document.querySelector('.ev-end').textContent);
+      await p.waitForTimeout(800); if (await said()) found.push('won before anything was done');
+      await p.evaluate(id => { const m = EVERYDAY.list().find(x => x.id === id); EVERYDAY.set(m.sort ? { in: m.sort.key, held: null } : Object.assign({}, m.start, m.solve)); }, id); await p.waitForTimeout(900);
+      if (!await said()) found.push('the answer does not win'); found.push(...await fits());
+      if (found.length) wrong.push(id + ': ' + [...new Set(found)].slice(0, 3).join('; '));
+      await p.click('.ev-back'); await p.waitForTimeout(300);
+    }
+    if (wrong.length) bad++; console.log((wrong.length ? 'FAIL ' : 'ok   ') + app + ': ' + ids.length + ' everyday missions' + (wrong.length ? '\n     ' + wrong.join('\n     ') : ''));
     await p.close(); srv.close();
   }
   await browser.close(); process.exit(bad ? 1 : 0);

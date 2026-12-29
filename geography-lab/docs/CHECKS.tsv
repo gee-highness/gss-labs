@@ -164,6 +164,7 @@ fact:earthgr7:9638afe18a	unconfirmed
 fact:economy:0cbc6087dc	unconfirmed
 fact:energy:5c30066ade	unconfirmed
 fact:eswatini:407f8518c0	unconfirmed
+fact:everyday-forecast:7e5e1e0c69	confirmed	https://www.weather.gov/lmk/pops	Probability of precipitation describes	https://en.wikipedia.org/wiki/Probability_of_precipitation	likelihood of precipitation falling in a particular area over a defined period of time
 fact:farming:27cd25a049	unconfirmed
 fact:fieldwork:33b640808f	unconfirmed
 fact:food:a8bd857297	unconfirmed
