@@ -1,7 +1,8 @@
 # Changelog
 
 ## All five labs (unreleased)
-- Fact cards under Me: finish a lesson’s three missions to get its card. Only facts checked against sources; most lessons have no card yet.
+- Fact cards under Me and on the Done screen: finish a lesson’s three missions to get one. From facts checked against sources, or sums worked out in the lesson; many lessons have none yet.
+- Me no longer prints “nullnull”.
 - Words in drawings are no longer cut off or on top of each other, and faint drawing text is fixed; a check guards this. Two broken species predictions left out.
 - Sources opened for 36 more facts in Genome and Geography. Questions with no source were reworded (leftover food, a doubled risk, the epicentre). Rain figures for Eswatini show their years.
 - Home asks "Can you…?" only where it reads right; hover colours no longer stick on touch screens. Sources opened for 31 more mission facts in Chemistry, Physics and Math; two questions reworded to match them.

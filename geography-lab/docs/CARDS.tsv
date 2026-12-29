@@ -1,0 +1,15 @@
+# Fact card sentences. key <tab> one sentence, saying no more than the sources or the worked sum <tab> picture (emoji and short labels)
+fact:atmosphere:d79d8f76fb	It does not always get colder higher up: the stratosphere gets warmer with height.	🏔️ ⬆️ 🌡️
+fact:climatechange:b07775f768	The Sun is extremely unlikely to be the cause of today's warming.	☀️ ❌ 🌡️
+fact:cyclonedeep:d29e554f86	A strong tropical cyclone has an eye with light winds at its centre.	🌀 👁️
+fact:earthgr7:503b94efd9	The epicentre is the point on the ground above where an earthquake starts.	📍 ⬇️ 💥
+fact:everyday-forecast:7e5e1e0c69	A 60% chance of rain is how likely rain is at a place during the forecast time.	🌦️ 60%
+fact:gamecapitals:81a71b4e36	South Africa has three capital cities.	🇿🇦 3
+fact:globe:209746e95d	South of the equator, the longest day is in December.	🌍 ☀️ 📅
+fact:pandemics:27857f1aef	You cannot get HIV by sharing food.	🍽️ 🤝 ✅
+fact:quakes:114a4f16de	Large earthquakes are rare far from the edges of Earth's plates.	🌍 🧩 💥
+fact:risk:1e8ffe452e	The same storm can put two towns at different risk.	🌪️ 🏘️ 🏠
+fact:rivers:d585c70a44	Paving land sends rain to the river faster, so the flood peak comes sooner.	🏙️ 🌧️ 🌊
+fact:slope:4534c3e5fa	Heavy rain makes a slope more likely to slide.	🌧️ ⛰️ ⚠️
+fact:tectonicdeep:b04c5c6fbf	A magnitude 7 earthquake releases about 32 times the energy of a magnitude 6.	M7 = 32 × M6
+fact:tectonics:8a5ec80638	Where plates pull apart, a rift opens and new crust forms.	⬅️ 🌋 ➡️

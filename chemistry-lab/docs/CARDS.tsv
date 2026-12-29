@@ -1,0 +1,26 @@
+# Fact card sentences. key <tab> one sentence, saying no more than the sources or the worked sum <tab> picture (emoji and short labels)
+fact:air:b30b084b92	Nitrogen makes up most of the air.	🌬️ N₂ 78%
+fact:alcohols:4d369c6e0d	Fermenting glucose makes ethanol and carbon dioxide.	🍬 ➡️ 🫧 CO₂
+fact:carbonates:5582f1c672	Heating limestone strongly leaves quicklime.	🪨 🔥 CaO
+fact:classify:ab1903288e	Brass is a mixture of copper and zinc, not a compound.	🎺 Cu Zn
+fact:electrolysis:e9411b9744	In molten salt, sodium forms at the negative electrode.	🧂 ⚡ Na −
+fact:energychange:c37044319f	Breaking a chemical bond takes in energy.	🔗 ✂️ ⚡
+fact:everyday-cleaners:bc91c9c17d	Never mix bleach with ammonia or an acid: it gives off toxic gas.	🧴 🚫 ☠️
+fact:everyday-hardwater:28c5e6ac30	In hard water, soap forms scum and lathers less.	🧼 🚰 🫧
+fact:everyday-label:6eccccfbb8	A flame symbol on a label means the product catches fire easily.	🔥 ⚠️ 🧴
+fact:extraction:c753da9991	Iron is taken from its ore by heating it with carbon.	🪨 🔥 Fe
+fact:fuelcell:c252e18d61	A hydrogen fuel cell uses hydrogen and oxygen to make electricity.	H₂ O₂ ⚡
+fact:groups:8c6385a3a8	Group 1 metals react more fiercely the further down the group they are.	K Rb 💥
+fact:homesafety:68f70a69e3	Keep cleaning products high up, out of children's reach.	🧴 ⬆️ 🔒
+fact:imf:b75d8e0c1a	Butane, a longer molecule than methane, boils at a higher temperature.	⛽ 🌡️ ⬆️
+fact:iontests:108b24450d	Sodium hydroxide gives a light blue solid with copper ions.	🧪 🔵 Cu²⁺
+fact:metallic:d4c9e58cca	The layers in a pure metal slide easily because its atoms are all the same size.	🔵 🔵 ➡️
+fact:metalsort:1e0c194a93	Metals conduct electricity and can be bent into shape.	🔩 ⚡
+fact:organicnames:c2b8d12662	A three-carbon chain with OH on an end carbon is called propan-1-ol.	C₃ OH
+fact:organicprops:b9829aab3f	Octane boils at a higher temperature than methane.	C₈ > C₁ 🌡️
+fact:organicreact:ae6a5aafc0	Ethane needs ultraviolet light to react with chlorine.	☀️ UV Cl₂
+fact:oxides:3c3636e3ef	Calcium, a metal, makes a basic oxide.	Ca ➡️ CaO
+fact:reactivity:9a67e947a3	Copper cannot push zinc out of a solution, because zinc is more reactive.	Zn > Cu
+fact:salts:0b98a72173	Sodium chloride can be made from an acid and an alkali by titration.	🧪 💧 🧂
+fact:states:cc0c07a2f8	Bromine is a red-brown liquid at room temperature.	🟤 💧 Br₂
+fact:structures:a0831967bd	Solids made of small molecules melt at low temperatures.	🕯️ 🌡️ ⬇️

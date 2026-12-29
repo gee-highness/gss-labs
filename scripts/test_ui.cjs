@@ -40,12 +40,17 @@ test('slider and keys: passing over the answer does not win, resting on it does'
 test('fact cards: only after all three missions, never taken back, quiet rewards keeps them', async p => {
   const me = async () => { await p.click('.bar [data-tab=home]'); await p.click('.bar [data-tab=me]'); }, got = () => p.locator('.fact-card:not(.empty)').count();
   await me(); assert.equal(await got(), 0);
+  assert.doesNotMatch(await p.locator('#pane-me').innerText(), /null|undefined/, 'no empty values on the page');
   const id = await p.evaluate(() => Object.keys(CARD_LIST).find(i => MISSION.list()[i])), K = k => p.evaluate(a => window.KIT_APP.key + a, k);
   await p.evaluate(([m, id]) => localStorage.setItem(m, JSON.stringify({ [id]: [1, 1] })), [await K('-missions'), id]); await me(); assert.equal(await got(), 0, 'two missions are not enough');
   await p.evaluate(([c, id]) => localStorage.setItem(c, JSON.stringify({ [id]: { attempts: 1 } })), [await K('-checkpoints'), id]); await me(); assert.equal(await got(), 1);
-  assert.equal(await p.locator('.fact-card:not(.empty) .card-src').count(), 1); assert.ok(await p.locator('.fact-card:not(.empty) .card-pic').count(), 'a card has a drawing');
+  assert.equal(await p.locator('.fact-card:not(.empty) .card-src').count(), 1); assert.ok(await p.locator('.fact-card:not(.empty) .card-pic svg, .fact-card:not(.empty) .card-big').count(), 'a card has a picture');
   await p.evaluate(([m, c]) => { localStorage.removeItem(m); localStorage.removeItem(c); }, [await K('-missions'), await K('-checkpoints')]); await me(); assert.equal(await got(), 1, 'a card is never taken back');
   await p.check('#quiet-rewards'); assert.equal(await got(), 1);
+  assert.doesNotMatch(await p.locator('#pane-me').innerText(), /null|undefined/);
+  await p.uncheck('#quiet-rewards'); await p.click('.bar [data-tab=labs]');
+  await p.evaluate(([m, c, id]) => { localStorage.setItem(m, JSON.stringify({ [id]: [1, 1] })); localStorage.setItem(c, JSON.stringify({ [id]: { attempts: 1 } })); openLab(id); }, [await K('-missions'), await K('-checkpoints'), id]);
+  await p.waitForSelector('#mission .card-won .fact-card .card-a');
 });
 test('garden: opening a lab grows nothing, a mission does; quiet rewards hides it', async p => {
   await p.click('.bar [data-tab=me]'); const flowers = () => p.$$eval('.garden circle', c => c.length); assert.equal(await flowers(), 0);

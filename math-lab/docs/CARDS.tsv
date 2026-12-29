@@ -1,0 +1,70 @@
+# Fact card sentences. key <tab> one sentence, saying no more than the sources or the worked sum <tab> picture (emoji and short labels)
+fact:scatter:56cabe0e50	Dots that rise from left to right show a positive correlation.	📈
+worked:lines:ca4e72a753	A flat line has a gradient of 0.	➖ 0
+worked:equations:da58721efa	Add to one side of an equation only and the two sides stop being equal.	⚖️ +1
+worked:places:4fe6339d89	To the nearest hundred, 4 567 is 4 600.	4567 ➡️ 4600
+worked:operations:3f37b10667	You can estimate 49 × 21 as 50 × 20, which is 1 000.	49×21 ≈ 1000
+worked:factors:3d1c84998a	A highest common factor is never bigger than the smallest of its numbers.	HCF 📏
+worked:realnums:7889766ca5	The square root of 16 is a rational number: 4.	√16 = 4
+worked:integers:1c744b5963	Taking away a negative number moves you right on the number line.	−(−) ➡️
+worked:fractions:4007ad0071	Three quarters is bigger than two thirds.	¾ > ⅔
+worked:fracops:6a85756e30	There are 6 halves in 3.	3 ÷ ½ = 6
+worked:decimals:e1988f638e	0.5 is bigger than 0.45.	0.5 > 0.45
+worked:percent:558a6b4705	Raise a price by 20% and then cut 20%, and it ends lower than it began.	+20% −20% 📉
+worked:money:eee9c4c75f	Buy for 200 and sell for 250, and the profit is 25% of the cost.	💰 25%
+worked:growth:4904deb010	Over 30 years at 10%, compound interest grows far past simple interest.	🌱 ➡️ 🌳
+worked:annuity:670e8d45b0	Paying a loan over more months means paying back more in total.	📅 💰 📈
+worked:bounds:c6b78fa290	A length of 7, to the nearest 1, can be as small as 6.5.	📏 6.5
+worked:ratio:13bab2cc04	Double the total in the same ratio and every share doubles.	1:2 ➡️ 2:4
+worked:powers:be2370d021	Any number except 0, to the power 0, is 1.	n⁰ = 1
+worked:surds:45245a1e25	√72 is the same as 6√2.	√72 = 6√2
+worked:sets:eafbeea82c	If 25 of 30 learners are in at least one set, 5 are in neither.	30 − 25 = 5
+worked:patterns:0754929d71	The tenth number in 3, 7, 11, 15 is 39.	3 7 11 … 39
+worked:sequences:3c4418d1cc	The square numbers have second differences that stay the same.	1 4 9 16
+worked:series:3bc19a06d0	With positive terms and a ratio above 1, a series never stops growing.	×2 📈
+worked:expressions:c3f4558039	A negative times a negative is a positive.	−×− = +
+worked:factorising:bc3bece4b3	3 and 4 multiply to 12 and add to 7.	3×4=12 3+4=7
+worked:quadratics:3699fa7dc3	A parabola that opens upwards and floats above the axis has no real roots.	∪ ➖
+worked:simultaneous:1c4aa85822	Two parallel lines that are apart never meet, so there is no solution.	∥ ❌
+worked:inequalities:242b2e56f9	Dividing an inequality by a negative number turns the sign round.	< ➡️ >
+worked:travel:f509183137	On a speed-time graph, the steepest part is where speed changes fastest.	📈 🚗
+worked:functions:c3af4721a1	The inverse of adding 5 is taking away 5.	+5 🔁 −5
+worked:curves:6d258c2757	In y = (x − p)² + q, making p bigger moves the curve right.	∪ ➡️
+worked:cubics:91eb003186	If f(2) = 0 for a polynomial f, then (x − 2) is a factor.	f(2)=0
+worked:calculus:b1de187a25	The gradient of y = x² at x = 3 is 6.	y=x² x=3 ➡️ 6
+worked:matrices:1cc206e750	For matrices, A × B is not always the same as B × A.	AB ≠ BA
+worked:solids:7780df4e83	A cube has 12 edges.	🎲 12
+worked:angles:f3c39a3388	The outside angles of a polygon add up to 360°.	🔺 360°
+worked:construct:c5a7b6e991	Sides of 2, 3 and 6 cannot make a triangle.	2+3 < 6
+worked:similarity:524e31933c	Double every side of a flat shape and its area becomes 4 times as big.	⬛ ×4
+worked:circles:932a640823	An angle drawn on a circle from the two ends of a diameter is 90°.	⭕ 90°
+worked:circlegeom:31135da51d	A tangent meets the radius of a circle at 90°.	⭕ 90°
+worked:transforms:abf5d7a2b3	A reflection flips a shape but keeps its size.	🪞 ▶️
+worked:position:eb38a76936	The distance from (0 ; 0) to (3 ; 4) is 5.	(0;0) ➡️ (3;4) = 5
+worked:vectors:adaa17a979	The vector (6 ; 8) has length 10.	6 8 10
+worked:units:3fd41a718e	One square metre holds 10 000 square centimetres.	m² = 10⁴ cm²
+worked:time:4880be5df6	2 hours 45 minutes is 165 minutes.	⏱️ 165
+worked:area:d41082d17f	A square with a perimeter of 20 has an area of 25.	⬛ 25
+worked:volume:3488f8cc45	Double every side of a box and its volume becomes 8 times as big.	📦 ×8
+worked:pythagoras:b4d4ad7e67	A right-angled triangle with short sides 5 and 12 has a long side of 13.	📐 5 12 13
+worked:trigright:e528d8dcbe	The sine of 30° is one half.	sin 30° = ½
+worked:trigfunctions:323c9fc05d	The cosine wave repeats every 360°.	〰️ 360°
+worked:trigidentities:0103d8ea0c	If x is acute and cos x is 0.6, then sin x is 0.8.	cos 0.6 ➡️ sin 0.8
+worked:averages:02e70dc044	The median of 1, 9 and 2 is 2: the middle one in order.	1 2 9
+worked:combined:ffb718a3e8	If a ball goes back before the next draw, the two draws are independent.	🎱 🔁
+worked:counting:26e3235065	The letters A, B and C can be written in 6 different orders.	ABC 6
+worked:litdocs:d3d761efb7	Spending 540 from an income of 500 leaves a shortfall of 40.	500 − 540
+worked:litbank:eadc0cdf65	Borrow 1 000 at 10% simple interest for 2 years and you pay back 1 200.	🏦 1200
+worked:littax:7a559b918e	A price of 115 with 15% VAT included is 100 before VAT.	115 ➡️ 100
+worked:litnumbers:cf5d2baaf1	If 4 people need 2 cups, 10 people need 5 cups.	👥 🥤 5
+worked:litmeasure:99bf4358ca	2.5 litres is 2 500 millilitres.	2.5 L = 2500 ml
+worked:litshape:ed1a0d197b	At 8 m² a tin, a 30 m² wall needs 4 tins of paint.	🎨 4
+worked:litmaps:8491f3b6a4	On a 1 : 100 plan, 3 cm stands for 3 m.	🗺️ 3 cm = 3 m
+worked:litdata:df1e371351	One huge value moves the median much less than it moves the mean.	📊 ½
+worked:tmnumbers:f82185984e	Binary 1010 is the number ten.	1010 = 10
+worked:tmcircles:8404b290e0	With π as 22/7, a circle of radius 7 cm is 44 cm round.	⭕ 44 cm
+worked:tmcalculus:937302d7e4	The derivative of x³ is 3x².	x³ ➡️ 3x²
+worked:admodulus:74d4c4cee7	No number has a size of −2, because a distance is never negative.	📏 ❌ −2
+worked:adbinomial:a11fb9d62c	In (1 + x)⁴, the number in front of x² is 6.	1 4 6 4 1
+worked:adcalculus:406aa92eb8	The integral of 2x is x² + C.	∫2x = x²+C
+worked:adtrig:03fce9aba7	cos 120° is −0.5.	120° −0.5

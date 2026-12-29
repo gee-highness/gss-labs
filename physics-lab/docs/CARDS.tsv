@@ -1,0 +1,29 @@
+# Fact card sentences. key <tab> one sentence, saying no more than the sources or the worked sum <tab> picture (emoji and short labels)
+fact:charge:34dd79da17	Rubbing moves electrons: a plastic ruler that turns negative took them from the wool.	🧶 ➡️ 📏 e⁻
+fact:coulomb:3dc7d1013a	Opposite charges attract each other.	➕ ➡️ ⬅️ ➖
+fact:energyforms:874818ab9d	Energy is never used up; it is moved and changed.	🔦 🔁 ⚡
+fact:everyday-fuse:c62c853275	A fuse melts and breaks the circuit when too much current flows.	⚡ 🔥 ✂️
+fact:gravity:7431174217	On the Moon your mass stays the same.	🧍 🌕 =
+fact:induction:af4cb7a33a	A magnet resting still inside a coil makes no voltage.	🧲 ➰ 0 V
+fact:nucleus:6757c97844	A sheet of paper can stop alpha radiation.	☢️ 📄 ✋
+fact:sound:e2fbbf7f49	Sound cannot travel through empty space.	🔔 🌌 🔇
+fact:statechange:a31afda7a6	While ice melts, its temperature stays at 0 °C.	🧊 ➡️ 💧 0°C
+worked:measure:7a94a11518	Timing 10 swings and dividing by 10 shares out your reaction error.	⏱️ ÷10
+worked:vectors:d7a605ab0a	Forces of 6 N and 8 N at right angles add up to 10 N.	6² + 8² = 10²
+worked:forces:7f739dcc90	If friction can reach 12 N, a 10 N push will not move the block.	➡️ 📦 ⬅️
+worked:projectile:792a3fe26b	Throw twice as fast at the same angle, without air, and it rises four times as high.	🤾 ×4
+worked:incline:7086f08009	In this model, a heavier block starts to slide at the same slope as a light one.	📐 📦
+worked:moments:de4d5e5a45	A small weight can balance a large one if it sits further from the pivot.	⚖️ 📏
+worked:spectra:ac0f793245	The bigger the energy jump in an atom, the shorter the wavelength of its light.	⚡ 🌈
+worked:machines:bb1a4aa206	A simple machine saves force, not work.	⚙️ 🤏
+worked:logic:2a6d35f40a	A NOT gate turns 1 into 0.	1 ➡️ 0
+worked:density:f8d8603404	Density, not size or weight alone, decides whether a solid floats in water.	🪵 🌊
+worked:ohm:50a6c3e86c	Double the voltage across a fixed resistor and the current doubles.	🔋 ×2 ⚡
+worked:homepower:e949cc09e0	A 2000 W heater uses 200 times as much energy in an hour as a 10 W lamp.	🔥 2000 W
+worked:waves:6a5b8c53b1	At the same speed, double the frequency means half the wavelength.	🌊 ×2 ½
+worked:momentum:c5db848cbd	A 2 kg trolley moving left at 3 m/s has a momentum of −6 kg·m/s when right is positive.	⬅️ 🛒 −6
+worked:newton:b6be6f9e76	The same push on twice the mass gives half the acceleration.	📦 ×2 🐢
+worked:energycons:1f26ffdc75	Without air, heavy and light balls fall equally fast.	⚽ 🏀 ⬇️
+worked:workpower:ec7120617e	Carrying a bag along level ground, your upward force does no work on it.	🎒 ➡️ 0 J
+worked:hydraulics:d385dd9c16	Water pushes hardest at the bottom of a dam.	🌊 🧱 ⬇️
+worked:gaslaws:ba57b21e8c	Squeeze a gas to half the space at the same temperature and its pressure doubles.	🎈 ½ ×2
