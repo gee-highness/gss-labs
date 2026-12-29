@@ -20,6 +20,7 @@
   let root;
   function show(...nodes) { root.replaceChildren(...nodes); const h = root.querySelector('h3'); if (h && root.offsetParent) { h.tabIndex = -1; h.focus({ preventScroll: true }); if (root.closest('.xon')) scrollTo(0, 0); else h.scrollIntoView({ block: 'nearest' }); } }
   let from = null; // where the back button goes when a topic was opened from Home
+  let turns = false; // a grown-up and a child taking turns, screen by screen
   const full = on => { const pane = root.closest('[data-pane]'); if (pane) pane.classList.toggle('xon', on); };
   function home() {
     full(false);
@@ -43,7 +44,9 @@
     full(true);
     const [key, title, , screens] = l.sets[i], [, words, adult, pic, choices = [], reply = '', safe = ''] = screens[n];
     if (n === screens.length - 1) { const s = seen(); if (!s.includes(key)) { try { localStorage.setItem(KEY, JSON.stringify([...s, key])); } catch (e) { } } }
-    const nodes = [top(l, (n + 1) + ' of ' + screens.length), el('h3', '', words)];
+    const row1 = top(l, (n + 1) + ' of ' + screens.length), t = button(turns ? 'Taking turns ✓' : 'Take turns', '', () => { turns = !turns; screen(l, i, n); }, 'xbtn xturns'); t.setAttribute('aria-pressed', String(turns)); row1.append(t);
+    const nodes = [row1, el('h3', '', words)];
+    if (turns) nodes.push(el('p', 'xturn', n % 2 ? 'Grown-up’s turn to touch' : 'Child’s turn to touch'));
     if (safe) nodes.push(el('p', 'xsafe', safe));
     const g = el('p', 'xadult'); g.append(el('b', '', 'Grown-up: '), adult); nodes.push(g);
     const kind = (choices[0] || '')[0];

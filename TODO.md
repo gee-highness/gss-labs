@@ -34,7 +34,7 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Me no longer prints "nullnull" (this is on the live site until the next merge)
 - [x] A release no longer starts a website deploy that GitHub must refuse; it asks main to deploy (takes effect for releases made after this is on main; not yet tried)
 - [x] Review of the branch: Home leads with a mission lab and asks its goal; each card shows a picture; pictures on the age choice; lab introductions fold under missions; Undo message goes when you move on; no lab is longer than three screens
-- [ ] Task 18: today's puzzle is on Home (chosen by date). Not done: challenge codes ("make your own"), two players
+- [x] Task 18: challenge codes (every mission and everyday mission; 8 letters, 12 with a goal the player set; offline, no names), “Enter a code” on Home, two players (work together or race), take turns on picture games. “Make your own” is offered only for the line through two stars, the one mission whose goal can be chosen and always reached. No two people have tried it
 - [x] Task 19: missions, one subject at a time. `scripts/check_missions.cjs` now fails until every lesson `docs/MISSIONS.md` names Build, Sort, Move, Touch, Case or Next move is played that way (all five subjects now pass)
   - [x] Chemistry: 38 of 38 hands-on lessons use their way, all 52 have a picture, won screen with Next. Checked by tests and screenshots only: **no learner or teacher has tried them**
   - [x] Genome: all 78 planned lessons have a mission with a drawing, as `docs/MISSIONS.md` names them. Facts have no source opened yet (rows `fact:` in `docs/CHECKS.tsv`). Not tried by a teacher or learner. 

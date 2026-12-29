@@ -37,6 +37,47 @@ test('slider and keys: passing over the answer does not win, resting on it does'
   await s.focus(); for (let i = 0; i < 8; i++) await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(900); assert.equal(await won(), 0, 'keys passed');
   for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(1000); assert.equal(await won(), 1, 'rested');
 });
+test('a brand-new user sees no empty values on any tab, at any age choice', async p => {
+  for (const band of ['young', 'primary', 'high', 'adult', 'all']) {
+    await p.evaluate(b => { localStorage.clear(); GSS_WHO.choose(b); }, band);
+    for (const t of await p.$$eval('[role=tab][data-tab]', b => [...new Set(b.map(x => x.dataset.tab))])) {
+      await p.evaluate(t => window.showTab(t), t); await p.waitForTimeout(60);
+      const bad = await p.evaluate(() => (document.querySelector('main').innerText.match(/.{0,20}(nullnull|\bundefined\b|\bNaN\b|(^|\n)null\b).{0,20}/) || [''])[0]);
+      assert.equal(bad, '', band + ', ' + t);
+    }
+  }
+});
+test('codes: every mission round-trips, one wrong or swapped letter is noticed, other apps are named', async p => {
+  const r = await p.evaluate(() => {
+    const ids = Object.keys(MISSION.list()).concat((window.EVERYDAY ? EVERYDAY.list() : []).map(m => 'everyday-' + m.id)), bad = [];
+    for (const id of ids) { const c = CODE.make(id, { moves: 7 }), r = CODE.read(c.toLowerCase()); if (r.id !== id || r.moves !== 7 || c.replace(/ /g, '').length !== 8) bad.push(id + ' ' + JSON.stringify(r)); }
+    const code = CODE.make(ids[0]).replace(/ /g, ''); let missed = 0;
+    for (let i = 0; i < code.length; i++) for (const x of CODE.ABC) if (x !== code[i] && !CODE.read(code.slice(0, i) + x + code.slice(i + 1)).error) missed++;
+    for (let i = 0; i + 1 < code.length; i++) if (code[i] !== code[i + 1] && !CODE.read(code.slice(0, i) + code[i + 1] + code[i] + code.slice(i + 2)).error) missed++;
+    // make your own: every pair of stars is a goal that can be reached
+    let stars = 0; const id = Object.keys(MISSION.list()).find(PLAY.canMake);
+    if (id) { const P = []; for (let x = -2; x <= 8; x++) for (let y = -2; y <= 8; y++) P.push([x, y]); for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j += 7) { const c = CODE.read(CODE.make(id, { stars: [P[i], P[j]] })); if (c.id !== id || JSON.stringify(c.stars) !== JSON.stringify([P[i], P[j]])) stars++; } }
+    const key = window.KIT_APP.key, mine = CODE.make(ids[0]); window.KIT_APP.key = key === 'ml' ? 'pl' : 'ml'; const other = CODE.read(mine).error; window.KIT_APP.key = key;
+    return { n: ids.length, bad: bad.slice(0, 5), missed, stars, other, junk: CODE.read('hello').error };
+  });
+  assert.deepEqual(r.bad, []); assert.equal(r.missed, 0); assert.equal(r.stars, 0); assert.match(r.other, /This code is for/); assert.match(r.junk, /does not look right/);
+});
+test('a code from Home opens the same mission fresh; two players race, the first answer is hidden', async p => {
+  const id = await p.evaluate(() => { localStorage.clear(); GSS_WHO.choose('adult'); return Object.keys(MISSION.list()).find(k => MISSION.list()[k].way); }); if (!id) return;
+  const solve = async () => { await p.evaluate(id => document.getElementById('mission').game.set(JSON.parse(JSON.stringify(MISSION.list()[id].way.solve))), id); await p.waitForTimeout(1200); };
+  await p.click('.bar [data-tab=home]'); await p.click('.code-entry summary'); await p.fill('#code-in', 'nonsense'); await p.click('.code-entry button'); assert.match(await p.innerText('.code-entry'), /does not look right/);
+  await p.fill('#code-in', await p.evaluate(id => CODE.make(id, { moves: 3 }), id)); await p.click('.code-entry button'); await p.waitForTimeout(500); assert.match(await p.innerText('#mission'), /They took 3 moves/);
+  await solve(); assert.match(await p.innerText('#mission'), /You did it in 1 move\. They took 3 moves\./);
+  await p.click('#mission .duel-stop'); await p.waitForTimeout(400); await p.click('#mission .others button:has-text("Two players")');
+  await p.click('#play-box button:has-text("Race")'); await p.waitForTimeout(400); await solve();
+  assert.match(await p.innerText('#play-box'), /Pass to Player 2/); assert.equal(await p.locator('#mission').isVisible(), false, 'the first answer is hidden');
+  await p.click('#play-box button.primary'); await p.waitForTimeout(400); await p.click('#mission .duel-stop'); await p.waitForTimeout(300);
+  assert.match(await p.innerText('#play-box'), /Player 1[\s\S]*Done in 1 move[\s\S]*Player 2[\s\S]*Not this time/);
+  // everyday missions have codes too
+  const e = await p.evaluate(() => window.EVERYDAY && (EVERYDAY.list().find(m => m.solve && !m.sort) || {}).id); if (!e) return;
+  await p.click('.bar [data-tab=home]'); await p.evaluate(id => { EVERYDAY.open(id); EVERYDAY.set(EVERYDAY.list().find(m => m.id === id).solve); }, e); await p.waitForTimeout(1200);
+  await p.click('.code-go'); assert.equal(await p.evaluate(() => CODE.read(document.querySelector('.code').textContent).id), 'everyday-' + e);
+}, { folded: true });
 test('fact cards: only after all three missions, never taken back, quiet rewards keeps them', async p => {
   const me = async () => { await p.click('.bar [data-tab=home]'); await p.click('.bar [data-tab=me]'); }, got = () => p.locator('.fact-card:not(.empty)').count();
   await me(); assert.equal(await got(), 0);

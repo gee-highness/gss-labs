@@ -76,7 +76,7 @@
       window.EVERYDAY && G && G.chosen() && G.band() === 'adult' ? EVERYDAY.tiles() : '',
       main ? el('section', { class: 'hero' }, art(main.id), el('h3', { text: goal ? ask(goal) : main.title }), goal ? el('p', { text: main.title }) : main.sub ? el('p', { text: main.sub }) : '', el('button', { type: 'button', class: 'primary', id: 'home-play', text: 'Play', onclick: () => open(main.id) })) : '',
       el('h3', { text: 'Next for you' }), el('ul', { class: 'picks' }, p.next.map(labOf).map(card)),
-      p.puzzle ? el('h3', { text: 'Today’s puzzle: what happens if you change it?' }) : '', p.puzzle ? el('ul', { class: 'picks' }, card(labOf(p.puzzle))) : '');
+      p.puzzle ? el('h3', { text: 'Today’s puzzle: what happens if you change it?' }) : '', p.puzzle ? el('ul', { class: 'picks' }, card(labOf(p.puzzle))) : '', window.PLAY ? PLAY.entry() : '');
   }
 
   // a picture that gains a flower with each mission done, one bed per topic; opening a lab earns nothing
