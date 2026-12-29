@@ -1,0 +1,33 @@
+// Made by scripts/make_cards.mjs from docs/CARDS.tsv. Do not edit.
+window.CARD_LIST = {
+"animals": {"t":"A jellyfish has no backbone.","p":["🪼","❌","🦴"],"s":"NOAA"},
+"bodysystems": {"t":"The blood system carries oxygen round your body.","p":["🫀","➡️","O₂"],"s":"MedlinePlus"},
+"challenges": {"t":"Three letters of the genetic code make one codon.","p":["🧬","3"],"s":"MedlinePlus"},
+"control": {"t":"After a meal, your pancreas releases the hormone insulin.","p":["🍲","➡️","insulin"],"s":"MedlinePlus"},
+"course": {"t":"Stopping an antibiotic too soon can let bacteria survive and grow again.","p":["💊","✋","🦠"],"s":"MedlinePlus"},
+"diet": {"t":"Starchy foods such as maize pap are a good source of energy.","p":["🌽","➡️","⚡"],"s":"NHS"},
+"digestion": {"t":"In the small intestine, digested food passes into your blood.","p":["🍲","➡️","🩸"],"s":"US National Institutes of Health"},
+"dihybrid": {"t":"Genes close together on one chromosome tend to be inherited together.","p":["🧬","🔗"],"s":"US Genome Research Institute"},
+"dna": {"t":"In DNA, the base G pairs with the base C.","p":["G","🤝","C"],"s":"US Genome Research Institute"},
+"drift": {"t":"Small groups lose gene versions by chance faster than large groups.","p":["🎲","👥"],"s":"US Genome Research Institute"},
+"everyday-foodlabel": {"t":"To compare sugar fairly, use the same amount of each food, such as 100 g.","p":["🥛","⚖️","100","g"],"s":"NHS"},
+"everyday-medicine": {"t":"Finish a prescribed antibiotic for as long as it was prescribed, even if you feel better.","p":["💊","📅","✅"],"s":"NHS"},
+"everyday-skips": {"t":"Two parents without a recessive trait can each carry it and have a child who shows it.","p":["👪","🧬"],"s":"MedlinePlus"},
+"everyday-vaccine": {"t":"A vaccine teaches your immune system to recognise a germ and defend you.","p":["💉","🛡️","🦠"],"s":"MedlinePlus"},
+"eyeear": {"t":"The iris, the coloured ring of your eye, controls how much light gets in.","p":["👁️","☀️"],"s":"US National Institutes of Health"},
+"foodprocess": {"t":"Cooked leftovers should go into the fridge or freezer promptly.","p":["🍲","➡️","❄️"],"s":"MedlinePlus"},
+"gel": {"t":"In a gel, smaller pieces of DNA travel faster than larger ones.","p":["🧬","🏁"],"s":"US Genome Research Institute"},
+"healthyfood": {"t":"A good plate of food is a mix of different foods.","p":["🥦","🍚","🐟"],"s":"World Health Organization"},
+"immunity": {"t":"Your body responds faster the second time it meets the same germ.","p":["🦠","🛡️","⚡"],"s":"MedlinePlus"},
+"karyotype": {"t":"Females usually have two X chromosomes.","p":["X","X"],"s":"MedlinePlus"},
+"kidney": {"t":"Darker urine after a hot run is often a sign that you need water.","p":["🏃","☀️","💧"],"s":"MedlinePlus"},
+"lifehistory": {"t":"Half of the carbon-14 in old bone decays in about 5 700 years.","p":["🦴","⏳","½"],"s":"US Geological Survey"},
+"medconcepts": {"t":"Tests that look for the cause of an illness are part of diagnosis.","p":["🩺","🔍"],"s":"MedlinePlus"},
+"mitosis": {"t":"After mitosis, each new human cell has 46 chromosomes, like the cell it came from.","p":["46","➡️","46","46"],"s":"US Genome Research Institute"},
+"pgx": {"t":"People can break down the same medicine at different speeds because of their genes.","p":["💊","🧬","⏱️"],"s":"MedlinePlus"},
+"pollution": {"t":"Too much fertiliser washing into a pond feeds algae and can use up the oxygen.","p":["🌾","🌿","O₂","⬇️"],"s":"NOAA"},
+"reproduction": {"t":"A surge of the hormone LH releases the egg.","p":["LH","➡️","🥚"],"s":"MedlinePlus"},
+"selection": {"t":"Chance changes a small population more than a large one.","p":["🎲","👥"],"s":"US Genome Research Institute"},
+"senses": {"t":"Your pupils get smaller in bright light.","p":["☀️","➡️","👁️"],"s":"MedlinePlus"}
+};
+window.TILE_LIST = {"meiosis":["🧬","➗"],"variation":["👧","👦"],"pedigree":["👪","🧬"],"hw":["⚖️","👥"],"dihybrid":["🟡","🟢"],"drift":["🎲","👥"],"course":["💊","🦠"],"breeding":["🐕","🌾"],"tree":["🌳","🧬"],"align":["🧬","↔️"],"gel":["🧬","📏"],"enzyme":["✂️","⚙️"],"lac":["🔘","🧬"],"zoom":["🔍","🧬"],"timeline":["🦕","⏳"],"biotech":["🧬","🌽"],"karyotype":["🧬","🔢"],"fix":["🧬","🔧"],"browser":["🗺️","🧬"],"planner":["📋","🔬"],"pgx":["💊","🧬"],"cases":["🩺","💬"],"smallgenomes":["🦠","🧬"],"conservation":["🧬","🐭"],"yourdna":["🧬","✏️"],"cellmodel":["🔬","🟢"],"whereexpressed":["🫀","🧬"],"packs":["📦","➕"],"organisms":["📦","🐸"],"region":["🔎","🧬"],"popscenarios":["👥","📈"],"medconcepts":["🩺","📚"],"challenges":["🧩","🏆"],"proteinchange":["🔗","🔄"],"genetree":["🌳","🌐"],"magnify":["🔍","📐"],"osmosis":["🥔","💧"],"photosynthesis":["☀️","🌿"],"transpiration":["🌿","💨"],"diet":["🍽️","📋"],"respiration":["🫁","💨"],"cellbasics":["🔬","🦠"],"classify":["🗂️","🐞"],"heart":["🫀","🩸"],"kidney":["🫘","💧"],"control":["🧠","⚡"],"tropism":["🌱","☀️"],"reproduction":["👶","🧬"],"foodweb":["🌿","🦊"],"pollution":["🏭","🐟"],"chemlife":["💧","🧪"],"mitosis":["🦠","➗"],"tissues":["🍃","🔬"],"skeleton":["💀","💪"],"immunity":["🛡️","🦠"],"plantrepro":["🌸","🌱"],"animals":["🐘","🐙"],"population":["🐇","📈"],"vertrepro":["🐣","🐸"],"humanevo":["🧍","🦴"],"senses":["🧠","👃"],"living":["🐶","🪨"],"parts":["🌻","🐾"],"plantneeds":["🌱","💧"],"habitats":["🏞️","🐟"],"lifecycle":["🐛","🦋"],"foodprocess":["🥫","❄️"],"lifehistory":["🦕","🪨"],"gasexchange":["🐟","🫧"],"bones":["💀","🦵"],"foodchain":["🌿","🐛","🐦"],"plantfood":["🌿","🍬"],"healthyfood":["🥦","🍚"],"ecosystem":["🌳","🐝"],"digestion":["🍎","➡️"],"nerves":["🧠","⚡"],"eyeear":["👁️","👂"],"bodysystems":["🧍","🫀"],"biomes":["🌵","🌲"],"healthnews":["📰","🩺"],"dna":["🧬","🔤"],"selection":["🐛","🍃"]};

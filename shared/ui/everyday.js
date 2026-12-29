@@ -27,7 +27,7 @@
     const draw = (s, change) => m.draw ? m.draw(s, kit(s, change)) : [];
     const game = m.sort ? window.WAY.sort(box, { items: Object.keys(m.sort.key), groups: m.sort.groups }) : window.WAY.make(box, m.start, draw);
     const reached = s => m.sort ? Object.keys(m.sort.key).every(k => s.in[k] === m.sort.key[k]) : m.done(s);
-    const judge = () => { const ok = reached(game.state()); end.textContent = ok ? m.won : ''; if (ok) { keep(id); for (const t of box.querySelectorAll('.way-group li span')) t.textContent = t.textContent.replace(' ✕', ' ✓'); } };
+    const judge = () => { const ok = reached(game.state()); end.textContent = ok ? m.won : ''; if (ok && window.PLAY && !PLAY.young() && !box.parentNode.querySelector('.code-go')) end.after(h('button', { type: 'button', class: 'code-go', text: 'Challenge someone', onclick: e => { e.target.replaceWith(PLAY.share('everyday-' + id, {})); } })); if (ok) { keep(id); for (const t of box.querySelectorAll('.way-group li span')) t.textContent = t.textContent.replace(' ✕', ' ✓'); } };
     // judged once the learner rests, so passing over the answer does not win
     game.on(() => { end.textContent = ''; clearTimeout(timer); timer = setTimeout(judge, 700); });
     if (!quiet) history.pushState({ tab: 'home', every: id }, '');

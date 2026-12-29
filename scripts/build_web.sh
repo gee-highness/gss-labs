@@ -11,6 +11,7 @@ fi
 cp -r apps/desktop/ui/. "$OUT/"
 node scripts/words.mjs genome "$OUT"       # the words, from content/genome.json
 node scripts/sign_off.mjs genome --write "$OUT"   # only sign-offs whose words are unchanged
+node scripts/make_cards.mjs . --check          # fact cards: confirmed facts only
 cp site/genome.wasm site/genome-wasm.js "$OUT/"
 cp crates/genome-data/data/genes.json "$OUT/genes.json"
 cp crates/genome-data/data/evidence/pack.json "$OUT/evidence-pack.json"

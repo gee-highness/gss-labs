@@ -1,0 +1,32 @@
+// Made by scripts/make_cards.mjs from docs/CARDS.tsv. Do not edit.
+window.CARD_LIST = {
+"charge": {"t":"Rubbing moves electrons: a plastic ruler that turns negative took them from the wool.","p":["🧶","➡️","📏","e⁻"],"s":"Cambridge International"},
+"coulomb": {"t":"Opposite charges attract each other.","p":["➕","➡️","⬅️","➖"],"s":"Cambridge International"},
+"density": {"t":"Density, not size or weight alone, decides whether a solid floats in water.","p":["🪵","🌊"],"s":""},
+"energycons": {"t":"Without air, heavy and light balls fall equally fast.","p":["⚽","🏀","⬇️"],"s":""},
+"energyforms": {"t":"Energy is never used up; it is moved and changed.","p":["🔦","🔁","⚡"],"s":"Cambridge International"},
+"everyday-fuse": {"t":"A fuse melts and breaks the circuit when too much current flows.","p":["⚡","🔥","✂️"],"s":"London Fire Brigade"},
+"forces": {"t":"If friction can reach 12 N, a 10 N push will not move the block.","p":["➡️","📦","⬅️"],"s":""},
+"gaslaws": {"t":"Squeeze a gas to half the space at the same temperature and its pressure doubles.","p":["🎈","½","×2"],"s":""},
+"gravity": {"t":"On the Moon your mass stays the same.","p":["🧍","🌕","="],"s":"Cambridge International"},
+"homepower": {"t":"A 2000 W heater uses 200 times as much energy in an hour as a 10 W lamp.","p":["🔥","2000","W"],"s":""},
+"hydraulics": {"t":"Water pushes hardest at the bottom of a dam.","p":["🌊","🧱","⬇️"],"s":""},
+"incline": {"t":"In this model, a heavier block starts to slide at the same slope as a light one.","p":["📐","📦"],"s":""},
+"induction": {"t":"A magnet resting still inside a coil makes no voltage.","p":["🧲","➰","0","V"],"s":"Cambridge International"},
+"logic": {"t":"A NOT gate turns 1 into 0.","p":["1","➡️","0"],"s":""},
+"machines": {"t":"A simple machine saves force, not work.","p":["⚙️","🤏"],"s":""},
+"measure": {"t":"Timing 10 swings and dividing by 10 shares out your reaction error.","p":["⏱️","÷10"],"s":""},
+"moments": {"t":"A small weight can balance a large one if it sits further from the pivot.","p":["⚖️","📏"],"s":""},
+"momentum": {"t":"A 2 kg trolley moving left at 3 m/s has a momentum of −6 kg·m/s when right is positive.","p":["⬅️","🛒","−6"],"s":""},
+"newton": {"t":"The same push on twice the mass gives half the acceleration.","p":["📦","×2","🐢"],"s":""},
+"nucleus": {"t":"A sheet of paper can stop alpha radiation.","p":["☢️","📄","✋"],"s":"US Nuclear Regulatory Commission"},
+"ohm": {"t":"Double the voltage across a fixed resistor and the current doubles.","p":["🔋","×2","⚡"],"s":""},
+"projectile": {"t":"Throw twice as fast at the same angle, without air, and it rises four times as high.","p":["🤾","×4"],"s":""},
+"sound": {"t":"Sound cannot travel through empty space.","p":["🔔","🌌","🔇"],"s":"Cambridge International"},
+"spectra": {"t":"The bigger the energy jump in an atom, the shorter the wavelength of its light.","p":["⚡","🌈"],"s":""},
+"statechange": {"t":"While ice melts, its temperature stays at 0 °C.","p":["🧊","➡️","💧","0°C"],"s":"Cambridge International"},
+"vectors": {"t":"Forces of 6 N and 8 N at right angles add up to 10 N.","p":["6²","+","8²","=","10²"],"s":""},
+"waves": {"t":"At the same speed, double the frequency means half the wavelength.","p":["🌊","×2","½"],"s":""},
+"workpower": {"t":"Carrying a bag along level ground, your upward force does no work on it.","p":["🎒","➡️","0","J"],"s":""}
+};
+window.TILE_LIST = {"measure":["📏","⏱️"],"vectors":["➡️","⬆️"],"motion":["🏃","⏱️"],"forces":["👉","📦"],"field":["🌕","⚖️"],"newton":["🍎","➡️"],"energycons":["🎢","⚡"],"workpower":["🏋️","⚡"],"ohm":["🔋","🔌"],"circuits":["🔋","💡"],"homepower":["🏠","🔌"],"waves":["🌊","📏"],"momentum":["🎱","➡️"],"projectile":["⚾","⬆️"],"doppler":["🚑","🔊"],"internalr":["🔋","🔥"],"induction":["🧲","➰"],"motorgen":["⚙️","🔌"],"photo":["💡","⚡"],"spectra":["🌈","⚛️"],"refract":["🥤","🔦"],"lens":["🔍","👁️"],"reflect":["🪞","🔦"],"spectrum":["📻","🌈"],"transformer":["🔌","🗼"],"magnets":["🧲","🧭"],"emfield":["🔌","🧭"],"nucleus":["⚛️","☢️"],"halflife":["☢️","⏳"],"density":["🪵","🌊"],"incline":["📦","📐"],"gravity":["🌍","🌕"],"moments":["⚖️","🔧"],"springs":["🌀","⚖️"],"circular":["🎠","🔄"],"hydraulics":["🚜","💧"],"temperature":["🌡️","📏"],"heatcap":["🍲","🌡️"],"statechange":["🧊","💨"],"heatflow":["🔥","🥄"],"gaslaws":["🎈","🌡️"],"pulses":["🌊","🌊"],"sound":["🔔","👂"],"diffraction":["🌊","🚪"],"charge":["🎈","⚡"],"coulomb":["➕","➖"],"energyforms":["🔦","🔥"],"fuelpower":["🏭","☀️"],"conductors":["🥄","🔌"],"cells":["🍋","🔋"],"machines":["🔧","⚙️"],"engines":["🚂","❄️"],"capacitor":["🔋","⏳"],"semicon":["💡","➡️"],"logic":["1️⃣","0️⃣"]};

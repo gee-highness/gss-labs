@@ -20,7 +20,7 @@
   const days = n => n + (n === 1 ? ' day' : ' days');
 
   function marksTable(r) { const m = r.marks, row = (n, c) => [n, c.n, c.of ? c.right + ' / ' + c.of : '—', pct(c.pct)]; return table(['Marks from', 'Items', 'Score', 'Percent'], [row('Lessons', m.lessons), row('Exam practice', m.exams), row('Lab checkpoints', m.checkpoints), row('Challenge games', m.games), ['Overall (average of the above)', '', '', pct(m.overall)]]); }
-  const honest = () => note('Time is active time only: the app open and used in the last minute. Marks are practice scores from this app, not school grades. Nothing is sent anywhere; this report was made on the device it describes.');
+  const honest = () => note('Time is the app open and used in the last minute. Nothing is sent anywhere; this report was made on the device it describes.');
 
   // ---------- learner ----------
   function learner(root) {
@@ -38,24 +38,28 @@
   }
 
   // ---------- parent ----------
-  function dash(root, r) {
-    const prevd = r.week.minutes - r.week.prevMinutes;
-    root.append(h('div', { class: 'fam-banner ' + r.status.level, role: 'status' }, h('b', { text: { on: 'On track', quiet: 'A quiet week', none: 'Not started yet' }[r.status.level] + ' (' + r.name + '). ' }), r.status.message),
-      facts([[r.week.activeDays + ' of 7', 'days active'], [r.week.minutes + ' of ' + r.goal + ' min', 'this week, ' + (prevd === 0 ? 'the same as last week' : Math.abs(prevd) + (prevd > 0 ? ' more than last week' : ' fewer than last week'))], [r.streak ? days(r.streak) : 'None', 'current streak'], [r.marks.overall == null ? 'No marks yet' : pct(r.marks.overall), 'average mark']]),
-      weekRow(r));
-    const cv = canvas('fam-cv', 480, 200, 'Active minutes per day for the last 14 days'); root.append(h('h4', { text: 'Minutes per day, last 14 days' }), cv);
-    bars(cv, r.fortnight.map(d => d.date.slice(8)), [{ name: 'minutes', color: C.teal, values: r.fortnight.map(d => d.min) }], { label: 'Active minutes per day for the last 14 days', ymax: Math.max(10, ...r.fortnight.map(d => d.min)) * 1.1 });
-    const used = r.labs.filter(l => l.status !== 'not started').sort((a, b) => b.weekMin - a.weekMin || b.min - a.min), unused = r.labs.filter(l => l.status === 'not started');
-    root.append(h('h4', { text: 'Labs worked on (' + used.length + ' of ' + r.labs.length + ')' }), used.length ? h('div', { style: 'overflow-x:auto' }, table(['Lab', 'Status', 'Minutes (this week / total)', 'Last used', 'Checkpoint'], used.map(l => [l.title, l.status, l.weekMin + ' / ' + l.min, l.last || '—', l.cp.attempts ? l.cp.best + ' of ' + l.cp.of : '—']))) : note('No labs opened yet.'),
-      unused.length ? h('details', {}, h('summary', { text: 'Labs not started yet (' + unused.length + ')' }), h('p', { text: unused.map(l => l.title).join('; ') })) : '',
-      h('h4', { text: 'Marks' }), marksTable(r), h('div', { class: 'row' }, h('div', {}, h('h4', { text: 'Doing well' }), h('ul', {}, r.strengths.length ? r.strengths.map(s => h('li', { text: s })) : h('li', { text: 'Strengths appear as checkpoints are completed.' }))), h('div', {}, h('h4', { text: 'Could use a hand' }), h('ul', {}, r.needsHelp.length ? r.needsHelp.map(s => h('li', { text: s })) : h('li', { text: 'Nothing flagged. Great.' })))));
-    if (window.GSS_COURSE) root.append(GSS_COURSE.report(r));
+  // the parent view, in plain words: what was done, one thing to talk about, one to do together. No comparisons, no streaks.
+  function dash(root, r, here) {
+    const name = r.name === 'You' ? 'Your child' : r.name, used = r.labs.filter(l => l.status !== 'not started').sort((a, b) => b.weekMin - a.weekMin || b.min - a.min);
+    const cards = here && window.FACTCARDS ? [...FACTCARDS.earned()].filter(i => (window.CARD_LIST || {})[i]) : [];
+    const card = cards.length ? CARD_LIST[cards[new Date().getDate() % cards.length]].t : '';
     const top = r.labs.find(l => l.id === r.topLab) || used[0];
-    root.append(h('h4', { text: 'A way to help this week' }), h('p', { text: top ? STARTERS[(new Date().getDate()) % STARTERS.length].replace('{t}', top.title) : 'Sit with them for ten minutes in any lab and ask what they notice.' }), h('p', { class: 'hint', text: 'Curiosity helps more than checking. Ask them to show you something, rather than asking for a score.' }),
+    const ids = here && window.MISSION ? Object.keys(MISSION.list()).filter(i => document.querySelector('#lab-pick option[value="' + i + '"]')) : [];
+    const todo = ids.filter(i => !MISSION.marks(i)[0] && (!window.KIT.forMe || KIT.forMe(i)))[0];
+    const list = ls => h('ul', {}, ls.map(l => h('li', { text: l.title })));
+    root.append(h('h4', { text: 'This week' }), h('p', { text: name + ': ' + r.week.activeDays + ' of 7 days active, ' + r.week.minutes + ' of ' + r.goal + ' min.' }),
+      h('h4', { text: 'What they have done' }), used.length ? list(used.slice(0, 5)) : h('p', { text: 'Nothing yet.' }),
+      used.length > 5 ? h('details', {}, h('summary', { text: (used.length - 5) + ' more' }), list(used.slice(5))) : '',
+      cards.length ? h('p', { text: 'Fact cards earned: ' + cards.length + '.' }) : '',
+      h('h4', { text: 'Something to talk about' }),
+      h('p', { text: card ? 'Their card says: “' + card + '” Ask them how they know.' : top ? STARTERS[new Date().getDate() % STARTERS.length].replace('{t}', top.title) : 'Sit together for ten minutes and ask what they notice.' }),
+      h('h4', { text: 'Something to do together' }),
+      todo ? h('p', {}, h('span', { text: MISSION.list()[todo].goal + ' ' }), button('Try it together', () => window.openLab(todo) || window.showTab('labs'))) : h('p', { text: 'Ask them to show you a lesson they liked.' }),
+      window.GSS_COURSE ? h('details', {}, h('summary', { text: 'By school topic' }), GSS_COURSE.report(r)) : '',
       h('p', {}, button('Print this report', () => printReport(r)), ' ', button('Download CSV', () => dl(A.csv + '-' + r.name.replace(/\W+/g, '-') + '.csv', csv(r), 'text/csv'))), honest());
   }
   const csv = r => { const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; return ['lab,status,minutes_total,minutes_this_week,last_used,checkpoint_best,checkpoint_of', ...r.labs.map(l => [l.title, l.status, l.min, l.weekMin, l.last, l.cp.best, l.cp.of].map(q).join(','))].join('\n') + '\n'; };
-  function printReport(r) { let a = $('print-area'); if (!a) { a = h('div', { id: 'print-area' }); document.body.append(a); } const k = h('div'); dash(k, r); a.replaceChildren(h('h1', { text: A.name + ' weekly report: ' + r.name }), h('p', { text: 'Week ending ' + r.asOf }), ...k.childNodes); window.print(); }
+  function printReport(r) { let a = $('print-area'); if (!a) { a = h('div', { id: 'print-area' }); document.body.append(a); } const k = h('div'); dash(k, r); k.querySelectorAll('button').forEach(b => b.remove()); k.querySelectorAll('details').forEach(d => d.open = true); a.replaceChildren(h('h1', { text: A.name + ' weekly report: ' + r.name }), h('p', { text: 'Week ending ' + r.asOf }), ...k.childNodes); window.print(); }
 
   function settings(root, rerender) {
     const m = me(), d = h('details', { class: 'card' }, h('summary', { text: 'Settings for this device (parent)' })), name = h('input', { value: m.name, 'aria-label': 'Nickname', placeholder: 'Nickname (optional)' }), goal = h('input', { type: 'number', min: 10, max: 600, step: 10, value: m.goal, 'aria-label': 'Weekly goal in minutes' }), pin = h('input', { type: 'password', inputmode: 'numeric', maxlength: 8, 'aria-label': 'New PIN', placeholder: '4 to 8 digits' }), msg = h('p', { role: 'status', class: 'hint' });
@@ -78,7 +82,7 @@
     const body = h('div'), file = h('input', { type: 'file', accept: '.json', multiple: true, 'aria-label': 'Open report files' });
     file.onchange = async () => { const ok = []; for (const f of file.files) { try { const j = JSON.parse(await f.text()); if (j.format !== K('family') || !j.report || !Array.isArray(j.report.labs)) throw 0; const k = get(K('family-kids'), {}); const nm = String(j.report.name || 'Learner').slice(0, 30); if (!k[nm] || k[nm].report.asOf <= j.report.asOf) k[nm] = { report: j.report, imported: new Date().toISOString() }; put(K('family-kids'), k); ok.push(nm); } catch (e) { } } msg.textContent = ok.length ? 'Opened: ' + ok.join(', ') : 'That is not a ' + A.name + ' report file.'; if (ok.length) { render(); } };
     const msg = h('p', { role: 'status', class: 'hint' });
-    const show = () => { body.replaceChildren(); dash(body, sel.value === '__me' ? current() : kids[sel.value].report); if (sel.value !== '__me') body.append(button('Remove this report', () => { const k = get(K('family-kids'), {}); delete k[sel.value]; put(K('family-kids'), k); render(); })); };
+    const show = () => { body.replaceChildren(); dash(body, sel.value === '__me' ? current() : kids[sel.value].report, sel.value === '__me'); if (sel.value !== '__me') body.append(button('Remove this report', () => { const k = get(K('family-kids'), {}); delete k[sel.value]; put(K('family-kids'), k); render(); })); };
     sel.onchange = show; root.append(h('h3', { text: 'Parent view' }), h('div', { class: 'row' }, h('label', {}, 'Learner ', sel), h('label', {}, 'Add a report file from another device ', file)), msg, body); show(); settings(root, render);
   }
 
