@@ -97,6 +97,7 @@
     box.replaceChildren(el('h2', { text: 'Me' }), window.KIT.tried().size ? el('p', { text: window.KIT.tried().size + ' of ' + allIds().length + ' labs tried.' }) : null,
       window.GSS_COURSE && GSS_COURSE.band() === 'young' && window.XEXPLORE ? el('p', { class: 'hint', text: 'Picture games for ages 5 to 9. Pictures: Twemoji, CC BY 4.0. No teacher has checked them yet.' }) : null,
       quiet() ? null : garden(),
+      window.FACTCARDS ? FACTCARDS.section(art, id => (labOf(id) || {}).title) : null,
       el('ul', { class: 'picks' }, link('My progress and parent view', 'family'), $('pane-data') ? link('About ' + A.name, 'data') : null, $('pane-settings') ? link('Settings and help', 'settings') : null),
       l ? el('section', { 'aria-label': 'People' }, el('h3', { text: 'Who uses this device' }), el('ul', { class: 'picks' }, l.all.map(x => el('li', {}, el('button', { type: 'button', class: 'pick person', 'aria-pressed': String(x.id === l.cur), onclick: () => use(x.id) }, el('b', { text: x.name }), el('span', { text: x.id === l.cur ? 'Now using' : 'Switch to ' + x.name }))))),
         el('p', {}, el('label', {}, el('span', { text: 'Nickname of another person' }), el('br'), name), ' ', el('button', { type: 'button', id: 'person-add', text: 'Add and switch', onclick: () => { if (!name.value.trim()) { msg.textContent = 'Type a nickname first.'; name.focus(); return; } const id = P.add(name.value); if (id) use(id); else msg.textContent = 'Could not save.'; } })), msg) : '');

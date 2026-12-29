@@ -30,7 +30,8 @@ Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs t
 - [x] Task 15: eight ways to play (`shared/ui/ways/`), each answers to tap and keyboard
 - [x] Task 16: the ten showpiece labs (two per subject), goals and science checked by tests. **Waiting on people: nobody has tried them**
 - [ ] Stage 4: the game
-- [~] Task 17: missions fill a garden under Me, one bed per topic; opening a lab grows nothing; "days this week" replaces the streak; Quiet rewards switch. Not done: fact cards (only 4 checkpoint facts are marked confirmed in docs/CHECKS.tsv, too few)
+- [x] Task 17: missions fill a garden under Me; "days this week" replaces the streak; Quiet rewards switch; fact cards under Me from confirmed facts only (78 cards: a lesson's three missions, or an everyday mission; `scripts/make_cards.mjs`, checked by each build and CI). Each shows the confirmed question and answer, and its source. Most lessons have no card yet because their fact is not confirmed. No teacher or learner has tried them
+- [x] A release no longer starts a website deploy that GitHub must refuse; it asks main to deploy (takes effect for releases made after this is on main; not yet tried)
 - [x] Review of the branch: Home leads with a mission lab and asks its goal; each card shows a picture; pictures on the age choice; lab introductions fold under missions; Undo message goes when you move on; no lab is longer than three screens
 - [ ] Task 18: today's puzzle is on Home (chosen by date). Not done: challenge codes ("make your own"), two players
 - [x] Task 19: missions, one subject at a time. `scripts/check_missions.cjs` now fails until every lesson `docs/MISSIONS.md` names Build, Sort, Move, Touch, Case or Next move is played that way (all five subjects now pass)

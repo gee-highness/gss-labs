@@ -71,6 +71,7 @@ jobs:
       - run: node --experimental-vm-modules scripts/check_js.mjs
       - run: node scripts/test_cell_model.mjs
       - run: node scripts/test_family.mjs
+      - run: for d in . math-lab physics-lab chemistry-lab geography-lab; do node scripts/make_cards.mjs $d --check || exit 1; done
       - run: node scripts/test_everyday.mjs
       - run: node scripts/test_touch.mjs
       - run: node scripts/test_home.mjs

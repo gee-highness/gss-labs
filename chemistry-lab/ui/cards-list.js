@@ -1,0 +1,28 @@
+// Made by scripts/make_cards.mjs from docs/CHECKS.tsv. Do not edit.
+window.CARD_LIST = {
+"air": {"q":"Which gas makes up most of the air?","a":"Nitrogen","s":"Cambridge International"},
+"alcohols": {"q":"Glucose is fermented. Which two substances form?","a":"Ethanol and carbon dioxide","s":"Cambridge International"},
+"carbonates": {"q":"Limestone is heated strongly. What is left behind?","a":"Quicklime","s":"Cambridge International"},
+"classify": {"q":"Is brass, a mix of copper and zinc, a compound?","a":"No","s":"Cambridge International"},
+"electrolysis": {"q":"Molten sodium chloride: which electrode gets the sodium?","a":"Cathode (−)","s":"Cambridge International"},
+"energychange": {"q":"Does breaking a bond take in energy or give it out?","a":"Takes in","s":"Cambridge International"},
+"everyday-cleaners": {"q":"","a":"Bleach mixed with ammonia or an acid gives off toxic gas.","s":"Washington State Department of Health"},
+"everyday-hardwater": {"q":"","a":"In hard water soap forms scum and lathers less than in soft water.","s":"US Geological Survey"},
+"everyday-label": {"q":"","a":"A flame symbol on a label means the product can catch fire easily.","s":"US Environmental Protection Agency"},
+"extraction": {"q":"Iron is below carbon in reactivity. How is it taken from its ore?","a":"Heat with carbon","s":"Cambridge International"},
+"fuelcell": {"q":"Which two gases feed a hydrogen fuel cell?","a":"Hydrogen and oxygen","s":"Cambridge International"},
+"groups": {"q":"Rubidium is below potassium in group 1. How will it react?","a":"More fiercely","s":"Cambridge International"},
+"homesafety": {"q":"A cleaner is left where a small child can reach it. What do you do?","a":"Lock it up high","s":"NHS"},
+"imf": {"q":"Butane is a longer molecule than methane. Which boils higher?","a":"Butane","s":"Cambridge International"},
+"iontests": {"q":"Sodium hydroxide gives a blue solid. Which ion is it?","a":"Copper","s":"Cambridge International"},
+"metallic": {"q":"Why do layers slide in a pure metal?","a":"The atoms are all the same size","s":"Cambridge International"},
+"metalsort": {"q":"A new element is shiny, bends and conducts. Metal or not?","a":"Metal","s":"Cambridge International"},
+"organicnames": {"q":"Three carbons with OH on the end one. What is its name?","a":"Propan-1-ol","s":"Cambridge International"},
+"organicprops": {"q":"Which boils higher: methane or octane?","a":"Octane","s":"Cambridge International"},
+"organicreact": {"q":"Ethane reacts with chlorine. What does it need?","a":"Ultraviolet light","s":"Cambridge International"},
+"oxides": {"q":"Calcium is a metal. What kind of oxide does it make?","a":"Basic","s":"Cambridge International"},
+"reactivity": {"q":"Will copper push zinc out of its solution?","a":"No","s":"Cambridge International"},
+"salts": {"q":"Sodium chloride dissolves and comes from an acid and an alkali. Method?","a":"Titration","s":"Cambridge International"},
+"states": {"q":"Is bromine a solid, liquid or gas at 25 °C?","a":"Liquid","s":"Royal Society of Chemistry"},
+"structures": {"q":"A solid melts at 90 °C and does not conduct. What is it likely to be?","a":"Small molecules","s":"Cambridge International"}
+};

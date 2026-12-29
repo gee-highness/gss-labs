@@ -1,7 +1,7 @@
 // Everyday missions for adults: one screen each, on Home. One source for every app; each app's list is in everyday-list.js.
 (function () {
   const all = [], h = (...a) => window.WAY.el(...a), svg = (...a) => window.WAY.svg(...a);
-  window.EVERYDAY = { add: m => { all.push(m); }, list: () => all, tiles, open };
+  window.EVERYDAY = { add: m => { all.push(m); }, list: () => all, tiles, open, picture };
   if (!window.document) return;
   const KEY = () => window.KIT_APP.key + '-everyday';
   const done = () => { try { return JSON.parse(localStorage.getItem(KEY())) || []; } catch (e) { return []; } };
@@ -16,6 +16,11 @@
     bars: (label, list, top) => window.WAY.plate(300, 118, label, ...list.flatMap(([name, v, cls, words], i) => { const w = 280 / list.length, x = 10 + i * w, ht = Math.max(0, v) / (top || Math.max(...list.map(b => b[1]), 1)) * 74; return [svg('rect', { x: x + 8, y: 96 - ht, width: w - 16, height: ht, class: cls || 'c3' }), window.WAY.word(x + w / 2, 90 - ht, words === undefined ? v : words, { class: 'small' }), window.WAY.word(x + w / 2, 112, name, { class: 'small' })]; })),
     set: patch => change(patch), svg, word: (x, y, t) => window.WAY.word(x, y, t, { class: 'small' })
   });
+  // the board as the mission starts, for its fact card
+  function picture(id) {
+    const m = all.find(x => x.id === id); if (!m || !m.draw) return null;
+    try { const s = JSON.parse(JSON.stringify(m.start)); return [m.draw(s, kit(s, () => { }))].flat(9).find(x => x && x.tagName && x.tagName.toLowerCase() === 'svg') || null; } catch (e) { return null; }
+  }
   function tiles() {
     if (!all.length) return '';
     const d = done();

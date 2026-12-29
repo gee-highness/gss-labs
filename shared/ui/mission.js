@@ -37,6 +37,7 @@
     else kids.push(head(m, label, ''));
     if (guess != null) kids.push(el('p', { class: 'mission-why', text: (guess === q.answer ? 'You were right. ' : 'Good try. ') + q.why }));
     card.classList.remove('won');
+    if (at < 0 && window.FACTCARDS) kids.push(FACTCARDS.line(id));
     kids.push(el('p', { class: 'hint', role: 'status' }));
     card.replaceChildren(...kids.filter(Boolean));
     picture();
