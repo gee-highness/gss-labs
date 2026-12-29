@@ -54,7 +54,7 @@
   function drawHome() {
     const box = $('pane-home'), G = window.GSS_COURSE, done = window.KIT.tried();
     if (G && !G.chosen() && !done.size && window.GSS_WHO) {
-      box.replaceChildren(el('h2', { text: 'Who is learning?' }), ...GSS_WHO.bands.map(([k, t]) => el('button', { type: 'button', class: 'who-band', 'data-home-band': k, onclick: () => GSS_WHO.choose(k) }, GSS_WHO.pic(k), el('span', { text: t }))),
+      box.replaceChildren(el('h2', { text: 'Who is learning?' }), ...GSS_WHO.bands.map(([k, t]) => el('button', { type: 'button', class: 'who-band', 'data-home-band': k, onclick: () => { GSS_WHO.choose(k); GSS_WHO.hush(); } }, GSS_WHO.pic(k), el('span', { text: t }))),
         el('p', { class: 'hint', text: 'You can change this any time, with the button at the top.' })); return;
     }
     // ages 5 to 9 go straight to the picture topics

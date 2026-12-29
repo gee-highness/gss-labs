@@ -25,11 +25,11 @@
     timer = setTimeout(() => { toast.hidden = true; }, 30000);
   }
   function pick(change, words) {
-    const was = G().snapshot(), tab = tabNow(), first = !G().chosen(); const saved = change(); if (sheet.open) sheet.close(); paint();
+    const was = G().snapshot(), tab = tabNow(); const saved = change(); if (sheet.open) sheet.close(); paint();
     const young = G().band() === 'young';
     if (young) go(document.querySelector('[data-tab=home]') ? 'home' : 'explore'); else if (tab === 'explore') go(document.querySelector('[data-tab=home]') ? 'home' : 'labs');
     // nothing may lie over the pictures; Home says who it is showing, with a way to change
-    if ((young || first) && saved !== false) toast.hidden = true; // a first choice has nothing to undo else said(saved === false ? 'Now showing ' + words() + '. It cannot be saved in this window.' : 'Now showing ' + words() + '.', was, tab);
+    if (young && saved !== false) toast.hidden = true; else said(saved === false ? 'Now showing ' + words() + '. It cannot be saved in this window.' : 'Now showing ' + words() + '.', was, tab);
     btn.focus();
   }
   const choose = b => pick(() => { if (b === 'adult' && G().SYL.adult) { G().set({ s: 'adult', g: 'adult' }); return G().get() !== null; } return G().setBand(b); }, label);
