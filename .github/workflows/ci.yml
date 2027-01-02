@@ -19,6 +19,9 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test --all
+      # the app installers are built on all three systems, so this must pass on each (Windows has other line ends)
+      - run: for d in . math-lab physics-lab chemistry-lab geography-lab; do node scripts/make_cards.mjs $d --check || exit 1; done
+        shell: bash
   updater:
     runs-on: ubuntu-24.04
     steps:
@@ -122,6 +125,7 @@ jobs:
         with: { node-version: 22 }
       - run: npm i --no-save playwright axe-core && npx playwright install --with-deps chromium
       - run: node scripts/test_ui.cjs
+      - run: node scripts/test_report.cjs
       - run: node scripts/test_updates_ui.cjs
       - run: node scripts/check_reading.cjs
       - run: node scripts/check_taught.cjs --missing

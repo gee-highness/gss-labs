@@ -1,13 +1,13 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Geography Lab",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "identifier": "com.gsslms.geographylab",
   "build": { "frontendDist": "../dist" },
   "app": {
     "withGlobalTauri": true,
     "windows": [{ "title": "Geography Lab", "width": 1200, "height": 800, "minWidth": 360, "minHeight": 480 }],
-    "security": { "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' ipc: http://ipc.localhost https://power.larc.nasa.gov https://gss-lms.vercel.app" }
+    "security": { "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' https://gss-lms.vercel.app ipc: http://ipc.localhost https://power.larc.nasa.gov https://gss-lms.vercel.app" }
   },
   "bundle": {
     "active": true,
