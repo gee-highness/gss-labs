@@ -389,10 +389,11 @@ test('teacher tools, display modes, LMS note', async p => {
   for (const v of ['classroom', 'lowend', 'kiosk', 'normal']) { await p.evaluate(() => showTab('me')); await p.selectOption('#display-mode', v); }
   assert.match(await p.innerText('body'), /Try GSS LMS/); assert.equal(await p.evaluate(() => [...document.querySelectorAll('a')].filter(a => /gss-lms/.test(a.href)).every(a => a.target === '_blank')), true);
 });
-test('report a mistake: on every lab, needs words, builds the email to the same address', async p => {
-  await p.evaluate(() => { window.__mail = []; document.addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.href.startsWith('mailto:')) { window.__mail.push(a.href); e.preventDefault(); } }, true); });
-  await open(p, 'atom'); const box = p.locator('[data-pane=labs] .report'); await box.locator('summary').click(); await box.locator('.report-send').click(); assert.match(await box.innerText(), /Write what is wrong first/); await box.locator('textarea').fill('A sum is wrong'); await box.locator('.report-send').click();
-  const m = decodeURIComponent(await p.evaluate(() => window.__mail[0])); assert.match(m, /^mailto:g\.solutions\.squared@gmail\.com\?subject=Chemistry Lab mistake/); assert.match(m, /A sum is wrong/);
+test('report a mistake: on every lab, needs words, posts the report', async p => {
+  await open(p, 'atom'); const box = p.locator('[data-pane=labs] .report'); await box.locator('summary').click(); await box.locator('.report-send').click(); assert.match(await box.innerText(), /Write what you want to tell us first/);
+  const got = []; await p.route('**/api/v1/reports', r => { got.push(JSON.parse(r.request().postData())); r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, body: '{}' }); });
+  await box.locator('textarea').fill('A sum is wrong'); await box.locator('.report-send').click(); await box.getByText(/^Sent/).waitFor();
+  assert.equal(got[0].app, 'Chemistry Lab'); assert.equal(got[0].text, 'A sum is wrong');
   await tab(p, 'learn'); assert.equal(await p.locator('[data-pane=learn] .report:visible').count(), 1);
 });
 test('small phone: no sideways scroll, targets at least 44px, every tab', async p => {

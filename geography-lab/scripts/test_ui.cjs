@@ -434,12 +434,12 @@ test('answers: the question stays and the right choice is marked', async p => {
   const t = await p.innerText('#lab-body'); assert.match(t, /Takes in water/); assert.match(t, /Not quite: it is “Roots”/); assert.equal(await p.locator('#lab-body button.ok').innerText(), 'Roots');
   await p.click('#lab-body button:has-text("Next")'); assert.match(await p.innerText('#lab-body'), /2 of 4/);
 });
-test('report a mistake: on lab and learn pages, needs words, builds the email', async p => {
+test('report a mistake: on lab and learn pages, needs words, posts the report', async p => {
   await p.locator('#lab-home .lablist button').first().click(); await p.waitForTimeout(400);
-  const box = p.locator('[data-pane=labs] .report'); await box.locator('summary').click(); await box.locator('.report-send').click(); assert.match(await box.innerText(), /Write what is wrong first/);
-  await p.evaluate(() => { window.__mail = []; document.addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.href.startsWith('mailto:')) { window.__mail.push(a.href); e.preventDefault(); } }, true); });
-  await box.locator('textarea').fill('A number is wrong'); await box.locator('.report-send').click();
-  const m = decodeURIComponent(await p.evaluate(() => window.__mail[0])); assert.match(m, /^mailto:g\.solutions\.squared@gmail\.com\?subject=/); assert.match(m, /A number is wrong/); assert.match(m, /Page: .+: .+/);
+  const box = p.locator('[data-pane=labs] .report'); await box.locator('summary').click(); await box.locator('.report-send').click(); assert.match(await box.innerText(), /Write what you want to tell us first/);
+  const got = []; await p.route('**/api/v1/reports', r => { got.push(JSON.parse(r.request().postData())); r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, body: '{}' }); });
+  await box.locator('textarea').fill('A number is wrong'); await box.locator('.report-send').click(); await box.getByText(/^Sent/).waitFor();
+  assert.equal(got[0].text, 'A number is wrong'); assert.match(got[0].page, /.+: .+/);
   await tab(p, 'learn'); assert.equal(await p.locator('[data-pane=learn] .report:visible').count(), 1);
 });
 if (GEO) test('every lab: choices, buttons and blank, extreme and nonsense numbers on a small phone', async p => {
