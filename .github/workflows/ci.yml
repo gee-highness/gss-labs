@@ -19,6 +19,9 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test --all
+      # the app installers are built on all three systems, so this must pass on each (Windows has other line ends)
+      - run: for d in . math-lab physics-lab chemistry-lab geography-lab; do node scripts/make_cards.mjs $d --check || exit 1; done
+        shell: bash
   updater:
     runs-on: ubuntu-24.04
     steps:
