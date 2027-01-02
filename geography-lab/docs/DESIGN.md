@@ -72,7 +72,7 @@ Flat. Only menus have a shadow. Space and thin rules separate sections.
 - **Errors.** Say what is wrong and what to do about it. Never show raw engine text.
 - **Landing pages** (`land.css`). Open with a working piece of the lab.
 
-- **Report a mistake** (`report.js`). Every learning page ends with it. It writes an email; it never sends by itself.
+- **Report a mistake** (`report.js`). Every learning page ends with it. Send posts the words, page name and app version to our server, and only when pressed. Offline, it is sent later.
 
 ## Do's and Don'ts
 

@@ -3,6 +3,10 @@
 Last audit: 2026-12-09 (branch `build/full`). This file is the single tracker. Rules: offline first on every device; online only for updates and optional downloads; safety rules in `docs/UPDATED_PLAN.md` section 5; merge to `main` only when section Z is all ticked (owner items aside).
 Legend: [x] done and verified · [ ] to do · [~] partly done · [owner] needs the owner's accounts, devices or people · [blocked] needs an input I do not have.
 
+## Reports in one place
+- [x] "Report a mistake" has a Send button in all five apps and on the website (`report.js`, `scripts/test_report.cjs`)
+- [owner] Create the private repository for reports and save the GitHub key on the server; until then Send keeps the report on the device
+
 ## Easy and fun (plan: docs/superpowers/specs/2026-12-28-easy-and-fun-labs-design.md)
 - [x] All five apps and 337 labs opened and measured on a phone-sized screen
 - [x] Every lab operated and given a way to play and two missions (`docs/MISSIONS.md`, first draft)

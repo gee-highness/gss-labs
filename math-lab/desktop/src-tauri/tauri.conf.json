@@ -7,7 +7,7 @@
   "app": {
     "withGlobalTauri": true,
     "windows": [{ "title": "Math Lab", "width": 1100, "height": 800, "minWidth": 360, "minHeight": 480 }],
-    "security": { "csp": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' ipc: http://ipc.localhost" }
+    "security": { "csp": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://gss-lms.vercel.app ipc: http://ipc.localhost" }
   },
   "bundle": {
     "active": true,
